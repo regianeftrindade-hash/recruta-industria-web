@@ -339,5 +339,17 @@ export const surfacesEn: Partial<Record<MessageKey, string>> = {
   "mail.interview.company": "Company: {company}.",
   "mail.interview.when": "When: {when}.",
   "mail.interview.open": "Open the invitation in your dashboard",
-  "mail.interview.footer": "You received this email because a company invited you to an interview through Recruta Indústria."
+  "mail.interview.footer": "You received this email because a company invited you to an interview through Recruta Indústria.",
+  "mail.application.profileUrl": "Profile URL",
+  "mail.application.signoff": "Best regards,\nRecruta Indústria",
+  "mail.proposal.title": "Professional proposal",
+  "mail.proposal.hello": "Hello {name},",
+  "mail.proposal.role": "Role: {role}",
+  "mail.proposal.salary": "Salary: {salary}",
+  "mail.proposal.shift": "Shift: {shift}",
+  "mail.proposal.city": "City: {city}",
+  "mail.proposal.replyHint": "You can reply to this proposal in your dashboard.",
+  "mail.proposal.text": "Message from the company:",
+  "mail.proposalResponse.interested": "The professional is interested in the opportunity",
+  "mail.proposalResponse.moreInfo": "The professional asked for more information"
 };
