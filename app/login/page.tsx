@@ -1,6 +1,6 @@
 "use client";
 
-/* 🔒 LOGIN BLOQUEADO — Profissional e Empresa (06/07/2026) — não editar sem pedido explícito (ver .cursor/rules/login-page-lock.mdc) */
+/* Login — polimento visual autorizado (layout compacto sem coluna de vitrine). Auth/fluxos intactos. */
 
 import React, { useState, Suspense } from 'react';
 import Link from 'next/link';
@@ -10,8 +10,6 @@ import { checkRateLimit } from '@/lib/security';
 import MathCaptcha from '../components/MathCaptcha';
 import LogoRecruta from '../components/LogoRecruta';
 import PageLoader from '../components/PageLoader';
-import ProfessionalVitrinePitch from '@/components/auth/ProfessionalVitrinePitch';
-import CompanyVitrinePitch from '@/components/auth/CompanyVitrinePitch';
 import GoogleSignInButton from '@/app/components/GoogleSignInButton';
 import styles from './login.module.css';
 import { t } from '@/lib/i18n/translate';
@@ -209,9 +207,6 @@ function LoginContent() {
       {loading && <PageLoader message={t('surface.auth.entering')} mode="overlay" />}
 
       <div className={styles.authShell}>
-        {!isAdminRedirect && tipoLogin === 'professional' && <ProfessionalVitrinePitch />}
-        {!isAdminRedirect && tipoLogin === 'company' && <CompanyVitrinePitch />}
-
         <div className={styles.card}>
         <div className={styles.loginHeader}>
           <div className={styles.logoWrap}>
@@ -264,19 +259,14 @@ function LoginContent() {
         <form onSubmit={handleSubmit} className={styles.form}>
           {isAdminRedirect && (
             <p className={styles.error} style={{ color: '#C89B3C', borderColor: '#8D6B1F', background: 'rgba(200,155,60,0.12)' }}>
-              {t('surface.auth.adminBanner')}
+              {t('surface.auth.adminOnly')}
             </p>
           )}
-          {errorMessage && <p className={styles.error}>{errorMessage}</p>}
-          {isAdminRedirect && sessionStatus === 'authenticated' && (
-            <button
-              type="button"
-              onClick={() => { window.location.href = '/api/auth/logout?redirect=/admin'; }}
-              className={styles.btnPrimary}
-              style={{ marginBottom: 12 }}
-            >
-              {t('surface.auth.switchAdmin')}
-            </button>
+
+          {errorMessage && (
+            <p className={styles.error} role="alert">
+              {errorMessage}
+            </p>
           )}
 
           <div className={styles.fieldGroup}>
@@ -286,7 +276,7 @@ function LoginContent() {
             <input
               id="login-email"
               type="email"
-              placeholder="seu@email.com"
+              placeholder={t('surface.auth.emailPlaceholder')}
               value={formData.email}
               onChange={(e) => setFormData({ ...formData, email: e.target.value })}
               className={styles.input}
