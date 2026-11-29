@@ -307,3 +307,38 @@
     transform: none;
   }
 }
+
+/* Shell da home comercial: caber na viewport sem cortar conteúdo (override de home.module) */
+:global(.homePage.homePageFlow) {
+  height: auto !important;
+  min-height: 100vh !important;
+  min-height: 100dvh !important;
+  max-height: none !important;
+  overflow-x: clip !important;
+  overflow-y: auto !important;
+}
+
+:global(.homePage.homePageFlow .homeShell) {
+  height: auto !important;
+  min-height: 100vh !important;
+  min-height: 100dvh !important;
+  gap: clamp(3px, 0.6vh, 6px) !important;
+  padding-top: clamp(3px, 0.8vh, 10px) !important;
+  padding-bottom: clamp(3px, 0.6vh, 8px) !important;
+}
+
+:global(.homePage.homePageFlow .logoHero) {
+  padding: clamp(1px, 0.4vh, 6px) 10px clamp(2px, 0.6vh, 8px) !important;
+}
+
+:global(.homePage.homePageFlow .heroTagline) {
+  font-size: clamp(1rem, 1.85vw, 1.45rem) !important;
+}
+
+:global(.homePage.homePageFlow .footer) {
+  padding: 2px 6px 0 !important;
+}
+
+:global(.homePage.homePageFlow .footerTrust) {
+  font-size: clamp(0.64rem, 0.95vw, 0.74rem) !important;
+}
