@@ -1,1 +1,125 @@
-PLACEHOLDER
+/* Login — polimento visual autorizado (07/09/2026). Ver .cursor/rules/login-page-lock.mdc */
+
+.page {
+  --ri-gold: #D4AF37;
+  --ri-gold-dark: #8D6B1F;
+  --ri-ink: #F3E6C8;
+  --ri-panel: #E8D5A3;
+  --ri-text: #414141;
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  background-color: var(--ri-ink);
+  color: var(--ri-text);
+  font-family: var(--font-geist-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
+  letter-spacing: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+.authShell {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  width: 100%;
+  max-width: 440px;
+}
+
+.atmosphere {
+  position: absolute;
+  inset: 0;
+  background: #F3E6C8;
+  opacity: 1;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.atmosphereGlow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 40% at 50% 20%, rgba(200, 155, 60, 0.14), transparent 65%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.card {
+  position: relative;
+  z-index: 1;
+  background: #E8D5A3;
+  padding: 28px 26px 24px;
+  border-radius: 16px;
+  border: 1px solid rgba(200, 155, 60, 0.7);
+  box-shadow: 0 12px 32px rgba(80, 60, 20, 0.18);
+  max-width: 400px;
+  width: 100%;
+  flex: none;
+  animation: loginFadeIn 0.55s ease both;
+}
+
+@keyframes loginFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.loginHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.logoWrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 0;
+}
+
+.logoWrap svg {
+  shape-rendering: geometricPrecision;
+  text-rendering: geometricPrecision;
+}
+
+.subtitle {
+  text-align: center;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.accessTag {
+  display: inline-block;
+  padding: 7px 16px;
+  border: 2px solid #8D6B1F;
+  border-radius: 999px;
+  background: #F3E6C8;
+  color: #414141;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: var(--ri-btn-3d-outline-shadow);
+}
+
+.supportLine {
+  margin: 0;
+  text-align: center;
+  color: #414141;
+  font-size: 0.92rem;
+  line-height: 1.4;
+  font-weight: 500;
+  max-width: 22rem;
+}
