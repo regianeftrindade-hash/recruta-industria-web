@@ -25,7 +25,7 @@ import {
   resolveCompanyRegistrationEmails,
 } from "@/lib/company/corporate-email";
 import { isCorporateEmailVerified } from "@/lib/company/corporate-email-confirmation";
-import { saveCompanyExtraData } from "@/lib/company-storage";
+import { findCompanyByCnpj, saveCompanyExtraData } from "@/lib/company-storage";
 import {
   isProfessionalAgeAllowed,
   professionalAgeGateErrorMessage,
@@ -37,9 +37,10 @@ import {
 } from "@/lib/privacy/record-marketing-consent";
 
 /**
- * Cadastro simples: profissional (nome) ou empresa (razão social) + e-mail + senha.
- * Perfil/cadastro completo fica para o painel.
- * Brasil: CPF obrigatório para profissional. Exterior: sem CPF/CNPJ.
+ * Cadastro simples (primeira etapa):
+ * - Profissional: país, nome, e-mail, senha. CPF/telefone/nascimento ficam para o perfil.
+ * - Empresa: país, CNPJ (BR), razão social, responsável, e-mail, senha.
+ * Idade 18+ do profissional é exigida ao completar o perfil (não nesta etapa).
  */
 export async function POST(request: NextRequest) {
   try {
@@ -79,10 +80,12 @@ export async function POST(request: NextRequest) {
     const userTypeRaw = String(body.userType || "professional").toLowerCase();
     const isCompany = userTypeRaw === "company" || userTypeRaw === "empresa";
     const nome = String(body.name || body.nome || "").trim();
+    const responsavelNome = String(body.responsavelNome || body.responsavel || "").trim();
     const email = String(body.email || "").toLowerCase().trim();
     const password = String(body.password || "");
-    const confirmPassword = String(body.confirmPassword || "");
+    const confirmPassword = String(body.confirmPassword || body.password || "");
     const cpfLimpo = String(body.cpf || "").replace(/\D/g, "");
+    const cnpjLimpo = String(body.cnpj || "").replace(/\D/g, "");
     const telefone = String(body.telefone || body.phone || "").trim();
     const region = resolveNewRegistrationCountry(body.countryCode);
     if (!region.ok) {
@@ -102,6 +105,14 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    if (isCompany && responsavelNome.length < 2) {
+      incrementRegisterAttempts(ip);
+      return NextResponse.json(
+        { error: t("registration.ui.nome-do-responsavel-e-obrigatorio") },
+        { status: 400 },
+      );
+    }
+
     if (!email || !isValidEmail(email)) {
       incrementRegisterAttempts(ip);
       return NextResponse.json({ error: t("registration.ui.e-mail-invalido") }, { status: 400 });
@@ -111,18 +122,30 @@ export async function POST(request: NextRequest) {
     const isBrazil = countryCode === "BR";
 
     if (!isCompany) {
-      const ageGate = isProfessionalAgeAllowed(
-        body.dataNascimento ?? body.dataNascimentoDisplay ?? body.birthDate,
-      );
-      if (!ageGate.ok) {
-        incrementRegisterAttempts(ip);
-        return NextResponse.json(
-          { error: professionalAgeGateErrorMessage(ageGate.reason) },
-          { status: 400 },
-        );
+      // Idade 18+: só valida se a data vier no payload (legado / cadastro completo).
+      // No cadastro rápido a data é coletada depois, no perfil profissional.
+      const birthRawQuick =
+        body.dataNascimento ?? body.dataNascimentoDisplay ?? body.birthDate;
+      if (birthRawQuick != null && String(birthRawQuick).trim() !== "") {
+        const ageGate = isProfessionalAgeAllowed(birthRawQuick);
+        if (!ageGate.ok) {
+          incrementRegisterAttempts(ip);
+          return NextResponse.json(
+            { error: professionalAgeGateErrorMessage(ageGate.reason) },
+            { status: 400 },
+          );
+        }
       }
 
-      if (isBrazil) {
+      // CPF opcional nesta etapa; se informado, valida e checa unicidade.
+      if (cpfLimpo) {
+        if (!isBrazil) {
+          incrementRegisterAttempts(ip);
+          return NextResponse.json(
+            { error: t("registration.simple.cpfBrazilOnly") },
+            { status: 400 },
+          );
+        }
         const cpfErro = registrationDocumentError(
           cpfLimpo,
           "CPF",
@@ -145,12 +168,6 @@ export async function POST(request: NextRequest) {
             { status: 409 },
           );
         }
-      } else if (cpfLimpo) {
-        incrementRegisterAttempts(ip);
-        return NextResponse.json(
-          { error: t("registration.simple.cpfBrazilOnly") },
-          { status: 400 },
-        );
       }
       if (telefone) {
         const telefoneErro = registrationPhoneError(
@@ -163,8 +180,36 @@ export async function POST(request: NextRequest) {
           return NextResponse.json({ error: telefoneErro }, { status: 400 });
         }
       }
+    } else {
+      if (isBrazil) {
+        const cnpjErro = registrationDocumentError(
+          cnpjLimpo,
+          "CNPJ",
+          "BR",
+          t("registration.ui.cnpj-invalido"),
+        );
+        if (cnpjErro) {
+          incrementRegisterAttempts(ip);
+          return NextResponse.json({ error: cnpjErro }, { status: 400 });
+        }
+        const cnpjEmUso = await findCompanyByCnpj(cnpjLimpo);
+        if (cnpjEmUso) {
+          incrementRegisterAttempts(ip);
+          return NextResponse.json(
+            { error: t("registration.ui.cnpj-ja-cadastrado-em-outra-conta") },
+            { status: 409 },
+          );
+        }
+      } else if (cnpjLimpo) {
+        incrementRegisterAttempts(ip);
+        return NextResponse.json(
+          { error: t("registration.simple.cnpjBrazilOnly") },
+          { status: 400 },
+        );
+      }
     }
 
+    // E-mail corporativo é opcional no cadastro rápido; se enviado, valida.
     const emailsEmpresa = isCompany
       ? resolveCompanyRegistrationEmails({
           loginEmail: email,
@@ -226,9 +271,7 @@ export async function POST(request: NextRequest) {
     const passwordHash = await hashPassword(password);
     const role = isCompany ? "COMPANY" : "PROFESSIONAL";
     const cpfFormatado = cpfLimpo && isBrazil ? formatCPF(cpfLimpo) : "";
-    const marketingGranted = isCompany
-      ? false
-      : marketingConsentFromRegisterBody(body as Record<string, unknown>);
+    const marketingGranted = marketingConsentFromRegisterBody(body as Record<string, unknown>);
     const birthRaw = String(
       body.dataNascimento ?? body.dataNascimentoDisplay ?? body.birthDate ?? "",
     ).trim();
@@ -237,7 +280,7 @@ export async function POST(request: NextRequest) {
       ? await prisma.user.create({
           data: {
             email,
-            name: nome,
+            name: responsavelNome || nome,
             role,
             passwordHash,
             ...region.region,
@@ -258,7 +301,7 @@ export async function POST(request: NextRequest) {
             nome,
             email,
             ...(cpfFormatado ? { cpf: cpfFormatado } : {}),
-            telefone,
+            ...(telefone ? { telefone } : {}),
             ...(birthRaw ? { dataNascimento: birthRaw } : {}),
           };
           const formDataJSON = mergeMarketingConsentIntoFormJson(
@@ -272,7 +315,7 @@ export async function POST(request: NextRequest) {
               title: "Profissional",
               location: "Não informado",
               email,
-              phone: telefone,
+              phone: telefone || "",
               ...(cpfFormatado ? { cpf: cpfFormatado } : {}),
               isVisible: false,
               profileCompletion: 0,
@@ -304,13 +347,28 @@ export async function POST(request: NextRequest) {
         },
       });
 
+      const extraData: Parameters<typeof saveCompanyExtraData>[1] = {
+        responsavelNome: responsavelNome || nome,
+        ...(isBrazil && cnpjLimpo ? { cnpj: cnpjLimpo } : {}),
+      };
+
       if (emailsEmpresa?.emailCorporativo) {
         const emailCorporativoVerificado = await isCorporateEmailVerified(
           emailsEmpresa.emailCorporativo,
         );
-        await saveCompanyExtraData(user.id, {
-          emailCorporativo: emailsEmpresa.emailCorporativo,
-          emailCorporativoVerificado,
+        extraData.emailCorporativo = emailsEmpresa.emailCorporativo;
+        extraData.emailCorporativoVerificado = emailCorporativoVerificado;
+      }
+
+      await saveCompanyExtraData(user.id, extraData);
+
+      if (marketingGranted) {
+        await persistMarketingConsentForUser({
+          userId: user.id,
+          email,
+          granted: true,
+          ip,
+          userAgent,
         });
       }
     }

@@ -1,17 +1,12 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { signIn } from "next-auth/react";
 import RegistrationCountryField from "@/components/identity/RegistrationCountryField";
-import {
-  isProfessionalAgeAllowed,
-  professionalAgeGateErrorMessage,
-} from "@/lib/privacy/age-gate";
 import { validatePasswordStrength } from "@/lib/password-strength";
 import { safeJobReturnPath } from "@/lib/jobs/public-job-link";
-import { isValidCPF, isValidPhoneBR } from "@/lib/security";
+import { isValidCNPJ } from "@/lib/security";
 import { t } from "@/lib/i18n/translate";
 import styles from "./login.module.css";
 
@@ -22,20 +17,15 @@ function chavePorEmail(base: string, email: string): string {
   return `${base}__${slug}`;
 }
 
-function mascaraCpf(value: string): string {
-  const digitos = value.replace(/\D/g, "").slice(0, 11);
-  if (digitos.length <= 3) return digitos;
-  if (digitos.length <= 6) return `${digitos.slice(0, 3)}.${digitos.slice(3)}`;
-  if (digitos.length <= 9) return `${digitos.slice(0, 3)}.${digitos.slice(3, 6)}.${digitos.slice(6)}`;
-  return `${digitos.slice(0, 3)}.${digitos.slice(3, 6)}.${digitos.slice(6, 9)}-${digitos.slice(9)}`;
-}
-
-function mascaraTelefone(value: string): string {
-  const digitos = value.replace(/\D/g, "").slice(0, 11);
-  if (digitos.length === 0) return "";
-  if (digitos.length <= 2) return `(${digitos}`;
-  if (digitos.length <= 7) return `(${digitos.slice(0, 2)}) ${digitos.slice(2)}`;
-  return `(${digitos.slice(0, 2)}) ${digitos.slice(2, 7)}-${digitos.slice(7)}`;
+function mascaraCnpj(value: string): string {
+  const digitos = value.replace(/\D/g, "").slice(0, 14);
+  if (digitos.length <= 2) return digitos;
+  if (digitos.length <= 5) return `${digitos.slice(0, 2)}.${digitos.slice(2)}`;
+  if (digitos.length <= 8) return `${digitos.slice(0, 2)}.${digitos.slice(2, 5)}.${digitos.slice(5)}`;
+  if (digitos.length <= 12) {
+    return `${digitos.slice(0, 2)}.${digitos.slice(2, 5)}.${digitos.slice(5, 8)}/${digitos.slice(8)}`;
+  }
+  return `${digitos.slice(0, 2)}.${digitos.slice(2, 5)}.${digitos.slice(5, 8)}/${digitos.slice(8, 12)}-${digitos.slice(12)}`;
 }
 
 export default function LoginQuickRegister({
@@ -48,40 +38,18 @@ export default function LoginQuickRegister({
   const router = useRouter();
   const [pais, setPais] = useState("BR");
   const [nome, setNome] = useState("");
-  const [cpf, setCpf] = useState("");
+  const [razaoSocial, setRazaoSocial] = useState("");
+  const [responsavel, setResponsavel] = useState("");
+  const [cnpj, setCnpj] = useState("");
   const [email, setEmail] = useState("");
-  const [telefone, setTelefone] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
   const [loading, setLoading] = useState(false);
   const [aceitoPrivacidade, setAceitoPrivacidade] = useState(false);
-  const [dataNascimento, setDataNascimento] = useState("");
   const [marketingConsent, setMarketingConsent] = useState(false);
 
-  if (role === "company") {
-    return (
-      <div className={styles.card}>
-        <div className={styles.loginHeader}>
-          <p className={styles.subtitle}>
-            <span className={styles.accessTag}>{t("surface.auth.register")}</span>
-          </p>
-        </div>
-        <button
-          type="button"
-          className={styles.btnPrimary}
-          onClick={() => router.push("/company/register")}
-        >
-          {t("surface.auth.register")}
-        </button>
-        <div className={styles.footer}>
-          <Link href="/" className={styles.footerLink}>
-            {t("surface.auth.backHome")}
-          </Link>
-        </div>
-      </div>
-    );
-  }
+  const isCompany = role === "company";
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -93,51 +61,95 @@ export default function LoginQuickRegister({
     }
 
     const isBrazil = pais === "BR";
-    const nomeTrim = nome.trim();
     const emailTrim = email.toLowerCase().trim();
-    const cpfLimpo = cpf.replace(/\D/g, "");
 
-    const ageGate = isProfessionalAgeAllowed(dataNascimento);
-    if (!ageGate.ok) {
-      setErrorMessage(professionalAgeGateErrorMessage(ageGate.reason));
-      return;
-    }
-
-    if (nomeTrim.length < 2) {
-      setErrorMessage(t("registration.simple.nameRequired"));
-      return;
-    }
-    if (isBrazil) {
-      if (!isValidCPF(cpfLimpo)) {
-        setErrorMessage(t("registration.simple.cpfInvalid"));
-        return;
-      }
-    } else if (cpfLimpo) {
-      setErrorMessage(t("rest.cadastro.cpfBrazilOnly"));
-      return;
-    }
     if (!emailTrim.includes("@")) {
       setErrorMessage(t("registration.simple.emailInvalid"));
       return;
     }
-    if (telefone) {
-      if (isBrazil) {
-        if (!isValidPhoneBR(telefone)) {
-          setErrorMessage(t("registration.simple.phoneInvalid"));
-          return;
-        }
-      } else if (!telefone.trim().startsWith("+")) {
-        setErrorMessage(t("rest.cadastro.phoneIntl"));
-        return;
-      }
-    }
-    if (password !== confirmPassword) {
-      setErrorMessage(t("registration.simple.passwordMismatch"));
-      return;
-    }
+
     const strength = validatePasswordStrength(password);
     if (!strength.isStrong) {
       setErrorMessage(strength.feedback?.[0] || t("registration.simple.passwordWeak"));
+      return;
+    }
+
+    if (isCompany) {
+      const razao = razaoSocial.trim();
+      const resp = responsavel.trim();
+      const cnpjLimpo = cnpj.replace(/\D/g, "");
+
+      if (razao.length < 2) {
+        setErrorMessage(t("registration.ui.informe-a-razao-social-ou-nome-da-empresa"));
+        return;
+      }
+      if (resp.length < 2) {
+        setErrorMessage(t("registration.ui.nome-do-responsavel-e-obrigatorio"));
+        return;
+      }
+      if (isBrazil) {
+        if (!isValidCNPJ(cnpjLimpo)) {
+          setErrorMessage(t("registration.ui.cnpj-invalido"));
+          return;
+        }
+      } else if (cnpjLimpo) {
+        setErrorMessage(t("registration.simple.cnpjBrazilOnly"));
+        return;
+      }
+
+      setLoading(true);
+      try {
+        const res = await fetch("/api/auth/register-simple", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            userType: "company",
+            name: razao,
+            responsavelNome: resp,
+            countryCode: pais,
+            ...(isBrazil && cnpjLimpo ? { cnpj: cnpjLimpo } : {}),
+            email: emailTrim,
+            password,
+            confirmPassword: password,
+            marketingConsent: Boolean(marketingConsent),
+          }),
+        });
+        const data = await res.json().catch(() => ({}));
+
+        if (!res.ok) {
+          setErrorMessage(data.error || t("registration.simple.createFailed"));
+          setLoading(false);
+          return;
+        }
+
+        const sign = await signIn("credentials", {
+          email: emailTrim,
+          password,
+          redirect: false,
+        });
+
+        if (sign?.error) {
+          setErrorMessage(t("registration.simple.autoLoginFailed"));
+          setLoading(false);
+          router.push("/");
+          return;
+        }
+
+        router.replace("/company/dashboard-empresa");
+      } catch {
+        setErrorMessage(t("registration.simple.networkError"));
+        setLoading(false);
+      }
+      return;
+    }
+
+    const nomeTrim = nome.trim();
+    if (nomeTrim.length < 2) {
+      setErrorMessage(t("registration.simple.nameRequired"));
+      return;
+    }
+    if (password !== confirmPassword) {
+      setErrorMessage(t("registration.simple.passwordMismatch"));
       return;
     }
 
@@ -149,12 +161,9 @@ export default function LoginQuickRegister({
         body: JSON.stringify({
           name: nomeTrim,
           countryCode: pais,
-          ...(isBrazil && cpfLimpo ? { cpf: cpfLimpo } : {}),
           email: emailTrim,
-          telefone,
           password,
           confirmPassword,
-          dataNascimento,
           marketingConsent: Boolean(marketingConsent),
         }),
       });
@@ -171,9 +180,7 @@ export default function LoginQuickRegister({
           chavePorEmail(SIMPLE_STORAGE_KEY, emailTrim),
           JSON.stringify({
             nome: nomeTrim,
-            ...(isBrazil ? { cpf } : {}),
             email: emailTrim,
-            telefone,
             _ownerEmail: emailTrim,
           }),
         );
@@ -229,55 +236,76 @@ export default function LoginQuickRegister({
           />
         </div>
 
-        <div className={styles.fieldGroup}>
-          <label className={styles.fieldLabel} htmlFor="login-cadastro-nome">
-            {t("registration.simple.fullName")}
-          </label>
-          <input
-            id="login-cadastro-nome"
-            className={styles.input}
-            type="text"
-            autoComplete="name"
-            value={nome}
-            onChange={(e) => setNome(e.target.value)}
-            required
-            minLength={2}
-          />
-        </div>
+        {isCompany ? (
+          <>
+            {pais === "BR" && (
+              <div className={styles.fieldGroup}>
+                <label className={styles.fieldLabel} htmlFor="login-cadastro-cnpj">
+                  {t("registration.ui.cnpj")}
+                </label>
+                <input
+                  id="login-cadastro-cnpj"
+                  className={styles.input}
+                  type="text"
+                  inputMode="numeric"
+                  autoComplete="off"
+                  placeholder="00.000.000/0000-00"
+                  value={cnpj}
+                  onChange={(e) => setCnpj(mascaraCnpj(e.target.value))}
+                  required
+                />
+              </div>
+            )}
 
-        {pais === "BR" && (
+            <div className={styles.fieldGroup}>
+              <label className={styles.fieldLabel} htmlFor="login-cadastro-razao">
+                {t("registration.ui.razao-social")}
+              </label>
+              <input
+                id="login-cadastro-razao"
+                className={styles.input}
+                type="text"
+                autoComplete="organization"
+                value={razaoSocial}
+                onChange={(e) => setRazaoSocial(e.target.value)}
+                required
+                minLength={2}
+              />
+            </div>
+
+            <div className={styles.fieldGroup}>
+              <label className={styles.fieldLabel} htmlFor="login-cadastro-responsavel">
+                {t("registration.ui.nome-do-responsavel")}
+              </label>
+              <input
+                id="login-cadastro-responsavel"
+                className={styles.input}
+                type="text"
+                autoComplete="name"
+                value={responsavel}
+                onChange={(e) => setResponsavel(e.target.value)}
+                required
+                minLength={2}
+              />
+            </div>
+          </>
+        ) : (
           <div className={styles.fieldGroup}>
-            <label className={styles.fieldLabel} htmlFor="login-cadastro-cpf">
-              {t("registration.simple.cpf")}
+            <label className={styles.fieldLabel} htmlFor="login-cadastro-nome">
+              {t("registration.simple.fullName")}
             </label>
             <input
-              id="login-cadastro-cpf"
+              id="login-cadastro-nome"
               className={styles.input}
               type="text"
-              inputMode="numeric"
-              autoComplete="off"
-              placeholder={t("registration.simple.cpfPlaceholder")}
-              value={cpf}
-              onChange={(e) => setCpf(mascaraCpf(e.target.value))}
+              autoComplete="name"
+              value={nome}
+              onChange={(e) => setNome(e.target.value)}
               required
+              minLength={2}
             />
           </div>
         )}
-
-        <div className={styles.fieldGroup}>
-          <label className={styles.fieldLabel} htmlFor="login-cadastro-nascimento">
-            {t("privacy.birthDateLabel")}
-          </label>
-          <input
-            id="login-cadastro-nascimento"
-            className={styles.input}
-            type="date"
-            autoComplete="bday"
-            value={dataNascimento}
-            onChange={(e) => setDataNascimento(e.target.value)}
-            required
-          />
-        </div>
 
         <div className={styles.fieldGroup}>
           <label className={styles.fieldLabel} htmlFor="login-cadastro-email">
@@ -291,22 +319,6 @@ export default function LoginQuickRegister({
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
-          />
-        </div>
-
-        <div className={styles.fieldGroup}>
-          <label className={styles.fieldLabel} htmlFor="login-cadastro-telefone">
-            {t("registration.simple.phone")}
-          </label>
-          <input
-            id="login-cadastro-telefone"
-            className={styles.input}
-            type="tel"
-            autoComplete="tel"
-            placeholder={pais === "BR" ? t("registration.simple.phonePlaceholder") : "+1 555 123 4567"}
-            value={telefone}
-            onChange={(e) => setTelefone(pais === "BR" ? mascaraTelefone(e.target.value) : e.target.value)}
-            required={pais === "BR"}
           />
         </div>
 
@@ -326,21 +338,23 @@ export default function LoginQuickRegister({
           />
         </div>
 
-        <div className={styles.fieldGroup}>
-          <label className={styles.fieldLabel} htmlFor="login-cadastro-confirma">
-            {t("registration.simple.confirmPassword")}
-          </label>
-          <input
-            id="login-cadastro-confirma"
-            className={styles.input}
-            type="password"
-            autoComplete="new-password"
-            value={confirmPassword}
-            onChange={(e) => setConfirmPassword(e.target.value)}
-            required
-            minLength={8}
-          />
-        </div>
+        {!isCompany && (
+          <div className={styles.fieldGroup}>
+            <label className={styles.fieldLabel} htmlFor="login-cadastro-confirma">
+              {t("registration.simple.confirmPassword")}
+            </label>
+            <input
+              id="login-cadastro-confirma"
+              className={styles.input}
+              type="password"
+              autoComplete="new-password"
+              value={confirmPassword}
+              onChange={(e) => setConfirmPassword(e.target.value)}
+              required
+              minLength={8}
+            />
+          </div>
+        )}
 
         <label className={styles.checkboxLabel}>
           <input
