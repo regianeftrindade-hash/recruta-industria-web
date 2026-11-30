@@ -1091,27 +1091,25 @@
   }
 }
 
-/* Home comercial: permite rolagem da página para não cortar o pitch nem os cards. */
+/* Home comercial: uma tela no desktop (sem rolagem). */
 .homePage.homePageFlow {
-  height: auto;
-  max-height: none;
-  min-height: 100vh;
-  min-height: 100dvh;
-  overflow-x: hidden;
-  overflow-y: auto;
+  height: 100vh;
+  height: 100dvh;
+  max-height: 100vh;
+  max-height: 100dvh;
+  overflow: hidden;
 }
 
 .homePage.homePageFlow .homeShell {
-  height: auto;
-  min-height: 100vh;
-  min-height: 100dvh;
+  height: 100%;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   grid-template-rows: none;
-  gap: clamp(10px, 1.6vh, 18px);
+  gap: clamp(4px, 0.9vh, 10px);
   max-width: none;
   width: 100%;
-  padding: clamp(6px, 1.2vh, 14px) clamp(16px, 3vw, 36px) clamp(8px, 1.2vh, 14px);
+  padding: clamp(4px, 0.9vh, 10px) clamp(14px, 2.5vw, 28px) clamp(4px, 0.8vh, 10px);
 }
 
 .homePage.homePageFlow .hero {
@@ -1153,11 +1151,11 @@
 }
 
 .homePage.homePageFlow .logoHero {
-  padding: clamp(2px, 0.6vh, 8px) 12px clamp(4px, 0.9vh, 12px);
+  padding: clamp(0px, 0.4vh, 6px) 12px clamp(2px, 0.6vh, 8px);
 }
 
 .homePage.homePageFlow .heroTagline {
-  font-size: clamp(1.1rem, 2vw, 1.65rem);
+  font-size: clamp(1rem, 1.9vw, 1.45rem);
 }
 
 .homePage.homePageFlow .footer {
