@@ -144,7 +144,7 @@ export default async function Home() {
                   {text("surface.home.pitchTitle")}
                 </h1>
                 <p className={commercial.homePitchSubtitle}>{text("surface.home.pitchSubtitle")}</p>
-                <p className={commercial.homePitchExclusive}>{text("surface.home.body")}</p>
+                <p className={commercial.homePitchExclusive}>{text("surface.home.headline")}</p>
               </div>
             </section>
 
@@ -158,7 +158,7 @@ export default async function Home() {
                     alt=""
                     fill
                     sizes="(max-width: 720px) 100vw, 28rem"
-                    quality={70}
+                    quality={75}
                   />
                   <div className={commercial.homePathMediaScrim} aria-hidden />
                 </div>
@@ -182,7 +182,7 @@ export default async function Home() {
                     alt=""
                     fill
                     sizes="(max-width: 720px) 100vw, 28rem"
-                    quality={70}
+                    quality={75}
                   />
                   <div className={commercial.homePathMediaScrim} aria-hidden />
                 </div>
