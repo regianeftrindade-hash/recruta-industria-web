@@ -122,80 +122,93 @@ export default async function Home() {
             </div>
           </header>
 
-          <section className={commercial.homeHeroVisual} aria-labelledby="home-pitch-title">
-            <div className={commercial.homeHeroMedia}>
-              <Image
-                src="/profissional-equipe.jpg"
-                alt={text("surface.home.photoAlt")}
-                fill
-                priority
-                sizes="(max-width: 840px) 100vw, 52rem"
-                quality={75}
-              />
-            </div>
-            <div className={commercial.homeHeroScrim} aria-hidden />
-            <div className={commercial.homeHeroContent}>
-              <h1 id="home-pitch-title" className={commercial.homePitchTitle}>
-                {text("surface.home.pitchTitle")}
-              </h1>
-              <p className={commercial.homePitchSubtitle}>{text("surface.home.pitchSubtitle")}</p>
-            </div>
-          </section>
-
-          <section className={commercial.homePaths} aria-label={text("surface.home.pathsLabel")}>
-            <article className={commercial.homePathCard}>
-              <div className={commercial.homePathMedia}>
+          <div className={commercial.homeCenter}>
+            <section className={commercial.homeHeroVisual} aria-labelledby="home-pitch-title">
+              <div className={commercial.homeHeroMedia}>
                 <Image
-                  src="/profissional.webp"
-                  alt=""
+                  src="/profissional-equipe.jpg"
+                  alt={text("surface.home.photoAlt")}
                   fill
-                  sizes="(max-width: 720px) 100vw, 22rem"
-                  quality={70}
+                  priority
+                  sizes="(max-width: 840px) 100vw, 68rem"
+                  quality={75}
                 />
-                <div className={commercial.homePathMediaScrim} aria-hidden />
               </div>
-              <h2 className={commercial.homePathTitle}>{text("surface.home.pathProfessionalTitle")}</h2>
-              <p className={commercial.homePathBody}>{text("surface.home.pathProfessionalBody")}</p>
-              <Link
-                href="/login?tipo=profissional"
-                className={commercial.homePathCta}
-                prefetch={false}
-              >
-                {text("surface.home.pathAccess")}
-              </Link>
-            </article>
-
-            <article className={commercial.homePathCard}>
-              <div className={commercial.homePathMedia}>
-                <Image
-                  src="/empresa.webp"
-                  alt=""
-                  fill
-                  sizes="(max-width: 720px) 100vw, 22rem"
-                  quality={70}
-                />
-                <div className={commercial.homePathMediaScrim} aria-hidden />
+              <div className={commercial.homeHeroScrim} aria-hidden />
+              <div className={commercial.homeHeroContent}>
+                <p className={commercial.homeSpecialty}>
+                  <span className={commercial.homeSpecialtyMark} aria-hidden />
+                  {text("surface.home.diffIndustrial")}
+                </p>
+                <h1 id="home-pitch-title" className={commercial.homePitchTitle}>
+                  {text("surface.home.pitchTitle")}
+                </h1>
+                <p className={commercial.homePitchSubtitle}>{text("surface.home.pitchSubtitle")}</p>
+                <p className={commercial.homePitchExclusive}>{text("surface.home.body")}</p>
               </div>
-              <h2 className={commercial.homePathTitle}>{text("surface.home.pathCompanyTitle")}</h2>
-              <p className={commercial.homePathBody}>{text("surface.home.pathCompanyBody")}</p>
-              <Link href="/login?tipo=empresa" className={commercial.homePathCta} prefetch={false}>
-                {text("surface.home.pathAccess")}
-              </Link>
-            </article>
-          </section>
+            </section>
 
-          <section className={commercial.homeDiffs} aria-label={text("surface.home.diffsLabel")}>
-            <ul className={commercial.homeDiffList}>
-              {diffs.map((item) => (
-                <li key={item.key} className={commercial.homeDiffItem}>
-                  <span className={commercial.homeDiffIcon}>
-                    <DiffIcon name={item.icon} />
-                  </span>
-                  <span>{text(item.key)}</span>
-                </li>
-              ))}
-            </ul>
-          </section>
+            <section className={commercial.homePaths} aria-label={text("surface.home.pathsLabel")}>
+              <p className={commercial.homePathsIntro}>{text("surface.home.pathsLabel")}</p>
+
+              <article className={commercial.homePathCard}>
+                <div className={commercial.homePathMedia}>
+                  <Image
+                    src="/profissional.webp"
+                    alt=""
+                    fill
+                    sizes="(max-width: 720px) 100vw, 28rem"
+                    quality={70}
+                  />
+                  <div className={commercial.homePathMediaScrim} aria-hidden />
+                </div>
+                <div className={commercial.homePathBodyWrap}>
+                  <h2 className={commercial.homePathTitle}>{text("surface.home.pathProfessionalTitle")}</h2>
+                  <p className={commercial.homePathBody}>{text("surface.home.pathProfessionalBody")}</p>
+                  <Link
+                    href="/login?tipo=profissional"
+                    className={commercial.homePathCta}
+                    prefetch={false}
+                  >
+                    {text("surface.home.pathAccess")}
+                  </Link>
+                </div>
+              </article>
+
+              <article className={commercial.homePathCard}>
+                <div className={commercial.homePathMedia}>
+                  <Image
+                    src="/empresa.webp"
+                    alt=""
+                    fill
+                    sizes="(max-width: 720px) 100vw, 28rem"
+                    quality={70}
+                  />
+                  <div className={commercial.homePathMediaScrim} aria-hidden />
+                </div>
+                <div className={commercial.homePathBodyWrap}>
+                  <h2 className={commercial.homePathTitle}>{text("surface.home.pathCompanyTitle")}</h2>
+                  <p className={commercial.homePathBody}>{text("surface.home.pathCompanyBody")}</p>
+                  <Link href="/login?tipo=empresa" className={commercial.homePathCta} prefetch={false}>
+                    {text("surface.home.pathAccess")}
+                  </Link>
+                </div>
+              </article>
+            </section>
+
+            <section className={commercial.homeDiffs} aria-label={text("surface.home.diffsLabel")}>
+              <ul className={commercial.homeDiffList}>
+                {diffs.map((item) => (
+                  <li key={item.key} className={commercial.homeDiffItem}>
+                    <span className={commercial.homeDiffIcon}>
+                      <DiffIcon name={item.icon} />
+                    </span>
+                    <span>{text(item.key)}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          </div>
 
           <div className={styles.homeBottom}>
             <div className={styles.homeContactsWrap}>
