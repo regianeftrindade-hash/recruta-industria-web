@@ -259,7 +259,7 @@ function LoginContent() {
         <form onSubmit={handleSubmit} className={styles.form}>
           {isAdminRedirect && (
             <p className={styles.error} style={{ color: '#C89B3C', borderColor: '#8D6B1F', background: 'rgba(200,155,60,0.12)' }}>
-              {t('surface.auth.adminOnly')}
+              {t('surface.auth.adminBanner')}
             </p>
           )}
 
@@ -276,7 +276,7 @@ function LoginContent() {
             <input
               id="login-email"
               type="email"
-              placeholder={t('surface.auth.emailPlaceholder')}
+              placeholder={t('surface.auth.email')}
               value={formData.email}
               onChange={(e) => setFormData({ ...formData, email: e.target.value })}
               className={styles.input}
