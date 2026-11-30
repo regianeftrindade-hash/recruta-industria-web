@@ -149,7 +149,7 @@ export default async function Home() {
                   alt={text("surface.home.photoAlt")}
                   fill
                   priority
-                  sizes="(max-width: 840px) 100vw, 68rem"
+                  sizes="(max-width: 840px) 100vw, 92rem"
                   quality={75}
                 />
               </div>
@@ -174,7 +174,7 @@ export default async function Home() {
                     src="/profissional.webp"
                     alt=""
                     fill
-                    sizes="(max-width: 720px) 100vw, 28rem"
+                    sizes="(max-width: 720px) 100vw, 44rem"
                     quality={75}
                   />
                   <div className={commercial.homePathMediaScrim} aria-hidden />
@@ -198,7 +198,7 @@ export default async function Home() {
                     src="/empresa.webp"
                     alt=""
                     fill
-                    sizes="(max-width: 720px) 100vw, 28rem"
+                    sizes="(max-width: 720px) 100vw, 44rem"
                     quality={75}
                   />
                   <div className={commercial.homePathMediaScrim} aria-hidden />
