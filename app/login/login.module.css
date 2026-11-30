@@ -25,12 +25,13 @@
   position: relative;
   z-index: 1;
   display: flex;
-  flex-direction: column;
-  align-items: center;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-start;
   justify-content: center;
-  gap: 0;
+  gap: 24px;
   width: 100%;
-  max-width: 440px;
+  max-width: 960px;
 }
 
 .atmosphere {
@@ -58,9 +59,9 @@
   border-radius: 16px;
   border: 1px solid rgba(200, 155, 60, 0.7);
   box-shadow: 0 12px 32px rgba(80, 60, 20, 0.18);
-  max-width: 400px;
+  max-width: 440px;
   width: 100%;
-  flex: none;
+  flex: 1 1 360px;
   animation: loginFadeIn 0.55s ease both;
 }
 
@@ -115,13 +116,7 @@
 }
 
 .supportLine {
-  margin: 0;
-  text-align: center;
-  color: #414141;
-  font-size: 0.92rem;
-  line-height: 1.4;
-  font-weight: 500;
-  max-width: 22rem;
+  display: none;
 }
 
 .vitrinePitch {
@@ -533,6 +528,20 @@
   font-family: var(--font-geist-sans), system-ui, sans-serif;
   font-size: 15px;
   letter-spacing: normal;
+}
+
+@media (max-width: 900px) {
+  .authShell {
+    flex-direction: column;
+    align-items: center;
+    max-width: 440px;
+    gap: 18px;
+  }
+
+  .card {
+    flex: none;
+    max-width: 400px;
+  }
 }
 
 @media (max-width: 480px) {
