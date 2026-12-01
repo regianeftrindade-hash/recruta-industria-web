@@ -30,7 +30,7 @@
   flex-direction: column;
   /* Mais espaço entre os cards e a faixa inferior */
   gap: clamp(1.1rem, 2.8vh, 2rem);
-  overflow: hidden;
+  overflow: visible;
 }
 
 /* —— Dois caminhos: mesma largura das faixas, CTAs centralizados —— */
@@ -42,8 +42,10 @@
   margin: 0;
   flex: 1 1 auto;
   min-height: 0;
-  padding: 0;
+  /* folga inferior para a sombra 3D dos CTAs não encostar na faixa */
+  padding: 0 0 0.45rem;
   align-items: stretch;
+  overflow: visible;
 }
 
 .homePathCard {
@@ -60,7 +62,8 @@
   box-shadow:
     0 16px 36px rgba(100, 75, 18, 0.18),
     0 1px 0 rgba(255, 255, 255, 0.7) inset;
-  overflow: hidden;
+  /* visible: não cortar o botão 3D / sombra inferior */
+  overflow: visible;
   transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
 }
 
@@ -84,9 +87,10 @@
   position: relative;
   width: 100%;
   flex: 1 1 0;
-  min-height: clamp(9.5rem, 22vh, 14rem);
+  min-height: clamp(7.5rem, 16vh, 11.5rem);
   background: #2a251c;
   overflow: hidden;
+  border-radius: 20px 20px 0 0;
 }
 
 .homePathMedia img {
@@ -124,12 +128,14 @@
   align-items: center;
   justify-content: center;
   gap: clamp(0.12rem, 0.35vh, 0.28rem);
-  padding: clamp(0.4rem, 0.85vh, 0.65rem) clamp(0.7rem, 1.3vw, 1.05rem)
-    clamp(0.45rem, 0.95vh, 0.75rem);
+  padding: clamp(0.55rem, 1.1vh, 0.8rem) clamp(0.7rem, 1.3vw, 1.05rem)
+    clamp(1.15rem, 2.2vh, 1.55rem);
   background: linear-gradient(180deg, #fffef9, #f0e2bc);
-  border-top: 1px solid rgba(200, 155, 60, 0.32);
+  border-top: 1px solid rgba(193, 122, 74, 0.32);
+  border-radius: 0 0 20px 20px;
   min-height: 0;
   text-align: center;
+  overflow: visible;
 }
 
 .homePathTitle {
@@ -489,6 +495,7 @@
 
   .homePathBodyWrap {
     min-height: 0;
+    padding-bottom: clamp(1.05rem, 3.2vw, 1.45rem);
   }
 
   .homePathBody {

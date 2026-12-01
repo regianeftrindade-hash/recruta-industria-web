@@ -7,13 +7,19 @@
 
 import type { CSSProperties } from "react";
 
+/**
+ * Versão de cache-bust dos assets de marca.
+ * PNG/WebP públicos ficam 30 dias no CDN — ao trocar a arte, suba este número.
+ */
+export const LOGO_ASSET_VERSION = "20261201b";
+
 /** Arquivos oficiais RecruitInd (cobre + aço) */
 export const LOGO_ASSETS = {
   /** Logotipo completo (engrenagem RI + RecruitInd) */
-  wordmark: "/logo-recruta-trim.png",
-  wordmarkWebp: "/logo-recruta-trim.webp",
+  wordmark: `/logo-recruta-trim.png?v=${LOGO_ASSET_VERSION}`,
+  wordmarkWebp: `/logo-recruta-trim.webp?v=${LOGO_ASSET_VERSION}`,
   /** Símbolo (engrenagem + monograma RI) */
-  symbol: "/simbolo-recruta.png",
+  symbol: `/simbolo-recruta.png?v=${LOGO_ASSET_VERSION}`,
 } as const;
 
 /** Tamanhos responsivos do logotipo completo */
