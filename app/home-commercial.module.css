@@ -177,17 +177,18 @@
   max-width: calc(100% - 1rem);
   padding: clamp(0.55rem, 1.1vh, 0.78rem) 1.35rem;
   border-radius: 999px;
-  border: 1.5px solid #6B3F24;
-  background: linear-gradient(180deg, #E0A878 0%, #C17A4A 45%, #8B5528 100%);
-  color: #1a150c !important;
+  /* teste: aço/prata em vez de cobre */
+  border: 1.5px solid #5A6570;
+  background: linear-gradient(180deg, #F2F4F6 0%, #C8CDD4 42%, #8A939E 100%);
+  color: #1c2228 !important;
   font-weight: 800;
   font-size: clamp(0.95rem, 1.65vh, 1.1rem);
   letter-spacing: 0.02em;
   text-decoration: none !important;
   text-transform: none;
   box-shadow:
-    0 4px 0 #5A321C,
-    0 12px 22px rgba(120, 90, 20, 0.32);
+    0 4px 0 #4A5560,
+    0 12px 22px rgba(40, 50, 60, 0.28);
   transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
 }
 
@@ -198,11 +199,11 @@
 }
 
 .homePathCta:hover {
-  filter: brightness(1.08);
+  filter: brightness(1.06);
   transform: translateY(-3px);
   box-shadow:
-    0 6px 0 #5A321C,
-    0 18px 28px rgba(120, 90, 20, 0.38);
+    0 6px 0 #4A5560,
+    0 18px 28px rgba(40, 50, 60, 0.34);
 }
 
 .homePathCta:hover .homePathCtaArrow {
@@ -212,12 +213,12 @@
 .homePathCta:active {
   transform: translateY(1px);
   box-shadow:
-    0 2px 0 #5A321C,
-    0 6px 12px rgba(120, 90, 20, 0.22);
+    0 2px 0 #4A5560,
+    0 6px 12px rgba(40, 50, 60, 0.2);
 }
 
 .homePathCta:focus-visible {
-  outline: 2px solid #6B3F24;
+  outline: 2px solid #5A6570;
   outline-offset: 3px;
 }
 
@@ -268,12 +269,10 @@
 .homeHeroContent {
   position: relative;
   z-index: 2;
-  display: flex;
-  flex-direction: column;
-  flex-wrap: nowrap;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr) minmax(0, 1fr);
   align-items: center;
-  justify-content: center;
-  gap: 0.35rem;
+  gap: 0.55rem 0.85rem;
   max-width: none;
   height: 100%;
   padding: clamp(0.45rem, 1vh, 0.7rem) clamp(0.85rem, 2vw, 1.25rem);
@@ -283,25 +282,31 @@
 .homeSpecialty {
   display: inline-flex;
   align-items: center;
+  justify-self: start;
   gap: 0.32rem;
   margin: 0;
   padding: 0.16rem 0.7rem;
   border-radius: 999px;
-  border: 1px solid rgba(232, 197, 71, 0.55);
+  border: 1px solid rgba(200, 205, 212, 0.55);
   background: rgba(28, 24, 16, 0.55);
   color: #f3e6c8;
-  font-size: clamp(0.56rem, 0.95vh, 0.68rem);
+  font-size: clamp(0.52rem, 0.9vh, 0.66rem);
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  max-width: min(100%, 36rem);
+  max-width: 100%;
+  text-align: start;
+}
+
+.homeSpecialtyEnd {
+  justify-self: end;
 }
 
 .homeSpecialtyMark {
   width: 0.34rem;
   height: 0.34rem;
   border-radius: 50%;
-  background: #D4A074;
+  background: #C8CDD4;
   animation: homePulse 2.4s ease-in-out infinite;
   flex-shrink: 0;
 }
@@ -310,8 +315,10 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-self: center;
   gap: 0.18rem;
-  width: min(100%, 46rem);
+  width: 100%;
+  max-width: 36rem;
 }
 
 .homePitchTitle {
@@ -327,7 +334,7 @@
 
 .homePitchSubtitle {
   margin: 0;
-  max-width: 42rem;
+  max-width: 36rem;
   color: rgba(255, 246, 220, 0.9);
   font-size: clamp(0.66rem, 1.15vh, 0.8rem);
   line-height: 1.3;
@@ -336,7 +343,7 @@
 }
 
 .homePitchExclusive {
-  /* mantido por compatibilidade; a faixa usa .homeSpecialty no highlight */
+  /* legado — as duas laterais usam .homeSpecialty */
   display: none;
 }
 
@@ -518,15 +525,21 @@
   }
 
   .homeHeroContent {
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
+    grid-template-columns: 1fr;
+    justify-items: center;
     height: auto;
     padding: 0.9rem 1rem;
+    gap: 0.45rem;
+  }
+
+  .homeSpecialty,
+  .homeSpecialtyEnd {
+    justify-self: center;
   }
 
   .homePitchCopy {
     width: 100%;
+    order: -1;
   }
 
   .homePitchSubtitle,
