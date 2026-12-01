@@ -28,7 +28,8 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: clamp(0.35rem, 0.85vh, 0.65rem);
+  /* Mais espaço entre os cards e a faixa inferior */
+  gap: clamp(1.1rem, 2.8vh, 2rem);
   overflow: hidden;
 }
 
@@ -220,12 +221,13 @@
   position: relative;
   width: 100%;
   flex: 0 0 auto;
-  max-height: min(22vh, 12.5rem);
-  min-height: clamp(6.5rem, 14vh, 10rem);
+  /* Faixa um pouco mais baixa */
+  max-height: min(15vh, 8.5rem);
+  min-height: clamp(4.8rem, 10vh, 7.2rem);
   isolation: isolate;
   border-radius: 14px;
   overflow: hidden;
-  border: 1px solid rgba(201, 162, 39, 0.4);
+  border: 1px solid rgba(193, 122, 74, 0.45);
   box-shadow: 0 6px 16px rgba(80, 60, 18, 0.1);
   background: #241e14;
   animation: homeFadeIn 0.45s 0.16s ease both;
@@ -239,8 +241,8 @@
 
 .homeHeroMedia img {
   object-fit: cover;
-  /* Mais rostos sorrindo na faixa inferior */
-  object-position: center 28%;
+  /* Prioriza rostos na faixa mais baixa */
+  object-position: center 22%;
   filter: saturate(0.95) contrast(1.04);
 }
 
