@@ -201,7 +201,7 @@ export default async function Home() {
             <section className={commercial.homeHeroVisual} aria-labelledby="home-pitch-title">
               <div className={commercial.homeHeroMedia}>
                 <Image
-                  src="/profissional-equipe.jpg"
+                  src="/faixa-engrenagens.jpg"
                   alt={text("surface.home.photoAlt")}
                   fill
                   sizes="(max-width: 840px) 100vw, 92rem"

@@ -241,9 +241,9 @@
 
 .homeHeroMedia img {
   object-fit: cover;
-  /* Prioriza rostos na faixa mais baixa */
-  object-position: center 22%;
-  filter: saturate(0.95) contrast(1.04);
+  object-position: center 45%;
+  /* Engrenagens P&B com leve contraste; scrim cobre por cima */
+  filter: contrast(1.08) brightness(0.92);
 }
 
 .homeHeroScrim {
@@ -252,9 +252,9 @@
   z-index: 1;
   background: linear-gradient(
     100deg,
-    rgba(24, 20, 12, 0.82) 0%,
-    rgba(24, 20, 12, 0.55) 55%,
-    rgba(24, 20, 12, 0.28) 100%
+    rgba(42, 28, 20, 0.78) 0%,
+    rgba(42, 28, 20, 0.5) 55%,
+    rgba(42, 28, 20, 0.3) 100%
   );
   pointer-events: none;
 }
