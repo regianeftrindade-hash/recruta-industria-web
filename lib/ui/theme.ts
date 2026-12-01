@@ -3,9 +3,9 @@ import type { CSSProperties } from "react";
 /** Paleta alinhada ao logo RecruitInd: cobre + prata */
 export const COLORS = {
   /** Fundo de página (cinza claro) */
-  preto: "#F3E6C8",
-  /** Fundo de cards / painéis */
-  cardBg: "#E8D4C0",
+  preto: "#E8EAED",
+  /** Fundo de cards / painéis (um pouco mais escuro que o fundo) */
+  cardBg: "#D5D8DD",
   /** Texto em botões de aço (prata azulada) — não usar como fundo */
   tinta: "#1A1F24",
   dourado: "#C17A4A",

@@ -60,10 +60,10 @@
   width: 100%;
   border-radius: 22px;
   border: 2px solid #B87333;
-  background: linear-gradient(180deg, #fffef9 0%, #f6ebcd 100%);
+  background: linear-gradient(180deg, #E2E5EA 0%, #D0D4DA 100%);
   box-shadow:
-    0 16px 36px rgba(100, 75, 18, 0.18),
-    0 1px 0 rgba(255, 255, 255, 0.7) inset;
+    0 16px 36px rgba(60, 70, 85, 0.14),
+    0 1px 0 rgba(255, 255, 255, 0.55) inset;
   /* visible: não cortar o botão 3D / sombra inferior */
   overflow: visible;
   transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
@@ -133,8 +133,8 @@
   /* padding inferior generoso: botão 3D + sombra cabem DENTRO do card */
   padding: clamp(0.65rem, 1.2vh, 0.9rem) clamp(0.7rem, 1.3vw, 1.05rem)
     clamp(1.75rem, 3.2vh, 2.35rem);
-  background: linear-gradient(180deg, #fffef9, #f0e2bc);
-  border-top: 1px solid rgba(193, 122, 74, 0.32);
+  background: linear-gradient(180deg, #E2E5EA, #C8CCD2);
+  border-top: 1px solid rgba(120, 128, 140, 0.35);
   border-radius: 0 0 20px 20px;
   min-height: 0;
   text-align: center;
@@ -380,9 +380,9 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.5rem;
   border-radius: 14px;
-  border: 1.5px solid rgba(200, 155, 60, 0.55);
-  background: linear-gradient(180deg, #fffdf6, #e8d5a3);
-  box-shadow: 0 8px 18px rgba(80, 60, 18, 0.1);
+  border: 1.5px solid rgba(120, 128, 140, 0.45);
+  background: linear-gradient(180deg, #E2E5EA, #D0D4DA);
+  box-shadow: 0 8px 18px rgba(60, 70, 85, 0.1);
 }
 
 .homeTrustNote {
@@ -447,7 +447,7 @@
   overflow: hidden;
   border-radius: 12px;
   border: 1px solid rgba(200, 155, 60, 0.4);
-  background: rgba(255, 253, 247, 0.72);
+  background: rgba(213, 216, 221, 0.85);
 }
 
 .homeDiffItem {
