@@ -36,7 +36,7 @@
 .homePaths {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(2rem, 4.5vw, 4.75rem);
+  gap: clamp(1.25rem, 2.8vw, 2.75rem);
   width: 100%;
   margin: 0;
   flex: 1 1 auto;
@@ -83,15 +83,24 @@
   position: relative;
   width: 100%;
   flex: 1 1 0;
-  min-height: 0;
+  min-height: clamp(9.5rem, 22vh, 14rem);
   background: #2a251c;
   overflow: hidden;
 }
 
 .homePathMedia img {
   object-fit: cover;
-  object-position: center;
+  /* Prioriza rostos sorrindo na faixa da foto */
+  object-position: center 18%;
   transition: transform 0.4s ease, filter 0.4s ease;
+}
+
+.homePathCard:nth-child(1) .homePathMedia img {
+  object-position: center 22%;
+}
+
+.homePathCard:nth-child(2) .homePathMedia img {
+  object-position: center 16%;
 }
 
 .homePathCard:hover .homePathMedia img {
@@ -113,12 +122,12 @@
   flex: 0 0 auto;
   align-items: center;
   justify-content: center;
-  gap: clamp(0.2rem, 0.5vh, 0.38rem);
-  padding: clamp(0.65rem, 1.3vh, 1rem) clamp(0.95rem, 1.7vw, 1.4rem)
-    clamp(0.75rem, 1.4vh, 1.1rem);
+  gap: clamp(0.12rem, 0.35vh, 0.28rem);
+  padding: clamp(0.4rem, 0.85vh, 0.65rem) clamp(0.7rem, 1.3vw, 1.05rem)
+    clamp(0.45rem, 0.95vh, 0.75rem);
   background: linear-gradient(180deg, #fffef9, #f0e2bc);
   border-top: 1px solid rgba(200, 155, 60, 0.32);
-  min-height: 9.2rem;
+  min-height: 0;
   text-align: center;
 }
 
@@ -126,25 +135,28 @@
   margin: 0;
   width: 100%;
   color: #1f1a10;
-  font-size: clamp(1.25rem, 2.5vh, 1.75rem);
+  font-size: clamp(1.1rem, 2.2vh, 1.5rem);
   font-weight: 800;
   text-align: center;
   letter-spacing: 0.01em;
   line-height: 1.1;
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.16em;
+  text-decoration-color: rgba(122, 92, 20, 0.85);
 }
 
 .homePathBody {
   margin: 0;
   color: #4a4538;
-  font-size: clamp(0.8rem, 1.4vh, 0.98rem);
-  line-height: 1.35;
+  /* Uma linha completa — encolhe a tipografia conforme a largura do card */
+  font-size: clamp(0.58rem, 1.05vw, 0.84rem);
+  line-height: 1.2;
   text-align: center;
-  max-width: 28rem;
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
-  overflow: hidden;
+  max-width: none;
+  width: 100%;
+  white-space: nowrap;
+  overflow: visible;
 }
 
 .homePathCta {
@@ -153,10 +165,10 @@
   justify-content: center;
   gap: 0.5rem;
   align-self: center;
-  margin: 0.3rem auto 0;
-  width: min(18rem, 70%);
+  margin: 0.18rem auto 0;
+  width: min(16rem, 68%);
   max-width: calc(100% - 1rem);
-  padding: clamp(0.7rem, 1.35vh, 0.95rem) 1.55rem;
+  padding: clamp(0.55rem, 1.1vh, 0.78rem) 1.35rem;
   border-radius: 999px;
   border: 1.5px solid #7a5c14;
   background: linear-gradient(180deg, #f3d56a 0%, #d4a017 45%, #b07d18 100%);
@@ -216,7 +228,8 @@
   position: relative;
   width: 100%;
   flex: 0 0 auto;
-  max-height: min(14vh, 7.8rem);
+  max-height: min(22vh, 12.5rem);
+  min-height: clamp(6.5rem, 14vh, 10rem);
   isolation: isolate;
   border-radius: 14px;
   overflow: hidden;
@@ -234,8 +247,9 @@
 
 .homeHeroMedia img {
   object-fit: cover;
-  object-position: center 32%;
-  filter: saturate(0.9) contrast(1.05);
+  /* Mais rostos sorrindo na faixa inferior */
+  object-position: center 28%;
+  filter: saturate(0.95) contrast(1.04);
 }
 
 .homeHeroScrim {
@@ -469,12 +483,25 @@
 
   .homePathMedia {
     flex: none;
-    aspect-ratio: 16 / 10;
-    min-height: 10.5rem;
+    aspect-ratio: 16 / 9;
+    min-height: 12rem;
+  }
+
+  .homePathMedia img,
+  .homePathCard:nth-child(1) .homePathMedia img,
+  .homePathCard:nth-child(2) .homePathMedia img {
+    object-position: center 20%;
   }
 
   .homePathBodyWrap {
     min-height: 0;
+  }
+
+  .homePathBody {
+    white-space: normal;
+    text-overflow: unset;
+    overflow: visible;
+    font-size: clamp(0.78rem, 3.4vw, 0.92rem);
   }
 
   .homePathCta {
