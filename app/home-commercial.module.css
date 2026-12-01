@@ -214,15 +214,6 @@
   outline-offset: 3px;
 }
 
-.homePathHint {
-  margin: 0.12rem 0 0;
-  color: #5a5342;
-  font-size: clamp(0.7rem, 1.2vh, 0.82rem);
-  font-weight: 650;
-  letter-spacing: 0.02em;
-  text-align: center;
-}
-
 /* —— Pitch de apoio (depois dos CTAs) —— */
 .homeHeroVisual {
   position: relative;

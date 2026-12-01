@@ -27,8 +27,6 @@ function homeCommercial(locale: string) {
     highlight: t("surface.home.pitchHighlight", locale),
     professionalBody: t("surface.home.proBody", locale),
     companyBody: t("surface.home.companyBody", locale),
-    professionalHint: t("surface.home.proHint", locale),
-    companyHint: t("surface.home.companyHint", locale),
     trust: [
       { value: "12", label: t("surface.home.trustLanguages", locale) },
       { value: "LGPD", label: t("surface.home.trustPrivacy", locale) },
@@ -184,7 +182,6 @@ export default async function Home() {
                       →
                     </span>
                   </Link>
-                  <p className={commercial.homePathHint}>{HOME_COMMERCIAL.professionalHint}</p>
                 </div>
               </article>
 
@@ -209,7 +206,6 @@ export default async function Home() {
                       →
                     </span>
                   </Link>
-                  <p className={commercial.homePathHint}>{HOME_COMMERCIAL.companyHint}</p>
                 </div>
               </article>
             </section>
