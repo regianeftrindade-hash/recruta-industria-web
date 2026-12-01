@@ -23,7 +23,8 @@
   flex: 1 1 auto;
   min-height: 0;
   width: min(100%, 94rem);
-  margin: 0 auto;
+  /* um pouco mais de ar entre a tagline e os cards (vs. referência) */
+  margin: clamp(0.4rem, 1.35vh, 0.95rem) auto 0;
   padding: 0;
   display: flex;
   flex-direction: column;
@@ -31,15 +32,15 @@
   overflow: hidden;
 }
 
-/* —— Dois caminhos: heróis da conversão (primeiro) —— */
+/* —— Dois caminhos: mesma largura das faixas, CTAs centralizados —— */
 .homePaths {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(2rem, 5vw, 4.75rem);
+  gap: clamp(2rem, 4.5vw, 4.75rem);
   width: 100%;
+  margin: 0;
   flex: 1 1 auto;
   min-height: 0;
-  margin: 0;
   padding: 0;
   align-items: stretch;
 }
@@ -51,6 +52,7 @@
   align-items: stretch;
   height: 100%;
   min-height: 0;
+  width: 100%;
   border-radius: 22px;
   border: 2px solid #c9a227;
   background: linear-gradient(180deg, #fffef9 0%, #f6ebcd 100%);
@@ -110,16 +112,19 @@
   flex-direction: column;
   flex: 0 0 auto;
   align-items: center;
+  justify-content: center;
   gap: clamp(0.2rem, 0.5vh, 0.38rem);
-  padding: clamp(0.7rem, 1.4vh, 1.05rem) clamp(0.95rem, 1.7vw, 1.4rem)
-    clamp(0.8rem, 1.5vh, 1.15rem);
+  padding: clamp(0.65rem, 1.3vh, 1rem) clamp(0.95rem, 1.7vw, 1.4rem)
+    clamp(0.75rem, 1.4vh, 1.1rem);
   background: linear-gradient(180deg, #fffef9, #f0e2bc);
   border-top: 1px solid rgba(200, 155, 60, 0.32);
-  min-height: 9.6rem;
+  min-height: 9.2rem;
+  text-align: center;
 }
 
 .homePathTitle {
   margin: 0;
+  width: 100%;
   color: #1f1a10;
   font-size: clamp(1.25rem, 2.5vh, 1.75rem);
   font-weight: 800;
@@ -147,11 +152,11 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  align-self: stretch;
-  margin-top: 0.3rem;
-  width: min(100%, 20rem);
-  max-width: 100%;
-  padding: clamp(0.7rem, 1.35vh, 0.95rem) 1.4rem;
+  align-self: center;
+  margin: 0.3rem auto 0;
+  width: min(18rem, 70%);
+  max-width: calc(100% - 1rem);
+  padding: clamp(0.7rem, 1.35vh, 0.95rem) 1.55rem;
   border-radius: 999px;
   border: 1.5px solid #7a5c14;
   background: linear-gradient(180deg, #f3d56a 0%, #d4a017 45%, #b07d18 100%);
@@ -437,6 +442,7 @@
     grid-template-columns: 1fr;
     gap: 1rem;
     flex: none;
+    width: 100%;
   }
 
   .homePathCard {
@@ -459,7 +465,8 @@
   }
 
   .homePathCta {
-    width: min(100%, 20rem);
+    width: auto;
+    align-self: center;
   }
 
   .homeHeroVisual {
