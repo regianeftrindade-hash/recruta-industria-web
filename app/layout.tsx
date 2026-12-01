@@ -99,7 +99,7 @@ export async function generateMetadata(): Promise<Metadata> {
       description: ogDescription,
       images: [
         {
-          url: "/logo-recruta.png",
+          url: "/logo-recruta.png?v=20261201b",
           width: 1225,
           height: 499,
           alt: "RecruitInd",
@@ -110,7 +110,7 @@ export async function generateMetadata(): Promise<Metadata> {
       card: "summary",
       title: titleDefault,
       description: twitterDescription,
-      images: ["/logo-recruta.png"],
+      images: ["/logo-recruta.png?v=20261201b"],
     },
     robots: {
       index: true,
@@ -180,7 +180,7 @@ export default async function RootLayout({
         "@id": "https://www.recrutaindustria.com/#organization",
         name: "Recruta Indústria",
         url: "https://www.recrutaindustria.com/",
-        logo: "https://www.recrutaindustria.com/logo-recruta.png",
+        logo: "https://www.recrutaindustria.com/logo-recruta.png?v=20261201b",
         email: "contato@recrutaindustria.com",
         description:
           "Plataforma de recrutamento industrial que conecta empresas e profissionais no Brasil e em mercados internacionais.",

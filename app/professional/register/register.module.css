@@ -138,7 +138,7 @@
 
 .wizardStepBtnActive {
   border-color: #6B3F24;
-  background: #D4A074;
+  background: var(--ri-steel-gradient);
   color: #414141;
 }
 
@@ -458,7 +458,7 @@
   letter-spacing: 0.02em;
   border-radius: 999px;
   border: 1.5px solid #6B3F24;
-  background: #D4A074;
+  background: var(--ri-steel-gradient);
   color: #24180a;
   cursor: pointer;
 }
@@ -701,7 +701,7 @@
 }
 
 .tagChipActive {
-  background: #D4A074;
+  background: var(--ri-steel-gradient);
   border: 2px solid #6B3F24;
   color: #000;
   font-weight: 700;
@@ -782,7 +782,7 @@
 
 .addBtn {
   padding: 10px 14px;
-  background: #D4A074;
+  background: var(--ri-steel-gradient);
   color: #000;
   border: 2px solid #6B3F24;
   border-radius: 6px;
@@ -806,7 +806,7 @@
 
 .addBtnSmall {
   padding: 5px 10px;
-  background: #D4A074;
+  background: var(--ri-steel-gradient);
   color: #000;
   border: 2px solid #6B3F24;
   border-radius: 4px;
@@ -927,7 +927,7 @@
 }
 
 .anexoBtn {
-  background: #D4A074;
+  background: var(--ri-steel-gradient);
   color: #000;
   padding: 8px 14px;
   border: 2px solid #6B3F24;
@@ -1009,7 +1009,7 @@
   border: 2px solid #6B3F24;
   border-left: 2px solid #6B3F24;
   border-radius: 0 8px 8px 0;
-  background: #D4A074;
+  background: var(--ri-steel-gradient);
   color: #000;
   font-weight: 700;
   font-size: 14px;
@@ -1705,7 +1705,7 @@
 }
 
 .input[type="file"]::file-selector-button {
-  background: #D4A074;
+  background: var(--ri-steel-gradient);
   color: #000000;
   border: 2px solid #6B3F24;
   border-radius: 6px;
@@ -1767,7 +1767,7 @@
 }
 
 .submitBtn {
-  background: #D4A074;
+  background: var(--ri-steel-gradient);
   color: #000000;
   padding: 18px;
   border: 2px solid #6B3F24;
@@ -1798,7 +1798,7 @@
   display: block;
   width: 100%;
   text-align: center;
-  background: #D4A074;
+  background: var(--ri-steel-gradient);
   border: 2px solid #6B3F24;
   border-radius: 10px;
   color: #000;
@@ -2062,13 +2062,13 @@
 :global(.ri-dashboard[data-theme="dark"]) .tagChip,
 :global(.ri-dashboard[data-theme="dark"]) .sectionTitle,
 :global(.ri-dashboard[data-theme="dark"]) .tagFieldBox {
-  background: #D4A074;
+  background: var(--ri-steel-gradient);
   color: #414141 !important;
   border: 2px solid #6B3F24 !important;
 }
 
 :global(.ri-dashboard[data-theme="dark"]) .tagChipActive {
-  background: #D4A074;
+  background: var(--ri-steel-gradient);
   color: #000 !important;
   border: 2px solid #6B3F24 !important;
 }
@@ -2123,7 +2123,7 @@
 }
 
 :global(.ri-dashboard[data-theme="light"]) .tagChipActive {
-  background: #D4A074;
+  background: var(--ri-steel-gradient);
   color: #000;
   border: 2px solid #6B3F24;
 }

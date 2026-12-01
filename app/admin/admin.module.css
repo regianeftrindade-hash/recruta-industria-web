@@ -122,12 +122,12 @@
 }
 
 .navLink:hover {
-  background: #D4A074;
+  background: var(--ri-steel-gradient);
   color: #414141;
 }
 
 .navLinkActive {
-  background: #D4A074;
+  background: var(--ri-steel-gradient);
   color: #414141;
   border-color: #6B3F24;
   border-bottom-color: #E8D5A3;
@@ -180,7 +180,7 @@
   padding: 10px 16px;
   border-radius: 10px;
   border: 1px solid #5A321C;
-  background: linear-gradient(180deg, #6B3F24 0%, #C17A4A 45%, #B06A3A 100%);
+  background: var(--ri-steel-gradient);
   color: #000;
   font-weight: 700;
   font-size: 13px;
@@ -199,7 +199,7 @@
   padding: 10px 14px;
   border-radius: 10px;
   border: 1px solid #5A321C;
-  background: linear-gradient(180deg, #6B3F24 0%, #C17A4A 45%, #B06A3A 100%);
+  background: var(--ri-steel-gradient);
   color: #000;
   font-weight: 700;
   font-size: 13px;
@@ -641,7 +641,7 @@
   padding: 8px 12px;
   border: 1px solid #5A321C;
   border-radius: 14px;
-  background: linear-gradient(180deg, #6B3F24 0%, #C17A4A 45%, #B06A3A 100%);
+  background: var(--ri-steel-gradient);
   color: #000;
   font-weight: 700;
   font-size: 12px;
@@ -712,7 +712,7 @@
 
 .mailItem:hover {
   border-color: #6B3F24;
-  background: #D4A074;
+  background: var(--ri-steel-gradient);
 }
 
 .mailItemPreview:hover {
@@ -829,7 +829,7 @@
 .btnCloseMail {
   flex-shrink: 0;
   border: 1px solid rgba(200, 155, 60, 0.4);
-  background: #D4A074;
+  background: var(--ri-steel-gradient);
   color: #414141;
   border: 2px solid #6B3F24;
   border-radius: 14px;
@@ -1095,7 +1095,7 @@
 }
 
 .servicosNavLinkActive {
-  background: linear-gradient(180deg, #6B3F24 0%, #C17A4A 45%, #B06A3A 100%);
+  background: var(--ri-steel-gradient);
   color: #000;
   border-color: #5A321C;
 }
@@ -1243,7 +1243,7 @@
 }
 
 .navLinkActive {
-  background: #D4A074;
+  background: var(--ri-steel-gradient);
   color: #414141;
   border-color: #6B3F24;
   border-bottom-color: #E8D5A3;
@@ -1251,7 +1251,7 @@
 
 .btnGold,
 .btnGhost {
-  background: #D4A074;
+  background: var(--ri-steel-gradient);
   color: #000;
   border: 2px solid #6B3F24;
 }
@@ -1378,7 +1378,7 @@
 }
 
 .jobCard:hover {
-  background: #D4A074;
+  background: var(--ri-steel-gradient);
 }
 
 .jobCardTitle {

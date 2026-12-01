@@ -97,7 +97,7 @@ export default function CookieConsentBanner() {
             padding: "7px 12px",
             borderRadius: 8,
             border: "2px solid #6B3F24",
-            background: "#C17A4A",
+            background: "radial-gradient(ellipse 120% 55% at 50% 0%, rgba(255,255,255,0.55) 0%, transparent 50%), linear-gradient(180deg, #E4E8ED 0%, #A8B0BA 48%, #6E7884 100%)",
             color: "#414141",
             fontWeight: 700,
             fontSize: "0.8rem",

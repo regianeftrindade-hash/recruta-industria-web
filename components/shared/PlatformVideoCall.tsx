@@ -281,7 +281,7 @@ export default function PlatformVideoCall({
             padding: "2px 8px",
             borderRadius: 14,
             border: "2px solid #6B3F24",
-            background: "#D4A074",
+            background: "radial-gradient(ellipse 120% 55% at 50% 0%, rgba(255,255,255,0.55) 0%, transparent 50%), linear-gradient(180deg, #E4E8ED 0%, #A8B0BA 48%, #6E7884 100%)",
             fontSize: 12,
             fontWeight: 700,
             color: "#000",

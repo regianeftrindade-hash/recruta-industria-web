@@ -151,7 +151,7 @@ export default function AiAssistantPanel({
               padding: "8px 14px",
               borderRadius: 8,
               border: "1px solid #5A321C",
-              background: "linear-gradient(180deg, #6B3F24 0%, #B06A3A 45%, #A87E2E 100%)",
+              background: "radial-gradient(ellipse 120% 55% at 50% 0%, rgba(255,255,255,0.55) 0%, transparent 50%), linear-gradient(180deg, #E4E8ED 0%, #A8B0BA 48%, #6E7884 100%)",
               color: "#000",
               fontWeight: 700,
               fontSize: 12,

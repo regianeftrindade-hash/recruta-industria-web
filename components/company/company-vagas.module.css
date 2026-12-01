@@ -16,7 +16,7 @@
 
 .page button:not([data-combo-arrow]):not([role="option"]),
 .page summary {
-  background: #D4A074 !important;
+  background: var(--ri-steel-gradient) !important;
   background-color: #D4A074 !important;
   color: #000 !important;
   border: 2px solid #6B3F24 !important;
@@ -53,7 +53,7 @@
 
 .page a.ghost,
 .page button.ghost:disabled {
-  background: #D4A074 !important;
+  background: var(--ri-steel-gradient) !important;
   background-color: #D4A074 !important;
   color: #000 !important;
   border: 2px solid #6B3F24 !important;
@@ -120,7 +120,7 @@
   margin-top: 6px;
   border: 2px solid #6B3F24;
   border-radius: 50%;
-  background: #D4A074;
+  background: var(--ri-steel-gradient);
   color: #000;
   font-size: 20px;
   line-height: 1;
@@ -140,7 +140,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: #D4A074;
+  background: var(--ri-steel-gradient);
   color: #414141;
   border: 2px solid #6B3F24;
   box-shadow: none;
@@ -160,7 +160,7 @@
 }
 
 .tabOn {
-  background: #D4A074;
+  background: var(--ri-steel-gradient);
   color: #414141;
 }
 
@@ -286,7 +286,7 @@
   padding: 2px 8px;
   border-radius: 999px;
   border: 2px solid #6B3F24;
-  background: #D4A074;
+  background: var(--ri-steel-gradient);
   color: #414141;
   font-size: 12px;
   font-weight: 800;
@@ -617,5 +617,5 @@
 }
 
 .menu button[aria-selected="true"] {
-  background: #D4A074 !important;
+  background: var(--ri-steel-gradient) !important;
 }

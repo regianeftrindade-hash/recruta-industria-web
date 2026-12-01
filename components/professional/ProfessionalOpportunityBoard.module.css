@@ -104,7 +104,7 @@
   padding: 4px 10px;
   border: 2px solid #6B3F24;
   border-radius: 999px;
-  background: #D4A074;
+  background: var(--ri-steel-gradient);
   box-shadow: none;
   color: #000;
   font-size: 13px;

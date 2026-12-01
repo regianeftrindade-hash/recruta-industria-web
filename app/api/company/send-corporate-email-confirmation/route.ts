@@ -30,7 +30,7 @@ function buildConfirmationEmail(confirmUrl: string) {
       </p>
       <p style="margin: 28px 0;">
         <a href="${confirmUrl}"
-           style="display: inline-block; background: linear-gradient(180deg, #6B3F24 0%, #C17A4A 45%, #B06A3A 100%);
+           style="display: inline-block; background: radial-gradient(ellipse 120% 55% at 50% 0%, rgba(255,255,255,0.55) 0%, transparent 50%), linear-gradient(180deg, #E4E8ED 0%, #A8B0BA 48%, #6E7884 100%);
                   color: #000; text-decoration: none; font-weight: bold; padding: 14px 22px; border-radius: 8px;">
           Confirmar e-mail corporativo
         </a>

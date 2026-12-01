@@ -145,7 +145,7 @@
   display: inline-block;
   max-width: 100%;
   padding: 7px 14px;
-  border: 2px solid #6B3F24;
+  border: 2px solid #5A6570;
   border-radius: 999px;
   background: #F3E6C8;
   color: #414141;
@@ -298,7 +298,7 @@
   font-size: 14px;
   letter-spacing: normal;
   border-radius: 8px;
-  border: 2px solid #6B3F24;
+  border: 2px solid #5A6570;
   background: #F3E6C8;
   color: #414141;
   box-shadow: var(--ri-btn-3d-gold-shadow);
@@ -310,9 +310,9 @@
 }
 
 .tabActive {
-  background: #D4A074;
+  background: var(--ri-steel-gradient);
   color: #414141;
-  border-color: #6B3F24;
+  border-color: #5A6570;
   box-shadow: var(--ri-btn-3d-gold-shadow);
   transform: none;
 }
@@ -457,9 +457,10 @@
 .btnPrimary {
   width: 100%;
   padding: 13px 16px;
-  background: #D4A074;
-  color: #414141;
-  border: 2px solid #6B3F24;
+  background: var(--ri-steel-gradient);
+  color: #1A1F24;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
+  border: 2px solid #4A5560;
   border-radius: 8px;
   cursor: pointer;
   font-family: inherit;
@@ -476,7 +477,7 @@
 }
 
 .btnPrimary:hover:not(:disabled) {
-  background: #F3E0A6;
+  background: radial-gradient(ellipse 120% 55% at 50% 0%, rgba(255,255,255,0.65) 0%, transparent 50%), linear-gradient(180deg, #EEF1F4 0%, #B8C0C8 48%, #8A939E 100%);
 }
 
 .btnPrimary:disabled {
@@ -491,9 +492,10 @@
   padding: 13px 16px;
   margin-top: 10px;
   cursor: pointer;
-  background: #D4A074;
-  color: #414141;
-  border: 2px solid #6B3F24;
+  background: var(--ri-steel-gradient);
+  color: #1A1F24;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
+  border: 2px solid #4A5560;
   border-radius: 8px;
   font-family: inherit;
   font-size: 15px;
@@ -513,7 +515,7 @@
 }
 
 .btnGoogle:hover:not(:disabled) {
-  background: #F3E0A6;
+  background: radial-gradient(ellipse 120% 55% at 50% 0%, rgba(255,255,255,0.65) 0%, transparent 50%), linear-gradient(180deg, #EEF1F4 0%, #B8C0C8 48%, #8A939E 100%);
 }
 
 .btnGoogle:disabled {
@@ -532,9 +534,10 @@
   width: 100%;
   padding: 13px 16px;
   margin-top: 10px;
-  background: #D4A074;
-  color: #414141;
-  border: 2px solid #6B3F24;
+  background: var(--ri-steel-gradient);
+  color: #1A1F24;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
+  border: 2px solid #4A5560;
   border-radius: 8px;
   cursor: pointer;
   font-family: inherit;
@@ -551,8 +554,8 @@
 }
 
 .btnSecondary:hover {
-  background: #F3E0A6;
-  color: #414141;
+  background: radial-gradient(ellipse 120% 55% at 50% 0%, rgba(255,255,255,0.65) 0%, transparent 50%), linear-gradient(180deg, #EEF1F4 0%, #B8C0C8 48%, #8A939E 100%);
+  color: #1A1F24;
 }
 
 .footer {

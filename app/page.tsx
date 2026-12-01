@@ -214,11 +214,16 @@ export default async function Home() {
                   <span className={commercial.homeSpecialtyMark} aria-hidden />
                   {HOME_COMMERCIAL.specialty}
                 </p>
-                <h1 id="home-pitch-title" className={commercial.homePitchTitle}>
-                  {HOME_COMMERCIAL.title}
-                </h1>
-                <p className={commercial.homePitchSubtitle}>{HOME_COMMERCIAL.presentation}</p>
-                <p className={commercial.homePitchExclusive}>{HOME_COMMERCIAL.highlight}</p>
+                <div className={commercial.homePitchCopy}>
+                  <h1 id="home-pitch-title" className={commercial.homePitchTitle}>
+                    {HOME_COMMERCIAL.title}
+                  </h1>
+                  <p className={commercial.homePitchSubtitle}>{HOME_COMMERCIAL.presentation}</p>
+                </div>
+                <p className={`${commercial.homeSpecialty} ${commercial.homeSpecialtyEnd}`}>
+                  <span className={commercial.homeSpecialtyMark} aria-hidden />
+                  {HOME_COMMERCIAL.highlight}
+                </p>
               </div>
             </section>
 

@@ -199,7 +199,7 @@
   font-weight: 700;
   text-transform: uppercase;
   color: #414141;
-  background: #D4A074;
+  background: var(--ri-steel-gradient);
   border: 2px solid #6B3F24;
   border-radius: 12px;
   cursor: pointer;

@@ -43,7 +43,7 @@
 }
 
 .updateBtn {
-  background: linear-gradient(180deg, #6B3F24 0%, #B06A3A 45%, #A87E2E 100%);
+  background: var(--ri-steel-gradient);
   color: #000000;
   border: 1px solid #5A321C;
   padding: clamp(8px, 2vw, 10px) clamp(15px, 3vw, 20px);
@@ -61,7 +61,7 @@
 }
 
 .logoutBtn {
-  background: linear-gradient(180deg, #6B3F24 0%, #B06A3A 45%, #A87E2E 100%);
+  background: var(--ri-steel-gradient);
   color: #000000;
   border: 1px solid #5A321C;
   padding: clamp(8px, 2vw, 10px) clamp(15px, 3vw, 20px);
