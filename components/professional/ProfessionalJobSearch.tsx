@@ -5,6 +5,8 @@ import { CONTRACT_TYPES, WORK_MODES, type PublicJob } from "@/lib/jobs/job-posti
 import { paginarLista, paginasDaBarra } from "@/lib/jobs/paginate-list";
 import { comparePublicationDateDesc, jobApplicationDeadline } from "@/lib/jobs/public-job-display";
 import { VAGAS_COMPATIVEIS_ENABLED } from "@/lib/jobs/vagas-compativeis-flag";
+import { registrationCountryChoices } from "@/lib/identity/registration-region";
+import { getBoundLocale } from "@/lib/i18n/active-locale";
 import JobFavoriteButton from "@/components/jobs/JobFavoriteButton";
 import { t } from "@/lib/i18n/translate";
 import type { MessageKey } from "@/lib/i18n/messages/pt-BR";
@@ -14,6 +16,7 @@ type CompatibleJob = PublicJob & { reasons: string[] };
 
 type SearchState = {
   q: string;
+  pais: string;
   cidade: string;
   estado: string;
   periodo: string;
@@ -28,6 +31,7 @@ function porDataDePublicacao<T extends { publicationDate: string | null }>(items
 
 const EMPTY: SearchState = {
   q: "",
+  pais: "",
   cidade: "",
   estado: "",
   periodo: "",
@@ -112,7 +116,7 @@ function semAcento(value: string): string {
   return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 }
 
-const BUSCAS_KEY = "ri-profissional-buscas-vagas";
+const BUSCAS_KEY = "ri-profissional-buscas-vagas-v2";
 const MAX_BUSCAS = 6;
 const VAGAS_POR_PAGINA = 10;
 
@@ -198,9 +202,10 @@ function CartaoVaga({
   );
 }
 
-function rotuloBusca(form: SearchState): string {
+function rotuloBusca(form: SearchState, paisLabel?: string): string {
   const partes: string[] = [];
   if (form.q.trim()) partes.push(form.q.trim());
+  if (form.pais) partes.push(paisLabel || form.pais);
   if (form.estado) partes.push(form.estado);
   if (form.cidade) partes.push(form.cidade);
   const faixa = FAIXAS_SALARIO.find((item) => item.id === form.faixa);
@@ -233,10 +238,10 @@ function lerBuscas(): BuscaSalva[] {
   }
 }
 
-function guardarBusca(form: SearchState): BuscaSalva[] {
+function guardarBusca(form: SearchState, paisLabel?: string): BuscaSalva[] {
   if (!temFiltro(form)) return lerBuscas();
   try {
-    const atual: BuscaSalva = { id: String(Date.now()), form, label: rotuloBusca(form) };
+    const atual: BuscaSalva = { id: String(Date.now()), form, label: rotuloBusca(form, paisLabel) };
     const anteriores = lerBuscas().filter((item) => JSON.stringify(item.form) !== JSON.stringify(form));
     const proximas = [atual, ...anteriores].slice(0, MAX_BUSCAS);
     localStorage.setItem(BUSCAS_KEY, JSON.stringify(proximas));
@@ -359,6 +364,7 @@ export default function ProfessionalJobSearch() {
   const [form, setForm] = useState<SearchState>(EMPTY);
   const [cidades, setCidades] = useState<string[]>([]);
   const [carregandoCidades, setCarregandoCidades] = useState(false);
+  const [paises, setPaises] = useState<Array<{ code: string; name: string }>>([]);
   const [jobs, setJobs] = useState<PublicJob[]>([]);
   const [compatible, setCompatible] = useState<CompatibleJob[]>([]);
   const [isPremium, setIsPremium] = useState<boolean | null>(null);
@@ -376,9 +382,18 @@ export default function ProfessionalJobSearch() {
   const [paginaFavoritos, setPaginaFavoritos] = useState(1);
   const listaRef = useRef<HTMLHeadingElement>(null);
   const compativeisRef = useRef<HTMLHeadingElement>(null);
+  const filtroBrasil = !form.pais || form.pais === "BR";
 
   useEffect(() => {
-    if (!form.estado) {
+    const locale =
+      typeof document !== "undefined" && document.documentElement.lang
+        ? document.documentElement.lang
+        : getBoundLocale();
+    setPaises(registrationCountryChoices(locale));
+  }, []);
+
+  useEffect(() => {
+    if (!filtroBrasil || !form.estado) {
       setCidades([]);
       return;
     }
@@ -399,7 +414,7 @@ export default function ProfessionalJobSearch() {
     return () => {
       ativo = false;
     };
-  }, [form.estado]);
+  }, [filtroBrasil, form.estado]);
 
   useEffect(() => {
     setBuscas(lerBuscas());
@@ -443,7 +458,9 @@ export default function ProfessionalJobSearch() {
     setConsulta(next);
     const params = new URLSearchParams();
     const faixa = FAIXAS_SALARIO.find((item) => item.id === next.faixa);
+    const paisNome = paises.find((item) => item.code === next.pais)?.name;
     if (next.q.trim()) params.set("q", next.q.trim());
+    if (next.pais.trim()) params.set("pais", next.pais.trim());
     if (next.cidade.trim()) params.set("cidade", next.cidade.trim());
     if (next.estado.trim()) params.set("estado", next.estado.trim());
     if (next.periodo) params.set("periodo", next.periodo);
@@ -469,7 +486,7 @@ export default function ProfessionalJobSearch() {
         setCompatible([]);
         setMatchError("");
         setJobs(found);
-        if (salvar) setBuscas(guardarBusca(next));
+        if (salvar) setBuscas(guardarBusca(next, paisNome));
         return;
       }
       const matchResponse = await fetch(`/api/professional/vagas-compativeis?${params.toString()}`, { credentials: "include" });
@@ -483,7 +500,7 @@ export default function ProfessionalJobSearch() {
         if (!bloqueado) {
           setMatchError(t("internal.pro.matchError"));
         }
-        if (salvar) setBuscas(guardarBusca(next));
+        if (salvar) setBuscas(guardarBusca(next, paisNome));
         return;
       }
       setIsPremium(true);
@@ -491,7 +508,7 @@ export default function ProfessionalJobSearch() {
       const matchedIds = new Set(matches.map((job) => job.id));
       setCompatible(matches);
       setJobs(found.filter((job) => !matchedIds.has(job.id)));
-      if (salvar) setBuscas(guardarBusca(next));
+      if (salvar) setBuscas(guardarBusca(next, paisNome));
     } catch {
       setError(t("internal.pro.searchError"));
       setJobs([]);
@@ -564,22 +581,61 @@ export default function ProfessionalJobSearch() {
           {t("surface.jobs.keyword")}
           <input className={styles.control} value={form.q} onChange={(event) => update("q", event.target.value)} maxLength={80} placeholder={t("surface.jobs.keyword")} />
         </label>
-        <ListaFlutuante
-          label={t("surface.jobs.state")}
-          value={form.estado}
-          placeholder={t("internal.pro.uf")}
-          options={opcoesEstado}
-          vazio={t("internal.pro.noState")}
-          onChange={(uf) => setForm((current) => ({ ...current, estado: uf, cidade: "" }))}
-        />
-        <ListaFlutuante
-          label={t("surface.jobs.city")}
-          value={form.cidade}
-          placeholder={form.estado ? t("surface.jobs.city") : t("internal.pro.pickState")}
-          options={opcoesCidade}
-          vazio={form.estado ? (carregandoCidades ? t("internal.pro.loadingCities") : t("internal.pro.noCity")) : t("internal.pro.pickStateCities")}
-          onChange={(cidade) => update("cidade", cidade)}
-        />
+        <label>
+          {t("surface.jobs.country")}
+          <select
+            className={styles.control}
+            value={form.pais}
+            onChange={(event) => {
+              const pais = event.target.value;
+              setForm((current) => ({
+                ...current,
+                pais,
+                estado: !pais || pais === "BR" ? current.estado : "",
+                cidade: !pais || pais === "BR" ? current.cidade : "",
+              }));
+            }}
+          >
+            <option value="">{t("surface.jobs.allCountries")}</option>
+            {paises.map((pais) => (
+              <option key={pais.code} value={pais.code}>
+                {pais.code} — {pais.name}
+              </option>
+            ))}
+          </select>
+        </label>
+        {filtroBrasil ? (
+          <ListaFlutuante
+            label={t("surface.jobs.state")}
+            value={form.estado}
+            placeholder={t("internal.pro.uf")}
+            options={opcoesEstado}
+            vazio={t("internal.pro.noState")}
+            onChange={(uf) => setForm((current) => ({ ...current, estado: uf, cidade: "" }))}
+          />
+        ) : (
+          <label>
+            {t("surface.jobs.state")}
+            <select className={styles.control} value="" disabled>
+              <option value="">{t("surface.jobs.allStates")}</option>
+            </select>
+          </label>
+        )}
+        {filtroBrasil ? (
+          <ListaFlutuante
+            label={t("surface.jobs.city")}
+            value={form.cidade}
+            placeholder={form.estado ? t("surface.jobs.city") : t("internal.pro.pickState")}
+            options={opcoesCidade}
+            vazio={form.estado ? (carregandoCidades ? t("internal.pro.loadingCities") : t("internal.pro.noCity")) : t("internal.pro.pickStateCities")}
+            onChange={(cidade) => update("cidade", cidade)}
+          />
+        ) : (
+          <label>
+            {t("surface.jobs.city")}
+            <input className={styles.control} value="" disabled placeholder={t("surface.jobs.city")} />
+          </label>
+        )}
         <label>
           {t("surface.jobs.published")}
           <select className={styles.control} value={form.periodo} onChange={(event) => update("periodo", event.target.value)}>
