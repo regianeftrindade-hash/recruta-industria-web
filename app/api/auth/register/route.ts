@@ -124,6 +124,8 @@ export async function POST(request: NextRequest) {
       responsavelCpf,
       telefone,
       endereco,
+      estado,
+      cidade,
       cartaoCnpjUrl,
       logoUrl,
       fotoResponsavelUrl,
@@ -403,6 +405,8 @@ export async function POST(request: NextRequest) {
         responsavelCpf: isBrazil ? (cpfResp || undefined) : undefined,
         telefone: String(telefone || '').trim(),
         endereco: String(endereco || '').trim(),
+        estado: String(estado || '').trim() || undefined,
+        cidade: String(cidade || '').trim() || undefined,
       }
 
       if (emailCorporativo) {

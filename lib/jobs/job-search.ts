@@ -175,7 +175,14 @@ export function publicJobWhere(filters: JobSearchFilters, now = new Date()): Pri
   if (filters.city) {
     and.push({ workplace: { contains: filters.city, mode: "insensitive" } });
   }
-  if (filters.state) and.push(stateClause(filters.state));
+  if (filters.state) {
+    // UF brasileira só com padrões BR; demais países (e AL/CA ambíguos) usam contains.
+    if (!filters.countryCode || filters.countryCode === "BR") {
+      and.push(stateClause(filters.state));
+    } else {
+      and.push({ workplace: { contains: filters.state, mode: "insensitive" } });
+    }
+  }
   if (filters.countryCode) and.push({ countryCode: filters.countryCode });
   // Filtro explícito de moeda (sem exigir faixa)
   if (filters.salaryCurrency && filters.salary !== "negociavel"

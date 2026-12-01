@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
+import { bindLocale } from "@/lib/i18n/active-locale";
 import { t } from "@/lib/i18n/translate";
 import { requestLocaleChange } from "@/lib/i18n/locale-switch";
 import {
@@ -16,6 +17,7 @@ import {
 export default function LanguageSwitch({ current }: { current: SupportedLocale }) {
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
+  const [pending, startTransition] = useTransition();
   const options = SUPPORTED_LOCALES.map((locale) => ({
     locale,
     label: LOCALE_SELECTOR_LABELS_PT[locale],
@@ -40,9 +42,12 @@ export default function LanguageSwitch({ current }: { current: SupportedLocale }
         setError(result.reason === "invalid" ? t("locale.invalid") : t("fix.test.network"));
         return;
       }
+      bindLocale(locale);
       document.documentElement.lang = locale;
       document.documentElement.dir = textDirection(locale);
-      router.refresh();
+      startTransition(() => {
+        router.refresh();
+      });
     } catch {
       setError(t("fix.test.network"));
     }
@@ -55,6 +60,8 @@ export default function LanguageSwitch({ current }: { current: SupportedLocale }
         data-locale-switch=""
         aria-label={t("locale.switchLabel")}
         aria-invalid={error ? true : undefined}
+        aria-busy={pending || undefined}
+        disabled={pending}
         value={current}
         onChange={(event) => {
           void choose(event.target.value);

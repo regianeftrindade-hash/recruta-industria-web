@@ -37,6 +37,7 @@
     "@upstash/ratelimit": "^2.0.8",
     "@upstash/redis": "^1.38.0",
     "bcryptjs": "3.0.3",
+    "country-state-city": "^3.2.1",
     "imapflow": "^1.4.6",
     "mailparser": "^3.9.14",
     "mammoth": "^1.12.3",
@@ -48,6 +49,7 @@
     "qrcode": "^1.5.4",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
+    "server-only": "^0.0.1",
     "unpdf": "2.2.1",
     "word-extractor": "^1.0.4"
   },

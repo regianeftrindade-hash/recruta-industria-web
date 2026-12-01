@@ -890,4 +890,11 @@ export const fixEn: Partial<Record<MessageKey, string>> = {
   "fix.u.721": "View my dashboard",
   "fix.u.722": "Tip:",
   "fix.u.723": "You can edit your profile and preferences on the dashboard.",
+  "fix.u.724": "Job published.",
+  "fix.u.725": "Draft saved.",
+  "fix.u.726": "Job saved.",
+  "fix.u.727": "Job reactivated.",
+  "fix.u.728": "Job paused.",
+  "fix.u.729": "Job closed.",
+  "fix.u.730": "Platform proof points",
 };

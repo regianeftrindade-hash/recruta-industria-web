@@ -19,6 +19,10 @@ export type CompanyExtraData = {
   responsavelCpf: string | null;
   telefone: string | null;
   endereco: string | null;
+  /** Estado / província / região (código). Independente de endereco. */
+  estado: string | null;
+  /** Cidade / município. Independente de endereco. */
+  cidade: string | null;
   logoUrl: string | null;
   fotoResponsavelUrl: string | null;
   emailCorporativo: string | null;
@@ -75,6 +79,8 @@ export async function saveCompanyExtraData(
     responsavelCpf?: string;
     telefone?: string;
     endereco?: string;
+    estado?: string;
+    cidade?: string;
     logoUrl?: string;
     fotoResponsavelUrl?: string;
     emailCorporativo?: string;
@@ -121,6 +127,22 @@ export async function saveCompanyExtraData(
     await prisma.$executeRaw`
       UPDATE "Company"
       SET endereco = ${data.endereco}, "updatedAt" = NOW()
+      WHERE "userId" = ${userId}
+    `;
+  }
+
+  if (data.estado !== undefined) {
+    await prisma.$executeRaw`
+      UPDATE "Company"
+      SET estado = ${data.estado}, "updatedAt" = NOW()
+      WHERE "userId" = ${userId}
+    `;
+  }
+
+  if (data.cidade !== undefined) {
+    await prisma.$executeRaw`
+      UPDATE "Company"
+      SET cidade = ${data.cidade}, "updatedAt" = NOW()
       WHERE "userId" = ${userId}
     `;
   }
@@ -196,6 +218,8 @@ const EMPTY_COMPANY_EXTRA: CompanyExtraData = {
   responsavelCpf: null,
   telefone: null,
   endereco: null,
+  estado: null,
+  cidade: null,
   logoUrl: null,
   fotoResponsavelUrl: null,
   emailCorporativo: null,
@@ -245,6 +269,7 @@ export async function getCompanyExtraData(userId: string): Promise<CompanyExtraD
   try {
     const rows = await prisma.$queryRaw<Array<CompanyExtraData>>`
       SELECT cnpj, "responsavelNome", "responsavelCpf", telefone, endereco,
+             estado, cidade,
              "logoUrl", "fotoResponsavelUrl",
              "emailCorporativo", "emailCorporativoVerificado",
              "cartaoCnpjUrl", "verificationStatus", "verifiedAt", "rejectionReason"
@@ -255,6 +280,8 @@ export async function getCompanyExtraData(userId: string): Promise<CompanyExtraD
     if (!rows[0]) return { ...EMPTY_COMPANY_EXTRA };
     return {
       ...rows[0],
+      estado: rows[0].estado ?? null,
+      cidade: rows[0].cidade ?? null,
       logoUrl: rows[0].logoUrl ?? null,
       fotoResponsavelUrl: rows[0].fotoResponsavelUrl ?? null,
     };
@@ -276,6 +303,7 @@ export async function getCompanyExtraData(userId: string): Promise<CompanyExtraD
         LIMIT 1
       `;
       if (!rows[0]) return { ...EMPTY_COMPANY_EXTRA };
+      // Sem estado/cidade se a migração ainda não rodou — evita quebrar o cadastro antigo.
       return { ...EMPTY_COMPANY_EXTRA, ...rows[0] };
     } catch (fallbackError) {
       console.error('[company] extras básicos falharam:', fallbackError);

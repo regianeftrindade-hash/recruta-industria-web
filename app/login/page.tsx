@@ -193,8 +193,8 @@ function LoginContent() {
       {!isAdminRedirect && !tipoLocked && (
         <p className={styles.pageLead}>
           {tipoLogin === 'company'
-            ? 'Cadastre sua empresa em minutos ou entre se já tiver conta.'
-            : 'Crie seu perfil em minutos ou entre se já for cadastrado.'}
+            ? t('surface.auth.companyLead')
+            : t('surface.auth.proLead')}
         </p>
       )}
 

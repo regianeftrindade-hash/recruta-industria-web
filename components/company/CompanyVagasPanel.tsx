@@ -31,20 +31,10 @@ import {
   jobCurrencyChoices,
   jobTimeZoneChoicesForCountry,
 } from "@/lib/jobs/job-region";
+import LocationFields from "@/components/geo/LocationFields";
+import { composeWorkplace, parseWorkplace } from "@/lib/geo/workplace";
 
 type Screen = "form" | "list" | "applications";
-
-const ESTADOS: Array<{ uf: string; nome: string }> = [
-  { uf: "AC", nome: "Acre" }, { uf: "AL", nome: "Alagoas" }, { uf: "AP", nome: "Amapá" },
-  { uf: "AM", nome: "Amazonas" }, { uf: "BA", nome: "Bahia" }, { uf: "CE", nome: "Ceará" },
-  { uf: "DF", nome: "Distrito Federal" }, { uf: "ES", nome: "Espírito Santo" }, { uf: "GO", nome: "Goiás" },
-  { uf: "MA", nome: "Maranhão" }, { uf: "MT", nome: "Mato Grosso" }, { uf: "MS", nome: "Mato Grosso do Sul" },
-  { uf: "MG", nome: "Minas Gerais" }, { uf: "PA", nome: "Pará" }, { uf: "PB", nome: "Paraíba" },
-  { uf: "PR", nome: "Paraná" }, { uf: "PE", nome: "Pernambuco" }, { uf: "PI", nome: "Piauí" },
-  { uf: "RJ", nome: "Rio de Janeiro" }, { uf: "RN", nome: "Rio Grande do Norte" }, { uf: "RS", nome: "Rio Grande do Sul" },
-  { uf: "RO", nome: "Rondônia" }, { uf: "RR", nome: "Roraima" }, { uf: "SC", nome: "Santa Catarina" },
-  { uf: "SP", nome: "São Paulo" }, { uf: "SE", nome: "Sergipe" }, { uf: "TO", nome: "Tocantins" },
-];
 
 const FAIXAS_SALARIO: Array<{ id: string; label: string; minimo: string; negociavel: boolean }> = [
   { id: "1000-2000", label: "1.000,00 a 2.000,00", minimo: "1000", negociavel: false },
@@ -85,32 +75,21 @@ function salarioDaFaixa(id: string): { salary: string; salaryNegotiable: boolean
   return { salary: cents == null ? "" : salaryInputFromCents(cents), salaryNegotiable: false };
 }
 
-function localDoTexto(workplace: string): { estado: string; cidade: string } {
-  const texto = workplace.trim();
-  const match = texto.match(/^(.*)[\/,\-]\s*([A-Za-z]{2})$/);
-  if (!match) {
-    const uf = ESTADOS.find((item) => item.uf === texto.toUpperCase());
-    return uf ? { estado: uf.uf, cidade: "" } : { estado: "", cidade: texto };
-  }
-  const uf = match[2].toUpperCase();
-  return ESTADOS.some((item) => item.uf === uf)
-    ? { estado: uf, cidade: match[1].trim() }
-    : { estado: "", cidade: texto };
-}
-
-function vagaCombinaFiltro(job: AdminJob, titulo: string, estado: string, cidade: string): boolean {
+function vagaCombinaFiltro(
+  job: AdminJob,
+  titulo: string,
+  pais: string,
+  estado: string,
+  cidade: string,
+): boolean {
   const tituloNorm = titulo.trim().toLocaleLowerCase("pt-BR");
   const cidadeNorm = cidade.trim().toLocaleLowerCase("pt-BR");
   if (tituloNorm && !job.title.toLocaleLowerCase("pt-BR").includes(tituloNorm)) return false;
-  const local = localDoTexto(job.workplace || "");
-  if (estado && local.estado !== estado) return false;
-  if (cidadeNorm && !local.cidade.toLocaleLowerCase("pt-BR").includes(cidadeNorm)) return false;
+  if (pais && (job.countryCode || "BR").toUpperCase() !== pais.toUpperCase()) return false;
+  const local = parseWorkplace(job.workplace || "", job.countryCode || "BR");
+  if (estado && local.stateCode !== estado) return false;
+  if (cidadeNorm && !local.city.toLocaleLowerCase("pt-BR").includes(cidadeNorm)) return false;
   return true;
-}
-
-function textoDoLocal(estado: string, cidade: string): string {
-  if (cidade && estado) return `${cidade}/${estado}`;
-  return cidade || estado;
 }
 
 function ListaSuspensa({
@@ -339,19 +318,18 @@ export default function CompanyVagasPanel({
   const [companyName, setCompanyName] = useState("");
   const [jobs, setJobs] = useState<AdminJob[]>([]);
   const [filtroTitulo, setFiltroTitulo] = useState("");
+  const [filtroPais, setFiltroPais] = useState("");
   const [filtroEstado, setFiltroEstado] = useState("");
   const [filtroCidade, setFiltroCidade] = useState("");
   const jobsVisiveis = useMemo(
-    () => jobs.filter((job) => vagaCombinaFiltro(job, filtroTitulo, filtroEstado, filtroCidade)),
-    [jobs, filtroTitulo, filtroEstado, filtroCidade],
+    () => jobs.filter((job) => vagaCombinaFiltro(job, filtroTitulo, filtroPais, filtroEstado, filtroCidade)),
+    [jobs, filtroTitulo, filtroPais, filtroEstado, filtroCidade],
   );
   const [screen, setScreen] = useState<Screen | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [form, setForm] = useState<FormState>(emptyForm(""));
   const [estado, setEstado] = useState("");
   const [cidade, setCidade] = useState("");
-  const [cidades, setCidades] = useState<string[]>([]);
-  const [carregandoCidades, setCarregandoCidades] = useState(false);
   const [faixaId, setFaixaId] = useState("");
   const [baseline, setBaseline] = useState("");
   const [applications, setApplications] = useState<ApplicationRow[]>([]);
@@ -369,9 +347,9 @@ export default function CompanyVagasPanel({
   const rememberForm = useCallback((next: FormState) => {
     setForm(next);
     setBaseline(JSON.stringify(next));
-    const local = localDoTexto(next.workplace);
-    setEstado(local.estado);
-    setCidade(local.cidade);
+    const local = parseWorkplace(next.workplace, next.countryCode || "BR");
+    setEstado(local.stateCode);
+    setCidade(local.city);
     setFaixaId(faixaIdDoSalario(next.salary, next.salaryNegotiable));
   }, []);
 
@@ -384,30 +362,6 @@ export default function CompanyVagasPanel({
     }
     setApplications(data.applications || []);
   }, [apiBase]);
-
-  useEffect(() => {
-    if (!estado) {
-      setCidades([]);
-      return;
-    }
-    let ativo = true;
-    setCarregandoCidades(true);
-    void fetch(`https://servicodados.ibge.gov.br/api/v1/localidades/estados/${estado}/municipios`)
-      .then((response) => (response.ok ? response.json() : []))
-      .then((data: Array<{ nome: string }>) => {
-        if (!ativo) return;
-        setCidades(data.map((item) => item.nome).sort((a, b) => a.localeCompare(b, "pt-BR")));
-      })
-      .catch(() => {
-        if (ativo) setCidades([]);
-      })
-      .finally(() => {
-        if (ativo) setCarregandoCidades(false);
-      });
-    return () => {
-      ativo = false;
-    };
-  }, [estado]);
 
   useEffect(() => {
     void fetch(apiBase, { credentials: "include" })
@@ -538,7 +492,13 @@ export default function CompanyVagasPanel({
       setJobs((current) => [job, ...current.filter((item) => item.id !== job.id)]);
       setSelectedId(job.id);
       rememberForm(formFromJob(job));
-      setMessage(status === "PUBLISHED" ? "Vaga publicada." : status === "DRAFT" ? "Rascunho salvo." : "Vaga salva.");
+      setMessage(
+        status === "PUBLISHED"
+          ? exactUi("Vaga publicada.")
+          : status === "DRAFT"
+            ? exactUi("Rascunho salvo.")
+            : exactUi("Vaga salva."),
+      );
       if (nextScreen === "list") setScreen("list");
     } catch {
       setError(exactUi("Não foi possível salvar a vaga."));
@@ -570,7 +530,13 @@ export default function CompanyVagasPanel({
       }
       const saved = data.job as AdminJob;
       setJobs((current) => current.map((item) => (item.id === saved.id ? saved : item)));
-      setMessage(status === "PUBLISHED" ? "Vaga reativada." : status === "UNPUBLISHED" ? "Vaga pausada." : "Vaga encerrada.");
+      setMessage(
+        status === "PUBLISHED"
+          ? exactUi("Vaga reativada.")
+          : status === "UNPUBLISHED"
+            ? exactUi("Vaga pausada.")
+            : exactUi("Vaga encerrada."),
+      );
     } catch {
       setError(exactUi("Não foi possível atualizar a vaga."));
     } finally {
@@ -825,43 +791,29 @@ export default function CompanyVagasPanel({
                 </label>
               </label>
             )}
-            {form.countryCode === "BR" ? (
-              <>
-                <ListaSuspensa
-                  label="Estado"
-                  value={estado}
-                  placeholder={exactUi("UF")}
-                  options={ESTADOS.map((item) => ({ id: item.uf, label: `${item.uf} — ${item.nome}` }))}
-                  vazio={exactUi("Nenhum estado encontrado.")}
-                  onChange={(uf) => {
-                    setEstado(uf);
-                    setCidade("");
-                    setForm((current) => ({ ...current, workplace: textoDoLocal(uf, "") }));
-                  }}
-                />
-                <ListaSuspensa
-                  label="Cidade"
-                  value={cidade}
-                  placeholder={estado ? exactUi("Cidade") : exactUi("Escolha o estado")}
-                  options={cidades.map((nome) => ({ id: nome, label: nome }))}
-                  vazio={estado ? (carregandoCidades ? exactUi("Carregando cidades...") : exactUi("Nenhuma cidade encontrada.")) : exactUi("Escolha o estado para ver as cidades.")}
-                  onChange={(nome) => {
-                    setCidade(nome);
-                    setForm((current) => ({ ...current, workplace: textoDoLocal(estado, nome) }));
-                  }}
-                />
-              </>
-            ) : (
-              <label className={`${fields.field} ${styles.span}`}>
-                {exactUi("Local de trabalho")}
-                <input
-                  value={form.workplace}
-                  onChange={(event) => update("workplace", event.target.value)}
-                  maxLength={120}
-                  placeholder={exactUi("Cidade, região ou remoto")}
-                />
-              </label>
-            )}
+            <div className={`${styles.span} ${styles.locationFields}`}>
+              <LocationFields
+                showCountry={false}
+                labelClassName={fields.field}
+                value={{
+                  countryCode: form.countryCode || "BR",
+                  stateCode: estado,
+                  city: cidade,
+                }}
+                onChange={(next) => {
+                  setEstado(next.stateCode);
+                  setCidade(next.city);
+                  setForm((current) => ({
+                    ...current,
+                    workplace: composeWorkplace({
+                      countryCode: current.countryCode || "BR",
+                      stateCode: next.stateCode,
+                      city: next.city,
+                    }),
+                  }));
+                }}
+              />
+            </div>
             <div className={styles.span}>
               <fieldset className={fields.field}>
                 <legend>{t("internal.company.contractType")}</legend>
@@ -931,20 +883,20 @@ export default function CompanyVagasPanel({
               placeholder={exactUi("Título da vaga")}
             />
           </label>
-          <label>{exactUi("Estado")}<select value={filtroEstado} onChange={(event) => setFiltroEstado(event.target.value)}>
-              <option value="">Todos</option>
-              {ESTADOS.map((estado) => (
-                <option key={estado.uf} value={estado.uf}>{estado.uf} — {estado.nome}</option>
-              ))}
-            </select>
-          </label>
-          <label>{exactUi("Cidade")}<input
-              value={filtroCidade}
-              onChange={(event) => setFiltroCidade(event.target.value)}
-              maxLength={80}
-              placeholder={exactUi("Cidade")}
-            />
-          </label>
+          <LocationFields
+            className={styles.listLocationFields}
+            allowEmptyCountry
+            value={{
+              countryCode: filtroPais,
+              stateCode: filtroEstado,
+              city: filtroCidade,
+            }}
+            onChange={(next) => {
+              setFiltroPais(next.countryCode);
+              setFiltroEstado(next.stateCode);
+              setFiltroCidade(next.city);
+            }}
+          />
         </div>
         {jobsVisiveis.length === 0 ? (
           <p className={styles.meta}>{t("internal.company.noJobMatch")}</p>

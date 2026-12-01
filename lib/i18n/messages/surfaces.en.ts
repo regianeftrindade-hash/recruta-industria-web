@@ -1,4 +1,5 @@
 import type { MessageKey } from "@/lib/i18n/messages/pt-BR";
+import { homePitchMessagesEn } from "@/lib/i18n/messages/home-pitch.en";
 
 export const surfacesEn: Partial<Record<MessageKey, string>> = {
   "surface.home.tagline": "Industry moves forward. So does hiring.",
@@ -11,6 +12,21 @@ export const surfacesEn: Partial<Record<MessageKey, string>> = {
   "surface.home.rights": "All rights reserved",
   "surface.home.privacy": "Privacy policy",
   "surface.home.termsOfUse": "Terms of use",
+  "surface.home.specialty": "Industrial sector specialists",
+  "surface.home.pitchBody": "A platform built to connect companies and professionals who make industry happen.",
+  "surface.home.pitchHighlight": "Choose your path and start now.",
+  "surface.home.proBody": "Show your experience in the industrial showcase and get found by companies in the sector.",
+  "surface.home.companyBody": "Find qualified professionals and connect your company to the right talent.",
+  "surface.home.proHint": "Quick signup · instant access",
+  "surface.home.companyHint": "Quick signup · talent search",
+  "surface.home.trustLanguages": "languages on the platform",
+  "surface.home.trustPrivacy": "privacy from signup",
+  "surface.home.trustReach": "Brazil and abroad",
+  "surface.home.trustNote": "Own platform for industry · no agency in between",
+  "surface.auth.proLead": "Create your profile in minutes or sign in if you already have an account.",
+  "surface.auth.companyLead": "Register your company in minutes or sign in if you already have an account.",
+  // Pitch de caminhos/diffs por último — garante EN nos cards da home.
+  ...homePitchMessagesEn,
 
   "legal.termsOfUse": "Terms of Use",
   "legal.privacyPolicy": "Privacy Policy",

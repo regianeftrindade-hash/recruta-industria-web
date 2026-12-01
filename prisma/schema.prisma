@@ -97,6 +97,10 @@ model Company {
   responsavelCpf  String?
   telefone        String?
   endereco        String?
+  /// Estado / província / região (código ISO da subdivisão ou UF). Opcional; não apaga endereco.
+  estado          String?
+  /// Cidade / município. Opcional; independente da sede textual em endereco.
+  cidade          String?
   logoUrl         String?
   fotoResponsavelUrl String?
   emailCorporativo String?
