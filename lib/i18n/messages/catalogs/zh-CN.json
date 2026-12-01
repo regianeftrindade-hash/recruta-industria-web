@@ -2651,5 +2651,15 @@
   "surface.home.diffProfiles": "结构化的专业档案",
   "surface.home.diffConnect": "连接企业与专业人士",
   "surface.home.diffLanguages": "支持 12 种语言",
-  "surface.home.diffInternational": "具有国际覆盖的平台"
+  "surface.home.diffInternational": "具有国际覆盖的平台",
+  "surface.home.pitchSubtitle": "专注于连接工业企业与专业人才的平台，汇聚不同市场的机会与人才。",
+  "surface.home.pathProfessionalBody": "创建您的职业档案，并在工业领域寻找机会。",
+  "surface.home.pathCompanyBody": "寻找专业人才，并将您的企业与工业人才连接起来。",
+  "fix.u.724": "职位已发布。",
+  "fix.u.725": "草稿已保存。",
+  "fix.u.726": "职位已保存。",
+  "fix.u.727": "职位已重新启用。",
+  "fix.u.728": "职位已暂停。",
+  "fix.u.729": "职位已关闭。",
+  "fix.u.730": "平台证明要点"
 }

@@ -492,7 +492,13 @@ export default function CompanyVagasPanel({
       setJobs((current) => [job, ...current.filter((item) => item.id !== job.id)]);
       setSelectedId(job.id);
       rememberForm(formFromJob(job));
-      setMessage(status === "PUBLISHED" ? "Vaga publicada." : status === "DRAFT" ? "Rascunho salvo." : "Vaga salva.");
+      setMessage(
+        status === "PUBLISHED"
+          ? exactUi("Vaga publicada.")
+          : status === "DRAFT"
+            ? exactUi("Rascunho salvo.")
+            : exactUi("Vaga salva."),
+      );
       if (nextScreen === "list") setScreen("list");
     } catch {
       setError(exactUi("Não foi possível salvar a vaga."));
@@ -524,7 +530,13 @@ export default function CompanyVagasPanel({
       }
       const saved = data.job as AdminJob;
       setJobs((current) => current.map((item) => (item.id === saved.id ? saved : item)));
-      setMessage(status === "PUBLISHED" ? "Vaga reativada." : status === "UNPUBLISHED" ? "Vaga pausada." : "Vaga encerrada.");
+      setMessage(
+        status === "PUBLISHED"
+          ? exactUi("Vaga reativada.")
+          : status === "UNPUBLISHED"
+            ? exactUi("Vaga pausada.")
+            : exactUi("Vaga encerrada."),
+      );
     } catch {
       setError(exactUi("Não foi possível atualizar a vaga."));
     } finally {

@@ -2651,5 +2651,15 @@
   "surface.home.diffProfiles": "整理されたプロフィール",
   "surface.home.diffConnect": "企業と専門人材のつながり",
   "surface.home.diffLanguages": "12言語対応",
-  "surface.home.diffInternational": "国際的なリーチを持つプラットフォーム"
+  "surface.home.diffInternational": "国際的なリーチを持つプラットフォーム",
+  "surface.home.pitchSubtitle": "産業企業と専門人材をつなぎ、さまざまな市場で機会と人材を結びつける専門プラットフォームです。",
+  "surface.home.pathProfessionalBody": "プロフィールを作成し、産業分野の機会を見つけましょう。",
+  "surface.home.pathCompanyBody": "専門人材を見つけ、貴社を産業人材とつなぎます。",
+  "fix.u.724": "求人を公開しました。",
+  "fix.u.725": "下書きを保存しました。",
+  "fix.u.726": "求人を保存しました。",
+  "fix.u.727": "求人を再開しました。",
+  "fix.u.728": "求人を一時停止しました。",
+  "fix.u.729": "求人を終了しました。",
+  "fix.u.730": "プラットフォームの実績"
 }

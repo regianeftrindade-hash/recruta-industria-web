@@ -55,6 +55,25 @@ describe("seletor de idioma visível", () => {
     expect(selectInterfaceLocale({ authenticated: false, cookieLocale: "ar" })).toBe("ar");
   });
 
+  it("após troca autenticada, conta e cookie alinhados vencem o Accept-Language", () => {
+    expect(
+      selectInterfaceLocale({
+        authenticated: true,
+        accountLocale: "en",
+        cookieLocale: "en",
+        acceptLanguage: "pt-BR,pt;q=0.9",
+      }),
+    ).toBe("en");
+    expect(
+      selectInterfaceLocale({
+        authenticated: true,
+        accountLocale: "ar",
+        cookieLocale: "ar",
+        acceptLanguage: "en-US,en;q=0.8",
+      }),
+    ).toBe("ar");
+  });
+
   it("aplica RTL só no árabe", () => {
     expect(textDirection("ar")).toBe("rtl");
     expect(textDirection("en")).toBe("ltr");

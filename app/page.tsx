@@ -226,7 +226,7 @@ export default async function Home() {
               </div>
             </section>
 
-            <section className={commercial.homeTrust} aria-label="Provas da plataforma">
+            <section className={commercial.homeTrust} aria-label={text("fix.u.730")}>
               <ul className={commercial.homeTrustList}>
                 {HOME_COMMERCIAL.trust.map((item) => (
                   <li key={item.label} className={commercial.homeTrustItem}>

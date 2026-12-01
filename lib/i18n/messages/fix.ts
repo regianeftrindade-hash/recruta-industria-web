@@ -889,4 +889,11 @@ export const fixMessages = {
   "fix.u.721": "Ver meu painel",
   "fix.u.722": "Dica:",
   "fix.u.723": "Você pode editar seu perfil e preferências no painel.",
+  "fix.u.724": "Vaga publicada.",
+  "fix.u.725": "Rascunho salvo.",
+  "fix.u.726": "Vaga salva.",
+  "fix.u.727": "Vaga reativada.",
+  "fix.u.728": "Vaga pausada.",
+  "fix.u.729": "Vaga encerrada.",
+  "fix.u.730": "Provas da plataforma",
 } as const;

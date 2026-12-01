@@ -2651,5 +2651,15 @@
   "surface.home.diffProfiles": "Perfis profissionais organizados",
   "surface.home.diffConnect": "Ligação entre empresas e profissionais",
   "surface.home.diffLanguages": "Suporte a 12 idiomas",
-  "surface.home.diffInternational": "Plataforma com alcance internacional"
+  "surface.home.diffInternational": "Plataforma com alcance internacional",
+  "surface.home.pitchSubtitle": "Uma plataforma especializada em ligar empresas industriais e profissionais, aproximando oportunidades e talentos em diferentes mercados.",
+  "surface.home.pathProfessionalBody": "Construa o seu perfil profissional e encontre oportunidades no setor industrial.",
+  "surface.home.pathCompanyBody": "Encontre profissionais e ligue a sua empresa aos talentos da indústria.",
+  "fix.u.724": "Vaga publicada.",
+  "fix.u.725": "Rascunho guardado.",
+  "fix.u.726": "Vaga guardada.",
+  "fix.u.727": "Vaga reativada.",
+  "fix.u.728": "Vaga pausada.",
+  "fix.u.729": "Vaga encerrada.",
+  "fix.u.730": "Provas da plataforma"
 }

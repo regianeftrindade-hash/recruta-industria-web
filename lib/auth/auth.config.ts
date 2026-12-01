@@ -20,6 +20,7 @@ import {
 import type { NextAuthOptions } from 'next-auth';
 import { ensureProductionNextAuthUrl } from '@/lib/auth/sync-nextauth-url';
 import { ensureInternationalDefaultsColumns } from '@/lib/infra/ensure-db-schema';
+import { matchSupportedLocale } from '@/lib/i18n/locales';
 
 ensureProductionNextAuthUrl();
 
@@ -193,11 +194,9 @@ export const authOptions: NextAuthOptions = {
       if (needsDbSync && token.email) {
         const normalizedEmail = token.email.toLowerCase().trim();
         try {
-          // Sem locale no select: a coluna só existe após migrate internacional;
-          // o idioma da UI continua vindo do cookie ri-locale.
           const dbUser = await prisma.user.findUnique({
             where: { email: normalizedEmail },
-            select: { id: true, name: true, role: true },
+            select: { id: true, name: true, role: true, locale: true },
           });
 
           if (dbUser) {
@@ -211,7 +210,11 @@ export const authOptions: NextAuthOptions = {
               token.name = dbUser.name;
             }
             token.isAdmin = isAdminUser(normalizedEmail, dbUser.role);
-            if (!token.locale) token.locale = 'pt-BR';
+            // Locale da conta no JWT — evita UI presa no idioma antigo após troca.
+            const fromDb = matchSupportedLocale(
+              typeof dbUser.locale === 'string' ? dbUser.locale : null,
+            );
+            token.locale = fromDb || token.locale || 'pt-BR';
           } else if (!token.userType) {
             token.userType = 'PROFESSIONAL';
           }

@@ -2651,5 +2651,15 @@
   "surface.home.diffProfiles": "체계적인 전문가 프로필",
   "surface.home.diffConnect": "기업과 전문가 연결",
   "surface.home.diffLanguages": "12개 언어 지원",
-  "surface.home.diffInternational": "국제적 도달 범위를 갖춘 플랫폼"
+  "surface.home.diffInternational": "국제적 도달 범위를 갖춘 플랫폼",
+  "surface.home.pitchSubtitle": "산업 기업과 전문가를 연결하고 여러 시장의 기회와 인재를 이어 주는 전문 플랫폼입니다.",
+  "surface.home.pathProfessionalBody": "전문 프로필을 만들고 산업 분야의 기회를 찾아보세요.",
+  "surface.home.pathCompanyBody": "전문가를 찾고 귀사를 산업 인재와 연결하세요.",
+  "fix.u.724": "채용공고가 게시되었습니다.",
+  "fix.u.725": "임시저장되었습니다.",
+  "fix.u.726": "채용공고가 저장되었습니다.",
+  "fix.u.727": "채용공고가 다시 활성화되었습니다.",
+  "fix.u.728": "채용공고가 일시중지되었습니다.",
+  "fix.u.729": "채용공고가 마감되었습니다.",
+  "fix.u.730": "플랫폼 신뢰 지표"
 }

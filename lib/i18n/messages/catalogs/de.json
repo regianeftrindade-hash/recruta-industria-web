@@ -2651,5 +2651,15 @@
   "surface.home.diffProfiles": "Organisierte Berufsprofile",
   "surface.home.diffConnect": "Verbindung zwischen Unternehmen und Fachkräften",
   "surface.home.diffLanguages": "Unterstützung für 12 Sprachen",
-  "surface.home.diffInternational": "Plattform mit internationaler Reichweite"
+  "surface.home.diffInternational": "Plattform mit internationaler Reichweite",
+  "surface.home.pitchSubtitle": "Eine spezialisierte Plattform, die Industrieunternehmen und Fachkräfte verbindet und Chancen sowie Talente in verschiedenen Märkten zusammenbringt.",
+  "surface.home.pathProfessionalBody": "Erstellen Sie Ihr Berufsprofil und finden Sie Chancen im Industriesektor.",
+  "surface.home.pathCompanyBody": "Finden Sie Fachkräfte und verbinden Sie Ihr Unternehmen mit industriellen Talenten.",
+  "fix.u.724": "Stelle veröffentlicht.",
+  "fix.u.725": "Entwurf gespeichert.",
+  "fix.u.726": "Stelle gespeichert.",
+  "fix.u.727": "Stelle reaktiviert.",
+  "fix.u.728": "Stelle pausiert.",
+  "fix.u.729": "Stelle geschlossen.",
+  "fix.u.730": "Nachweise der Plattform"
 }

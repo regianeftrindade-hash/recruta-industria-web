@@ -2651,5 +2651,15 @@
   "surface.home.diffProfiles": "ملفات مهنية منظمة",
   "surface.home.diffConnect": "ربط الشركات بالمحترفين",
   "surface.home.diffLanguages": "دعم 12 لغة",
-  "surface.home.diffInternational": "منصة بمدى دولي"
+  "surface.home.diffInternational": "منصة بمدى دولي",
+  "surface.home.pitchSubtitle": "منصة متخصصة تربط الشركات الصناعية بالمحترفين، وتقرّب الفرص والمواهب عبر أسواق مختلفة.",
+  "surface.home.pathProfessionalBody": "ابنِ ملفك المهني واعثر على فرص في القطاع الصناعي.",
+  "surface.home.pathCompanyBody": "اعثر على محترفين واربط شركتك بمواهب الصناعة.",
+  "fix.u.724": "تم نشر الوظيفة.",
+  "fix.u.725": "تم حفظ المسودة.",
+  "fix.u.726": "تم حفظ الوظيفة.",
+  "fix.u.727": "أُعيد تفعيل الوظيفة.",
+  "fix.u.728": "أُوقفت الوظيفة مؤقتًا.",
+  "fix.u.729": "أُغلقت الوظيفة.",
+  "fix.u.730": "إثباتات المنصة"
 }
