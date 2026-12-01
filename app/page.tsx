@@ -28,7 +28,7 @@ const HOME_COMMERCIAL = {
   specialty: "Especialistas no setor industrial",
   title: "Recrutamento especializado para a indústria.",
   presentation:
-    "O Recruta Indústria conecta empresas que precisam de talentos a profissionais que desejam construir sua carreira no setor industrial. Uma plataforma desenvolvida para aproximar oportunidades e pessoas que fazem a indústria acontecer.",
+    "Conectamos empresas e profissionais do setor industrial em uma plataforma feita exclusivamente para quem faz a indústria acontecer.",
   highlight: "Oportunidades de carreira feitas para quem é da indústria.",
   professionalBody:
     "Encontre oportunidades, apresente suas experiências e conecte seu perfil às empresas do setor industrial.",
