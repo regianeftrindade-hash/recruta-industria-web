@@ -14,14 +14,14 @@
   --ri-prata-escuro: #8B929A;
   --ri-branco: #414141;
   --ri-texto-suave: #414141;
-  /* Aço polido claro (letra I) — sem faixas pretas (nomes --ri-*-gold por compat.) */
-  --ri-steel-gradient: linear-gradient(180deg, #FFFFFF 0%, #F7F8FA 18%, #E4E8ED 42%, #C8CDD4 68%, #AEB6BF 88%, #D5DAE0 100%);
+  /* Aço espelhado (letra I): reflexos claros + prata média — sem preto */
+  --ri-steel-gradient: linear-gradient(180deg, #FFFFFF 0%, #FCFCFE 6%, #E6E5E7 14%, #CAC9CC 24%, #B3B2B4 34%, #F5F4F6 44%, #C5C4C6 54%, #A9A6A8 64%, #E6E5E7 76%, #B3B2B4 88%, #CAC9CC 100%);
   --ri-gold-gradient: var(--ri-steel-gradient);
   --ri-letter-spacing: normal;
-  --ri-btn-3d-gold-shadow: inset 0 2px 1px rgba(255, 255, 255, 1), inset 0 6px 8px rgba(255, 255, 255, 0.45), inset 0 -2px 2px rgba(90, 100, 110, 0.22), 0 4px 0 #8A939E, 0 10px 18px rgba(70, 80, 90, 0.28);
-  --ri-btn-3d-gold-active: inset 0 2px 4px rgba(90, 100, 110, 0.28), 0 1px 0 #8A939E;
-  --ri-btn-3d-outline-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 2px 0 rgba(90, 100, 110, 0.35), 0 4px 10px rgba(70, 80, 90, 0.22);
-  --ri-btn-3d-dark-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 2px 0 rgba(0, 0, 0, 0.28), 0 3px 8px rgba(0, 0, 0, 0.22);
+  --ri-btn-3d-gold-shadow: inset 0 2px 1px #fff, inset 0 10px 14px rgba(255, 255, 255, 0.65), inset 0 -2px 3px rgba(120, 118, 120, 0.28), 0 4px 0 #A9A6A8, 0 12px 20px rgba(100, 98, 100, 0.28);
+  --ri-btn-3d-gold-active: inset 0 2px 5px rgba(120, 118, 120, 0.32), 0 1px 0 #A9A6A8;
+  --ri-btn-3d-outline-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 2px 0 rgba(120, 118, 120, 0.35), 0 4px 10px rgba(100, 98, 100, 0.22);
+  --ri-btn-3d-dark-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 2px 0 rgba(0, 0, 0, 0.22), 0 3px 8px rgba(0, 0, 0, 0.18);
 }
 
 .ri-locale-bar {
@@ -101,7 +101,7 @@ input[type="file"] {
 input[type="file"]::file-selector-button {
   background: var(--ri-steel-gradient);
   color: #1A1F24;
-  border: 2px solid #8A939E;
+  border: 2px solid #A9A6A8;
   border-radius: 6px;
   padding: 8px 14px;
   font-weight: 700;
@@ -191,7 +191,7 @@ input[type="button"],
   display: inline-block;
   background: var(--ri-steel-gradient);
   color: #0B0D10;
-  border: 2px solid #8A939E;
+  border: 2px solid #A9A6A8;
   font-family: inherit;
   font-weight: 700;
   letter-spacing: inherit;
