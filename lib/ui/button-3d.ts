@@ -6,12 +6,12 @@ import {
   STEEL_GRADIENT_MUTED,
 } from "@/lib/theme";
 
-/** Sombras 3D — aço espelhado (como o "I" do logo) */
+/** Sombras 3D — aço claro polido, sem faixa preta */
 export const BUTTON_3D_GOLD_SHADOW =
-  "inset 0 2px 1px rgba(255,255,255,1), inset 0 8px 10px rgba(255,255,255,0.35), inset 0 -2px 3px rgba(20,24,28,0.5), 0 4px 0 #2A2F36, 0 12px 20px rgba(20,28,36,0.38)";
+  "inset 0 2px 1px rgba(255,255,255,1), inset 0 6px 8px rgba(255,255,255,0.45), inset 0 -2px 2px rgba(90,100,110,0.22), 0 4px 0 #8A939E, 0 10px 18px rgba(70,80,90,0.28)";
 
 export const BUTTON_3D_GOLD_SHADOW_ACTIVE =
-  "inset 0 3px 6px rgba(20,24,28,0.45), 0 1px 0 #2A2F36";
+  "inset 0 2px 4px rgba(90,100,110,0.28), 0 1px 0 #8A939E";
 
 /** @deprecated Preferir goldButton3DStyle */
 export const BUTTON_3D_OUTLINE_SHADOW = BUTTON_3D_GOLD_SHADOW;
@@ -19,11 +19,11 @@ export const BUTTON_3D_OUTLINE_SHADOW = BUTTON_3D_GOLD_SHADOW;
 /** @deprecated Preferir goldButton3DStyle */
 export const BUTTON_3D_DARK_SHADOW = BUTTON_3D_GOLD_SHADOW;
 
-/** Botão aço espelhado com relevo 3D — padrão único do site */
+/** Botão aço polido claro com relevo 3D — padrão único do site */
 export const goldButton3DStyle: CSSProperties = {
   background: STEEL_GRADIENT,
   color: COLORS.tinta,
-  border: "2px solid #3A4048",
+  border: "2px solid #8A939E",
   fontWeight: 700,
   cursor: "pointer",
   boxShadow: BUTTON_3D_GOLD_SHADOW,
@@ -49,7 +49,7 @@ export const goldButton3DDisabledStyle: CSSProperties = {
 export const goldButton3DMutedStyle: CSSProperties = {
   background: STEEL_GRADIENT_MUTED,
   color: COLORS.tinta,
-  border: "2px solid #3A4048",
+  border: "2px solid #8A939E",
   fontWeight: 700,
   cursor: "pointer",
   boxShadow: BUTTON_3D_GOLD_SHADOW,

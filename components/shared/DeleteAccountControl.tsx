@@ -58,7 +58,7 @@ export default function DeleteAccountControl({ variant = "card" }: Props) {
     ...btnGoldStyle,
     padding: variant === "compact" ? "6px 10px" : "8px 12px",
     fontSize: variant === "compact" ? 10 : 12,
-    background: "linear-gradient(180deg, #FFFFFF 0%, #F7F6F8 8%, #E5E2E4 16%, #C4BDBB 26%, #8F8A88 38%, #6A6664 46%, #A8A3A1 56%, #EDEBED 70%, #FFFFFF 82%, #C9C3C1 92%, #8A8583 100%)",
+    background: "linear-gradient(180deg, #FFFFFF 0%, #F7F8FA 18%, #E4E8ED 42%, #C8CDD4 68%, #AEB6BF 88%, #D5DAE0 100%)",
     color: "#000",
     border: "2px solid #6B3F24",
     borderRadius: 8,

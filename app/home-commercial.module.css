@@ -179,11 +179,11 @@
   max-width: calc(100% - 1rem);
   padding: clamp(0.55rem, 1.1vh, 0.78rem) 1.35rem;
   border-radius: 999px;
-  /* aço espelhado — mesmo cromo da letra I do logo */
-  border: 1.5px solid #3a4048;
+  /* aço polido claro — brilho da letra I, sem listas pretas */
+  border: 1.5px solid #8a939e;
   background: var(--ri-steel-gradient);
-  color: #0b0d10 !important;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
+  color: #1a1f24 !important;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
   font-weight: 800;
   font-size: clamp(0.95rem, 1.65vh, 1.1rem);
   letter-spacing: 0.02em;
@@ -191,10 +191,10 @@
   text-transform: none;
   box-shadow:
     inset 0 2px 1px rgba(255, 255, 255, 1),
-    inset 0 8px 10px rgba(255, 255, 255, 0.35),
-    inset 0 -2px 3px rgba(20, 24, 28, 0.5),
-    0 4px 0 #2a2f36,
-    0 12px 22px rgba(20, 28, 36, 0.38);
+    inset 0 6px 8px rgba(255, 255, 255, 0.45),
+    inset 0 -2px 2px rgba(90, 100, 110, 0.22),
+    0 4px 0 #8a939e,
+    0 12px 22px rgba(70, 80, 90, 0.28);
   transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
 }
 
@@ -205,14 +205,14 @@
 }
 
 .homePathCta:hover {
-  filter: brightness(1.1) contrast(1.05);
+  filter: brightness(1.06);
   transform: translateY(-3px);
   box-shadow:
     inset 0 2px 1px rgba(255, 255, 255, 1),
-    inset 0 10px 12px rgba(255, 255, 255, 0.45),
-    inset 0 -2px 3px rgba(20, 24, 28, 0.4),
-    0 6px 0 #2a2f36,
-    0 18px 28px rgba(20, 28, 36, 0.42);
+    inset 0 8px 10px rgba(255, 255, 255, 0.55),
+    inset 0 -2px 2px rgba(90, 100, 110, 0.18),
+    0 6px 0 #8a939e,
+    0 18px 28px rgba(70, 80, 90, 0.32);
 }
 
 .homePathCta:hover .homePathCtaArrow {
@@ -222,13 +222,13 @@
 .homePathCta:active {
   transform: translateY(1px);
   box-shadow:
-    inset 0 3px 6px rgba(20, 24, 28, 0.45),
-    0 1px 0 #2a2f36,
-    0 6px 12px rgba(20, 28, 36, 0.22);
+    inset 0 2px 4px rgba(90, 100, 110, 0.28),
+    0 1px 0 #8a939e,
+    0 6px 12px rgba(70, 80, 90, 0.2);
 }
 
 .homePathCta:focus-visible {
-  outline: 2px solid #3a4048;
+  outline: 2px solid #8a939e;
   outline-offset: 3px;
 }
 
