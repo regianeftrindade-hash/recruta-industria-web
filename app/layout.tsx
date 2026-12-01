@@ -4,6 +4,7 @@ import "@/lib/i18n/active-locale.server";
 import { bindLocale } from "@/lib/i18n/active-locale";
 import { htmlLang, textDirection, type SupportedLocale } from "@/lib/i18n/locales";
 import { resolveInterfaceLocale } from "@/lib/i18n/resolve-interface-locale";
+import { loadForeignCatalog } from "@/lib/i18n/load-foreign-catalog";
 import { t } from "@/lib/i18n/translate";
 import { Geist, Geist_Mono, Oswald } from "next/font/google";
 import "./globals.css";
@@ -169,6 +170,8 @@ export default async function RootLayout({
 }>) {
   const locale = await resolveUiLocale();
   bindLocale(locale);
+  // Um idioma só — hidrata o cliente sem Suspense/tela vazia; JS inicial continua sem os 11 JSON.
+  const foreignCatalog = await loadForeignCatalog(locale);
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -209,7 +212,7 @@ export default async function RootLayout({
         <GoogleAdsLoader />
         <ManifestInjector />
         <ServiceWorkerRegister />
-        <Providers locale={locale}>
+        <Providers locale={locale} foreignCatalog={foreignCatalog}>
           <InstallPromptProvider>
             <SiteVisitTracker />
             <SiteLocaleBar locale={locale} />

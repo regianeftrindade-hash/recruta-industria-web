@@ -60,3 +60,16 @@ Não invente a chave: a Hostinger gera.
 2. DKIM (painel Hostinger)  
 3. DMARC com `p=none`  
 4. Após 1–2 semanas ok → trocar DMARC para `p=quarantine`
+
+---
+
+## Auditoria ao vivo (2026-12-01)
+
+| Registro | Observado | Nota |
+|----------|-----------|------|
+| SPF `@` | `v=spf1 include:_spf.mail.hostinger.com ~all` | OK |
+| DKIM `hostingermail-a._domainkey` | CNAME Hostinger com `p=` RSA | OK |
+| DMARC `_dmarc` | `v=DMARC1; p=none` | Sem `rua`/`ruf` ainda — usar o valor da §2 quando autorizado |
+| MX | `mx1`/`mx2.hostinger.com` | OK |
+
+Validação com **e-mail real** (Authentication-Results / mail-tester) exige `SMTP_*` na Vercel e um envio transacional. Detalhes: `docs/prioridades-pos-auditoria-2026-12.md`.
