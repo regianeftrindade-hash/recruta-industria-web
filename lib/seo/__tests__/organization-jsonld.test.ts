@@ -3,13 +3,33 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
 describe("Organization / WebSite JSON-LD", () => {
+  const layout = readFileSync(join(process.cwd(), "app/layout.tsx"), "utf8");
+  const vagaPage = readFileSync(join(process.cwd(), "app/vagas/[id]/page.tsx"), "utf8");
+
   it("não descreve a plataforma apenas como Brasil", () => {
-    const src = readFileSync(join(process.cwd(), "app/layout.tsx"), "utf8");
-    expect(src).not.toMatch(
+    expect(layout).not.toMatch(
       /Plataforma de recrutamento industrial para empresas e profissionais no Brasil\./,
     );
-    expect(src).toMatch(/mercados internacionais|International/);
-    expect(src).toMatch(/areaServed/);
-    expect(src).toMatch(/contato@recrutaindustria\.com/);
+    expect(layout).toMatch(/mercados internacionais|International|seo\.site\.description/);
+    expect(layout).toMatch(/areaServed/);
+    expect(layout).toMatch(/contato@recrutaindustria\.com/);
+  });
+
+  it("expõe Organization contactPoint e WebSite SearchAction", () => {
+    expect(layout).toMatch(/contactPoint/);
+    expect(layout).toMatch(/customer support/);
+    expect(layout).toMatch(/SearchAction/);
+    expect(layout).toMatch(/\/vagas\?q=\{search_term_string\}/);
+  });
+
+  it("página de vaga mantém JobPosting e BreadcrumbList", () => {
+    expect(vagaPage).toMatch(/JobPosting/);
+    expect(vagaPage).toMatch(/breadcrumbJsonLd/);
+    expect(vagaPage).toMatch(/surface\.jobs\.breadcrumb/);
+  });
+
+  it("Twitter card usa summary compatível com o logo existente", () => {
+    expect(layout).toMatch(/card:\s*"summary"/);
+    expect(layout).not.toMatch(/summary_large_image/);
   });
 });

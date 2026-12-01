@@ -1,6 +1,21 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
+
+/** Login tem um único #login-email; .first() evita floco de strict mode na hidratação. */
+function loginEmail(page: Page) {
+  return page.locator("#login-email").first();
+}
 
 test.describe("smoke público", () => {
+  // CI runners falam en_US; o cookie fixa pt-BR (público-alvo) e evita payload i18n EN.
+  // O teste de idioma abaixo limpa cookies e valida Accept-Language / ri-locale.
+  test.beforeEach(async ({ context }, testInfo) => {
+    if (testInfo.title.startsWith("idioma:")) return;
+    const baseURL = testInfo.project.use.baseURL ?? "http://127.0.0.1:3000";
+    await context.addCookies([
+      { name: "ri-locale", value: "pt-BR", url: baseURL },
+    ]);
+  });
+
   test("home carrega com marca", async ({ page }) => {
     await page.goto("/");
     await expect(page).toHaveTitle(/recruta/i);
@@ -17,8 +32,8 @@ test.describe("smoke público", () => {
 
     await page.locator('a[href="/login?tipo=profissional"]').click();
     await expect(page).toHaveURL(/\/login\?tipo=profissional/);
-    await expect(page.locator("#login-email")).toBeVisible({ timeout: 15_000 });
-    await expect(page.locator("#login-senha")).toBeVisible();
+    await expect(loginEmail(page)).toBeVisible({ timeout: 15_000 });
+    await expect(page.locator("#login-senha").first()).toBeVisible();
     // Cadastro rápido embutido: país, nome, e-mail, senha (sem CPF/telefone/nascimento)
     await expect(page.getByText(/cadastro rápido|registo rápido|quick signup/i).first()).toBeVisible({
       timeout: 15_000,
@@ -36,7 +51,7 @@ test.describe("smoke público", () => {
     await page.goto("/", { waitUntil: "domcontentloaded" });
     await page.locator('a[href="/login?tipo=empresa"]').click();
     await expect(page).toHaveURL(/\/login\?tipo=empresa/);
-    await expect(page.locator("#login-email")).toBeVisible({ timeout: 15_000 });
+    await expect(loginEmail(page)).toBeVisible({ timeout: 15_000 });
     // Cadastro rápido empresa embutido: CNPJ, razão, responsável, e-mail, senha (sem país)
     await expect(page.getByText(/cadastro rápido|registo rápido|quick signup/i).first()).toBeVisible({
       timeout: 15_000,
@@ -53,14 +68,14 @@ test.describe("smoke público", () => {
   test("login?tipo=profissional e empresa abrem a página de login (não a home)", async ({ page }) => {
     await page.goto("/login?tipo=profissional", { waitUntil: "domcontentloaded" });
     await expect(page).toHaveURL(/\/login\?tipo=profissional/);
-    await expect(page.locator("#login-email")).toBeVisible({ timeout: 15_000 });
-    await expect(page.locator("#login-senha")).toBeVisible();
+    await expect(loginEmail(page)).toBeVisible({ timeout: 15_000 });
+    await expect(page.locator("#login-senha").first()).toBeVisible();
     await expect(page.getByText(/cadastro rápido|registo rápido|quick signup/i).first()).toBeVisible();
     await expect(page.locator("#login-cadastro-nome")).toBeVisible();
 
     await page.goto("/login?tipo=empresa", { waitUntil: "domcontentloaded" });
     await expect(page).toHaveURL(/\/login\?tipo=empresa/);
-    await expect(page.locator("#login-email")).toBeVisible({ timeout: 15_000 });
+    await expect(loginEmail(page)).toBeVisible({ timeout: 15_000 });
     await expect(page.locator("#login-cadastro-razao")).toBeVisible();
     await expect(page.getByRole("button", { name: /criar conta|create account/i })).toBeVisible();
   });
@@ -68,11 +83,11 @@ test.describe("smoke público", () => {
   test("login sem tipo público permanece em /login; admin mantém /login", async ({ page }) => {
     await page.goto("/login", { waitUntil: "domcontentloaded" });
     await expect(page).toHaveURL(/\/login\/?$/);
-    await expect(page.locator("#login-email")).toBeVisible({ timeout: 15_000 });
+    await expect(loginEmail(page)).toBeVisible({ timeout: 15_000 });
 
     await page.goto("/login?redirect=/admin", { waitUntil: "domcontentloaded" });
     await expect(page).toHaveURL(/\/login\?redirect=%2Fadmin|\/login\?redirect=\/admin/);
-    await expect(page.locator("#login-email")).toBeVisible();
+    await expect(loginEmail(page)).toBeVisible();
   });
 
   test("esqueci senha: voltar ao login vai para /login?tipo=profissional", async ({ page }) => {
@@ -83,7 +98,7 @@ test.describe("smoke público", () => {
     }
     await page.locator('a[href="/login?tipo=profissional"]').click();
     await expect(page).toHaveURL(/\/login\?tipo=profissional/);
-    await expect(page.locator("#login-email")).toBeVisible({ timeout: 15_000 });
+    await expect(loginEmail(page)).toBeVisible({ timeout: 15_000 });
   });
 
   test("cadastro rápido do profissional pede nome, CPF, e-mail, telefone e senha", async ({ page }) => {

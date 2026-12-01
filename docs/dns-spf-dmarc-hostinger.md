@@ -12,16 +12,22 @@ Só pode existir **um** SPF e **um** DMARC no domínio.
 |----------|--------------------|------------|
 | NS | `ns1.dns-parking.com` / `ns2.dns-parking.com` (Hostinger) | DNS hospedado na Hostinger |
 | A / CNAME www | Vercel (`cname.vercel-dns.com`) | Site em `www.recrutaindustria.com` |
-| MX | `mx1.hostinger.com` (prio 5), `mx2.hostinger.com` (prio 10) | Recebimento Hostinger **já ativo** |
-| SPF TXT `@` | `v=spf1 include:_spf.mail.hostinger.com ~all` | **Já ativo** — único remetente SMTP da plataforma |
-| DMARC `_dmarc` | `v=DMARC1; p=none` | **Já ativo** em monitoramento; falta `rua`/`ruf` |
+| MX | `mx1.hostinger.com` (prio 5), `mx2.hostinger.com` (prio 10) | Recebimento Hostinger **já publicado** |
+| SPF TXT `@` | `v=spf1 include:_spf.mail.hostinger.com ~all` | **Já publicado** — único remetente SMTP da plataforma |
 | DKIM | `hostingermail-a._domainkey` → CNAME Hostinger com chave RSA válida; `b`/`c` com `p=` vazio (reserva) | **Já publicado** (revalidado 2026-12-01) — não recriar |
+| DMARC `_dmarc` | `v=DMARC1; p=none; rua=mailto:contato@recrutaindustria.com; adkim=r; aspf=r` | **Já publicado** com `rua` (sem `ruf`); política ainda em monitoramento |
 
 Remetente transacional no código: SMTP Hostinger via `lib/infra/email.ts` (`SMTP_HOST`/`SMTP_USER`/`SMTP_PASS`; From alinhado ao `SMTP_USER`). Caixas/aliases: `contato@`, `suporte@` e `recrutamento@` (`ADMIN_MAILBOX_ALIAS`). Não há Resend/SendGrid/SES no código atual — **não** adicione `include:` de outros provedores sem necessidade.
 
+### Publicação DNS × autenticação real
+
+- **Publicado na zona** (consulta pública / Google DNS): SPF, MX, DKIM (`hostingermail-a`) e DMARC com `rua` — conforme tabela acima.
+- **Autenticação real ainda não validada nesta auditoria:** cabeçalhos `Authentication-Results` / mail-tester em um envio transacional com `SMTP_*` na Vercel. Publicar o registro **não** substitui o teste de e-mail real.
+- Detalhes e fila de prioridades: `docs/prioridades-pos-auditoria-2026-12.md`.
+
 ---
 
-## 1. SPF (TXT) — já configurado
+## 1. SPF (TXT) — já publicado
 
 | Campo | Valor |
 |-------|--------|
@@ -38,7 +44,7 @@ Não criar um segundo SPF.
 
 ---
 
-## 2. DMARC (TXT) — reforçar relatórios (autorização necessária)
+## 2. DMARC (TXT) — estado atual e reforço opcional
 
 Comece em modo monitoramento (`p=none`). Depois de alguns dias sem problema, pode endurecer para `quarantine` ou `reject`.
 
@@ -46,15 +52,15 @@ Comece em modo monitoramento (`p=none`). Depois de alguns dias sem problema, pod
 |-------|--------|
 | Tipo | `TXT` |
 | Nome / Host | `_dmarc` |
-| Conteúdo atual | `v=DMARC1; p=none` |
-| Conteúdo recomendado | `v=DMARC1; p=none; rua=mailto:contato@recrutaindustria.com; ruf=mailto:contato@recrutaindustria.com; fo=1; adkim=r; aspf=r` |
+| Conteúdo atual (publicado) | `v=DMARC1; p=none; rua=mailto:contato@recrutaindustria.com; adkim=r; aspf=r` |
+| Reforço opcional (só com autorização) | incluir `ruf=mailto:contato@recrutaindustria.com; fo=1` mantendo `p=none` |
 | TTL | `3600` |
 
-**Não** alterar DNS sem autorização explícita. Substitua o TXT `_dmarc` existente pelo valor recomendado (não duplique).
+**Não** alterar DNS sem autorização explícita. Não duplique o TXT `_dmarc`.
 
 ---
 
-## 3. DKIM (Hostinger) — já ativo na zona
+## 3. DKIM (Hostinger) — já publicado na zona
 
 Conferido em 2026-12-01 (Google DNS / 8.8.8.8):
 
@@ -68,7 +74,7 @@ Conferido em 2026-12-01 (Google DNS / 8.8.8.8):
 
 ---
 
-## 4. MX — já configurado
+## 4. MX — já publicado
 
 Não remova `mx1`/`mx2.hostinger.com` enquanto as caixas `contato@` / `suporte@` forem usadas na Hostinger.
 
@@ -78,13 +84,14 @@ Não remova `mx1`/`mx2.hostinger.com` enquanto as caixas `contato@` / `suporte@`
 
 - https://mxtoolbox.com/spf.aspx → domínio `recrutaindustria.com`
 - https://mxtoolbox.com/dmarc.aspx → `_dmarc.recrutaindustria.com`
-- Envie um e-mail de teste e abra o cabeçalho: deve aparecer `spf=pass` e `dkim=pass`
+- Envie um e-mail de teste e abra o cabeçalho: deve aparecer `spf=pass` e `dkim=pass` (validação **real**, distinta da mera publicação DNS)
 
 ---
 
 ## Ordem sugerida (após autorização)
 
-1. Confirmar SPF (já ok)  
-2. Confirmar DKIM `hostingermail-a` (já ok na zona pública)  
-3. Atualizar **somente** DMARC `_dmarc` com `rua`/`ruf` mantendo `p=none` (precisa painel Hostinger ou `HOSTINGER_API_TOKEN`)  
-4. Após 1–2 semanas ok → considerar `p=quarantine` (nova autorização)
+1. Confirmar SPF (já publicado)  
+2. Confirmar DKIM `hostingermail-a` (já publicado na zona pública)  
+3. Confirmar DMARC com `rua` (já publicado); `ruf`/`fo` só com nova autorização  
+4. Validar autenticação com **e-mail real** (ver `docs/prioridades-pos-auditoria-2026-12.md`)  
+5. Após 1–2 semanas ok → considerar `p=quarantine` (nova autorização)

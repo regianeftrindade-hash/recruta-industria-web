@@ -6,6 +6,7 @@ import { JobPostingError } from "@/lib/jobs/job-posting";
 import { getPublicJobView } from "@/lib/jobs/job-posting-db";
 import { jobShareMessage, jobSocialMetadata, publicJobUrl } from "@/lib/jobs/public-job-link";
 import { jobApplicationDeadline, textWithoutJobSource } from "@/lib/jobs/public-job-display";
+import { breadcrumbJsonLd } from "@/lib/seo/job-breadcrumb-jsonld";
 import JobApplyButton from "../JobApplyButton";
 import JobBackButton from "../JobBackButton";
 import JobFavoriteButton from "@/components/jobs/JobFavoriteButton";
@@ -155,34 +156,6 @@ function jobPostingJsonLd(job: {
   return JSON.stringify(data).replace(/</g, "\\u003c");
 }
 
-function breadcrumbJsonLd(job: { id: string; title: string }, jobsLabel: string, homeLabel: string) {
-  const data = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: homeLabel,
-        item: "https://www.recrutaindustria.com/",
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: jobsLabel,
-        item: "https://www.recrutaindustria.com/vagas",
-      },
-      {
-        "@type": "ListItem",
-        position: 3,
-        name: job.title,
-        item: publicJobUrl(job.id),
-      },
-    ],
-  };
-  return JSON.stringify(data).replace(/</g, "\\u003c");
-}
-
 export default async function VagaPage({ params, searchParams }: Props) {
   const locale = await resolveInterfaceLocale();
   bindLocale(locale);
@@ -238,7 +211,7 @@ export default async function VagaPage({ params, searchParams }: Props) {
               ),
             }}
           />
-          <nav className={styles.breadcrumb} aria-label={text("surface.jobs.allJobs")}>
+          <nav className={styles.breadcrumb} aria-label={text("surface.jobs.breadcrumb")}>
             <Link href="/">{text("surface.jobs.home")}</Link>
             <span aria-hidden> / </span>
             <Link href="/vagas">{text("surface.jobs.allJobs")}</Link>

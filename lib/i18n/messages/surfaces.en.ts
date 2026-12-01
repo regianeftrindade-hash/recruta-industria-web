@@ -239,6 +239,7 @@ export const surfacesEn: Partial<Record<MessageKey, string>> = {
   "surface.jobs.onSite": "On-site",
   "surface.jobs.hybrid": "Hybrid",
   "surface.jobs.allJobs": "All jobs",
+  "surface.jobs.breadcrumb": "Job breadcrumb",
   "surface.jobs.unavailable": "This job is no longer open for applications.",
   "surface.jobs.publishedOn": "Posted on",
   "surface.jobs.workplace": "Workplace",
