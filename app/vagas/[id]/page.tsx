@@ -155,6 +155,34 @@ function jobPostingJsonLd(job: {
   return JSON.stringify(data).replace(/</g, "\\u003c");
 }
 
+function breadcrumbJsonLd(job: { id: string; title: string }, jobsLabel: string, homeLabel: string) {
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: homeLabel,
+        item: "https://www.recrutaindustria.com/",
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: jobsLabel,
+        item: "https://www.recrutaindustria.com/vagas",
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: job.title,
+        item: publicJobUrl(job.id),
+      },
+    ],
+  };
+  return JSON.stringify(data).replace(/</g, "\\u003c");
+}
+
 export default async function VagaPage({ params, searchParams }: Props) {
   const locale = await resolveInterfaceLocale();
   bindLocale(locale);
@@ -200,6 +228,21 @@ export default async function VagaPage({ params, searchParams }: Props) {
             type="application/ld+json"
             dangerouslySetInnerHTML={{ __html: jobPostingJsonLd(view.job) }}
           />
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: breadcrumbJsonLd(
+                view.job,
+                text("surface.jobs.title"),
+                text("surface.jobs.home"),
+              ),
+            }}
+          />
+          <nav className={styles.breadcrumb} aria-label={text("surface.jobs.allJobs")}>
+            <Link href="/">{text("surface.jobs.home")}</Link>
+            <span aria-hidden> / </span>
+            <Link href="/vagas">{text("surface.jobs.allJobs")}</Link>
+          </nav>
           <p className={styles.company}>{view.job.companyLabel}</p>
           <div className={styles.titleRow}>
             <h1 className={styles.title}>{view.job.title}</h1>

@@ -103,6 +103,21 @@
   background: #E8D5A3;
 }
 
+.breadcrumb {
+  margin: 0 0 12px;
+  font-size: 12px;
+  color: #414141;
+}
+
+.breadcrumb a {
+  color: #414141;
+  text-decoration: none;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
 .company {
   margin: 0 0 6px;
   color: #000;
