@@ -38,9 +38,10 @@ const HOME_COMMERCIAL = {
   companyHint: "Cadastro rápido · busca de talentos",
   trust: [
     { value: "12", label: "idiomas na plataforma" },
-    { value: "100%", label: "foco no setor industrial" },
+    { value: "LGPD", label: "privacidade no cadastro" },
     { value: "BR+", label: "Brasil e exterior" },
   ],
+  trustNote: "Plataforma própria para a indústria · sem agência no meio",
 } as const;
 
 function DiffIcon({ name }: { name: "industrial" | "profiles" | "connect" | "languages" | "international" }) {
@@ -238,6 +239,7 @@ export default async function Home() {
                   </li>
                 ))}
               </ul>
+              <p className={commercial.homeTrustNote}>{HOME_COMMERCIAL.trustNote}</p>
             </section>
 
             <section className={commercial.homeDiffs} aria-label={text("surface.home.diffsLabel")}>

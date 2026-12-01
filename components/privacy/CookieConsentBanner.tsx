@@ -11,7 +11,7 @@ import {
 } from "@/lib/privacy/cookie-consent";
 
 /**
- * Banner mínimo: essenciais sempre; marketing (Google Ads) só com opt-in.
+ * Banner mínimo e compacto: essenciais sempre; marketing (Google Ads) só com opt-in.
  * Dispara evento para o GoogleAdsLoader reagir sem reload.
  */
 export default function CookieConsentBanner() {
@@ -48,39 +48,61 @@ export default function CookieConsentBanner() {
       style={{
         position: "fixed",
         zIndex: 10000,
-        left: 12,
-        right: 12,
-        bottom: 12,
-        maxWidth: 560,
+        left: 10,
+        right: 10,
+        bottom: 10,
+        maxWidth: 720,
         margin: "0 auto",
-        padding: "14px 16px",
-        borderRadius: 12,
-        background: "#F3E6C8",
-        border: "1px solid rgba(141, 107, 31, 0.7)",
+        padding: "10px 12px",
+        borderRadius: 10,
+        background: "rgba(243, 230, 200, 0.97)",
+        border: "1px solid rgba(141, 107, 31, 0.55)",
         color: "#414141",
-        boxShadow: "0 8px 24px rgba(0,0,0,0.18)",
+        boxShadow: "0 6px 18px rgba(0,0,0,0.14)",
+        display: "flex",
+        flexWrap: "wrap",
+        alignItems: "center",
+        gap: "8px 12px",
       }}
     >
-      <p id="ri-cookie-consent-desc" style={{ margin: "0 0 10px", fontSize: "0.86rem", lineHeight: 1.45 }}>
+      <p
+        id="ri-cookie-consent-desc"
+        style={{
+          margin: 0,
+          flex: "1 1 220px",
+          fontSize: "0.78rem",
+          lineHeight: 1.35,
+          minWidth: 0,
+        }}
+      >
         {t("privacy.cookieBannerBody")}{" "}
-        <Link href="/termos/privacidade" style={{ color: "#414141" }}>
+        <Link href="/termos/privacidade" style={{ color: "#414141", fontWeight: 650 }}>
           {t("legal.linkPrivacy")}
         </Link>
         .
       </p>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+      <div
+        style={{
+          display: "flex",
+          flexWrap: "wrap",
+          gap: 6,
+          flex: "0 1 auto",
+          marginLeft: "auto",
+        }}
+      >
         <button
           type="button"
           onClick={() => choose("essential")}
           style={{
-            flex: "1 1 140px",
-            padding: "10px 12px",
+            padding: "7px 12px",
             borderRadius: 8,
             border: "2px solid #8D6B1F",
-            background: "#E8D5A3",
+            background: "#D4AF37",
             color: "#414141",
-            fontWeight: 600,
+            fontWeight: 700,
+            fontSize: "0.8rem",
             cursor: "pointer",
+            whiteSpace: "nowrap",
           }}
         >
           {t("privacy.cookieEssentialOnly")}
@@ -90,14 +112,15 @@ export default function CookieConsentBanner() {
           onClick={() => choose("marketing")}
           data-consent={COOKIE_CONSENT_NAME}
           style={{
-            flex: "1 1 140px",
-            padding: "10px 12px",
+            padding: "7px 12px",
             borderRadius: 8,
-            border: "2px solid #8D6B1F",
-            background: "#D4AF37",
+            border: "1.5px solid rgba(141, 107, 31, 0.65)",
+            background: "#E8D5A3",
             color: "#414141",
-            fontWeight: 700,
+            fontWeight: 600,
+            fontSize: "0.8rem",
             cursor: "pointer",
+            whiteSpace: "nowrap",
           }}
         >
           {t("privacy.cookieAcceptMarketing")}
