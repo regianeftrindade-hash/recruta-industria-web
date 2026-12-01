@@ -95,7 +95,7 @@ export default function CompanyProfileAside({ compact = false }: { compact?: boo
               padding: "2px 8px",
               borderRadius: 14,
               border: "2px solid #6B3F24",
-              background: "linear-gradient(180deg, #FFFFFF 0%, #F4F7FA 12%, #D5DCE3 38%, #9AA4B0 62%, #6E7884 82%, #B8C0C8 100%)",
+              background: "linear-gradient(180deg, #FFFFFF 0%, #F7F6F8 8%, #E5E2E4 16%, #C4BDBB 26%, #8F8A88 38%, #6A6664 46%, #A8A3A1 56%, #EDEBED 70%, #FFFFFF 82%, #C9C3C1 92%, #8A8583 100%)",
               color: "#414141",
               fontSize: 10,
               fontWeight: 800,
@@ -290,7 +290,7 @@ export default function CompanyProfileAside({ compact = false }: { compact?: boo
               key={label}
               style={{
                 padding: "8px 10px",
-                background: "linear-gradient(180deg, #FFFFFF 0%, #F4F7FA 12%, #D5DCE3 38%, #9AA4B0 62%, #6E7884 82%, #B8C0C8 100%)",
+                background: "linear-gradient(180deg, #FFFFFF 0%, #F7F6F8 8%, #E5E2E4 16%, #C4BDBB 26%, #8F8A88 38%, #6A6664 46%, #A8A3A1 56%, #EDEBED 70%, #FFFFFF 82%, #C9C3C1 92%, #8A8583 100%)",
                 border: "2px solid #6B3F24",
                 borderRadius: 14,
               }}

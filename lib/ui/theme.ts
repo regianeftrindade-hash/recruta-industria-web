@@ -16,12 +16,15 @@ export const COLORS = {
   textoSuave: "#414141",
 } as const;
 
-/** Gradiente de aço polido brilhante (botões 3D) */
+/**
+ * Aço espelhado — espelha o cromo da letra "I" do logo
+ * (faixas claras/escuras com brilho especular alto).
+ */
 export const STEEL_GRADIENT =
-  "linear-gradient(180deg, #FFFFFF 0%, #F4F7FA 12%, #D5DCE3 38%, #9AA4B0 62%, #6E7884 82%, #B8C0C8 100%)";
+  "linear-gradient(180deg, #FFFFFF 0%, #F7F6F8 8%, #E5E2E4 16%, #C4BDBB 26%, #8F8A88 38%, #6A6664 46%, #A8A3A1 56%, #EDEBED 70%, #FFFFFF 82%, #C9C3C1 92%, #8A8583 100%)";
 
 export const STEEL_GRADIENT_MUTED =
-  "linear-gradient(180deg, #E8ECF0 0%, #C5CCD4 45%, #8A939E 100%)";
+  "linear-gradient(180deg, #E5E2E4 0%, #BDB5B3 40%, #8A9098 70%, #5A5F66 100%)";
 
 export const STEEL_GRADIENT_DISABLED =
   "linear-gradient(180deg, #EEF1F4 0%, #D0D5DB 100%)";
@@ -64,11 +67,11 @@ export const GOLD_GRADIENT_DISABLED = STEEL_GRADIENT_DISABLED;
 export const goldButtonStyle: CSSProperties = {
   background: STEEL_GRADIENT,
   color: COLORS.tinta,
-  border: "2px solid #5A6570",
+  border: "2px solid #3A4048",
   fontWeight: 700,
   cursor: "pointer",
   boxShadow:
-    "inset 0 2px 0 rgba(255, 255, 255, 0.95), inset 0 -2px 0 rgba(40, 48, 56, 0.35), 0 3px 0 #3E4750, 0 6px 14px rgba(30, 40, 50, 0.35)",
+    "inset 0 2px 1px rgba(255,255,255,1), inset 0 -2px 2px rgba(20,24,28,0.45), 0 3px 0 #2A2F36, 0 8px 16px rgba(20,28,36,0.4)",
 };
 
 export const inputStyle: CSSProperties = {
