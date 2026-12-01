@@ -28,12 +28,14 @@ const HOME_COMMERCIAL = {
   specialty: "Especialistas no setor industrial",
   title: "Recrutamento especializado para a indústria.",
   presentation:
-    "O Recruta Indústria conecta empresas que precisam de talentos a profissionais que desejam construir sua carreira no setor industrial. Uma plataforma desenvolvida para aproximar oportunidades e pessoas que fazem a indústria acontecer.",
-  highlight: "Oportunidades de carreira feitas para quem é da indústria.",
+    "Conectamos empresas e profissionais do setor industrial em uma plataforma feita para quem faz a indústria acontecer.",
+  highlight: "Escolha seu caminho e comece agora.",
   professionalBody:
-    "Encontre oportunidades, apresente suas experiências e conecte seu perfil às empresas do setor industrial.",
+    "Mostre sua experiência, entre na vitrine industrial e seja encontrado por empresas do setor.",
   companyBody:
-    "Encontre profissionais qualificados e conecte sua empresa aos talentos da indústria.",
+    "Encontre profissionais qualificados e conecte sua empresa aos talentos certos da indústria.",
+  professionalHint: "Cadastro rápido · acesso imediato",
+  companyHint: "Cadastro rápido · busca de talentos",
 } as const;
 
 function DiffIcon({ name }: { name: "industrial" | "profiles" | "connect" | "languages" | "international" }) {
@@ -187,8 +189,12 @@ export default async function Home() {
                     className={commercial.homePathCta}
                     prefetch={false}
                   >
-                    {professionalLabel}
+                    <span>{professionalLabel}</span>
+                    <span className={commercial.homePathCtaArrow} aria-hidden>
+                      →
+                    </span>
                   </Link>
+                  <p className={commercial.homePathHint}>{HOME_COMMERCIAL.professionalHint}</p>
                 </div>
               </article>
 
@@ -207,8 +213,12 @@ export default async function Home() {
                   <h2 className={commercial.homePathTitle}>{companyLabel}</h2>
                   <p className={commercial.homePathBody}>{HOME_COMMERCIAL.companyBody}</p>
                   <Link href="/login?tipo=empresa" className={commercial.homePathCta} prefetch={false}>
-                    {companyLabel}
+                    <span>{companyLabel}</span>
+                    <span className={commercial.homePathCtaArrow} aria-hidden>
+                      →
+                    </span>
                   </Link>
+                  <p className={commercial.homePathHint}>{HOME_COMMERCIAL.companyHint}</p>
                 </div>
               </article>
             </section>
