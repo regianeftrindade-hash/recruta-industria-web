@@ -126,14 +126,16 @@ test.describe("smoke público", () => {
 
   test("cadastro empresa abre formulário com país, documentos BR e senha", async ({ page }) => {
     await page.goto("/company/cadastro", { waitUntil: "domcontentloaded" });
-    await expect(page.locator("#empresa-pais")).toBeVisible({ timeout: 20_000 });
+    // visible=true evita strict mode na hidratação (Suspense deixa #S:0 oculto com o mesmo id).
+    const pais = page.locator("#empresa-pais").locator("visible=true");
+    await expect(pais).toBeVisible({ timeout: 20_000 });
     await expect(page.getByText(/cadastro empresa|registo empresa|company registration/i).first()).toBeVisible();
-    await expect(page.locator("#empresa-razao-social")).toBeVisible();
-    await expect(page.locator("#empresa-cnpj")).toBeVisible();
-    await expect(page.locator("#empresa-cpf")).toBeVisible();
-    await expect(page.locator("#empresa-senha")).toBeVisible();
-    await expect(page.getByRole("button", { name: /criar conta|create account/i })).toBeVisible();
-    await expect(page.getByRole("link", { name: /voltar.*página inicial|back to the home/i })).toBeVisible();
+    await expect(page.locator("#empresa-razao-social").locator("visible=true")).toBeVisible();
+    await expect(page.locator("#empresa-cnpj").locator("visible=true")).toBeVisible();
+    await expect(page.locator("#empresa-cpf").locator("visible=true")).toBeVisible();
+    await expect(page.locator("#empresa-senha").locator("visible=true")).toBeVisible();
+    await expect(page.getByRole("button", { name: /criar conta|create account/i }).first()).toBeVisible();
+    await expect(page.getByRole("link", { name: /voltar.*página inicial|back to the home/i }).first()).toBeVisible();
   });
 
   test("lista pública de vagas expõe filtros de país e moeda quando disponíveis", async ({ page }) => {
