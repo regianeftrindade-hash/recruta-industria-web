@@ -6,8 +6,8 @@ export const COLORS = {
   preto: "#F3E6C8",
   /** Fundo de cards / painéis */
   cardBg: "#E8D4C0",
-  /** Texto em botões de aço escuro — não usar como fundo */
-  tinta: "#F3F4F6",
+  /** Texto em botões de aço (prata azulada) — não usar como fundo */
+  tinta: "#1A1F24",
   dourado: "#C17A4A",
   douradoEscuro: "#6B3F24",
   prata: "#C8CDD4",
@@ -17,17 +17,17 @@ export const COLORS = {
 } as const;
 
 /**
- * Aço escuro polido (como o metal escuro do logo/faixa) —
- * liso, brilho suave no topo, SEM faixas/listas.
+ * Aço azulado polido (referência aprovada) —
+ * liso, brilho no topo, SEM faixas/listas.
  */
 export const STEEL_GRADIENT =
-  "radial-gradient(ellipse 120% 55% at 50% 0%, rgba(255,255,255,0.32) 0%, transparent 52%), linear-gradient(180deg, #6E747C 0%, #3F454C 52%, #2A2E34 100%)";
+  "radial-gradient(ellipse 120% 55% at 50% 0%, rgba(255,255,255,0.55) 0%, transparent 50%), linear-gradient(180deg, #E4E8ED 0%, #A8B0BA 48%, #6E7884 100%)";
 
 export const STEEL_GRADIENT_MUTED =
-  "linear-gradient(180deg, #5A6068 0%, #343940 100%)";
+  "linear-gradient(180deg, #C5CCD4 0%, #8A939E 100%)";
 
 export const STEEL_GRADIENT_DISABLED =
-  "linear-gradient(180deg, #6A7078 0%, #4A5058 100%)";
+  "linear-gradient(180deg, #D8DDE3 0%, #A8B0BA 100%)";
 
 export const FONT_STACK =
   "var(--font-oswald), 'Oswald', 'Bebas Neue', 'Teko', Impact, sans-serif";
@@ -67,11 +67,11 @@ export const GOLD_GRADIENT_DISABLED = STEEL_GRADIENT_DISABLED;
 export const goldButtonStyle: CSSProperties = {
   background: STEEL_GRADIENT,
   color: COLORS.tinta,
-  border: "2px solid #1F2328",
+  border: "2px solid #4A5560",
   fontWeight: 700,
   cursor: "pointer",
   boxShadow:
-    "inset 0 1px 0 rgba(255,255,255,0.35), inset 0 6px 10px rgba(255,255,255,0.12), inset 0 -1px 2px rgba(0,0,0,0.35), 0 3px 0 #1A1D22, 0 8px 16px rgba(0,0,0,0.28)",
+    "inset 0 1px 0 rgba(255,255,255,0.7), inset 0 6px 10px rgba(255,255,255,0.25), inset 0 -1px 2px rgba(60,70,80,0.25), 0 3px 0 #4A5560, 0 8px 16px rgba(40,50,60,0.28)",
 };
 
 export const inputStyle: CSSProperties = {

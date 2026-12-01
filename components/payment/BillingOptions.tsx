@@ -29,8 +29,8 @@ const optionStyle = (active: boolean): React.CSSProperties => ({
   border: "2px solid #5A6570",
   borderRadius: 12,
   background: active
-    ? "linear-gradient(180deg, #5A6068 0%, #343940 100%)"
-    : "radial-gradient(ellipse 120% 55% at 50% 0%, rgba(255,255,255,0.32) 0%, transparent 52%), linear-gradient(180deg, #6E747C 0%, #3F454C 52%, #2A2E34 100%)",
+    ? "linear-gradient(180deg, #C5CCD4 0%, #8A939E 100%)"
+    : "radial-gradient(ellipse 120% 55% at 50% 0%, rgba(255,255,255,0.55) 0%, transparent 50%), linear-gradient(180deg, #E4E8ED 0%, #A8B0BA 48%, #6E7884 100%)",
   boxShadow: active ? BUTTON_3D_GOLD_SHADOW_ACTIVE : BUTTON_3D_GOLD_SHADOW,
   transform: active ? "translateY(1px)" : "none",
 });

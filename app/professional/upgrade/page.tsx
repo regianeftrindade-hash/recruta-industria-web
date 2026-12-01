@@ -49,7 +49,7 @@ function UpgradePageContent() {
             type="button"
             onClick={() => router.push("/professional/dashboard")}
             style={{
-              background: "radial-gradient(ellipse 120% 55% at 50% 0%, rgba(255,255,255,0.32) 0%, transparent 52%), linear-gradient(180deg, #6E747C 0%, #3F454C 52%, #2A2E34 100%)",
+              background: "radial-gradient(ellipse 120% 55% at 50% 0%, rgba(255,255,255,0.55) 0%, transparent 50%), linear-gradient(180deg, #E4E8ED 0%, #A8B0BA 48%, #6E7884 100%)",
               color: "#000",
               padding: "14px 40px",
               border: "1px solid #5A321C",
@@ -190,7 +190,7 @@ function UpgradePageContent() {
             <button
               onClick={() => router.push('/professional/dashboard')}
               style={{
-                background: 'radial-gradient(ellipse 120% 55% at 50% 0%, rgba(255,255,255,0.32) 0%, transparent 52%), linear-gradient(180deg, #6E747C 0%, #3F454C 52%, #2A2E34 100%)',
+                background: 'radial-gradient(ellipse 120% 55% at 50% 0%, rgba(255,255,255,0.55) 0%, transparent 50%), linear-gradient(180deg, #E4E8ED 0%, #A8B0BA 48%, #6E7884 100%)',
                 color: '#000',
                 padding: '14px 40px',
                 border: '1px solid #5A321C',
@@ -206,7 +206,7 @@ function UpgradePageContent() {
             <button
               onClick={() => router.push('/professional/pagamento')}
               style={{
-                background: 'radial-gradient(ellipse 120% 55% at 50% 0%, rgba(255,255,255,0.32) 0%, transparent 52%), linear-gradient(180deg, #6E747C 0%, #3F454C 52%, #2A2E34 100%)',
+                background: 'radial-gradient(ellipse 120% 55% at 50% 0%, rgba(255,255,255,0.55) 0%, transparent 50%), linear-gradient(180deg, #E4E8ED 0%, #A8B0BA 48%, #6E7884 100%)',
                 color: '#000',
                 padding: '14px 40px',
                 border: '1px solid #5A321C',
