@@ -44,8 +44,9 @@ Não alterar DNS sem autorização explícita.
 
 - Catálogos estrangeiros só no servidor: `lib/i18n/foreign-catalogs.server.ts` (`server-only`).
 - Registry cliente-seguro: `lib/i18n/foreign-catalog-registry.ts`.
-- Layout hidrata **apenas o idioma ativo** via `Providers` (`foreignCatalog`), quando ≠ `pt-BR`.
+- `Providers` carrega **só o idioma ativo** com `import()` + `use()` (code-split; sem JSON no payload RSC).
 - `t()` no cliente usa pt-BR embutido + catálogo hidratado; não baixa os outros 10 JSON.
+- E2E smoke fixa cookie `ri-locale=pt-BR` (exceto o teste de idioma) — CI em `en_US` não infla i18n.
 
 ### Medição home (`npm run build` + `next start`, pt-BR)
 
