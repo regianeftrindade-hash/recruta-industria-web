@@ -22,7 +22,6 @@ const taglineFont = Dancing_Script({
 
 function homeCommercial(locale: string) {
   return {
-    specialty: t("surface.home.specialty", locale),
     title: t("surface.home.pitchTitle", locale),
     presentation: t("surface.home.pitchBody", locale),
     highlight: t("surface.home.pitchHighlight", locale),
@@ -212,13 +211,14 @@ export default async function Home() {
               <div className={commercial.homeHeroContent}>
                 <p className={commercial.homeSpecialty}>
                   <span className={commercial.homeSpecialtyMark} aria-hidden />
-                  {HOME_COMMERCIAL.specialty}
+                  {HOME_COMMERCIAL.highlight}
                 </p>
-                <h1 id="home-pitch-title" className={commercial.homePitchTitle}>
-                  {HOME_COMMERCIAL.title}
-                </h1>
-                <p className={commercial.homePitchSubtitle}>{HOME_COMMERCIAL.presentation}</p>
-                <p className={commercial.homePitchExclusive}>{HOME_COMMERCIAL.highlight}</p>
+                <div className={commercial.homePitchCopy}>
+                  <h1 id="home-pitch-title" className={commercial.homePitchTitle}>
+                    {HOME_COMMERCIAL.title}
+                  </h1>
+                  <p className={commercial.homePitchSubtitle}>{HOME_COMMERCIAL.presentation}</p>
+                </div>
               </div>
             </section>
 
