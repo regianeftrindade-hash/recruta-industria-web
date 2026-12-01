@@ -34,7 +34,7 @@
   width: 52px;
   height: 52px;
   border: 4px solid #333333;
-  border-top-color: #c89b3c;
+  border-top-color: #B06A3A;
   border-radius: 50%;
   animation: pageLoaderSpin 0.75s linear infinite;
 }
@@ -43,7 +43,7 @@
   margin: 0;
   font-size: 15px;
   font-weight: 600;
-  color: #c89b3c;
+  color: #B06A3A;
   -webkit-text-stroke: 0.75px #000;
   paint-order: stroke fill;
   letter-spacing: normal;

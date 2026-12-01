@@ -196,7 +196,7 @@ function CompanyDashboardFrameInner({ children: _children }: { children: React.R
             margin: "10px 16px 0",
             padding: "10px 12px",
             borderRadius: 14,
-            border: "1px solid #8D6B1F",
+            border: "1px solid #6B3F24",
             background: "rgba(200,155,60,0.12)",
           }}
         >

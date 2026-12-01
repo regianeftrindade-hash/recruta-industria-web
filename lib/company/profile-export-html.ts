@@ -68,8 +68,8 @@ export function renderProfileExportHtml(
   <title>${esc(nome)}</title>
   <style>
     body { font-family: Oswald, "Bebas Neue", Impact, sans-serif; letter-spacing: 1px; color: #111; max-width: 800px; margin: 24px auto; line-height: 1.5; }
-    h1 { color: #8D6B1F; border-bottom: 2px solid #C89B3C; padding-bottom: 8px; }
-    h2 { color: #8D6B1F; font-size: 16px; margin-top: 24px; }
+    h1 { color: #6B3F24; border-bottom: 2px solid #B06A3A; padding-bottom: 8px; }
+    h2 { color: #6B3F24; font-size: 16px; margin-top: 24px; }
     .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; }
     .label { font-weight: bold; color: #555; font-size: 12px; text-transform: uppercase; }
     .val { margin-bottom: 8px; }

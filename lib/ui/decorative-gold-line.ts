@@ -8,10 +8,10 @@ export const GOLD_ARC = {
 } as const;
 
 export const GOLD_GRADIENT_STOPS = [
-    { offset: "0%", color: "#8D6B1F" },
-    { offset: "35%", color: "#D4AF37" },
-    { offset: "65%", color: "#F0D878" },
-    { offset: "100%", color: "#C89B3C" },
+    { offset: "0%", color: "#6B3F24" },
+    { offset: "35%", color: "#C17A4A" },
+    { offset: "65%", color: "#E0A878" },
+    { offset: "100%", color: "#B06A3A" },
 ] as const;
 
 type Pt = { x: number; y: number };

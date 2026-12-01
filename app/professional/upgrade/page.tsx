@@ -39,7 +39,7 @@ function UpgradePageContent() {
   if (offering !== true) {
     return (
       <div style={{ minHeight: "100vh", backgroundColor: "#F3E6C8", color: "#414141", display: "flex", alignItems: "center", justifyContent: "center", padding: 24 }}>
-        <div style={{ maxWidth: 520, backgroundColor: "#E8D5A3", border: "2px solid #8D6B1F", borderRadius: 15, padding: 32, textAlign: "center" }}>
+        <div style={{ maxWidth: 520, backgroundColor: "#E8D5A3", border: "2px solid #6B3F24", borderRadius: 15, padding: 32, textAlign: "center" }}>
           <p style={{ margin: "0 0 16px", lineHeight: 1.5 }}>
             {offering === null
               ? t("fix.upgrade.loading")
@@ -49,10 +49,10 @@ function UpgradePageContent() {
             type="button"
             onClick={() => router.push("/professional/dashboard")}
             style={{
-              background: "linear-gradient(180deg, #8D6B1F 0%, #C89B3C 45%, #A87E2E 100%)",
+              background: "linear-gradient(180deg, #6B3F24 0%, #B06A3A 45%, #A87E2E 100%)",
               color: "#000",
               padding: "14px 40px",
-              border: "1px solid #6b5218",
+              border: "1px solid #5A321C",
               borderRadius: "8px",
               cursor: "pointer",
               fontWeight: "bold",
@@ -76,7 +76,7 @@ function UpgradePageContent() {
       <div style={{
         backgroundColor: '#E8D5A3',
         color: '#414141',
-        borderBottom: '2px solid #8D6B1F',
+        borderBottom: '2px solid #6B3F24',
         padding: '20px 40px',
         display: 'flex',
         justifyContent: 'space-between',
@@ -98,11 +98,11 @@ function UpgradePageContent() {
           backgroundColor: '#E8D5A3',
           padding: '40px',
           borderRadius: '15px',
-          border: '2px solid #8D6B1F',
+          border: '2px solid #6B3F24',
           boxShadow: '0 5px 15px rgba(0,0,0,0.3)',
           textAlign: 'center'
         }}>
-          <h2 style={{ color: '#C89B3C', marginBottom: '30px', fontSize: '32px' }}>
+          <h2 style={{ color: '#B06A3A', marginBottom: '30px', fontSize: '32px' }}>
             👑 {t("fix.upgrade.plan")}
           </h2>
 
@@ -111,8 +111,8 @@ function UpgradePageContent() {
             backgroundColor: '#F3E6C8',
             padding: '40px',
             borderRadius: '15px',
-            border: '2px solid #8D6B1F',
-            borderLeft: '6px solid #C89B3C',
+            border: '2px solid #6B3F24',
+            borderLeft: '6px solid #B06A3A',
             marginBottom: '40px'
           }}>
             <p style={{ color: '#414141', fontSize: '16px', margin: '0 0 10px 0' }}>
@@ -139,7 +139,7 @@ function UpgradePageContent() {
             marginBottom: '40px'
           }}>
             <div>
-              <h3 style={{ color: '#C89B3C', marginBottom: '20px' }}>
+              <h3 style={{ color: '#B06A3A', marginBottom: '20px' }}>
                 ✓ {t("fix.upgrade.included")}
               </h3>
               <ul style={{
@@ -159,7 +159,7 @@ function UpgradePageContent() {
               </ul>
             </div>
             <div>
-              <h3 style={{ color: '#C89B3C', marginBottom: '20px' }}>
+              <h3 style={{ color: '#B06A3A', marginBottom: '20px' }}>
                 🎯 {t("fix.upgrade.advantages")}
               </h3>
               <ul style={{
@@ -190,15 +190,15 @@ function UpgradePageContent() {
             <button
               onClick={() => router.push('/professional/dashboard')}
               style={{
-                background: 'linear-gradient(180deg, #8D6B1F 0%, #C89B3C 45%, #A87E2E 100%)',
+                background: 'linear-gradient(180deg, #6B3F24 0%, #B06A3A 45%, #A87E2E 100%)',
                 color: '#000',
                 padding: '14px 40px',
-                border: '1px solid #6b5218',
+                border: '1px solid #5A321C',
                 borderRadius: '8px',
                 cursor: 'pointer',
                 fontWeight: 'bold',
                 fontSize: '16px',
-                boxShadow: 'inset 0 1px 0 rgba(200, 155, 60, 0.45), inset 0 -2px 0 rgba(74, 50, 12, 0.42), 0 3px 0 #5a4512, 0 4px 10px rgba(0, 0, 0, 0.45)',
+                boxShadow: 'inset 0 1px 0 rgba(200, 155, 60, 0.45), inset 0 -2px 0 rgba(74, 50, 12, 0.42), 0 3px 0 #4A2A18, 0 4px 10px rgba(0, 0, 0, 0.45)',
               }}
             >
               {t("fix.upgrade.back")}
@@ -206,15 +206,15 @@ function UpgradePageContent() {
             <button
               onClick={() => router.push('/professional/pagamento')}
               style={{
-                background: 'linear-gradient(180deg, #8D6B1F 0%, #C89B3C 45%, #A87E2E 100%)',
+                background: 'linear-gradient(180deg, #6B3F24 0%, #B06A3A 45%, #A87E2E 100%)',
                 color: '#000',
                 padding: '14px 40px',
-                border: '1px solid #6b5218',
+                border: '1px solid #5A321C',
                 borderRadius: '8px',
                 cursor: 'pointer',
                 fontWeight: 'bold',
                 fontSize: '16px',
-                boxShadow: 'inset 0 1px 0 rgba(200, 155, 60, 0.45), inset 0 -2px 0 rgba(74, 50, 12, 0.42), 0 3px 0 #5a4512, 0 4px 10px rgba(0, 0, 0, 0.45)',
+                boxShadow: 'inset 0 1px 0 rgba(200, 155, 60, 0.45), inset 0 -2px 0 rgba(74, 50, 12, 0.42), 0 3px 0 #4A2A18, 0 4px 10px rgba(0, 0, 0, 0.45)',
               }}
             >
               💳 {t("fix.upgrade.now")}

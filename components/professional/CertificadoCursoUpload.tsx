@@ -158,7 +158,7 @@ export default function CertificadoCursoUpload({
                     href={curso.certificadoUrl!}
                     target="_blank"
                     rel="noopener noreferrer"
-                    style={{ fontSize: 11, color: "#C89B3C", WebkitTextStroke: "0.75px #000", paintOrder: "stroke fill", textDecoration: "underline" }}
+                    style={{ fontSize: 11, color: "#B06A3A", WebkitTextStroke: "0.75px #000", paintOrder: "stroke fill", textDecoration: "underline" }}
                   >
                     Ver certificado
                   </a>
@@ -170,15 +170,15 @@ export default function CertificadoCursoUpload({
                   style={{
                     padding: "6px 12px",
                     fontSize: 11,
-                    border: "1px solid #6b5218",
+                    border: "1px solid #5A321C",
                     borderRadius: 4,
-                    background: "linear-gradient(180deg, #8D6B1F 0%, #C89B3C 45%, #A87E2E 100%)",
+                    background: "linear-gradient(180deg, #6B3F24 0%, #B06A3A 45%, #A87E2E 100%)",
                     color: "#000",
                     fontWeight: 700,
                     cursor: enviando ? "not-allowed" : "pointer",
                     opacity: enviando ? 0.7 : 1,
                     boxShadow:
-                      "inset 0 1px 0 rgba(200, 155, 60, 0.45), inset 0 -2px 0 rgba(74, 50, 12, 0.42), 0 3px 0 #5a4512, 0 4px 10px rgba(0, 0, 0, 0.45)",
+                      "inset 0 1px 0 rgba(200, 155, 60, 0.45), inset 0 -2px 0 rgba(74, 50, 12, 0.42), 0 3px 0 #4A2A18, 0 4px 10px rgba(0, 0, 0, 0.45)",
                   }}
                 >
                   {enviando ? t("surface.jobs.sending") : t("rest.cert.replace")}
@@ -194,15 +194,15 @@ export default function CertificadoCursoUpload({
                 style={{
                   padding: "8px 14px",
                   fontSize: 12,
-                  border: "1px solid #6b5218",
+                  border: "1px solid #5A321C",
                   borderRadius: 4,
-                  background: "linear-gradient(180deg, #8D6B1F 0%, #C89B3C 45%, #A87E2E 100%)",
+                  background: "linear-gradient(180deg, #6B3F24 0%, #B06A3A 45%, #A87E2E 100%)",
                   color: "#000",
                   fontWeight: 700,
                   cursor: enviando ? "not-allowed" : "pointer",
                   opacity: enviando ? 0.7 : 1,
                   boxShadow:
-                    "inset 0 1px 0 rgba(200, 155, 60, 0.45), inset 0 -2px 0 rgba(74, 50, 12, 0.42), 0 3px 0 #5a4512, 0 4px 10px rgba(0, 0, 0, 0.45)",
+                    "inset 0 1px 0 rgba(200, 155, 60, 0.45), inset 0 -2px 0 rgba(74, 50, 12, 0.42), 0 3px 0 #4A2A18, 0 4px 10px rgba(0, 0, 0, 0.45)",
                 }}
               >
                 {enviando ? t("rest.cert.sending") : t("rest.cert.send")}

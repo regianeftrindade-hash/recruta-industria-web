@@ -25,7 +25,7 @@ export default function CompanyVerificationBadge({
           display: "inline-block",
           padding: "4px 10px",
           borderRadius: 14,
-          border: "2px solid #8D6B1F",
+          border: "2px solid #6B3F24",
           background: cores.background,
           color: cores.color,
           fontSize: 12,

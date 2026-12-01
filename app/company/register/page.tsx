@@ -115,7 +115,7 @@ function CadastroEmpresaForm({ incorporado = false }: { incorporado?: boolean })
     width: "100%",
     padding: "10px 12px",
     borderRadius: 8,
-    border: "2px solid #8D6B1F",
+    border: "2px solid #6B3F24",
     background: "#F3E6C8",
     color: "#414141",
     marginBottom: 12,
@@ -144,7 +144,7 @@ function CadastroEmpresaForm({ incorporado = false }: { incorporado?: boolean })
         ) : null}
         <div style={{ textAlign: "center", marginBottom: 20 }}>
           {!incorporado ? <LogoRecruta /> : null}
-          <h1 style={{ color: "#C89B3C", margin: "12px 0 4px" }}>{t("registration.ui.cadastro-empresa")}</h1>
+          <h1 style={{ color: "#B06A3A", margin: "12px 0 4px" }}>{t("registration.ui.cadastro-empresa")}</h1>
           <p style={{ fontSize: 13, opacity: 0.85 }}>
             {isBrazil
               ? t("registration.company.brDocumentsHint")
@@ -271,8 +271,8 @@ function CadastroEmpresaForm({ incorporado = false }: { incorporado?: boolean })
               marginTop: 8,
               padding: 14,
               borderRadius: 12,
-              border: "2px solid #8D6B1F",
-              background: "#D4AF37",
+              border: "2px solid #6B3F24",
+              background: "#C17A4A",
               color: "#414141",
               fontWeight: 700,
               cursor: loading ? "wait" : "pointer",

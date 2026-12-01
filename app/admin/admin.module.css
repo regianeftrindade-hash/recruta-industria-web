@@ -44,7 +44,7 @@
   font-size: 18px;
   font-weight: 700;
   letter-spacing: 0.04em;
-  color: #c89b3c;
+  color: #B06A3A;
   -webkit-text-stroke: 0.75px #000;
   paint-order: stroke fill;
   text-transform: uppercase;
@@ -69,7 +69,7 @@
   gap: 8px;
   padding: 6px 12px;
   border-radius: 999px;
-  border: 2px solid #8D6B1F;
+  border: 2px solid #6B3F24;
   background: #F3E6C8;
   font-size: 12px;
   font-weight: 700;
@@ -105,7 +105,7 @@
   justify-content: flex-end;
   width: 100%;
   padding-top: 8px;
-  border-bottom: 2px solid #8D6B1F;
+  border-bottom: 2px solid #6B3F24;
 }
 
 .navLink {
@@ -115,21 +115,21 @@
   font-weight: 700;
   padding: 8px 14px;
   border-radius: 14px 14px 0 0;
-  border: 2px solid #8D6B1F;
-  border-bottom: 2px solid #8D6B1F;
+  border: 2px solid #6B3F24;
+  border-bottom: 2px solid #6B3F24;
   background: #F3E6C8;
   margin-bottom: -2px;
 }
 
 .navLink:hover {
-  background: #E8C56A;
+  background: #D4A074;
   color: #414141;
 }
 
 .navLinkActive {
-  background: #E8C56A;
+  background: #D4A074;
   color: #414141;
-  border-color: #8D6B1F;
+  border-color: #6B3F24;
   border-bottom-color: #E8D5A3;
 }
 
@@ -179,8 +179,8 @@
   justify-content: center;
   padding: 10px 16px;
   border-radius: 10px;
-  border: 1px solid #6b5218;
-  background: linear-gradient(180deg, #8d6b1f 0%, #d4af37 45%, #c89b3c 100%);
+  border: 1px solid #5A321C;
+  background: linear-gradient(180deg, #6B3F24 0%, #C17A4A 45%, #B06A3A 100%);
   color: #000;
   font-weight: 700;
   font-size: 13px;
@@ -198,8 +198,8 @@
 .btnGhost {
   padding: 10px 14px;
   border-radius: 10px;
-  border: 1px solid #6b5218;
-  background: linear-gradient(180deg, #8d6b1f 0%, #d4af37 45%, #c89b3c 100%);
+  border: 1px solid #5A321C;
+  background: linear-gradient(180deg, #6B3F24 0%, #C17A4A 45%, #B06A3A 100%);
   color: #000;
   font-weight: 700;
   font-size: 13px;
@@ -214,7 +214,7 @@
 }
 
 .btnGhostActive {
-  border-color: #6b5218;
+  border-color: #5A321C;
   color: #000;
   filter: brightness(1.06);
 }
@@ -251,7 +251,7 @@
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: #c89b3c;
+  color: #B06A3A;
   -webkit-text-stroke: 0.75px #000;
   paint-order: stroke fill;
 }
@@ -275,9 +275,9 @@
   margin: 0 0 12px;
   padding: 6px 14px;
   border-radius: 999px;
-  border: 1px solid #c89b3c;
+  border: 1px solid #B06A3A;
   background: rgba(200, 155, 60, 0.1);
-  color: #c89b3c;
+  color: #B06A3A;
   -webkit-text-stroke: 0.75px #000;
   paint-order: stroke fill;
   font-size: 13px;
@@ -307,7 +307,7 @@
 }
 
 .dataTable th {
-  color: #c89b3c;
+  color: #B06A3A;
   -webkit-text-stroke: 0.75px #000;
   paint-order: stroke fill;
   font-size: 11px;
@@ -326,7 +326,7 @@
 }
 
 .dataTable td:first-child {
-  color: #c89b3c;
+  color: #B06A3A;
   -webkit-text-stroke: 0.75px #000;
   paint-order: stroke fill;
   font-weight: 600;
@@ -345,7 +345,7 @@
 }
 
 .dataRowHighlight td:first-child {
-  color: #c89b3c;
+  color: #B06A3A;
   -webkit-text-stroke: 0.75px #000;
   paint-order: stroke fill;
 }
@@ -362,7 +362,7 @@
   margin: 28px 0 12px;
   font-size: 15px;
   font-weight: 700;
-  color: #c89b3c;
+  color: #B06A3A;
   -webkit-text-stroke: 0.75px #000;
   paint-order: stroke fill;
   letter-spacing: 0.04em;
@@ -383,7 +383,7 @@
 }
 
 .panel {
-  border: 2px solid #8D6B1F;
+  border: 2px solid #6B3F24;
   border-radius: 22px;
   padding: 18px;
   background: #E8D5A3;
@@ -420,7 +420,7 @@
   text-align: center;
   font-size: 13px;
   font-weight: 700;
-  color: #c89b3c;
+  color: #B06A3A;
   -webkit-text-stroke: 0.75px #000;
   paint-order: stroke fill;
   letter-spacing: 0.02em;
@@ -435,7 +435,7 @@
 .panelTitle {
   margin: 0;
   font-size: 16px;
-  color: #c89b3c;
+  color: #B06A3A;
   -webkit-text-stroke: 0.75px #000;
   paint-order: stroke fill;
 }
@@ -469,7 +469,7 @@
 }
 
 .chartCard {
-  border: 2px solid #8D6B1F;
+  border: 2px solid #6B3F24;
   border-radius: 14px;
   padding: 14px;
   background: #E8D5A3;
@@ -478,7 +478,7 @@
 .chartTitle {
   margin: 0 0 12px;
   font-size: 13px;
-  color: #c89b3c;
+  color: #B06A3A;
   -webkit-text-stroke: 0.75px #000;
   paint-order: stroke fill;
   font-weight: 700;
@@ -526,7 +526,7 @@
 }
 
 .companyCard {
-  border: 2px solid #8D6B1F;
+  border: 2px solid #6B3F24;
   border-radius: 12px;
   padding: 14px;
   background: #E8D5A3;
@@ -570,7 +570,7 @@
   gap: 12px;
   align-items: flex-start;
   padding: 8px 10px;
-  border: 2px solid #8D6B1F;
+  border: 2px solid #6B3F24;
   border-radius: 14px;
   background: #E8D5A3;
 }
@@ -595,7 +595,7 @@
 .companyListName {
   font-size: 12px;
   font-weight: 600;
-  color: #c89b3c;
+  color: #B06A3A;
   -webkit-text-stroke: 0.75px #000;
   paint-order: stroke fill;
   overflow: hidden;
@@ -611,7 +611,7 @@
 
 .companyListEmail {
   font-size: 11px;
-  color: #c89b3c;
+  color: #B06A3A;
   -webkit-text-stroke: 0.75px #000;
   paint-order: stroke fill;
   overflow: hidden;
@@ -639,9 +639,9 @@
 
 .btnApprove {
   padding: 8px 12px;
-  border: 1px solid #6b5218;
+  border: 1px solid #5A321C;
   border-radius: 14px;
-  background: linear-gradient(180deg, #8d6b1f 0%, #d4af37 45%, #c89b3c 100%);
+  background: linear-gradient(180deg, #6B3F24 0%, #C17A4A 45%, #B06A3A 100%);
   color: #000;
   font-weight: 700;
   font-size: 12px;
@@ -657,9 +657,9 @@
 
 .btnReject {
   padding: 8px 12px;
-  border: 1px solid #6b5218;
+  border: 1px solid #5A321C;
   border-radius: 14px;
-  background: linear-gradient(180deg, #5a4512 0%, #7a5f1c 45%, #8d6b1f 100%);
+  background: linear-gradient(180deg, #4A2A18 0%, #7a5f1c 45%, #6B3F24 100%);
   color: #414141;
   font-weight: 700;
   font-size: 12px;
@@ -684,7 +684,7 @@
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  border: 2px solid #8D6B1F;
+  border: 2px solid #6B3F24;
   border-radius: 14px;
   padding: 8px 10px;
   background: #E8D5A3;
@@ -711,8 +711,8 @@
 }
 
 .mailItem:hover {
-  border-color: #8D6B1F;
-  background: #E8C56A;
+  border-color: #6B3F24;
+  background: #D4A074;
 }
 
 .mailItemPreview:hover {
@@ -733,11 +733,11 @@
 .mailItemUnread {
   background: rgba(200, 155, 60, 0.12);
   border-color: rgba(200, 155, 60, 0.65);
-  box-shadow: inset 3px 0 0 #c89b3c;
+  box-shadow: inset 3px 0 0 #B06A3A;
 }
 
 .mailItemUnread .mailSubject {
-  color: #c89b3c;
+  color: #B06A3A;
   -webkit-text-stroke: 0.75px #000;
   paint-order: stroke fill;
 }
@@ -752,7 +752,7 @@
 .mailItemPreview .mailSubject {
   flex: 1;
   min-width: 0;
-  color: #c89b3c;
+  color: #B06A3A;
   -webkit-text-stroke: 0.75px #000;
   paint-order: stroke fill;
 }
@@ -764,7 +764,7 @@
 .mailSubject {
   font-size: 12px;
   font-weight: 600;
-  color: #c89b3c;
+  color: #B06A3A;
   -webkit-text-stroke: 0.75px #000;
   paint-order: stroke fill;
 }
@@ -782,7 +782,7 @@
 
 .mailDetail {
   margin-top: 12px;
-  border: 2px solid #8D6B1F;
+  border: 2px solid #6B3F24;
   border-radius: 10px;
   background: #E8D5A3;
   overflow: hidden;
@@ -829,9 +829,9 @@
 .btnCloseMail {
   flex-shrink: 0;
   border: 1px solid rgba(200, 155, 60, 0.4);
-  background: #E8C56A;
+  background: #D4A074;
   color: #414141;
-  border: 2px solid #8D6B1F;
+  border: 2px solid #6B3F24;
   border-radius: 14px;
   padding: 6px 10px;
   font-size: 12px;
@@ -878,7 +878,7 @@
 }
 
 .linkGold {
-  color: #c89b3c;
+  color: #B06A3A;
   -webkit-text-stroke: 0.75px #000;
   paint-order: stroke fill;
   text-decoration: none;
@@ -946,7 +946,7 @@
   flex-shrink: 0;
   padding: 6px 10px;
   border-radius: 10px;
-  border: 2px solid #8D6B1F;
+  border: 2px solid #6B3F24;
   background: #F3E6C8;
   color: #414141;
   font-size: 12px;
@@ -1003,13 +1003,13 @@
 .caixaReply {
   margin-top: 16px;
   padding-top: 14px;
-  border-top: 2px solid #8D6B1F;
+  border-top: 2px solid #6B3F24;
 }
 
 .replyBox {
   margin-top: 14px;
   padding: 14px;
-  border: 2px solid #8D6B1F;
+  border: 2px solid #6B3F24;
   border-radius: 10px;
   background: #E8D5A3;
 }
@@ -1017,7 +1017,7 @@
 .replyTitle {
   margin: 0 0 10px;
   font-size: 14px;
-  color: #c89b3c;
+  color: #B06A3A;
   -webkit-text-stroke: 0.75px #000;
   paint-order: stroke fill;
 }
@@ -1033,7 +1033,7 @@
 .replyTextarea {
   width: 100%;
   box-sizing: border-box;
-  border: 2px solid #8D6B1F;
+  border: 2px solid #6B3F24;
   border-radius: 14px;
   background: #E8D5A3;
   color: #414141;
@@ -1077,7 +1077,7 @@
   display: inline-flex;
   align-items: center;
   text-decoration: none;
-  color: #c89b3c;
+  color: #B06A3A;
   -webkit-text-stroke: 0.75px #000;
   paint-order: stroke fill;
   font-size: 12px;
@@ -1090,14 +1090,14 @@
 }
 
 .servicosNavLink:hover {
-  border-color: #c89b3c;
+  border-color: #B06A3A;
   background: rgba(200, 155, 60, 0.12);
 }
 
 .servicosNavLinkActive {
-  background: linear-gradient(180deg, #8d6b1f 0%, #d4af37 45%, #c89b3c 100%);
+  background: linear-gradient(180deg, #6B3F24 0%, #C17A4A 45%, #B06A3A 100%);
   color: #000;
-  border-color: #6b5218;
+  border-color: #5A321C;
 }
 
 .servicosGrid {
@@ -1147,7 +1147,7 @@
 }
 
 .servicoIframeNote strong {
-  color: #c89b3c;
+  color: #B06A3A;
   -webkit-text-stroke: 0.75px #000;
   paint-order: stroke fill;
 }
@@ -1155,7 +1155,7 @@
 .servicoIframeWrap {
   width: 100%;
   min-height: 70vh;
-  border: 2px solid #8D6B1F;
+  border: 2px solid #6B3F24;
   border-radius: 12px;
   overflow: hidden;
   background: #F3E6C8;
@@ -1199,7 +1199,7 @@
   border: 0;
   background: transparent;
   padding: 0;
-  color: #c89b3c;
+  color: #B06A3A;
   -webkit-text-stroke: 0.75px #000;
   paint-order: stroke fill;
   text-decoration: none;
@@ -1234,26 +1234,26 @@
 
 .sectionTag {
   background: #F3E6C8;
-  border-color: #8D6B1F;
+  border-color: #6B3F24;
 }
 
 .navLink {
   background: #F3E6C8;
-  border: 2px solid #8D6B1F;
+  border: 2px solid #6B3F24;
 }
 
 .navLinkActive {
-  background: #E8C56A;
+  background: #D4A074;
   color: #414141;
-  border-color: #8D6B1F;
+  border-color: #6B3F24;
   border-bottom-color: #E8D5A3;
 }
 
 .btnGold,
 .btnGhost {
-  background: #E8C56A;
+  background: #D4A074;
   color: #000;
-  border: 2px solid #8D6B1F;
+  border: 2px solid #6B3F24;
 }
 
 .dataTable th {
@@ -1300,7 +1300,7 @@
   gap: 6px;
   width: 100%;
   padding: 16px;
-  border: 2px solid #8D6B1F;
+  border: 2px solid #6B3F24;
   border-radius: 18px;
   background: #F3E6C8;
   color: #414141;
@@ -1378,7 +1378,7 @@
 }
 
 .jobCard:hover {
-  background: #E8C56A;
+  background: #D4A074;
 }
 
 .jobCardTitle {

@@ -102,7 +102,7 @@ export function CompanyDashboardNav({
         justifyContent: "flex-end",
         width: "100%",
         paddingTop: 10,
-        borderBottom: "2px solid #8D6B1F",
+        borderBottom: "2px solid #6B3F24",
         marginBottom: 0,
       }}
     >
@@ -130,9 +130,9 @@ export function CompanyDashboardNav({
               textDecoration: "none",
               whiteSpace: "nowrap",
               color: "#000",
-              background: ativo ? "#E8C56A" : "#F3E6C8",
-              border: "2px solid #8D6B1F",
-              borderBottom: ativo ? "2px solid var(--dash-bg)" : "2px solid #8D6B1F",
+              background: ativo ? "#D4A074" : "#F3E6C8",
+              border: "2px solid #6B3F24",
+              borderBottom: ativo ? "2px solid var(--dash-bg)" : "2px solid #6B3F24",
               borderRadius: "14px 14px 0 0",
               marginBottom: -2,
               position: "relative",
@@ -147,7 +147,7 @@ export function CompanyDashboardNav({
             {typeof badge === "number" && badge > 0 ? (
               <span
                 style={{
-                  background: "#8D6B1F",
+                  background: "#6B3F24",
                   color: "#F3E6C8",
                   borderRadius: 999,
                   fontSize: 9,
@@ -240,7 +240,7 @@ export default function CompanyDashboardTabPanel({
               title={exactUi("Abrir os perfis desta lista na vitrine")}
               style={{
                 background: "transparent",
-                border: `2px solid #8D6B1F`,
+                border: `2px solid #6B3F24`,
                 color: "#000",
                 borderRadius: 999,
                 padding: "4px 12px",

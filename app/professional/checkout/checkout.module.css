@@ -15,13 +15,13 @@
   background: #E8D5A3;
   border-radius: 12px;
   padding: 2rem;
-  border: 2px solid #8D6B1F;
+  border: 2px solid #6B3F24;
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
   margin-bottom: 2rem;
 }
 
 .checkoutCard h1 {
-  color: #C89B3C;
+  color: #B06A3A;
   -webkit-text-stroke: 0.75px #000;
   paint-order: stroke fill;
   margin-bottom: 2rem;
@@ -40,9 +40,9 @@
   flex: 1;
   max-width: 150px;
   padding: 1rem;
-  border: 1px solid #6b5218;
+  border: 1px solid #5A321C;
   border-radius: 8px;
-  background: linear-gradient(180deg, #5a4512 0%, #7a5f1c 45%, #8D6B1F 100%);
+  background: linear-gradient(180deg, #4A2A18 0%, #7a5f1c 45%, #6B3F24 100%);
   cursor: pointer;
   font-size: 0.95em;
   font-weight: 700;
@@ -52,14 +52,14 @@
 }
 
 .methodBtn:hover {
-  border-color: #6b5218;
-  background: #E8C56A;
+  border-color: #5A321C;
+  background: #D4A074;
   color: #414141;
 }
 
 .methodBtn.active {
-  border-color: #6b5218;
-  background: #E8C56A;
+  border-color: #5A321C;
+  background: #D4A074;
   color: #414141;
   box-shadow: var(--ri-btn-3d-gold-shadow);
 }
@@ -74,11 +74,11 @@
   padding: 2rem;
   background: #F3E6C8;
   border-radius: 8px;
-  border: 2px solid #8D6B1F;
+  border: 2px solid #6B3F24;
 }
 
 .paymentSection h2 {
-  color: #C89B3C;
+  color: #B06A3A;
   -webkit-text-stroke: 0.75px #000;
   paint-order: stroke fill;
   margin-bottom: 1.5rem;
@@ -91,11 +91,11 @@
   padding: 1.5rem;
   background: #E8D5A3;
   border-radius: 8px;
-  border: 2px dashed #8D6B1F;
+  border: 2px dashed #6B3F24;
 }
 
 .label {
-  color: #C89B3C;
+  color: #B06A3A;
   -webkit-text-stroke: 0.75px #000;
   paint-order: stroke fill;
   font-weight: 600;
@@ -115,7 +115,7 @@
   padding: 1.5rem;
   background: #E8D5A3;
   border-radius: 8px;
-  border: 2px solid #8D6B1F;
+  border: 2px solid #6B3F24;
 }
 
 .keyDisplay {
@@ -126,7 +126,7 @@
 .keyInput {
   flex: 1;
   padding: 0.75rem;
-  border: 2px solid #8D6B1F;
+  border: 2px solid #6B3F24;
   border-radius: 4px;
   font-family: var(--font-geist-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
   font-size: 0.95em;
@@ -137,9 +137,9 @@
 
 .copyBtn {
   padding: 0.75rem 1.5rem;
-  background: #E8C56A;
+  background: #D4A074;
   color: #414141;
-  border: 1px solid #6b5218;
+  border: 1px solid #5A321C;
   border-radius: 8px;
   cursor: pointer;
   font-weight: 700;
@@ -163,7 +163,7 @@
   padding: 1.5rem;
   background: #E8D5A3;
   border-radius: 8px;
-  border: 2px solid #8D6B1F;
+  border: 2px solid #6B3F24;
 }
 
 .barcodeContainer {
@@ -186,14 +186,14 @@
   padding: 1.5rem;
   border-radius: 8px;
   margin: 1.5rem 0;
-  border: 2px solid #8D6B1F;
+  border: 2px solid #6B3F24;
 }
 
 .infoRow {
   display: flex;
   justify-content: space-between;
   padding: 0.75rem 0;
-  border-bottom: 2px solid #8D6B1F;
+  border-bottom: 2px solid #6B3F24;
 }
 
 .infoRow:last-child {
@@ -201,7 +201,7 @@
 }
 
 .infoRow span {
-  color: #C89B3C;
+  color: #B06A3A;
   -webkit-text-stroke: 0.75px #000;
   paint-order: stroke fill;
   font-weight: 600;
@@ -216,7 +216,7 @@
   background: #E8D5A3;
   padding: 1.5rem;
   border-radius: 8px;
-  border: 2px solid #8D6B1F;
+  border: 2px solid #6B3F24;
 }
 
 .formGroup {
@@ -225,7 +225,7 @@
 
 .formGroup label {
   display: block;
-  color: #C89B3C;
+  color: #B06A3A;
   -webkit-text-stroke: 0.75px #000;
   paint-order: stroke fill;
   font-weight: 600;
@@ -235,7 +235,7 @@
 .formGroup input {
   width: 100%;
   padding: 0.75rem;
-  border: 2px solid #8D6B1F;
+  border: 2px solid #6B3F24;
   border-radius: 4px;
   font-size: 1em;
   background: #F3E6C8;
@@ -245,7 +245,7 @@
 
 .formGroup input:focus {
   outline: none;
-  border-color: #C89B3C;
+  border-color: #B06A3A;
   box-shadow: 0 0 0 3px rgba(200, 155, 60, 0.2);
 }
 
@@ -260,11 +260,11 @@
   padding: 1rem;
   border-radius: 4px;
   margin: 1.5rem 0;
-  color: #C89B3C;
+  color: #B06A3A;
   -webkit-text-stroke: 0.75px #000;
   paint-order: stroke fill;
   text-align: center;
-  border: 2px solid #8D6B1F;
+  border: 2px solid #6B3F24;
 }
 
 .instructions {
@@ -273,13 +273,13 @@
   border-radius: 8px;
   margin: 1.5rem 0;
   color: #414141;
-  border: 2px solid #8D6B1F;
+  border: 2px solid #6B3F24;
 }
 
 .instructions h3 {
   margin-top: 0;
   margin-bottom: 1rem;
-  color: #C89B3C;
+  color: #B06A3A;
   -webkit-text-stroke: 0.75px #000;
   paint-order: stroke fill;
 }
@@ -296,9 +296,9 @@
 .confirmBtn {
   width: 100%;
   padding: 1rem;
-  background: #E8C56A;
+  background: #D4A074;
   color: #414141;
-  border: 1px solid #6b5218;
+  border: 1px solid #5A321C;
   border-radius: 8px;
   font-size: 1.1em;
   font-weight: 700;
@@ -321,12 +321,12 @@
   background: #F3E6C8;
   padding: 1.5rem;
   border-radius: 8px;
-  border-left: 4px solid #C89B3C;
+  border-left: 4px solid #B06A3A;
   margin-top: 2rem;
 }
 
 .orderSummary h3 {
-  color: #C89B3C;
+  color: #B06A3A;
   -webkit-text-stroke: 0.75px #000;
   paint-order: stroke fill;
   margin-top: 0;
@@ -340,7 +340,7 @@
 }
 
 .summaryRow:last-child {
-  border-top: 2px solid #8D6B1F;
+  border-top: 2px solid #6B3F24;
   padding-top: 1rem;
   margin-top: 1rem;
 }
@@ -349,12 +349,12 @@
   background: #E8D5A3;
   padding: 2rem;
   border-radius: 12px;
-  border: 2px solid #8D6B1F;
+  border: 2px solid #6B3F24;
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
 }
 
 .customerInfo h3 {
-  color: #C89B3C;
+  color: #B06A3A;
   -webkit-text-stroke: 0.75px #000;
   paint-order: stroke fill;
   margin-bottom: 1rem;
@@ -366,7 +366,7 @@
 }
 
 .customerInfo strong {
-  color: #C89B3C;
+  color: #B06A3A;
   -webkit-text-stroke: 0.75px #000;
   paint-order: stroke fill;
 }

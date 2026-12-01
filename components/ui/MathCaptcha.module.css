@@ -1,6 +1,6 @@
 .wrap {
   background-color: #F3E6C8;
-  border: 1px solid #8d6b1f;
+  border: 1px solid #6B3F24;
   border-radius: 8px;
   padding: 16px;
   margin-top: 4px;
@@ -22,7 +22,7 @@
   margin: 0;
   font-size: 15px;
   font-weight: 600;
-  color: #c89b3c;
+  color: #B06A3A;
   -webkit-text-stroke: 0.75px #000;
   paint-order: stroke fill;
   letter-spacing: normal;
@@ -32,7 +32,7 @@
   background-color: #E8D5A3;
   padding: 12px;
   border-radius: 8px;
-  border: 1px solid #8d6b1f;
+  border: 1px solid #6B3F24;
   margin-bottom: 12px;
   text-align: center;
 }
@@ -55,7 +55,7 @@
 .input {
   flex: 1;
   padding: 11px 12px;
-  border: 1px solid #8d6b1f;
+  border: 1px solid #6B3F24;
   border-radius: 8px;
   font-size: 15px;
   outline: none;
@@ -66,7 +66,7 @@
 }
 
 .input:focus {
-  border-color: #c89b3c;
+  border-color: #B06A3A;
 }
 
 .inputError {
@@ -74,14 +74,14 @@
 }
 
 .inputOk {
-  border-color: #c89b3c;
+  border-color: #B06A3A;
 }
 
 .btnOk,
 .btnRefresh {
-  background: linear-gradient(180deg, #8d6b1f 0%, #d4af37 45%, #c89b3c 100%);
+  background: linear-gradient(180deg, #6B3F24 0%, #C17A4A 45%, #B06A3A 100%);
   color: #000000;
-  border: 1px solid #6b5218;
+  border: 1px solid #5A321C;
   border-radius: 8px;
   padding: 11px 14px;
   font-size: 15px;
@@ -100,7 +100,7 @@
 }
 
 .btnOk:disabled {
-  background: linear-gradient(180deg, #4a3810 0%, #5a4512 45%, #6b5218 100%);
+  background: linear-gradient(180deg, #4a3810 0%, #4A2A18 45%, #5A321C 100%);
   color: #414141;
   cursor: not-allowed;
   opacity: 0.8;
@@ -112,7 +112,7 @@
   background-color: #E8D5A3;
   padding: 11px 14px;
   border-radius: 8px;
-  border: 1px solid #c89b3c;
+  border: 1px solid #B06A3A;
   font-size: 14px;
   font-weight: 600;
   color: #414141;

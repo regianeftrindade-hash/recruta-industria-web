@@ -16,7 +16,7 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #c89b3c;
+  color: #B06A3A;
   -webkit-text-stroke: 0.75px #000;
   paint-order: stroke fill;
 }
@@ -44,7 +44,7 @@
 }
 
 .guideLink {
-  color: #c89b3c;
+  color: #B06A3A;
   -webkit-text-stroke: 0.75px #000;
   paint-order: stroke fill;
   font-weight: 600;
@@ -63,7 +63,7 @@
   letter-spacing: 0.04em;
   color: #000000;
   background: var(--ri-gold-gradient);
-  border: 1px solid #6b5218;
+  border: 1px solid #5A321C;
   border-radius: 8px;
   cursor: pointer;
   box-shadow: var(--ri-btn-3d-gold-shadow);
@@ -92,7 +92,7 @@
   line-height: 1.2;
   color: #000000;
   background: var(--ri-gold-gradient);
-  border: 1px solid #6b5218;
+  border: 1px solid #5A321C;
   border-radius: 8px;
   cursor: pointer;
   box-shadow: var(--ri-btn-3d-gold-shadow);
@@ -117,7 +117,7 @@
   margin: 0 0 6px;
   font-size: 12px;
   font-weight: 700;
-  color: #c89b3c;
+  color: #B06A3A;
   -webkit-text-stroke: 0.75px #000;
   paint-order: stroke fill;
   text-transform: uppercase;
@@ -165,7 +165,7 @@
   max-width: 420px;
   padding: 22px 20px;
   border-radius: 14px;
-  border: 2px solid #8D6B1F;
+  border: 2px solid #6B3F24;
   background: #E8D5A3;
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
 }
@@ -199,8 +199,8 @@
   font-weight: 700;
   text-transform: uppercase;
   color: #414141;
-  background: #E8C56A;
-  border: 2px solid #8D6B1F;
+  background: #D4A074;
+  border: 2px solid #6B3F24;
   border-radius: 12px;
   cursor: pointer;
   box-shadow: var(--ri-btn-3d-gold-shadow);

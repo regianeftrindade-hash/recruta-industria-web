@@ -301,7 +301,7 @@ export default function CompanyDashboardInicioPage() {
                 ...dashCard,
                 margin: "0 0 10px",
                 padding: 16,
-                border: `2px solid #8D6B1F`,
+                border: `2px solid #6B3F24`,
                 background: "linear-gradient(180deg, rgba(200,155,60,0.18) 0%, #E8D5A3 100%)",
               }}
             >

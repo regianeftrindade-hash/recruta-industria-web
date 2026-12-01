@@ -101,7 +101,7 @@ function EsqueciSenhaContent() {
           </button>
 
           {devToken && (
-            <p style={{ margin: 0, fontSize: 12, lineHeight: 1.45, color: "#c89b3c" }}>
+            <p style={{ margin: 0, fontSize: 12, lineHeight: 1.45, color: "#B06A3A" }}>
               {t("surface.reset.dev")}{" "}
               <Link href={`/reset-password?token=${encodeURIComponent(devToken)}`} className={styles.forgotLink}>
                 {t("surface.reset.openLink")}

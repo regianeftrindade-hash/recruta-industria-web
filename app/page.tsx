@@ -2,6 +2,7 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Dancing_Script } from "next/font/google";
+import LogoRecruta from "@/app/components/LogoRecruta";
 import HomeAuthProvider from "@/app/components/HomeAuthProvider";
 import LanguageSwitch from "@/components/i18n/LanguageSwitch";
 import { resolveInterfaceLocale } from "@/lib/i18n/resolve-interface-locale";
@@ -27,8 +28,6 @@ function homeCommercial(locale: string) {
     highlight: t("surface.home.pitchHighlight", locale),
     professionalBody: t("surface.home.proBody", locale),
     companyBody: t("surface.home.companyBody", locale),
-    professionalHint: t("surface.home.proHint", locale),
-    companyHint: t("surface.home.companyHint", locale),
     trust: [
       { value: "12", label: t("surface.home.trustLanguages", locale) },
       { value: "LGPD", label: t("surface.home.trustPrivacy", locale) },
@@ -126,20 +125,7 @@ export default async function Home() {
 
           <header className={styles.hero}>
             <div className={styles.logoHero}>
-              {/* Logo RecruitInd — só na home por enquanto (fundo transparente). */}
-              <h1 className={styles.logoRecruitindHome} aria-label="RecruitInd">
-                <picture>
-                  <source srcSet="/logo-recruitind-home.webp" type="image/webp" />
-                  <img
-                    src="/logo-recruitind-home.png"
-                    alt="RecruitInd"
-                    width={1225}
-                    height={499}
-                    decoding="async"
-                    fetchPriority="high"
-                  />
-                </picture>
-              </h1>
+              <LogoRecruta size="hero" as="h1" depth />
             </div>
 
             <div className={styles.heroLineRow}>
@@ -184,7 +170,6 @@ export default async function Home() {
                       →
                     </span>
                   </Link>
-                  <p className={commercial.homePathHint}>{HOME_COMMERCIAL.professionalHint}</p>
                 </div>
               </article>
 
@@ -209,7 +194,6 @@ export default async function Home() {
                       →
                     </span>
                   </Link>
-                  <p className={commercial.homePathHint}>{HOME_COMMERCIAL.companyHint}</p>
                 </div>
               </article>
             </section>

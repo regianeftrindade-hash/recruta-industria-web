@@ -63,12 +63,12 @@ export default function AnonymousModeToggle({
           width: 64,
           height: 28,
           borderRadius: 999,
-          border: `2px solid #8D6B1F`,
+          border: `2px solid #6B3F24`,
           padding: 0,
           cursor: disabled ? "wait" : "pointer",
           opacity: disabled ? 0.7 : 1,
           background: active
-            ? "linear-gradient(90deg, #8d6b1f 0%, #c89b3c 55%, #e2c66c 100%)"
+            ? "linear-gradient(90deg, #6B3F24 0%, #B06A3A 55%, #e2c66c 100%)"
             : "rgba(0,0,0,0.35)",
           boxShadow: active
             ? "inset 0 1px 0 rgba(255,228,150,0.35)"
@@ -123,7 +123,7 @@ export default function AnonymousModeToggle({
             background: active
               ? "linear-gradient(160deg, #fff6d6 0%, #f0d78a 100%)"
               : "linear-gradient(160deg, #ddd 0%, #999 100%)",
-            border: "1px solid #5a4512",
+            border: "1px solid #4A2A18",
             boxShadow: "0 2px 4px rgba(0,0,0,0.35)",
             transition: "left 0.22s ease",
           }}
