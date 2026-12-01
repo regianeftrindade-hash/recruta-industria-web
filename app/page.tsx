@@ -28,14 +28,19 @@ const HOME_COMMERCIAL = {
   specialty: "Especialistas no setor industrial",
   title: "Recrutamento especializado para a indústria.",
   presentation:
-    "Conectamos empresas e profissionais do setor industrial em uma plataforma feita para quem faz a indústria acontecer.",
+    "Plataforma feita para conectar empresas e profissionais que fazem a indústria acontecer.",
   highlight: "Escolha seu caminho e comece agora.",
   professionalBody:
-    "Mostre sua experiência, entre na vitrine industrial e seja encontrado por empresas do setor.",
+    "Mostre sua experiência na vitrine industrial e seja encontrado por empresas do setor.",
   companyBody:
-    "Encontre profissionais qualificados e conecte sua empresa aos talentos certos da indústria.",
+    "Encontre profissionais qualificados e conecte sua empresa aos talentos certos.",
   professionalHint: "Cadastro rápido · acesso imediato",
   companyHint: "Cadastro rápido · busca de talentos",
+  trust: [
+    { value: "12", label: "idiomas na plataforma" },
+    { value: "100%", label: "foco no setor industrial" },
+    { value: "2", label: "caminhos claros de acesso" },
+  ],
 } as const;
 
 function DiffIcon({ name }: { name: "industrial" | "profiles" | "connect" | "languages" | "international" }) {
@@ -144,31 +149,6 @@ export default async function Home() {
           </header>
 
           <div className={commercial.homeCenter}>
-            <section className={commercial.homeHeroVisual} aria-labelledby="home-pitch-title">
-              <div className={commercial.homeHeroMedia}>
-                <Image
-                  src="/profissional-equipe.jpg"
-                  alt={text("surface.home.photoAlt")}
-                  fill
-                  priority
-                  sizes="(max-width: 840px) 100vw, 92rem"
-                  quality={75}
-                />
-              </div>
-              <div className={commercial.homeHeroScrim} aria-hidden />
-              <div className={commercial.homeHeroContent}>
-                <p className={commercial.homeSpecialty}>
-                  <span className={commercial.homeSpecialtyMark} aria-hidden />
-                  {HOME_COMMERCIAL.specialty}
-                </p>
-                <h1 id="home-pitch-title" className={commercial.homePitchTitle}>
-                  {HOME_COMMERCIAL.title}
-                </h1>
-                <p className={commercial.homePitchSubtitle}>{HOME_COMMERCIAL.presentation}</p>
-                <p className={commercial.homePitchExclusive}>{HOME_COMMERCIAL.highlight}</p>
-              </div>
-            </section>
-
             <section className={commercial.homePaths} aria-label={text("surface.home.pathsLabel")}>
               <article className={commercial.homePathCard}>
                 <div className={commercial.homePathMedia}>
@@ -176,6 +156,7 @@ export default async function Home() {
                     src="/profissional.webp"
                     alt=""
                     fill
+                    priority
                     sizes="(max-width: 720px) 100vw, 44rem"
                     quality={75}
                   />
@@ -204,6 +185,7 @@ export default async function Home() {
                     src="/empresa.webp"
                     alt=""
                     fill
+                    priority
                     sizes="(max-width: 720px) 100vw, 44rem"
                     quality={75}
                   />
@@ -221,6 +203,41 @@ export default async function Home() {
                   <p className={commercial.homePathHint}>{HOME_COMMERCIAL.companyHint}</p>
                 </div>
               </article>
+            </section>
+
+            <section className={commercial.homeHeroVisual} aria-labelledby="home-pitch-title">
+              <div className={commercial.homeHeroMedia}>
+                <Image
+                  src="/profissional-equipe.jpg"
+                  alt={text("surface.home.photoAlt")}
+                  fill
+                  sizes="(max-width: 840px) 100vw, 92rem"
+                  quality={75}
+                />
+              </div>
+              <div className={commercial.homeHeroScrim} aria-hidden />
+              <div className={commercial.homeHeroContent}>
+                <p className={commercial.homeSpecialty}>
+                  <span className={commercial.homeSpecialtyMark} aria-hidden />
+                  {HOME_COMMERCIAL.specialty}
+                </p>
+                <h1 id="home-pitch-title" className={commercial.homePitchTitle}>
+                  {HOME_COMMERCIAL.title}
+                </h1>
+                <p className={commercial.homePitchSubtitle}>{HOME_COMMERCIAL.presentation}</p>
+                <p className={commercial.homePitchExclusive}>{HOME_COMMERCIAL.highlight}</p>
+              </div>
+            </section>
+
+            <section className={commercial.homeTrust} aria-label="Provas da plataforma">
+              <ul className={commercial.homeTrustList}>
+                {HOME_COMMERCIAL.trust.map((item) => (
+                  <li key={item.label} className={commercial.homeTrustItem}>
+                    <span className={commercial.homeTrustValue}>{item.value}</span>
+                    <span className={commercial.homeTrustLabel}>{item.label}</span>
+                  </li>
+                ))}
+              </ul>
             </section>
 
             <section className={commercial.homeDiffs} aria-label={text("surface.home.diffsLabel")}>
