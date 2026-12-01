@@ -37,11 +37,11 @@ test.describe("smoke público", () => {
     await page.locator('a[href="/login?tipo=empresa"]').click();
     await expect(page).toHaveURL(/\/login\?tipo=empresa/);
     await expect(page.locator("#login-email")).toBeVisible({ timeout: 15_000 });
-    // Cadastro rápido empresa embutido: país, CNPJ, razão, responsável, e-mail, senha
+    // Cadastro rápido empresa embutido: CNPJ, razão, responsável, e-mail, senha (sem país)
     await expect(page.getByText(/cadastro rápido|registo rápido|quick signup/i).first()).toBeVisible({
       timeout: 15_000,
     });
-    await expect(page.locator("#login-cadastro-pais")).toBeVisible();
+    await expect(page.locator("#login-cadastro-pais")).toHaveCount(0);
     await expect(page.locator("#login-cadastro-cnpj")).toBeVisible();
     await expect(page.locator("#login-cadastro-razao")).toBeVisible();
     await expect(page.locator("#login-cadastro-responsavel")).toBeVisible();

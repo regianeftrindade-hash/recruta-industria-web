@@ -28,12 +28,19 @@ const HOME_COMMERCIAL = {
   specialty: "Especialistas no setor industrial",
   title: "Recrutamento especializado para a indústria.",
   presentation:
-    "O Recruta Indústria conecta empresas que precisam de talentos a profissionais que desejam construir sua carreira no setor industrial. Uma plataforma desenvolvida para aproximar oportunidades e pessoas que fazem a indústria acontecer.",
-  highlight: "Oportunidades de carreira feitas para quem é da indústria.",
+    "Plataforma feita para conectar empresas e profissionais que fazem a indústria acontecer.",
+  highlight: "Escolha seu caminho e comece agora.",
   professionalBody:
-    "Encontre oportunidades, apresente suas experiências e conecte seu perfil às empresas do setor industrial.",
+    "Mostre sua experiência na vitrine industrial e seja encontrado por empresas do setor.",
   companyBody:
-    "Encontre profissionais qualificados e conecte sua empresa aos talentos da indústria.",
+    "Encontre profissionais qualificados e conecte sua empresa aos talentos certos.",
+  professionalHint: "Cadastro rápido · acesso imediato",
+  companyHint: "Cadastro rápido · busca de talentos",
+  trust: [
+    { value: "12", label: "idiomas na plataforma" },
+    { value: "100%", label: "foco no setor industrial" },
+    { value: "BR+", label: "Brasil e exterior" },
+  ],
 } as const;
 
 function DiffIcon({ name }: { name: "industrial" | "profiles" | "connect" | "languages" | "international" }) {
@@ -142,13 +149,68 @@ export default async function Home() {
           </header>
 
           <div className={commercial.homeCenter}>
+            <section className={commercial.homePaths} aria-label={text("surface.home.pathsLabel")}>
+              <article className={commercial.homePathCard}>
+                <div className={commercial.homePathMedia}>
+                  <Image
+                    src="/profissional.webp"
+                    alt=""
+                    fill
+                    priority
+                    sizes="(max-width: 720px) 100vw, 44rem"
+                    quality={75}
+                  />
+                  <div className={commercial.homePathMediaScrim} aria-hidden />
+                </div>
+                <div className={commercial.homePathBodyWrap}>
+                  <h2 className={commercial.homePathTitle}>{professionalLabel}</h2>
+                  <p className={commercial.homePathBody}>{HOME_COMMERCIAL.professionalBody}</p>
+                  <Link
+                    href="/login?tipo=profissional"
+                    className={commercial.homePathCta}
+                    prefetch={false}
+                  >
+                    <span>{professionalLabel}</span>
+                    <span className={commercial.homePathCtaArrow} aria-hidden>
+                      →
+                    </span>
+                  </Link>
+                  <p className={commercial.homePathHint}>{HOME_COMMERCIAL.professionalHint}</p>
+                </div>
+              </article>
+
+              <article className={commercial.homePathCard}>
+                <div className={commercial.homePathMedia}>
+                  <Image
+                    src="/empresa.webp"
+                    alt=""
+                    fill
+                    priority
+                    sizes="(max-width: 720px) 100vw, 44rem"
+                    quality={75}
+                  />
+                  <div className={commercial.homePathMediaScrim} aria-hidden />
+                </div>
+                <div className={commercial.homePathBodyWrap}>
+                  <h2 className={commercial.homePathTitle}>{companyLabel}</h2>
+                  <p className={commercial.homePathBody}>{HOME_COMMERCIAL.companyBody}</p>
+                  <Link href="/login?tipo=empresa" className={commercial.homePathCta} prefetch={false}>
+                    <span>{companyLabel}</span>
+                    <span className={commercial.homePathCtaArrow} aria-hidden>
+                      →
+                    </span>
+                  </Link>
+                  <p className={commercial.homePathHint}>{HOME_COMMERCIAL.companyHint}</p>
+                </div>
+              </article>
+            </section>
+
             <section className={commercial.homeHeroVisual} aria-labelledby="home-pitch-title">
               <div className={commercial.homeHeroMedia}>
                 <Image
                   src="/profissional-equipe.jpg"
                   alt={text("surface.home.photoAlt")}
                   fill
-                  priority
                   sizes="(max-width: 840px) 100vw, 92rem"
                   quality={75}
                 />
@@ -167,50 +229,15 @@ export default async function Home() {
               </div>
             </section>
 
-            <section className={commercial.homePaths} aria-label={text("surface.home.pathsLabel")}>
-              <article className={commercial.homePathCard}>
-                <div className={commercial.homePathMedia}>
-                  <Image
-                    src="/profissional.webp"
-                    alt=""
-                    fill
-                    sizes="(max-width: 720px) 100vw, 44rem"
-                    quality={75}
-                  />
-                  <div className={commercial.homePathMediaScrim} aria-hidden />
-                </div>
-                <div className={commercial.homePathBodyWrap}>
-                  <h2 className={commercial.homePathTitle}>{professionalLabel}</h2>
-                  <p className={commercial.homePathBody}>{HOME_COMMERCIAL.professionalBody}</p>
-                  <Link
-                    href="/login?tipo=profissional"
-                    className={commercial.homePathCta}
-                    prefetch={false}
-                  >
-                    {professionalLabel}
-                  </Link>
-                </div>
-              </article>
-
-              <article className={commercial.homePathCard}>
-                <div className={commercial.homePathMedia}>
-                  <Image
-                    src="/empresa.webp"
-                    alt=""
-                    fill
-                    sizes="(max-width: 720px) 100vw, 44rem"
-                    quality={75}
-                  />
-                  <div className={commercial.homePathMediaScrim} aria-hidden />
-                </div>
-                <div className={commercial.homePathBodyWrap}>
-                  <h2 className={commercial.homePathTitle}>{companyLabel}</h2>
-                  <p className={commercial.homePathBody}>{HOME_COMMERCIAL.companyBody}</p>
-                  <Link href="/login?tipo=empresa" className={commercial.homePathCta} prefetch={false}>
-                    {companyLabel}
-                  </Link>
-                </div>
-              </article>
+            <section className={commercial.homeTrust} aria-label="Provas da plataforma">
+              <ul className={commercial.homeTrustList}>
+                {HOME_COMMERCIAL.trust.map((item) => (
+                  <li key={item.label} className={commercial.homeTrustItem}>
+                    <span className={commercial.homeTrustValue}>{item.value}</span>
+                    <span className={commercial.homeTrustLabel}>{item.label}</span>
+                  </li>
+                ))}
+              </ul>
             </section>
 
             <section className={commercial.homeDiffs} aria-label={text("surface.home.diffsLabel")}>

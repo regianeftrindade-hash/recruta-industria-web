@@ -60,7 +60,6 @@ export default function LoginQuickRegister({
       return;
     }
 
-    const isBrazil = pais === "BR";
     const emailTrim = email.toLowerCase().trim();
 
     if (!emailTrim.includes("@")) {
@@ -87,13 +86,8 @@ export default function LoginQuickRegister({
         setErrorMessage(t("registration.ui.nome-do-responsavel-e-obrigatorio"));
         return;
       }
-      if (isBrazil) {
-        if (!isValidCNPJ(cnpjLimpo)) {
-          setErrorMessage(t("registration.ui.cnpj-invalido"));
-          return;
-        }
-      } else if (cnpjLimpo) {
-        setErrorMessage(t("registration.simple.cnpjBrazilOnly"));
+      if (!isValidCNPJ(cnpjLimpo)) {
+        setErrorMessage(t("registration.ui.cnpj-invalido"));
         return;
       }
 
@@ -106,8 +100,8 @@ export default function LoginQuickRegister({
             userType: "company",
             name: razao,
             responsavelNome: resp,
-            countryCode: pais,
-            ...(isBrazil && cnpjLimpo ? { cnpj: cnpjLimpo } : {}),
+            countryCode: "BR",
+            cnpj: cnpjLimpo,
             email: emailTrim,
             password,
             confirmPassword: password,
@@ -225,37 +219,24 @@ export default function LoginQuickRegister({
           </p>
         ) : null}
 
-        <div className={styles.fieldGroup}>
-          <RegistrationCountryField
-            id="login-cadastro-pais"
-            value={pais}
-            onChange={setPais}
-            labelClassName={styles.fieldLabel}
-            selectClassName={styles.input}
-            hintClassName={styles.error}
-          />
-        </div>
-
         {isCompany ? (
           <>
-            {pais === "BR" && (
-              <div className={styles.fieldGroup}>
-                <label className={styles.fieldLabel} htmlFor="login-cadastro-cnpj">
-                  {t("registration.ui.cnpj")}
-                </label>
-                <input
-                  id="login-cadastro-cnpj"
-                  className={styles.input}
-                  type="text"
-                  inputMode="numeric"
-                  autoComplete="off"
-                  placeholder="00.000.000/0000-00"
-                  value={cnpj}
-                  onChange={(e) => setCnpj(mascaraCnpj(e.target.value))}
-                  required
-                />
-              </div>
-            )}
+            <div className={styles.fieldGroup}>
+              <label className={styles.fieldLabel} htmlFor="login-cadastro-cnpj">
+                {t("registration.ui.cnpj")}
+              </label>
+              <input
+                id="login-cadastro-cnpj"
+                className={styles.input}
+                type="text"
+                inputMode="numeric"
+                autoComplete="off"
+                placeholder="00.000.000/0000-00"
+                value={cnpj}
+                onChange={(e) => setCnpj(mascaraCnpj(e.target.value))}
+                required
+              />
+            </div>
 
             <div className={styles.fieldGroup}>
               <label className={styles.fieldLabel} htmlFor="login-cadastro-razao">
@@ -290,21 +271,34 @@ export default function LoginQuickRegister({
             </div>
           </>
         ) : (
-          <div className={styles.fieldGroup}>
-            <label className={styles.fieldLabel} htmlFor="login-cadastro-nome">
-              {t("registration.simple.fullName")}
-            </label>
-            <input
-              id="login-cadastro-nome"
-              className={styles.input}
-              type="text"
-              autoComplete="name"
-              value={nome}
-              onChange={(e) => setNome(e.target.value)}
-              required
-              minLength={2}
-            />
-          </div>
+          <>
+            <div className={styles.fieldGroup}>
+              <RegistrationCountryField
+                id="login-cadastro-pais"
+                value={pais}
+                onChange={setPais}
+                labelClassName={styles.fieldLabel}
+                selectClassName={styles.input}
+                hintClassName={styles.error}
+              />
+            </div>
+
+            <div className={styles.fieldGroup}>
+              <label className={styles.fieldLabel} htmlFor="login-cadastro-nome">
+                {t("registration.simple.fullName")}
+              </label>
+              <input
+                id="login-cadastro-nome"
+                className={styles.input}
+                type="text"
+                autoComplete="name"
+                value={nome}
+                onChange={(e) => setNome(e.target.value)}
+                required
+                minLength={2}
+              />
+            </div>
+          </>
         )}
 
         <div className={styles.fieldGroup}>
