@@ -23,7 +23,7 @@ const registrationSimpleMessages = {
   "registration.simple.metaDescription":
     "Crie sua conta no Recruta Indústria com nome, CPF, e-mail, telefone e senha. Complete o perfil depois no painel.",
   "registration.simple.loading": "Criando sua conta...",
-  "registration.simple.accessTag": "Cadastro rápido",
+  "registration.simple.accessTag": "Ainda não tem cadastro? Cadastro rápido",
   "registration.simple.fullName": "Nome completo",
   "registration.simple.cpf": "CPF",
   "registration.simple.cpfPlaceholder": "000.000.000-00",

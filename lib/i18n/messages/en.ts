@@ -8,7 +8,7 @@ export const messagesEn: Record<string, string> = {
   "registration.simple.metaTitle": "Quick signup",
   "registration.simple.metaDescription": "Create your Recruta Indústria account with your name, CPF, email, phone number, and password. You can complete your profile later in the dashboard.",
   "registration.simple.loading": "Creating your account...",
-  "registration.simple.accessTag": "Quick signup",
+  "registration.simple.accessTag": "No account yet? Quick signup",
   "registration.simple.fullName": "Full name",
   "registration.simple.cpf": "CPF",
   "registration.simple.cpfPlaceholder": "000.000.000-00",
