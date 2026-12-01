@@ -1973,7 +1973,7 @@ export default function CadastroProfissional({
           <BlocoCadastro {...propsBloco("dados-pessoais", "🏭", t("registration.ui.dados-pessoais"))}>
 
             <div className={styles.fieldsRow}>
-              <div className={styles.fieldGroup}>
+              <div className={`${styles.fieldGroup} ${styles.fieldWide}`}>
                 <RegistrationCountryField
                   id="pais"
                   value={pais}
