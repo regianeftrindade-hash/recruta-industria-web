@@ -328,6 +328,9 @@
 .homeTrust {
   flex: 0 0 auto;
   width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
   animation: homeFadeIn 0.45s 0.2s ease both;
 }
 
@@ -342,6 +345,16 @@
   border: 1.5px solid rgba(200, 155, 60, 0.55);
   background: linear-gradient(180deg, #fffdf6, #e8d5a3);
   box-shadow: 0 8px 18px rgba(80, 60, 18, 0.1);
+}
+
+.homeTrustNote {
+  margin: 0;
+  text-align: center;
+  color: #5a5342;
+  font-size: clamp(0.62rem, 1.05vh, 0.74rem);
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  line-height: 1.25;
 }
 
 .homeTrustItem {

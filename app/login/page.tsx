@@ -190,7 +190,7 @@ function LoginContent() {
       <div className={styles.atmosphereGlow} aria-hidden />
       {loading && <PageLoader message={t('surface.auth.entering')} mode="overlay" />}
 
-      {!isAdminRedirect && (
+      {!isAdminRedirect && !tipoLocked && (
         <p className={styles.pageLead}>
           {tipoLogin === 'company'
             ? 'Cadastre sua empresa em minutos ou entre se já tiver conta.'
