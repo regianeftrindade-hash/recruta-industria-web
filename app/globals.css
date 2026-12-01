@@ -14,14 +14,14 @@
   --ri-prata-escuro: #8B929A;
   --ri-branco: #414141;
   --ri-texto-suave: #414141;
-  /* Aço polido liso (letra I) — brilho no topo, SEM listas/faixas */
-  --ri-steel-gradient: radial-gradient(ellipse 120% 70% at 50% 0%, #FFFFFF 0%, rgba(255, 255, 255, 0) 55%), linear-gradient(180deg, #F4F4F6 0%, #D0D0D4 55%, #B4B4BA 100%);
+  /* Aço escuro polido — liso, brilho suave, SEM listas/faixas */
+  --ri-steel-gradient: radial-gradient(ellipse 120% 55% at 50% 0%, rgba(255, 255, 255, 0.32) 0%, transparent 52%), linear-gradient(180deg, #6E747C 0%, #3F454C 52%, #2A2E34 100%);
   --ri-gold-gradient: var(--ri-steel-gradient);
   --ri-letter-spacing: normal;
-  --ri-btn-3d-gold-shadow: inset 0 2px 1px #fff, inset 0 8px 12px rgba(255, 255, 255, 0.55), inset 0 -1px 2px rgba(120, 120, 128, 0.2), 0 4px 0 #A0A0A6, 0 10px 18px rgba(90, 90, 98, 0.25);
-  --ri-btn-3d-gold-active: inset 0 2px 4px rgba(120, 120, 128, 0.28), 0 1px 0 #A0A0A6;
-  --ri-btn-3d-outline-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 2px 0 rgba(120, 120, 128, 0.3), 0 4px 10px rgba(90, 90, 98, 0.2);
-  --ri-btn-3d-dark-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 2px 0 rgba(0, 0, 0, 0.2), 0 3px 8px rgba(0, 0, 0, 0.16);
+  --ri-btn-3d-gold-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 6px 10px rgba(255, 255, 255, 0.12), inset 0 -1px 2px rgba(0, 0, 0, 0.35), 0 4px 0 #1A1D22, 0 10px 18px rgba(0, 0, 0, 0.3);
+  --ri-btn-3d-gold-active: inset 0 2px 4px rgba(0, 0, 0, 0.4), 0 1px 0 #1A1D22;
+  --ri-btn-3d-outline-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 2px 0 rgba(0, 0, 0, 0.4), 0 4px 10px rgba(0, 0, 0, 0.25);
+  --ri-btn-3d-dark-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 2px 0 rgba(0, 0, 0, 0.35), 0 3px 8px rgba(0, 0, 0, 0.25);
 }
 
 .ri-locale-bar {
@@ -101,7 +101,7 @@ input[type="file"] {
 input[type="file"]::file-selector-button {
   background: var(--ri-steel-gradient);
   color: #1A1F24;
-  border: 2px solid #A0A0A6;
+  border: 2px solid #1F2328;
   border-radius: 6px;
   padding: 8px 14px;
   font-weight: 700;
@@ -190,15 +190,15 @@ input[type="button"],
 .ri-btn-3d-gold {
   display: inline-block;
   background: var(--ri-steel-gradient);
-  color: #0B0D10;
-  border: 2px solid #A0A0A6;
+  color: #F3F4F6;
+  border: 2px solid #1F2328;
   font-family: inherit;
   font-weight: 700;
   letter-spacing: inherit;
   cursor: pointer;
   border-radius: 8px;
   box-shadow: var(--ri-btn-3d-gold-shadow);
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.45);
   transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
 }
 
@@ -222,12 +222,12 @@ a[style*="6b5218"] {
 button:disabled,
 input[type="submit"]:disabled,
 input[type="button"]:disabled {
-  background: linear-gradient(180deg, #EEF1F4 0%, #D0D5DB 100%);
-  color: #414141;
+  background: linear-gradient(180deg, #6A7078 0%, #4A5058 100%);
+  color: #C8CDD4;
   opacity: 0.75;
   cursor: not-allowed;
   transform: none;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 1px 0 #6E7884;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 1px 0 #1A1D22;
 }
 
 h1,

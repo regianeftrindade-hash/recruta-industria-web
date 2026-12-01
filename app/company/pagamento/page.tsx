@@ -409,8 +409,8 @@ function PagamentoEmpresa() {
                               border: "2px solid #5A6570",
                               borderRadius: 12,
                               background: active
-                                ? "linear-gradient(180deg, #E8E8EC 0%, #C4C4CA 100%)"
-                                : "radial-gradient(ellipse 120% 70% at 50% 0%, #FFFFFF 0%, rgba(255,255,255,0) 55%), linear-gradient(180deg, #F4F4F6 0%, #D0D0D4 55%, #B4B4BA 100%)",
+                                ? "linear-gradient(180deg, #5A6068 0%, #343940 100%)"
+                                : "radial-gradient(ellipse 120% 55% at 50% 0%, rgba(255,255,255,0.32) 0%, transparent 52%), linear-gradient(180deg, #6E747C 0%, #3F454C 52%, #2A2E34 100%)",
                               boxShadow: active ? BUTTON_3D_GOLD_SHADOW_ACTIVE : BUTTON_3D_GOLD_SHADOW,
                               transform: active ? "translateY(1px)" : "none",
                             }}

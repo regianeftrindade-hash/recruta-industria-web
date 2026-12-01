@@ -792,7 +792,7 @@
 .proLoginRegisterTag:hover,
 .homeAccessEmpresa .homeAccessRegister:hover,
 .homeForgotLink:hover {
-  background: radial-gradient(ellipse 120% 70% at 50% 0%, #FFFFFF 0%, rgba(255,255,255,0) 55%), linear-gradient(180deg, #FAFAFC 0%, #D8D8DC 55%, #C0C0C6 100%);
+  background: radial-gradient(ellipse 120% 55% at 50% 0%, rgba(255,255,255,0.4) 0%, transparent 52%), linear-gradient(180deg, #7A8088 0%, #4A5159 52%, #343940 100%);
   color: #1A1F24;
   filter: brightness(1.05);
 }

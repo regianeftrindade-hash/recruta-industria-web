@@ -95,7 +95,7 @@ export default function CompanyProfileAside({ compact = false }: { compact?: boo
               padding: "2px 8px",
               borderRadius: 14,
               border: "2px solid #6B3F24",
-              background: "radial-gradient(ellipse 120% 70% at 50% 0%, #FFFFFF 0%, rgba(255,255,255,0) 55%), linear-gradient(180deg, #F4F4F6 0%, #D0D0D4 55%, #B4B4BA 100%)",
+              background: "radial-gradient(ellipse 120% 55% at 50% 0%, rgba(255,255,255,0.32) 0%, transparent 52%), linear-gradient(180deg, #6E747C 0%, #3F454C 52%, #2A2E34 100%)",
               color: "#414141",
               fontSize: 10,
               fontWeight: 800,
@@ -290,7 +290,7 @@ export default function CompanyProfileAside({ compact = false }: { compact?: boo
               key={label}
               style={{
                 padding: "8px 10px",
-                background: "radial-gradient(ellipse 120% 70% at 50% 0%, #FFFFFF 0%, rgba(255,255,255,0) 55%), linear-gradient(180deg, #F4F4F6 0%, #D0D0D4 55%, #B4B4BA 100%)",
+                background: "radial-gradient(ellipse 120% 55% at 50% 0%, rgba(255,255,255,0.32) 0%, transparent 52%), linear-gradient(180deg, #6E747C 0%, #3F454C 52%, #2A2E34 100%)",
                 border: "2px solid #6B3F24",
                 borderRadius: 14,
               }}

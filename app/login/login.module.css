@@ -458,9 +458,9 @@
   width: 100%;
   padding: 13px 16px;
   background: var(--ri-steel-gradient);
-  color: #0B0D10;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
-  border: 2px solid #A0A0A6;
+  color: #F3F4F6;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.45);
+  border: 2px solid #1F2328;
   border-radius: 8px;
   cursor: pointer;
   font-family: inherit;
@@ -477,7 +477,7 @@
 }
 
 .btnPrimary:hover:not(:disabled) {
-  background: radial-gradient(ellipse 120% 70% at 50% 0%, #FFFFFF 0%, rgba(255,255,255,0) 55%), linear-gradient(180deg, #FAFAFC 0%, #D8D8DC 55%, #C0C0C6 100%);
+  background: radial-gradient(ellipse 120% 55% at 50% 0%, rgba(255,255,255,0.4) 0%, transparent 52%), linear-gradient(180deg, #7A8088 0%, #4A5159 52%, #343940 100%);
 }
 
 .btnPrimary:disabled {
@@ -493,9 +493,9 @@
   margin-top: 10px;
   cursor: pointer;
   background: var(--ri-steel-gradient);
-  color: #0B0D10;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
-  border: 2px solid #A0A0A6;
+  color: #F3F4F6;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.45);
+  border: 2px solid #1F2328;
   border-radius: 8px;
   font-family: inherit;
   font-size: 15px;
@@ -515,7 +515,7 @@
 }
 
 .btnGoogle:hover:not(:disabled) {
-  background: radial-gradient(ellipse 120% 70% at 50% 0%, #FFFFFF 0%, rgba(255,255,255,0) 55%), linear-gradient(180deg, #FAFAFC 0%, #D8D8DC 55%, #C0C0C6 100%);
+  background: radial-gradient(ellipse 120% 55% at 50% 0%, rgba(255,255,255,0.4) 0%, transparent 52%), linear-gradient(180deg, #7A8088 0%, #4A5159 52%, #343940 100%);
 }
 
 .btnGoogle:disabled {
@@ -535,9 +535,9 @@
   padding: 13px 16px;
   margin-top: 10px;
   background: var(--ri-steel-gradient);
-  color: #0B0D10;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
-  border: 2px solid #A0A0A6;
+  color: #F3F4F6;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.45);
+  border: 2px solid #1F2328;
   border-radius: 8px;
   cursor: pointer;
   font-family: inherit;
@@ -554,8 +554,8 @@
 }
 
 .btnSecondary:hover {
-  background: radial-gradient(ellipse 120% 70% at 50% 0%, #FFFFFF 0%, rgba(255,255,255,0) 55%), linear-gradient(180deg, #FAFAFC 0%, #D8D8DC 55%, #C0C0C6 100%);
-  color: #0B0D10;
+  background: radial-gradient(ellipse 120% 55% at 50% 0%, rgba(255,255,255,0.4) 0%, transparent 52%), linear-gradient(180deg, #7A8088 0%, #4A5159 52%, #343940 100%);
+  color: #F3F4F6;
 }
 
 .footer {

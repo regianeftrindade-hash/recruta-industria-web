@@ -67,5 +67,5 @@ export function companyVerificationTagStyle(tag: CompanyVerificationTag): {
 } {
   if (tag === 'Aprovado') return { background: '#1a3d1a', color: '#9ae6b4' };
   if (tag === 'Negado') return { background: '#3d1a1a', color: '#f87171' };
-  return { background: 'radial-gradient(ellipse 120% 70% at 50% 0%, #FFFFFF 0%, rgba(255,255,255,0) 55%), linear-gradient(180deg, #F4F4F6 0%, #D0D0D4 55%, #B4B4BA 100%)', color: '#24180a' };
+  return { background: 'radial-gradient(ellipse 120% 55% at 50% 0%, rgba(255,255,255,0.32) 0%, transparent 52%), linear-gradient(180deg, #6E747C 0%, #3F454C 52%, #2A2E34 100%)', color: '#24180a' };
 }
