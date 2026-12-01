@@ -40,7 +40,7 @@ export default function PlatformVideoCallVideoGrid({
           maxHeight: overlayPip ? 72 : undefined,
           borderRadius: overlayPip ? 8 : 10,
           overflow: "hidden",
-          border: `2px solid #8D6B1F`,
+          border: `2px solid #6B3F24`,
           background: "#0a0a0a",
           position: "relative",
         }}
@@ -97,7 +97,7 @@ export default function PlatformVideoCallVideoGrid({
           maxHeight: overlayPip ? 72 : undefined,
           borderRadius: overlayPip ? 8 : 10,
           overflow: "hidden",
-          border: `2px solid #8D6B1F`,
+          border: `2px solid #6B3F24`,
           background: "#F3E6C8",
           display: "flex",
           alignItems: "center",

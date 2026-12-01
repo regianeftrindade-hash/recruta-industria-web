@@ -29,9 +29,9 @@ export default function PlatformVideoCallChromeControls({
           ...btnGold,
           padding: overlayPip ? "4px 8px" : "5px 10px",
           fontSize: overlayPip ? 9 : 10,
-          background: "#E8C56A",
+          background: "#D4A074",
           color: "#000",
-          border: "2px solid #8D6B1F",
+          border: "2px solid #6B3F24",
           borderRadius: 14,
         }}
         title={exactUi("Mantém o vídeo no lugar enquanto você rola a página")}
@@ -44,7 +44,7 @@ export default function PlatformVideoCallChromeControls({
           onClick={onToggleMinimized}
           style={{
             background: "transparent",
-            border: `2px solid #8D6B1F`,
+            border: `2px solid #6B3F24`,
             color: DASH.gold,
             borderRadius: 8,
             padding: overlayPip ? "4px 6px" : "5px 8px",

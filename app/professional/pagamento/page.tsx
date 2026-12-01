@@ -316,7 +316,7 @@ function PagamentoProfissional() {
           style={{ ...btnGold, padding: "8px 14px", fontSize: 12, marginBottom: 20 }}
         >{exactUi("← Voltar ao painel")}</button>
 
-        <p style={{ color: "#C89B3C", margin: "0 0 8px", fontWeight: 800, letterSpacing: "0.04em", lineHeight: 1.3 }}>
+        <p style={{ color: "#B06A3A", margin: "0 0 8px", fontWeight: 800, letterSpacing: "0.04em", lineHeight: 1.3 }}>
           {offeringEnabled ? "DEIXE QUE O RECRUTA FAZ POR VOCÊ." : "SEU PLANO"}
         </p>
         {offeringEnabled ? (
@@ -324,7 +324,7 @@ function PagamentoProfissional() {
             Ganhe tempo nas candidaturas, descubra empresas interessadas no seu perfil e encontre oportunidades alinhadas à sua experiência.
           </p>
         ) : null}
-        <h1 style={{ color: "#C89B3C", margin: "0 0 8px" }}>
+        <h1 style={{ color: "#B06A3A", margin: "0 0 8px" }}>
           {offeringEnabled ? fillMessage(t("pay.cta.subscribePlan"), { emoji: planDef.emoji, name: planDef.nome }) : exactUi("Plano profissional")}
         </h1>
         {offeringEnabled ? (
@@ -356,12 +356,12 @@ function PagamentoProfissional() {
             : ""}
         </p>
         {subscriptionNote ? (
-          <p style={{ color: "#E8C56A", margin: "0 0 16px", fontSize: 13, lineHeight: 1.45 }}>{subscriptionNote}</p>
+          <p style={{ color: "#D4A074", margin: "0 0 16px", fontSize: 13, lineHeight: 1.45 }}>{subscriptionNote}</p>
         ) : null}
 
         {offeringEnabled && gatewayReady === false && (
-          <div style={{ background: "#E8D5A3", border: "2px solid #8D6B1F", borderRadius: 8, padding: 14, marginBottom: 20, fontSize: 13, lineHeight: 1.5 }}>
-            <strong style={{ color: "#C89B3C" }}>Pagamento em configuração.</strong>{" "}
+          <div style={{ background: "#E8D5A3", border: "2px solid #6B3F24", borderRadius: 8, padding: 14, marginBottom: 20, fontSize: 13, lineHeight: 1.5 }}>
+            <strong style={{ color: "#B06A3A" }}>Pagamento em configuração.</strong>{" "}
             Cobranças reais ainda não estão disponíveis neste ambiente. Tente mais tarde ou fale com o suporte.
           </div>
         )}
@@ -369,11 +369,11 @@ function PagamentoProfissional() {
         <div style={{ display: "grid", gridTemplateColumns: offeringEnabled ? "repeat(auto-fit, minmax(280px, 1fr))" : "minmax(280px, 1fr)", gap: 24 }}>
           {offeringEnabled ? (
           <div style={{ background: "#E8D5A3", border: "1px solid rgba(200,155,60,0.7)", borderRadius: 16, padding: 20, boxShadow: "0 16px 40px rgba(0,0,0,0.45)" }}>
-            <p style={{ color: "#C89B3C", fontWeight: "bold", fontSize: 28, margin: "0 0 4px" }}>
+            <p style={{ color: "#B06A3A", fontWeight: "bold", fontSize: 28, margin: "0 0 4px" }}>
               {priceLabel.price}<span style={{ fontSize: 14, color: "var(--dash-text, #414141)" }}>{priceLabel.period}</span>
             </p>
             {priceLabel.savings && (
-              <p style={{ color: "#8D6B1F", fontSize: 11, margin: "0 0 12px" }}>{priceLabel.savings}</p>
+              <p style={{ color: "#6B3F24", fontSize: 11, margin: "0 0 12px" }}>{priceLabel.savings}</p>
             )}
             <p style={{ color: "var(--dash-text, #414141)", fontSize: 12, margin: "0 0 16px" }}>{exactUi("Inclui:")}</p>
             <ul style={{ margin: 0, paddingLeft: 18, fontSize: 12, lineHeight: 1.7 }}>
@@ -387,7 +387,7 @@ function PagamentoProfissional() {
               <p style={{ margin: 0, fontSize: 13, lineHeight: 1.5 }}>{exactUi("Consultando a assinatura...")}</p>
             ) : !paymentData && !showCheckout ? (
               <div>
-                <h2 style={{ color: "#C89B3C", margin: "0 0 12px", fontSize: 16 }}>{accessLabel}</h2>
+                <h2 style={{ color: "#B06A3A", margin: "0 0 12px", fontSize: 16 }}>{accessLabel}</h2>
                 <p style={{ margin: "0 0 16px", fontSize: 13, lineHeight: 1.5 }}>
                   {subscription?.isPremium
                     ? "O Premium desta conta já está ativo. Não é necessário pagar de novo."
@@ -418,7 +418,7 @@ function PagamentoProfissional() {
               </div>
             ) : !paymentData ? (
               <>
-                <h2 style={{ color: "#C89B3C", margin: "0 0 16px", fontSize: 16 }}>{exactUi("Pagamento")}</h2>
+                <h2 style={{ color: "#B06A3A", margin: "0 0 16px", fontSize: 16 }}>{exactUi("Pagamento")}</h2>
 
                 <BillingOptions
                   billingPeriod={billingPeriod}
@@ -451,9 +451,9 @@ function PagamentoProfissional() {
                             fontWeight: 700,
                             cursor: "pointer",
                             color: "#414141",
-                            border: "2px solid #8D6B1F",
+                            border: "2px solid #6B3F24",
                             borderRadius: 12,
-                            background: active ? "#D4AF37" : "#E8C56A",
+                            background: active ? "#C17A4A" : "#D4A074",
                             boxShadow: active
                               ? "inset 0 2px 4px rgba(0,0,0,0.45), 0 1px 0 rgba(0,0,0,0.2)"
                               : btnGold.boxShadow,
@@ -478,12 +478,12 @@ function PagamentoProfissional() {
                   {processing ? exactUi("Processando...") : exactUi("Assinar Premium")}
                 </button>
                 {statusMessage && (
-                  <p style={{ color: "#C89B3C", fontSize: 12, marginTop: 12 }}>{statusMessage}</p>
+                  <p style={{ color: "#B06A3A", fontSize: 12, marginTop: 12 }}>{statusMessage}</p>
                 )}
               </>
             ) : (
               <div>
-                <h2 style={{ color: "#C89B3C", fontSize: 16, marginBottom: 16 }}>
+                <h2 style={{ color: "#B06A3A", fontSize: 16, marginBottom: 16 }}>
                   {paymentData.recurring ? exactUi("Finalize sua assinatura") : exactUi("Finalize o pagamento")}
                 </h2>
                 {paymentData.copyPasteKey && (
@@ -494,12 +494,12 @@ function PagamentoProfissional() {
                   />
                 )}
                 {paymentData.boletoUrl && (
-                  <a href={paymentData.boletoUrl} target="_blank" rel="noreferrer" style={{ color: "#C89B3C", display: "block", marginTop: 12 }}>
+                  <a href={paymentData.boletoUrl} target="_blank" rel="noreferrer" style={{ color: "#B06A3A", display: "block", marginTop: 12 }}>
                     Abrir boleto {paymentData.recurring ? exactUi("da assinatura") : ""}
                   </a>
                 )}
                 {paymentData.checkoutUrl && !paymentData.boletoUrl && (
-                  <a href={paymentData.checkoutUrl} target="_blank" rel="noreferrer" style={{ color: "#C89B3C", display: "block", marginTop: 12 }}>{exactUi("Abrir checkout")}</a>
+                  <a href={paymentData.checkoutUrl} target="_blank" rel="noreferrer" style={{ color: "#B06A3A", display: "block", marginTop: 12 }}>{exactUi("Abrir checkout")}</a>
                 )}
                 <div style={{ display: "flex", flexDirection: "column", gap: 8, marginTop: 16 }}>
                   <button
@@ -520,7 +520,7 @@ function PagamentoProfissional() {
                     style={{ ...btnGold, width: "100%", padding: 12, fontSize: 13 }}
                   >{exactUi("Voltar e escolher outra forma")}</button>
                 </div>
-                {statusMessage && <p style={{ fontSize: 12, marginTop: 12, color: "#C89B3C", lineHeight: 1.45 }}>{statusMessage}</p>}
+                {statusMessage && <p style={{ fontSize: 12, marginTop: 12, color: "#B06A3A", lineHeight: 1.45 }}>{statusMessage}</p>}
               </div>
             )}
           </div>

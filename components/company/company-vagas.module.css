@@ -3,7 +3,7 @@
   padding: 22px 20px 28px;
   min-width: 0;
   background: var(--dash-card, #E8D5A3);
-  border: 2px solid var(--dash-border, #8D6B1F);
+  border: 2px solid var(--dash-border, #6B3F24);
   border-radius: 32px;
 }
 
@@ -16,10 +16,10 @@
 
 .page button:not([data-combo-arrow]):not([role="option"]),
 .page summary {
-  background: #E8C56A !important;
-  background-color: #E8C56A !important;
+  background: #D4A074 !important;
+  background-color: #D4A074 !important;
   color: #000 !important;
-  border: 2px solid #8D6B1F !important;
+  border: 2px solid #6B3F24 !important;
   box-shadow: var(--ri-btn-3d-gold-shadow) !important;
   transition: transform 0.12s ease, box-shadow 0.12s ease !important;
 }
@@ -53,10 +53,10 @@
 
 .page a.ghost,
 .page button.ghost:disabled {
-  background: #E8C56A !important;
-  background-color: #E8C56A !important;
+  background: #D4A074 !important;
+  background-color: #D4A074 !important;
   color: #000 !important;
-  border: 2px solid #8D6B1F !important;
+  border: 2px solid #6B3F24 !important;
   box-shadow: var(--ri-btn-3d-gold-shadow) !important;
   transform: none !important;
 }
@@ -118,9 +118,9 @@
   width: 52px;
   height: 52px;
   margin-top: 6px;
-  border: 2px solid #8D6B1F;
+  border: 2px solid #6B3F24;
   border-radius: 50%;
-  background: #E8C56A;
+  background: #D4A074;
   color: #000;
   font-size: 20px;
   line-height: 1;
@@ -140,9 +140,9 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: #E8C56A;
+  background: #D4A074;
   color: #414141;
-  border: 2px solid #8D6B1F;
+  border: 2px solid #6B3F24;
   box-shadow: none;
   border-radius: 16px;
   font-weight: 700;
@@ -160,7 +160,7 @@
 }
 
 .tabOn {
-  background: #E8C56A;
+  background: #D4A074;
   color: #414141;
 }
 
@@ -242,7 +242,7 @@
 .listFilters select {
   min-height: 40px;
   padding: 8px 10px;
-  border: 2px solid #8D6B1F;
+  border: 2px solid #6B3F24;
   border-radius: 12px;
   background: #FFFEFB;
   color: #414141;
@@ -285,8 +285,8 @@
   margin-left: 8px;
   padding: 2px 8px;
   border-radius: 999px;
-  border: 2px solid #8D6B1F;
-  background: #E8C56A;
+  border: 2px solid #6B3F24;
+  background: #D4A074;
   color: #414141;
   font-size: 12px;
   font-weight: 800;
@@ -466,7 +466,7 @@
 .stageSelect {
   min-width: 160px;
   padding: 8px 10px;
-  border: 2px solid #8D6B1F;
+  border: 2px solid #6B3F24;
   border-radius: 12px;
   background: var(--dash-input-bg, #FFFEFB);
   color: var(--dash-text, #414141);
@@ -537,7 +537,7 @@
   width: 100%;
   height: 42px;
   padding: 0 36px 0 12px;
-  border: 2px solid #8D6B1F !important;
+  border: 2px solid #6B3F24 !important;
   border-radius: 999px !important;
   background: #F3E6C8 !important;
   color: #000 !important;
@@ -595,7 +595,7 @@
   padding: 6px;
   overflow: auto;
   list-style: none;
-  border: 2px solid #8D6B1F;
+  border: 2px solid #6B3F24;
   border-radius: 16px;
   background: #F3E6C8;
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
@@ -617,5 +617,5 @@
 }
 
 .menu button[aria-selected="true"] {
-  background: #E8C56A !important;
+  background: #D4A074 !important;
 }

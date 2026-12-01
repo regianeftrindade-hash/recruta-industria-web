@@ -1,8 +1,8 @@
 /* Login — polimento visual autorizado (07/09/2026). Ver .cursor/rules/login-page-lock.mdc */
 
 .page {
-  --ri-gold: #D4AF37;
-  --ri-gold-dark: #8D6B1F;
+  --ri-gold: #C17A4A;
+  --ri-gold-dark: #6B3F24;
   --ri-ink: #F3E6C8;
   --ri-panel: #E8D5A3;
   --ri-text: #414141;
@@ -145,7 +145,7 @@
   display: inline-block;
   max-width: 100%;
   padding: 7px 14px;
-  border: 2px solid #8D6B1F;
+  border: 2px solid #6B3F24;
   border-radius: 999px;
   background: #F3E6C8;
   color: #414141;
@@ -298,7 +298,7 @@
   font-size: 14px;
   letter-spacing: normal;
   border-radius: 8px;
-  border: 2px solid #8D6B1F;
+  border: 2px solid #6B3F24;
   background: #F3E6C8;
   color: #414141;
   box-shadow: var(--ri-btn-3d-gold-shadow);
@@ -310,9 +310,9 @@
 }
 
 .tabActive {
-  background: #E8C56A;
+  background: #D4A074;
   color: #414141;
-  border-color: #8D6B1F;
+  border-color: #6B3F24;
   box-shadow: var(--ri-btn-3d-gold-shadow);
   transform: none;
 }
@@ -334,7 +334,7 @@
 .input {
   width: 100%;
   padding: 10px 12px;
-  border: 2px solid #8D6B1F;
+  border: 2px solid #6B3F24;
   border-radius: 8px;
   background-color: #FFFEFB;
   color: var(--ri-text);
@@ -386,7 +386,7 @@
 }
 
 .passwordEyeBtn:hover {
-  color: #d4af37;
+  color: #C17A4A;
   -webkit-text-stroke: 0.75px #000;
   paint-order: stroke fill;
   background: rgba(200, 155, 60, 0.12);
@@ -449,7 +449,7 @@
 }
 
 .forgotLink:hover {
-  color: #d4af37;
+  color: #C17A4A;
   -webkit-text-stroke: 0.75px #000;
   paint-order: stroke fill;
 }
@@ -457,9 +457,9 @@
 .btnPrimary {
   width: 100%;
   padding: 13px 16px;
-  background: #E8C56A;
+  background: #D4A074;
   color: #414141;
-  border: 2px solid #8D6B1F;
+  border: 2px solid #6B3F24;
   border-radius: 8px;
   cursor: pointer;
   font-family: inherit;
@@ -491,9 +491,9 @@
   padding: 13px 16px;
   margin-top: 10px;
   cursor: pointer;
-  background: #E8C56A;
+  background: #D4A074;
   color: #414141;
-  border: 2px solid #8D6B1F;
+  border: 2px solid #6B3F24;
   border-radius: 8px;
   font-family: inherit;
   font-size: 15px;
@@ -532,9 +532,9 @@
   width: 100%;
   padding: 13px 16px;
   margin-top: 10px;
-  background: #E8C56A;
+  background: #D4A074;
   color: #414141;
-  border: 2px solid #8D6B1F;
+  border: 2px solid #6B3F24;
   border-radius: 8px;
   cursor: pointer;
   font-family: inherit;

@@ -1,27 +1,27 @@
 /**
- * Logotipo oficial Recruta Indústria — configuração padrão do projeto.
- * Fonte única de verdade: imagens em /public/logo-recruta.png e /public/simbolo-recruta.png
+ * Logotipo oficial RecruitInd — configuração padrão do projeto.
+ * Fonte única: /public/logo-recruta-trim.png (wordmark) e /public/simbolo-recruta.png
  *
  * Uso: `<LogoRecruta />` para o logotipo completo; `<LogoRecrutaSymbol />` só para o símbolo.
  */
 
 import type { CSSProperties } from "react";
 
-/** Arquivos oficiais enviados pelo usuário */
+/** Arquivos oficiais RecruitInd (cobre + aço) */
 export const LOGO_ASSETS = {
-  /** Logotipo completo (símbolo + RECRUTA INDÚSTRIA) */
+  /** Logotipo completo (engrenagem RI + RecruitInd) */
   wordmark: "/logo-recruta-trim.png",
   wordmarkWebp: "/logo-recruta-trim.webp",
-  /** Símbolo circular (engrenagem + monograma) */
+  /** Símbolo (engrenagem + monograma RI) */
   symbol: "/simbolo-recruta.png",
 } as const;
 
 /** Tamanhos responsivos do logotipo completo */
 export const LOGO_SIZES = {
-  hero: { width: "clamp(248px, 56vw, 400px)", uso: "Página inicial" },
-  md: { width: "clamp(200px, 52vw, 340px)", uso: "Destaque médio" },
-  sm: { width: "clamp(155px, 38vw, 240px)", uso: "Login e cards" },
-  xs: { width: "clamp(118px, 28vw, 170px)", uso: "Cabeçalhos de dashboard" },
+  hero: { width: "clamp(280px, 68vw, 520px)", uso: "Página inicial" },
+  md: { width: "clamp(220px, 52vw, 360px)", uso: "Destaque médio" },
+  sm: { width: "clamp(170px, 42vw, 260px)", uso: "Login e cards" },
+  xs: { width: "clamp(130px, 30vw, 190px)", uso: "Cabeçalhos de dashboard" },
 } as const;
 
 export type LogoSize = keyof typeof LOGO_SIZES;
@@ -55,7 +55,7 @@ export const LOGO_PADRAO = {
   /** Mantido por compatibilidade — a arte já traz o relevo 3D */
   depth: true,
   wrapperStyle: LOGO_WRAPPER_STYLE,
-  ariaLabel: "Recruta Indústria",
+  ariaLabel: "RecruitInd",
   componentPath: "@/app/components/LogoRecruta",
   symbolComponentPath: "@/app/components/LogoRecrutaSymbol",
 } as const;
@@ -91,8 +91,8 @@ export const LOGO_METRICS = {
 
 /** @deprecated */
 export const LOGO_GOLD_GRADIENT = [
-  { offset: "0%", color: "#8D6B1F" },
-  { offset: "35%", color: "#D4AF37" },
-  { offset: "65%", color: "#F0D878" },
-  { offset: "100%", color: "#C89B3C" },
+  { offset: "0%", color: "#6B3F24" },
+  { offset: "35%", color: "#C17A4A" },
+  { offset: "65%", color: "#E0A878" },
+  { offset: "100%", color: "#B06A3A" },
 ] as const;

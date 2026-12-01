@@ -632,7 +632,7 @@ export default function ProfessionalOpportunityBoard({ proposals, onChanged }: P
             margin: "0 0 12px",
             padding: "10px 12px",
             borderRadius: 10,
-            border: `2px solid #8D6B1F`,
+            border: `2px solid #6B3F24`,
             background: "rgba(200,155,60,0.14)",
           }}
         >

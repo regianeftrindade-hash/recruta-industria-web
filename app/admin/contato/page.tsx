@@ -306,7 +306,7 @@ function CaixaEmailPage() {
         <div className={styles.warnBox}>
           {inboxError}
           {!inboxConfigured && (
-            <pre style={{ marginTop: 8, whiteSpace: 'pre-wrap', color: '#C89B3C', fontSize: 12 }}>
+            <pre style={{ marginTop: 8, whiteSpace: 'pre-wrap', color: '#B06A3A', fontSize: 12 }}>
 {`IMAP_HOST=imap.hostinger.com
 IMAP_PORT=993
 IMAP_SECURE=true

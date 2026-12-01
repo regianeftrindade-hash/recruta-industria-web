@@ -26,9 +26,9 @@ const optionStyle = (active: boolean): React.CSSProperties => ({
   outline: "none",
   cursor: "pointer",
   color: "#414141",
-  border: "2px solid #8D6B1F",
+  border: "2px solid #6B3F24",
   borderRadius: 12,
-  background: active ? "#D4AF37" : "#E8C56A",
+  background: active ? "#C17A4A" : "#D4A074",
   boxShadow: active ? BUTTON_3D_GOLD_SHADOW_ACTIVE : BUTTON_3D_GOLD_SHADOW,
   transform: active ? "translateY(1px)" : "none",
 });
@@ -78,19 +78,19 @@ export function BillingOptions({
             ))}
           </div>
           {billingMode === "recurring" && (
-            <p style={{ color: "#8D6B1F", fontSize: 11, margin: "10px 0 0", lineHeight: 1.5 }}>
+            <p style={{ color: "#6B3F24", fontSize: 11, margin: "10px 0 0", lineHeight: 1.5 }}>
               Renovação automática via PagBank (boleto). Cada cobrança chega no e-mail cadastrado.
             </p>
           )}
         </>
       ) : (
-        <p style={{ color: "#8D6B1F", fontSize: 11, margin: "0 0 4px", lineHeight: 1.5 }}>
+        <p style={{ color: "#6B3F24", fontSize: 11, margin: "0 0 4px", lineHeight: 1.5 }}>
           Pagamento único via Pix ou Boleto.
         </p>
       )}
 
       {billingPeriod === "annual" && billingMode === "one_time" && (
-        <p style={{ color: "#8D6B1F", fontSize: 11, margin: "10px 0 0", lineHeight: 1.5 }}>
+        <p style={{ color: "#6B3F24", fontSize: 11, margin: "10px 0 0", lineHeight: 1.5 }}>
           Plano anual com 2 meses de desconto — pagamento único.
         </p>
       )}

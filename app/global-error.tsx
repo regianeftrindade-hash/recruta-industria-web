@@ -39,7 +39,7 @@ export default function GlobalError({
         }}
       >
         <div style={{ maxWidth: 420, textAlign: "center" }}>
-          <h1 style={{ color: "#C89B3C", fontSize: 22, margin: "0 0 12px" }}>
+          <h1 style={{ color: "#B06A3A", fontSize: 22, margin: "0 0 12px" }}>
             {t("error.global.title", locale)}
           </h1>
           <p style={{ margin: "0 0 20px", fontSize: 14, lineHeight: 1.5, color: "var(--dash-text, #414141)" }}>
@@ -49,9 +49,9 @@ export default function GlobalError({
             type="button"
             onClick={() => reset()}
             style={{
-              background: "linear-gradient(180deg, #8D6B1F 0%, #C89B3C 45%, #A87E2E 100%)",
+              background: "linear-gradient(180deg, #6B3F24 0%, #B06A3A 45%, #A87E2E 100%)",
               color: "#000",
-              border: "1px solid #6b5218",
+              border: "1px solid #5A321C",
               borderRadius: 8,
               padding: "12px 24px",
               fontWeight: 700,

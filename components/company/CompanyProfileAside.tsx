@@ -70,7 +70,7 @@ export default function CompanyProfileAside({ compact = false }: { compact?: boo
             borderRadius: "50%",
             overflow: "hidden",
             flexShrink: 0,
-            border: "2px solid #8D6B1F",
+            border: "2px solid #6B3F24",
             background: "#E8D5A3",
           }}
         >
@@ -94,8 +94,8 @@ export default function CompanyProfileAside({ compact = false }: { compact?: boo
               display: "inline-block",
               padding: "2px 8px",
               borderRadius: 14,
-              border: "2px solid #8D6B1F",
-              background: "#E8C56A",
+              border: "2px solid #6B3F24",
+              background: "#D4A074",
               color: "#414141",
               fontSize: 10,
               fontWeight: 800,
@@ -134,7 +134,7 @@ export default function CompanyProfileAside({ compact = false }: { compact?: boo
                 boxShadow: `0 0 0 2px ${DASH.gold}`,
                 background: companyProfile.logoUrl
                   ? "#E8D5A3"
-                  : "linear-gradient(160deg, #e2c66c 0%, #c89b3c 45%, #8d6b1f 100%)",
+                  : "linear-gradient(160deg, #e2c66c 0%, #B06A3A 45%, #6B3F24 100%)",
               }}
             >
               {companyProfile.logoUrl ? (
@@ -222,12 +222,12 @@ export default function CompanyProfileAside({ compact = false }: { compact?: boo
             <p style={{ margin: "0 0 4px", fontSize: 10, fontWeight: 800, letterSpacing: "0.04em", color: "#414141" }}>
               CADASTRO {completude}%
             </p>
-            <div style={{ height: 10, borderRadius: 8, border: `2px solid #8D6B1F`, background: "#E8D5A3", overflow: "hidden" }}>
+            <div style={{ height: 10, borderRadius: 8, border: `2px solid #6B3F24`, background: "#E8D5A3", overflow: "hidden" }}>
               <div
                 style={{
                   width: `${completude}%`,
                   height: "100%",
-                  background: completude >= 100 ? "#4ade80" : "linear-gradient(90deg, #8d6b1f, #c89b3c)",
+                  background: completude >= 100 ? "#4ade80" : "linear-gradient(90deg, #6B3F24, #B06A3A)",
                 }}
               />
             </div>
@@ -260,7 +260,7 @@ export default function CompanyProfileAside({ compact = false }: { compact?: boo
               margin: "0 0 12px",
               padding: "12px 14px",
               background: "#E8D5A3",
-              border: "2px solid #8D6B1F",
+              border: "2px solid #6B3F24",
               borderRadius: 14,
             }}
           >
@@ -290,8 +290,8 @@ export default function CompanyProfileAside({ compact = false }: { compact?: boo
               key={label}
               style={{
                 padding: "8px 10px",
-                background: "#E8C56A",
-                border: "2px solid #8D6B1F",
+                background: "#D4A074",
+                border: "2px solid #6B3F24",
                 borderRadius: 14,
               }}
             >

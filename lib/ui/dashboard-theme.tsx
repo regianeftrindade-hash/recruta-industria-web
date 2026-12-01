@@ -55,7 +55,7 @@ export const dashHeader: CSSProperties = {
   background: "color-mix(in srgb, var(--dash-sidebar) 92%, transparent)",
   backdropFilter: "blur(10px)",
   WebkitBackdropFilter: "blur(10px)",
-  borderBottom: "2px solid #8D6B1F",
+  borderBottom: "2px solid #6B3F24",
   boxShadow: "0 8px 24px rgba(0, 0, 0, 0.22)",
   padding: "10px 20px",
   display: "flex",
@@ -71,7 +71,7 @@ export const dashHeader: CSSProperties = {
 
 export const dashCard: CSSProperties = {
   background: DASH.card,
-  border: `2px solid #8D6B1F`,
+  border: `2px solid #6B3F24`,
   borderRadius: 16,
   overflow: "hidden",
   boxShadow: DASH.shadow,
@@ -87,7 +87,7 @@ export const dashAside: CSSProperties = {
 export const dashInput: CSSProperties = {
   width: "100%",
   padding: "8px 10px",
-  border: "2px solid #8D6B1F",
+  border: "2px solid #6B3F24",
   borderRadius: 12,
   backgroundColor: DASH.input,
   color: DASH.text,
@@ -99,7 +99,7 @@ export const dashInput: CSSProperties = {
 export const dashTag: CSSProperties = {
   background: "#F3E6C8",
   color: "#414141",
-  border: "2px solid #8D6B1F",
+  border: "2px solid #6B3F24",
   fontSize: 10,
   padding: "4px 8px",
   borderRadius: 10,
@@ -135,7 +135,7 @@ export const dashPlanAccent: CSSProperties = {
 
 export const dashPlanBox: CSSProperties = {
   ...dashInnerBox,
-  border: `2px solid #8D6B1F`,
+  border: `2px solid #6B3F24`,
   textAlign: "center",
   padding: 10,
 };
@@ -161,7 +161,7 @@ export function compatBadgeStyle(_score: number, compact = true): CSSProperties 
     borderRadius: 6,
     fontWeight: 800,
     display: "inline-block",
-    border: "2px solid #8D6B1F",
+    border: "2px solid #6B3F24",
   };
 }
 

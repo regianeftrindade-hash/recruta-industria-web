@@ -3077,9 +3077,9 @@ export default function CadastroProfissional({
                     <div
                       key={index}
                       className={index === 0 ? blocoErro('experiencias') : undefined}
-                      style={{ border: '2px solid #8D6B1F', padding: '15px', borderRadius: '4px', backgroundColor: '#E8D5A3' }}
+                      style={{ border: '2px solid #6B3F24', padding: '15px', borderRadius: '4px', backgroundColor: '#E8D5A3' }}
                     >
-                      <p style={{ margin: '0 0 10px', fontWeight: 'bold', color: '#C89B3C' }}>Empresa {index + 1}</p>
+                      <p style={{ margin: '0 0 10px', fontWeight: 'bold', color: '#B06A3A' }}>Empresa {index + 1}</p>
                       <div className={styles.fieldsRow}>
                         <div className={index === 0 ? fg('experiencias') : styles.fieldGroup}>
                           <LabelMarcador>{t("registration.ui.nome-da-empresa")}</LabelMarcador>

@@ -14,7 +14,7 @@
   max-width: 520px;
   padding: 28px 22px;
   border-radius: 16px;
-  border: 1px solid #c89b3c;
+  border: 1px solid #B06A3A;
   background: #E8D5A3;
   box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
 }
@@ -25,7 +25,7 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #c89b3c;
+  color: #B06A3A;
   -webkit-text-stroke: 0.75px #000;
   paint-order: stroke fill;
 }
@@ -58,7 +58,7 @@
 }
 
 .back a {
-  color: #c89b3c;
+  color: #B06A3A;
   -webkit-text-stroke: 0.75px #000;
   paint-order: stroke fill;
   font-weight: 600;

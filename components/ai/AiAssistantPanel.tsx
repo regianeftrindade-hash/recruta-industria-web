@@ -99,7 +99,7 @@ export default function AiAssistantPanel({
   return (
     <section
       style={{
-        border: "2px solid #8D6B1F",
+        border: "2px solid #6B3F24",
         borderRadius: 14,
         padding: 14,
         background: "#E8D5A3",
@@ -108,7 +108,7 @@ export default function AiAssistantPanel({
       }}
     >
       <div style={{ display: "flex", justifyContent: "space-between", gap: 8, marginBottom: 8 }}>
-        <h3 style={{ margin: 0, fontSize: 14, color: "#C89B3C" }}>{title}</h3>
+        <h3 style={{ margin: 0, fontSize: 14, color: "#B06A3A" }}>{title}</h3>
         {usage ? (
           <span style={{ fontSize: 11, color: "var(--dash-text, #414141)" }}>
             {usage.usage.remaining}/{usage.usage.limit} usos no mês · {usage.planLabel}
@@ -150,8 +150,8 @@ export default function AiAssistantPanel({
               marginTop: 8,
               padding: "8px 14px",
               borderRadius: 8,
-              border: "1px solid #6b5218",
-              background: "linear-gradient(180deg, #8D6B1F 0%, #C89B3C 45%, #A87E2E 100%)",
+              border: "1px solid #5A321C",
+              background: "linear-gradient(180deg, #6B3F24 0%, #B06A3A 45%, #A87E2E 100%)",
               color: "#000",
               fontWeight: 700,
               fontSize: 12,

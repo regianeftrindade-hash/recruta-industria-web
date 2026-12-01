@@ -100,9 +100,9 @@ export async function generateMetadata(): Promise<Metadata> {
       images: [
         {
           url: "/logo-recruta.png",
-          width: 512,
-          height: 512,
-          alt: "Recruta Indústria",
+          width: 1225,
+          height: 499,
+          alt: "RecruitInd",
         },
       ],
     },

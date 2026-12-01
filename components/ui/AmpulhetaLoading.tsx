@@ -30,7 +30,7 @@ const keyframes = `
 export default function AmpulhetaLoading({
   label,
   size = 36,
-  color = '#C89B3C',
+  color = '#B06A3A',
   compact = false,
 }: AmpulhetaLoadingProps) {
   label = label ?? t('rest.ui.loadingProfile');

@@ -71,7 +71,7 @@
 
 .secondary,
 .fileLabel {
-  border: 2px solid #8d6b1f;
+  border: 2px solid #6B3F24;
   background: #f3e6c8;
   color: #24180a;
   cursor: pointer;
@@ -153,7 +153,7 @@
 }
 
 .modelOn {
-  border-color: #8d6b1f;
+  border-color: #6B3F24;
   background: #f3e6c8;
 }
 

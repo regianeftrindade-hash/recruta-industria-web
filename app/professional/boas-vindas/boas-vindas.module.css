@@ -5,7 +5,7 @@
   --background: #F3E6C8;
   --card-bg: #E8D5A3;
   --text-primary: #414141;
-  --border-color: #8D6B1F;
+  --border-color: #6B3F24;
   --focus-outline: rgba(200, 155, 60, 0.35);
 }
 
@@ -125,9 +125,9 @@
 }
 
 .primaryBtn {
-  background: linear-gradient(180deg, #8d6b1f 0%, #d4af37 45%, #c89b3c 100%);
+  background: linear-gradient(180deg, #6B3F24 0%, #C17A4A 45%, #B06A3A 100%);
   color: #000000;
-  border: 1px solid #6b5218;
+  border: 1px solid #5A321C;
   border-radius: 10px;
   padding: 14px 24px;
   font-size: 15px;

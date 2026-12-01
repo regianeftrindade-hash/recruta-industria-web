@@ -183,8 +183,8 @@
   color: #414141;
   font-size: 14px;
   font-weight: 700;
-  background: #E8C56A;
-  border: 2px solid #8D6B1F;
+  background: #D4A074;
+  border: 2px solid #6B3F24;
   border-radius: 8px;
   box-shadow: var(--ri-btn-3d-gold-shadow);
   cursor: pointer;
@@ -396,7 +396,7 @@
   width: 100%;
   min-height: 42px;
   padding: 8px 12px;
-  border: 2px solid #8D6B1F;
+  border: 2px solid #6B3F24;
   border-radius: 12px;
   background: #F3E6C8;
   color: #414141;
@@ -418,9 +418,9 @@
   justify-content: center;
   min-height: 42px;
   padding: 8px 16px;
-  border: 2px solid #8D6B1F;
+  border: 2px solid #6B3F24;
   border-radius: 8px;
-  background: #E8C56A;
+  background: #D4A074;
   color: #414141;
   font-size: 14px;
   font-weight: 700;
@@ -430,7 +430,7 @@
 }
 
 .pager a[aria-current="page"] {
-  background: #D4AF37;
+  background: #C17A4A;
 }
 
 .pager {

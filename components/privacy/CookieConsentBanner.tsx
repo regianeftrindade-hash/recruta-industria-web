@@ -96,8 +96,8 @@ export default function CookieConsentBanner() {
           style={{
             padding: "7px 12px",
             borderRadius: 8,
-            border: "2px solid #8D6B1F",
-            background: "#D4AF37",
+            border: "2px solid #6B3F24",
+            background: "#C17A4A",
             color: "#414141",
             fontWeight: 700,
             fontSize: "0.8rem",

@@ -28,7 +28,8 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: clamp(0.35rem, 0.85vh, 0.65rem);
+  /* Mais espaço entre os cards e a faixa inferior */
+  gap: clamp(1.1rem, 2.8vh, 2rem);
   overflow: hidden;
 }
 
@@ -54,7 +55,7 @@
   min-height: 0;
   width: 100%;
   border-radius: 22px;
-  border: 2px solid #c9a227;
+  border: 2px solid #B87333;
   background: linear-gradient(180deg, #fffef9 0%, #f6ebcd 100%);
   box-shadow:
     0 16px 36px rgba(100, 75, 18, 0.18),
@@ -73,7 +74,7 @@
 
 .homePathCard:hover {
   transform: translateY(-8px);
-  border-color: #a8841c;
+  border-color: #8B5528;
   box-shadow:
     0 28px 52px rgba(100, 75, 18, 0.32),
     0 1px 0 rgba(255, 255, 255, 0.75) inset;
@@ -170,8 +171,8 @@
   max-width: calc(100% - 1rem);
   padding: clamp(0.55rem, 1.1vh, 0.78rem) 1.35rem;
   border-radius: 999px;
-  border: 1.5px solid #7a5c14;
-  background: linear-gradient(180deg, #f3d56a 0%, #d4a017 45%, #b07d18 100%);
+  border: 1.5px solid #6B3F24;
+  background: linear-gradient(180deg, #E0A878 0%, #C17A4A 45%, #8B5528 100%);
   color: #1a150c !important;
   font-weight: 800;
   font-size: clamp(0.95rem, 1.65vh, 1.1rem);
@@ -179,7 +180,7 @@
   text-decoration: none !important;
   text-transform: none;
   box-shadow:
-    0 4px 0 #6a5010,
+    0 4px 0 #5A321C,
     0 12px 22px rgba(120, 90, 20, 0.32);
   transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
 }
@@ -194,7 +195,7 @@
   filter: brightness(1.08);
   transform: translateY(-3px);
   box-shadow:
-    0 6px 0 #6a5010,
+    0 6px 0 #5A321C,
     0 18px 28px rgba(120, 90, 20, 0.38);
 }
 
@@ -205,35 +206,28 @@
 .homePathCta:active {
   transform: translateY(1px);
   box-shadow:
-    0 2px 0 #6a5010,
+    0 2px 0 #5A321C,
     0 6px 12px rgba(120, 90, 20, 0.22);
 }
 
 .homePathCta:focus-visible {
-  outline: 2px solid #8d6b1f;
+  outline: 2px solid #6B3F24;
   outline-offset: 3px;
 }
 
-.homePathHint {
-  margin: 0.12rem 0 0;
-  color: #5a5342;
-  font-size: clamp(0.7rem, 1.2vh, 0.82rem);
-  font-weight: 650;
-  letter-spacing: 0.02em;
-  text-align: center;
-}
 
 /* —— Pitch de apoio (depois dos CTAs) —— */
 .homeHeroVisual {
   position: relative;
   width: 100%;
   flex: 0 0 auto;
-  max-height: min(22vh, 12.5rem);
-  min-height: clamp(6.5rem, 14vh, 10rem);
+  /* Faixa um pouco mais baixa */
+  max-height: min(15vh, 8.5rem);
+  min-height: clamp(4.8rem, 10vh, 7.2rem);
   isolation: isolate;
   border-radius: 14px;
   overflow: hidden;
-  border: 1px solid rgba(201, 162, 39, 0.4);
+  border: 1px solid rgba(193, 122, 74, 0.45);
   box-shadow: 0 6px 16px rgba(80, 60, 18, 0.1);
   background: #241e14;
   animation: homeFadeIn 0.45s 0.16s ease both;
@@ -247,9 +241,9 @@
 
 .homeHeroMedia img {
   object-fit: cover;
-  /* Mais rostos sorrindo na faixa inferior */
-  object-position: center 28%;
-  filter: saturate(0.95) contrast(1.04);
+  object-position: center 45%;
+  /* Engrenagens P&B com leve contraste; scrim cobre por cima */
+  filter: contrast(1.08) brightness(0.92);
 }
 
 .homeHeroScrim {
@@ -258,9 +252,9 @@
   z-index: 1;
   background: linear-gradient(
     100deg,
-    rgba(24, 20, 12, 0.82) 0%,
-    rgba(24, 20, 12, 0.55) 55%,
-    rgba(24, 20, 12, 0.28) 100%
+    rgba(42, 28, 20, 0.78) 0%,
+    rgba(42, 28, 20, 0.5) 55%,
+    rgba(42, 28, 20, 0.3) 100%
   );
   pointer-events: none;
 }
@@ -299,7 +293,7 @@
   width: 0.34rem;
   height: 0.34rem;
   border-radius: 50%;
-  background: #e8c547;
+  background: #D4A074;
   animation: homePulse 2.4s ease-in-out infinite;
   flex-shrink: 0;
 }
@@ -327,7 +321,7 @@
 
 .homePitchExclusive {
   margin: 0;
-  color: #e8c547;
+  color: #D4A074;
   font-size: clamp(0.66rem, 1.15vh, 0.8rem);
   line-height: 1.25;
   font-weight: 700;
@@ -389,7 +383,7 @@
 }
 
 .homeTrustValue {
-  color: #8d6b1f;
+  color: #6B3F24;
   font-size: clamp(1.15rem, 2.4vh, 1.55rem);
   font-weight: 800;
   line-height: 1;

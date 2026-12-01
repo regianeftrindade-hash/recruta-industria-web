@@ -22,21 +22,21 @@ const COLORS = {
   preto: "#F3E6C8",
   cardBg: "#E8D5A3",
   tinta: "#414141",
-  dourado: "#D4AF37",
-  douradoEscuro: "#8D6B1F",
+  dourado: "#C17A4A",
+  douradoEscuro: "#6B3F24",
   branco: "#414141",
   textoSuave: "#414141",
 };
 
 const BTN_GOLD: React.CSSProperties = {
-  background: "#E8C56A",
+  background: "#D4A074",
   color: "#414141",
-  border: "2px solid #8D6B1F",
+  border: "2px solid #6B3F24",
   borderRadius: 12,
   fontWeight: 700,
   cursor: "pointer",
   boxShadow:
-    "inset 0 1px 0 rgba(255, 228, 150, 0.55), inset 0 -2px 0 rgba(74, 50, 12, 0.42), 0 3px 0 #5a4512, 0 4px 10px rgba(0, 0, 0, 0.45)",
+    "inset 0 1px 0 rgba(255, 228, 150, 0.55), inset 0 -2px 0 rgba(74, 50, 12, 0.42), 0 3px 0 #4A2A18, 0 4px 10px rgba(0, 0, 0, 0.45)",
 };
 
 export default function Pagamento() {
@@ -153,7 +153,7 @@ export default function Pagamento() {
     return (
       <div style={{ position: "relative", minHeight: "100vh", background: COLORS.preto, padding: "30px", color: COLORS.branco, overflow: "hidden" }}>
         <AuthAtmosphere />
-        <div style={{ position: "relative", zIndex: 1, maxWidth: 560, margin: "80px auto", background: "#E8D5A3", borderRadius: 16, padding: 28, border: "2px solid #8D6B1F", textAlign: "center" }}>
+        <div style={{ position: "relative", zIndex: 1, maxWidth: 560, margin: "80px auto", background: "#E8D5A3", borderRadius: 16, padding: 28, border: "2px solid #6B3F24", textAlign: "center" }}>
           <h1 style={{ margin: "0 0 12px", fontSize: 24, color: COLORS.dourado }}>{exactUi("Plano profissional")}</h1>
           <p style={{ margin: "0 0 18px", lineHeight: 1.5 }}>
             {offering === null
@@ -216,12 +216,12 @@ export default function Pagamento() {
             <button
               type="button"
               onClick={() => setMethod('card')}
-              style={{ flex: 1, padding: '10px', borderRadius: '10px', border: method === 'card' ? '2px solid #C89B3C' : '2px solid #8D6B1F', background: method === 'card' ? 'linear-gradient(180deg, #8D6B1F 0%, #D4AF37 45%, #C89B3C 100%)' : 'linear-gradient(180deg, #5a4512 0%, #7a5f1c 45%, #8D6B1F 100%)', fontWeight: 800, color: method === 'card' ? '#000' : '#F2F2F2', cursor: 'pointer' }}
+              style={{ flex: 1, padding: '10px', borderRadius: '10px', border: method === 'card' ? '2px solid #B06A3A' : '2px solid #6B3F24', background: method === 'card' ? 'linear-gradient(180deg, #6B3F24 0%, #C17A4A 45%, #B06A3A 100%)' : 'linear-gradient(180deg, #4A2A18 0%, #7a5f1c 45%, #6B3F24 100%)', fontWeight: 800, color: method === 'card' ? '#000' : '#F2F2F2', cursor: 'pointer' }}
             >Cartão</button>
             <button
               type="button"
               onClick={() => setMethod('pix')}
-              style={{ flex: 1, padding: '10px', borderRadius: '10px', border: method === 'pix' ? '2px solid #C89B3C' : '2px solid #8D6B1F', background: method === 'pix' ? 'linear-gradient(180deg, #8D6B1F 0%, #D4AF37 45%, #C89B3C 100%)' : 'linear-gradient(180deg, #5a4512 0%, #7a5f1c 45%, #8D6B1F 100%)', fontWeight: 800, color: method === 'pix' ? '#000' : '#F2F2F2', cursor: 'pointer' }}
+              style={{ flex: 1, padding: '10px', borderRadius: '10px', border: method === 'pix' ? '2px solid #B06A3A' : '2px solid #6B3F24', background: method === 'pix' ? 'linear-gradient(180deg, #6B3F24 0%, #C17A4A 45%, #B06A3A 100%)' : 'linear-gradient(180deg, #4A2A18 0%, #7a5f1c 45%, #6B3F24 100%)', fontWeight: 800, color: method === 'pix' ? '#000' : '#F2F2F2', cursor: 'pointer' }}
             >Pix</button>
           </div>
 

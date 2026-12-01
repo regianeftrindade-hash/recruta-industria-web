@@ -8,21 +8,21 @@ const COLORS = {
   preto: '#F3E6C8',
   cardBg: '#E8D5A3',
   tinta: '#414141',
-  dourado: '#D4AF37',
-  douradoEscuro: '#8D6B1F',
+  dourado: '#C17A4A',
+  douradoEscuro: '#6B3F24',
   branco: '#414141',
   textoSuave: '#414141',
 }
 
 const BTN_GOLD: React.CSSProperties = {
-  background: '#E8C56A',
+  background: '#D4A074',
   color: '#414141',
-  border: '2px solid #8D6B1F',
+  border: '2px solid #6B3F24',
   borderRadius: 12,
   fontWeight: 700,
   cursor: 'pointer',
   boxShadow:
-    'inset 0 1px 0 rgba(255, 228, 150, 0.55), inset 0 -2px 0 rgba(74, 50, 12, 0.42), 0 3px 0 #5a4512, 0 4px 10px rgba(0, 0, 0, 0.45)',
+    'inset 0 1px 0 rgba(255, 228, 150, 0.55), inset 0 -2px 0 rgba(74, 50, 12, 0.42), 0 3px 0 #4A2A18, 0 4px 10px rgba(0, 0, 0, 0.45)',
 }
 
 interface AuditLog {
@@ -171,7 +171,7 @@ export default function SecurityDashboard() {
           onClick={() => setActiveTab('logs')}
           style={{
             padding: '12px 20px',
-            background: activeTab === 'logs' ? 'linear-gradient(180deg, #8D6B1F 0%, #D4AF37 45%, #C89B3C 100%)' : 'linear-gradient(180deg, #5a4512 0%, #7a5f1c 45%, #8D6B1F 100%)',
+            background: activeTab === 'logs' ? 'linear-gradient(180deg, #6B3F24 0%, #C17A4A 45%, #B06A3A 100%)' : 'linear-gradient(180deg, #4A2A18 0%, #7a5f1c 45%, #6B3F24 100%)',
             color: activeTab === 'logs' ? COLORS.tinta : COLORS.branco,
             border: 'none',
             cursor: 'pointer',
@@ -185,7 +185,7 @@ export default function SecurityDashboard() {
           onClick={() => setActiveTab('locks')}
           style={{
             padding: '12px 20px',
-            background: activeTab === 'locks' ? 'linear-gradient(180deg, #8D6B1F 0%, #D4AF37 45%, #C89B3C 100%)' : 'linear-gradient(180deg, #5a4512 0%, #7a5f1c 45%, #8D6B1F 100%)',
+            background: activeTab === 'locks' ? 'linear-gradient(180deg, #6B3F24 0%, #C17A4A 45%, #B06A3A 100%)' : 'linear-gradient(180deg, #4A2A18 0%, #7a5f1c 45%, #6B3F24 100%)',
             color: activeTab === 'locks' ? COLORS.tinta : COLORS.branco,
             border: 'none',
             cursor: 'pointer',
@@ -199,7 +199,7 @@ export default function SecurityDashboard() {
           onClick={() => setActiveTab('tools')}
           style={{
             padding: '12px 20px',
-            background: activeTab === 'tools' ? 'linear-gradient(180deg, #8D6B1F 0%, #D4AF37 45%, #C89B3C 100%)' : 'linear-gradient(180deg, #5a4512 0%, #7a5f1c 45%, #8D6B1F 100%)',
+            background: activeTab === 'tools' ? 'linear-gradient(180deg, #6B3F24 0%, #C17A4A 45%, #B06A3A 100%)' : 'linear-gradient(180deg, #4A2A18 0%, #7a5f1c 45%, #6B3F24 100%)',
             color: activeTab === 'tools' ? COLORS.tinta : COLORS.branco,
             border: 'none',
             cursor: 'pointer',
@@ -276,7 +276,7 @@ export default function SecurityDashboard() {
               }}
             >
               <thead>
-                <tr style={{ background: 'linear-gradient(180deg, #8D6B1F 0%, #D4AF37 45%, #C89B3C 100%)', color: COLORS.tinta }}>
+                <tr style={{ background: 'linear-gradient(180deg, #6B3F24 0%, #C17A4A 45%, #B06A3A 100%)', color: COLORS.tinta }}>
                   <th style={{ padding: '12px', textAlign: 'left' }}>{exactUi("Data")}</th>
                   <th style={{ padding: '12px', textAlign: 'left' }}>{exactUi("Evento")}</th>
                   <th style={{ padding: '12px', textAlign: 'left' }}>{exactUi("Usuário")}</th>

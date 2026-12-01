@@ -541,7 +541,7 @@ export default function DashboardProfissional() {
             justifyContent: "flex-end",
             width: "100%",
             paddingTop: 10,
-            borderBottom: "2px solid #8D6B1F",
+            borderBottom: "2px solid #6B3F24",
             marginBottom: 0,
           }}
         >
@@ -572,9 +572,9 @@ export default function DashboardProfissional() {
                   fontWeight: 700,
                   whiteSpace: "nowrap",
                   color: "#000",
-                  background: ativo ? "#E8C56A" : "#F3E6C8",
-                  border: "2px solid #8D6B1F",
-                  borderBottom: ativo ? "2px solid var(--dash-bg)" : "2px solid #8D6B1F",
+                  background: ativo ? "#D4A074" : "#F3E6C8",
+                  border: "2px solid #6B3F24",
+                  borderBottom: ativo ? "2px solid var(--dash-bg)" : "2px solid #6B3F24",
                   borderRadius: "14px 14px 0 0",
                   marginBottom: -2,
                   position: "relative",
@@ -589,7 +589,7 @@ export default function DashboardProfissional() {
                 {tab.badge > 0 ? (
                   <span
                     style={{
-                      background: "#8D6B1F",
+                      background: "#6B3F24",
                       color: "#F3E6C8",
                       borderRadius: 999,
                       fontSize: 9,
@@ -616,7 +616,7 @@ export default function DashboardProfissional() {
             ...dashCard,
             margin: "0 0 10px",
             padding: 16,
-            border: "2px solid #8D6B1F",
+            border: "2px solid #6B3F24",
           }}
         >
           <h2 style={{ margin: "0 0 8px", fontSize: 15, fontWeight: 800, color: DASH.gold, lineHeight: 1.35 }}>
@@ -707,7 +707,7 @@ export default function DashboardProfissional() {
               {fotoSrc ? (
                 <img src={fotoSrc} alt={t("internal.pro.photoAlt")} style={avatarImageStyle(56)} decoding="async" />
               ) : (
-                <div style={{ width: 56, height: 56, borderRadius: "50%", background: DASH.input, border: `2px solid #8D6B1F`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 22 }}>👤</div>
+                <div style={{ width: 56, height: 56, borderRadius: "50%", background: DASH.input, border: `2px solid #6B3F24`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 22 }}>👤</div>
               )}
             </div>
             <div style={{ flex: "1 1 140px", minWidth: 0 }}>
@@ -717,8 +717,8 @@ export default function DashboardProfissional() {
                   display: "inline-block",
                   padding: "2px 8px",
                   borderRadius: 999,
-                  border: "2px solid #8D6B1F",
-                  background: "#E8C56A",
+                  border: "2px solid #6B3F24",
+                  background: "#D4A074",
                   color: "#000",
                   fontSize: 10,
                   fontWeight: 800,
