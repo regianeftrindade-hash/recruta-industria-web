@@ -137,7 +137,7 @@
 }
 
 .primaryBtn {
-  background: linear-gradient(180deg, #6B3F24 0%, #C17A4A 45%, #B06A3A 100%);
+  background: var(--ri-steel-gradient);
   color: #000000;
   border: 1px solid #5A321C;
   box-shadow: var(--ri-btn-3d-gold-shadow);

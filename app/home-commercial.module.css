@@ -177,18 +177,28 @@
   max-width: calc(100% - 1rem);
   padding: clamp(0.55rem, 1.1vh, 0.78rem) 1.35rem;
   border-radius: 999px;
-  /* teste: aço/prata em vez de cobre */
+  /* aço polido brilhante */
   border: 1.5px solid #5A6570;
-  background: linear-gradient(180deg, #F2F4F6 0%, #C8CDD4 42%, #8A939E 100%);
-  color: #1c2228 !important;
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #f4f7fa 12%,
+    #d5dce3 38%,
+    #9aa4b0 62%,
+    #6e7884 82%,
+    #b8c0c8 100%
+  );
+  color: #1a1f24 !important;
   font-weight: 800;
   font-size: clamp(0.95rem, 1.65vh, 1.1rem);
   letter-spacing: 0.02em;
   text-decoration: none !important;
   text-transform: none;
   box-shadow:
-    0 4px 0 #4A5560,
-    0 12px 22px rgba(40, 50, 60, 0.28);
+    inset 0 2px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(40, 48, 56, 0.28),
+    0 4px 0 #3e4750,
+    0 12px 22px rgba(30, 40, 50, 0.32);
   transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
 }
 
@@ -199,11 +209,13 @@
 }
 
 .homePathCta:hover {
-  filter: brightness(1.06);
+  filter: brightness(1.08);
   transform: translateY(-3px);
   box-shadow:
-    0 6px 0 #4A5560,
-    0 18px 28px rgba(40, 50, 60, 0.34);
+    inset 0 2px 0 rgba(255, 255, 255, 1),
+    inset 0 -1px 0 rgba(40, 48, 56, 0.22),
+    0 6px 0 #3e4750,
+    0 18px 28px rgba(30, 40, 50, 0.38);
 }
 
 .homePathCta:hover .homePathCtaArrow {
@@ -213,8 +225,9 @@
 .homePathCta:active {
   transform: translateY(1px);
   box-shadow:
-    0 2px 0 #4A5560,
-    0 6px 12px rgba(40, 50, 60, 0.2);
+    inset 0 2px 4px rgba(40, 48, 56, 0.35),
+    0 1px 0 #3e4750,
+    0 6px 12px rgba(30, 40, 50, 0.22);
 }
 
 .homePathCta:focus-visible {

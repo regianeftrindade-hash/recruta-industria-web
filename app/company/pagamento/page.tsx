@@ -405,10 +405,12 @@ function PagamentoEmpresa() {
                               fontSize: 14,
                               fontWeight: 700,
                               cursor: "pointer",
-                              color: "#414141",
-                              border: "2px solid #6B3F24",
+                              color: "#1A1F24",
+                              border: "2px solid #5A6570",
                               borderRadius: 12,
-                              background: active ? "#C17A4A" : "#D4A074",
+                              background: active
+                                ? "linear-gradient(180deg, #D5DCE3 0%, #9AA4B0 45%, #6E7884 100%)"
+                                : "linear-gradient(180deg, #FFFFFF 0%, #F4F7FA 12%, #D5DCE3 38%, #9AA4B0 62%, #6E7884 82%, #B8C0C8 100%)",
                               boxShadow: active ? BUTTON_3D_GOLD_SHADOW_ACTIVE : BUTTON_3D_GOLD_SHADOW,
                               transform: active ? "translateY(1px)" : "none",
                             }}

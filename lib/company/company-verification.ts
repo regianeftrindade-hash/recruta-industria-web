@@ -67,5 +67,5 @@ export function companyVerificationTagStyle(tag: CompanyVerificationTag): {
 } {
   if (tag === 'Aprovado') return { background: '#1a3d1a', color: '#9ae6b4' };
   if (tag === 'Negado') return { background: '#3d1a1a', color: '#f87171' };
-  return { background: '#D4A074', color: '#24180a' };
+  return { background: 'linear-gradient(180deg, #FFFFFF 0%, #F4F7FA 12%, #D5DCE3 38%, #9AA4B0 62%, #6E7884 82%, #B8C0C8 100%)', color: '#24180a' };
 }

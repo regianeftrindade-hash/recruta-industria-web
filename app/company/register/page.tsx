@@ -272,7 +272,7 @@ function CadastroEmpresaForm({ incorporado = false }: { incorporado?: boolean })
               padding: 14,
               borderRadius: 12,
               border: "2px solid #6B3F24",
-              background: "#C17A4A",
+              background: "linear-gradient(180deg, #FFFFFF 0%, #F4F7FA 12%, #D5DCE3 38%, #9AA4B0 62%, #6E7884 82%, #B8C0C8 100%)",
               color: "#414141",
               fontWeight: 700,
               cursor: loading ? "wait" : "pointer",

@@ -70,7 +70,7 @@
 }
 
 .primary {
-  background: linear-gradient(180deg, #6B3F24 0%, #B06A3A 45%, #A87E2E 100%);
+  background: var(--ri-steel-gradient);
   color: #000000;
   padding: 0.75rem 1.25rem;
   border: 1px solid #5A321C;
@@ -83,7 +83,7 @@
 }
 
 .secondary {
-  background: linear-gradient(180deg, #6B3F24 0%, #B06A3A 45%, #A87E2E 100%);
+  background: var(--ri-steel-gradient);
   color: #000000;
   padding: 0.75rem 1.25rem;
   border: 1px solid #5A321C;

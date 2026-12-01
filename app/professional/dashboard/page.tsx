@@ -718,7 +718,7 @@ export default function DashboardProfissional() {
                   padding: "2px 8px",
                   borderRadius: 999,
                   border: "2px solid #6B3F24",
-                  background: "#D4A074",
+                  background: "linear-gradient(180deg, #FFFFFF 0%, #F4F7FA 12%, #D5DCE3 38%, #9AA4B0 62%, #6E7884 82%, #B8C0C8 100%)",
                   color: "#000",
                   fontSize: 10,
                   fontWeight: 800,

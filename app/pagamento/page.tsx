@@ -29,7 +29,7 @@ const COLORS = {
 };
 
 const BTN_GOLD: React.CSSProperties = {
-  background: "#D4A074",
+  background: "linear-gradient(180deg, #FFFFFF 0%, #F4F7FA 12%, #D5DCE3 38%, #9AA4B0 62%, #6E7884 82%, #B8C0C8 100%)",
   color: "#414141",
   border: "2px solid #6B3F24",
   borderRadius: 12,
@@ -216,12 +216,12 @@ export default function Pagamento() {
             <button
               type="button"
               onClick={() => setMethod('card')}
-              style={{ flex: 1, padding: '10px', borderRadius: '10px', border: method === 'card' ? '2px solid #B06A3A' : '2px solid #6B3F24', background: method === 'card' ? 'linear-gradient(180deg, #6B3F24 0%, #C17A4A 45%, #B06A3A 100%)' : 'linear-gradient(180deg, #4A2A18 0%, #7a5f1c 45%, #6B3F24 100%)', fontWeight: 800, color: method === 'card' ? '#000' : '#F2F2F2', cursor: 'pointer' }}
+              style={{ flex: 1, padding: '10px', borderRadius: '10px', border: method === 'card' ? '2px solid #B06A3A' : '2px solid #6B3F24', background: method === 'card' ? 'linear-gradient(180deg, #FFFFFF 0%, #F4F7FA 12%, #D5DCE3 38%, #9AA4B0 62%, #6E7884 82%, #B8C0C8 100%)' : 'linear-gradient(180deg, #4A2A18 0%, #7a5f1c 45%, #6B3F24 100%)', fontWeight: 800, color: method === 'card' ? '#000' : '#F2F2F2', cursor: 'pointer' }}
             >Cartão</button>
             <button
               type="button"
               onClick={() => setMethod('pix')}
-              style={{ flex: 1, padding: '10px', borderRadius: '10px', border: method === 'pix' ? '2px solid #B06A3A' : '2px solid #6B3F24', background: method === 'pix' ? 'linear-gradient(180deg, #6B3F24 0%, #C17A4A 45%, #B06A3A 100%)' : 'linear-gradient(180deg, #4A2A18 0%, #7a5f1c 45%, #6B3F24 100%)', fontWeight: 800, color: method === 'pix' ? '#000' : '#F2F2F2', cursor: 'pointer' }}
+              style={{ flex: 1, padding: '10px', borderRadius: '10px', border: method === 'pix' ? '2px solid #B06A3A' : '2px solid #6B3F24', background: method === 'pix' ? 'linear-gradient(180deg, #FFFFFF 0%, #F4F7FA 12%, #D5DCE3 38%, #9AA4B0 62%, #6E7884 82%, #B8C0C8 100%)' : 'linear-gradient(180deg, #4A2A18 0%, #7a5f1c 45%, #6B3F24 100%)', fontWeight: 800, color: method === 'pix' ? '#000' : '#F2F2F2', cursor: 'pointer' }}
             >Pix</button>
           </div>
 

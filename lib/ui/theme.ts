@@ -6,8 +6,8 @@ export const COLORS = {
   preto: "#F3E6C8",
   /** Fundo de cards / painéis */
   cardBg: "#E8D4C0",
-  /** Texto em botões cobre — não usar como fundo */
-  tinta: "#2A1C14",
+  /** Texto em botões de aço — não usar como fundo */
+  tinta: "#1A1F24",
   dourado: "#C17A4A",
   douradoEscuro: "#6B3F24",
   prata: "#C8CDD4",
@@ -15,6 +15,16 @@ export const COLORS = {
   branco: "#414141",
   textoSuave: "#414141",
 } as const;
+
+/** Gradiente de aço polido brilhante (botões 3D) */
+export const STEEL_GRADIENT =
+  "linear-gradient(180deg, #FFFFFF 0%, #F4F7FA 12%, #D5DCE3 38%, #9AA4B0 62%, #6E7884 82%, #B8C0C8 100%)";
+
+export const STEEL_GRADIENT_MUTED =
+  "linear-gradient(180deg, #E8ECF0 0%, #C5CCD4 45%, #8A939E 100%)";
+
+export const STEEL_GRADIENT_DISABLED =
+  "linear-gradient(180deg, #EEF1F4 0%, #D0D5DB 100%)";
 
 export const FONT_STACK =
   "var(--font-oswald), 'Oswald', 'Bebas Neue', 'Teko', Impact, sans-serif";
@@ -42,20 +52,23 @@ export const goldTextGradient: CSSProperties = {
   WebkitTextFillColor: "transparent",
 };
 
-export const GOLD_GRADIENT = "#D4A074";
+/** @deprecated alias — botões usam aço polido */
+export const GOLD_GRADIENT = STEEL_GRADIENT;
 
-export const GOLD_GRADIENT_MUTED = "#D4A074";
+/** @deprecated alias */
+export const GOLD_GRADIENT_MUTED = STEEL_GRADIENT_MUTED;
 
-export const GOLD_GRADIENT_DISABLED = "#D4A074";
+/** @deprecated alias */
+export const GOLD_GRADIENT_DISABLED = STEEL_GRADIENT_DISABLED;
 
 export const goldButtonStyle: CSSProperties = {
-  background: GOLD_GRADIENT,
+  background: STEEL_GRADIENT,
   color: COLORS.tinta,
-  border: "2px solid #6B3F24",
+  border: "2px solid #5A6570",
   fontWeight: 700,
   cursor: "pointer",
   boxShadow:
-    "inset 0 1px 0 rgba(232, 180, 140, 0.45), inset 0 -2px 0 rgba(74, 42, 24, 0.42), 0 3px 0 #4A2A18, 0 4px 10px rgba(0, 0, 0, 0.45)",
+    "inset 0 2px 0 rgba(255, 255, 255, 0.95), inset 0 -2px 0 rgba(40, 48, 56, 0.35), 0 3px 0 #3E4750, 0 6px 14px rgba(30, 40, 50, 0.35)",
 };
 
 export const inputStyle: CSSProperties = {

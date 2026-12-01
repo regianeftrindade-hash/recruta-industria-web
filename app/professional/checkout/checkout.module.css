@@ -53,13 +53,13 @@
 
 .methodBtn:hover {
   border-color: #5A321C;
-  background: #D4A074;
+  background: var(--ri-steel-gradient);
   color: #414141;
 }
 
 .methodBtn.active {
   border-color: #5A321C;
-  background: #D4A074;
+  background: var(--ri-steel-gradient);
   color: #414141;
   box-shadow: var(--ri-btn-3d-gold-shadow);
 }
@@ -137,7 +137,7 @@
 
 .copyBtn {
   padding: 0.75rem 1.5rem;
-  background: #D4A074;
+  background: var(--ri-steel-gradient);
   color: #414141;
   border: 1px solid #5A321C;
   border-radius: 8px;
@@ -296,7 +296,7 @@
 .confirmBtn {
   width: 100%;
   padding: 1rem;
-  background: #D4A074;
+  background: var(--ri-steel-gradient);
   color: #414141;
   border: 1px solid #5A321C;
   border-radius: 8px;
