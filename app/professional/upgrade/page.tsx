@@ -49,7 +49,7 @@ function UpgradePageContent() {
             type="button"
             onClick={() => router.push("/professional/dashboard")}
             style={{
-              background: "linear-gradient(180deg, #FFFFFF 0%, #FCFCFE 6%, #E6E5E7 14%, #CAC9CC 24%, #B3B2B4 34%, #F5F4F6 44%, #C5C4C6 54%, #A9A6A8 64%, #E6E5E7 76%, #B3B2B4 88%, #CAC9CC 100%)",
+              background: "radial-gradient(ellipse 120% 70% at 50% 0%, #FFFFFF 0%, rgba(255,255,255,0) 55%), linear-gradient(180deg, #F4F4F6 0%, #D0D0D4 55%, #B4B4BA 100%)",
               color: "#000",
               padding: "14px 40px",
               border: "1px solid #5A321C",
@@ -190,7 +190,7 @@ function UpgradePageContent() {
             <button
               onClick={() => router.push('/professional/dashboard')}
               style={{
-                background: 'linear-gradient(180deg, #FFFFFF 0%, #FCFCFE 6%, #E6E5E7 14%, #CAC9CC 24%, #B3B2B4 34%, #F5F4F6 44%, #C5C4C6 54%, #A9A6A8 64%, #E6E5E7 76%, #B3B2B4 88%, #CAC9CC 100%)',
+                background: 'radial-gradient(ellipse 120% 70% at 50% 0%, #FFFFFF 0%, rgba(255,255,255,0) 55%), linear-gradient(180deg, #F4F4F6 0%, #D0D0D4 55%, #B4B4BA 100%)',
                 color: '#000',
                 padding: '14px 40px',
                 border: '1px solid #5A321C',
@@ -206,7 +206,7 @@ function UpgradePageContent() {
             <button
               onClick={() => router.push('/professional/pagamento')}
               style={{
-                background: 'linear-gradient(180deg, #FFFFFF 0%, #FCFCFE 6%, #E6E5E7 14%, #CAC9CC 24%, #B3B2B4 34%, #F5F4F6 44%, #C5C4C6 54%, #A9A6A8 64%, #E6E5E7 76%, #B3B2B4 88%, #CAC9CC 100%)',
+                background: 'radial-gradient(ellipse 120% 70% at 50% 0%, #FFFFFF 0%, rgba(255,255,255,0) 55%), linear-gradient(180deg, #F4F4F6 0%, #D0D0D4 55%, #B4B4BA 100%)',
                 color: '#000',
                 padding: '14px 40px',
                 border: '1px solid #5A321C',

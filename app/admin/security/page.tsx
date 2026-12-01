@@ -15,7 +15,7 @@ const COLORS = {
 }
 
 const BTN_GOLD: React.CSSProperties = {
-  background: 'linear-gradient(180deg, #FFFFFF 0%, #FCFCFE 6%, #E6E5E7 14%, #CAC9CC 24%, #B3B2B4 34%, #F5F4F6 44%, #C5C4C6 54%, #A9A6A8 64%, #E6E5E7 76%, #B3B2B4 88%, #CAC9CC 100%)',
+  background: 'radial-gradient(ellipse 120% 70% at 50% 0%, #FFFFFF 0%, rgba(255,255,255,0) 55%), linear-gradient(180deg, #F4F4F6 0%, #D0D0D4 55%, #B4B4BA 100%)',
   color: '#414141',
   border: '2px solid #6B3F24',
   borderRadius: 12,
@@ -171,7 +171,7 @@ export default function SecurityDashboard() {
           onClick={() => setActiveTab('logs')}
           style={{
             padding: '12px 20px',
-            background: activeTab === 'logs' ? 'linear-gradient(180deg, #FFFFFF 0%, #FCFCFE 6%, #E6E5E7 14%, #CAC9CC 24%, #B3B2B4 34%, #F5F4F6 44%, #C5C4C6 54%, #A9A6A8 64%, #E6E5E7 76%, #B3B2B4 88%, #CAC9CC 100%)' : 'linear-gradient(180deg, #4A2A18 0%, #7a5f1c 45%, #6B3F24 100%)',
+            background: activeTab === 'logs' ? 'radial-gradient(ellipse 120% 70% at 50% 0%, #FFFFFF 0%, rgba(255,255,255,0) 55%), linear-gradient(180deg, #F4F4F6 0%, #D0D0D4 55%, #B4B4BA 100%)' : 'linear-gradient(180deg, #4A2A18 0%, #7a5f1c 45%, #6B3F24 100%)',
             color: activeTab === 'logs' ? COLORS.tinta : COLORS.branco,
             border: 'none',
             cursor: 'pointer',
@@ -185,7 +185,7 @@ export default function SecurityDashboard() {
           onClick={() => setActiveTab('locks')}
           style={{
             padding: '12px 20px',
-            background: activeTab === 'locks' ? 'linear-gradient(180deg, #FFFFFF 0%, #FCFCFE 6%, #E6E5E7 14%, #CAC9CC 24%, #B3B2B4 34%, #F5F4F6 44%, #C5C4C6 54%, #A9A6A8 64%, #E6E5E7 76%, #B3B2B4 88%, #CAC9CC 100%)' : 'linear-gradient(180deg, #4A2A18 0%, #7a5f1c 45%, #6B3F24 100%)',
+            background: activeTab === 'locks' ? 'radial-gradient(ellipse 120% 70% at 50% 0%, #FFFFFF 0%, rgba(255,255,255,0) 55%), linear-gradient(180deg, #F4F4F6 0%, #D0D0D4 55%, #B4B4BA 100%)' : 'linear-gradient(180deg, #4A2A18 0%, #7a5f1c 45%, #6B3F24 100%)',
             color: activeTab === 'locks' ? COLORS.tinta : COLORS.branco,
             border: 'none',
             cursor: 'pointer',
@@ -199,7 +199,7 @@ export default function SecurityDashboard() {
           onClick={() => setActiveTab('tools')}
           style={{
             padding: '12px 20px',
-            background: activeTab === 'tools' ? 'linear-gradient(180deg, #FFFFFF 0%, #FCFCFE 6%, #E6E5E7 14%, #CAC9CC 24%, #B3B2B4 34%, #F5F4F6 44%, #C5C4C6 54%, #A9A6A8 64%, #E6E5E7 76%, #B3B2B4 88%, #CAC9CC 100%)' : 'linear-gradient(180deg, #4A2A18 0%, #7a5f1c 45%, #6B3F24 100%)',
+            background: activeTab === 'tools' ? 'radial-gradient(ellipse 120% 70% at 50% 0%, #FFFFFF 0%, rgba(255,255,255,0) 55%), linear-gradient(180deg, #F4F4F6 0%, #D0D0D4 55%, #B4B4BA 100%)' : 'linear-gradient(180deg, #4A2A18 0%, #7a5f1c 45%, #6B3F24 100%)',
             color: activeTab === 'tools' ? COLORS.tinta : COLORS.branco,
             border: 'none',
             cursor: 'pointer',
@@ -276,7 +276,7 @@ export default function SecurityDashboard() {
               }}
             >
               <thead>
-                <tr style={{ background: 'linear-gradient(180deg, #FFFFFF 0%, #FCFCFE 6%, #E6E5E7 14%, #CAC9CC 24%, #B3B2B4 34%, #F5F4F6 44%, #C5C4C6 54%, #A9A6A8 64%, #E6E5E7 76%, #B3B2B4 88%, #CAC9CC 100%)', color: COLORS.tinta }}>
+                <tr style={{ background: 'radial-gradient(ellipse 120% 70% at 50% 0%, #FFFFFF 0%, rgba(255,255,255,0) 55%), linear-gradient(180deg, #F4F4F6 0%, #D0D0D4 55%, #B4B4BA 100%)', color: COLORS.tinta }}>
                   <th style={{ padding: '12px', textAlign: 'left' }}>{exactUi("Data")}</th>
                   <th style={{ padding: '12px', textAlign: 'left' }}>{exactUi("Evento")}</th>
                   <th style={{ padding: '12px', textAlign: 'left' }}>{exactUi("Usuário")}</th>

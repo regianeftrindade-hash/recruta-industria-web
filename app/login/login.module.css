@@ -460,7 +460,7 @@
   background: var(--ri-steel-gradient);
   color: #0B0D10;
   text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
-  border: 2px solid #A9A6A8;
+  border: 2px solid #A0A0A6;
   border-radius: 8px;
   cursor: pointer;
   font-family: inherit;
@@ -477,7 +477,7 @@
 }
 
 .btnPrimary:hover:not(:disabled) {
-  background: linear-gradient(180deg, #FFFFFF 0%, #F5F4F6 40%, #CAC9CC 100%);
+  background: radial-gradient(ellipse 120% 70% at 50% 0%, #FFFFFF 0%, rgba(255,255,255,0) 55%), linear-gradient(180deg, #FAFAFC 0%, #D8D8DC 55%, #C0C0C6 100%);
 }
 
 .btnPrimary:disabled {
@@ -495,7 +495,7 @@
   background: var(--ri-steel-gradient);
   color: #0B0D10;
   text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
-  border: 2px solid #A9A6A8;
+  border: 2px solid #A0A0A6;
   border-radius: 8px;
   font-family: inherit;
   font-size: 15px;
@@ -515,7 +515,7 @@
 }
 
 .btnGoogle:hover:not(:disabled) {
-  background: linear-gradient(180deg, #FFFFFF 0%, #F5F4F6 40%, #CAC9CC 100%);
+  background: radial-gradient(ellipse 120% 70% at 50% 0%, #FFFFFF 0%, rgba(255,255,255,0) 55%), linear-gradient(180deg, #FAFAFC 0%, #D8D8DC 55%, #C0C0C6 100%);
 }
 
 .btnGoogle:disabled {
@@ -537,7 +537,7 @@
   background: var(--ri-steel-gradient);
   color: #0B0D10;
   text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
-  border: 2px solid #A9A6A8;
+  border: 2px solid #A0A0A6;
   border-radius: 8px;
   cursor: pointer;
   font-family: inherit;
@@ -554,7 +554,7 @@
 }
 
 .btnSecondary:hover {
-  background: linear-gradient(180deg, #FFFFFF 0%, #F5F4F6 40%, #CAC9CC 100%);
+  background: radial-gradient(ellipse 120% 70% at 50% 0%, #FFFFFF 0%, rgba(255,255,255,0) 55%), linear-gradient(180deg, #FAFAFC 0%, #D8D8DC 55%, #C0C0C6 100%);
   color: #0B0D10;
 }
 
