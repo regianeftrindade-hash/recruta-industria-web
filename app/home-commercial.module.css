@@ -35,6 +35,8 @@
 
 /* —— Dois caminhos: mesma largura das faixas, CTAs centralizados —— */
 .homePaths {
+  position: relative;
+  z-index: 2;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(1.25rem, 2.8vw, 2.75rem);
@@ -357,12 +359,16 @@
 
 /* —— Prova social real —— */
 .homeTrust {
+  position: relative;
+  z-index: 1;
   flex: 0 0 auto;
   width: 100%;
   display: flex;
   flex-direction: column;
   gap: 0.28rem;
   animation: homeFadeIn 0.45s 0.2s ease both;
+  /* só informativo — não bloquear cliques nos CTAs acima */
+  pointer-events: none;
 }
 
 .homeTrustList {
