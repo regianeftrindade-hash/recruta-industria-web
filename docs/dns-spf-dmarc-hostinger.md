@@ -15,7 +15,7 @@ Só pode existir **um** SPF e **um** DMARC no domínio.
 | MX | `mx1.hostinger.com` (prio 5), `mx2.hostinger.com` (prio 10) | Recebimento Hostinger **já ativo** |
 | SPF TXT `@` | `v=spf1 include:_spf.mail.hostinger.com ~all` | **Já ativo** — único remetente SMTP da plataforma |
 | DMARC `_dmarc` | `v=DMARC1; p=none` | **Já ativo** em monitoramento; falta `rua`/`ruf` |
-| DKIM | Nenhum seletor público encontrado | **Pendente** — gerar no painel Hostinger |
+| DKIM | `hostingermail-a._domainkey` → CNAME Hostinger com chave RSA válida; `b`/`c` com `p=` vazio (reserva) | **Já publicado** (revalidado 2026-12-01) — não recriar |
 
 Remetente transacional no código: SMTP Hostinger via `lib/infra/email.ts` (`SMTP_HOST`/`SMTP_USER`/`SMTP_PASS`; From alinhado ao `SMTP_USER`). Caixas/aliases: `contato@`, `suporte@` e `recrutamento@` (`ADMIN_MAILBOX_ALIAS`). Não há Resend/SendGrid/SES no código atual — **não** adicione `include:` de outros provedores sem necessidade.
 
@@ -54,13 +54,17 @@ Comece em modo monitoramento (`p=none`). Depois de alguns dias sem problema, pod
 
 ---
 
-## 3. DKIM (Hostinger) — ação pendente (autorização necessária)
+## 3. DKIM (Hostinger) — já ativo na zona
 
-Não invente a chave: a Hostinger gera.
+Conferido em 2026-12-01 (Google DNS / 8.8.8.8):
 
-1. **E-mails → Domínio → Domain settings** (ou **DKIM personalizado**)
-2. Ative / copie o registro **CNAME** ou **TXT** que a Hostinger mostrar (geralmente algo como `hostingermail-a._domainkey`)
-3. Cole na zona DNS e aguarde “conectado”
+| Nome | Tipo | Conteúdo |
+|------|------|----------|
+| `hostingermail-a._domainkey` | CNAME | `hostingermail-a.dkim.mail.hostinger.com.` → TXT `v=DKIM1;k=rsa;p=…` (chave completa) |
+| `hostingermail-b._domainkey` | CNAME | `hostingermail-b.dkim.mail.hostinger.com.` → TXT `v=DKIM1;p=` (vazio) |
+| `hostingermail-c._domainkey` | CNAME | `hostingermail-c.dkim.mail.hostinger.com.` → TXT `v=DKIM1;p=` (vazio) |
+
+**Não** inventar TXT DKIM, **não** apagar esses CNAME e **não** republicar chave artificial. Se o painel Hostinger pedir “conectar”, use apenas o que o painel gerar e compare com a tabela acima.
 
 ---
 
@@ -81,6 +85,6 @@ Não remova `mx1`/`mx2.hostinger.com` enquanto as caixas `contato@` / `suporte@`
 ## Ordem sugerida (após autorização)
 
 1. Confirmar SPF (já ok)  
-2. Ativar DKIM no painel Hostinger e publicar o registro gerado  
-3. Atualizar DMARC com `rua`/`ruf` mantendo `p=none`  
-4. Após 1–2 semanas ok → trocar DMARC para `p=quarantine`
+2. Confirmar DKIM `hostingermail-a` (já ok na zona pública)  
+3. Atualizar **somente** DMARC `_dmarc` com `rua`/`ruf` mantendo `p=none` (precisa painel Hostinger ou `HOSTINGER_API_TOKEN`)  
+4. Após 1–2 semanas ok → considerar `p=quarantine` (nova autorização)
