@@ -1,6 +1,7 @@
 import { Prisma } from "@prisma/client";
 import { CONTRACT_TYPES, WORK_MODES, normalizeJobCurrency } from "@/lib/jobs/job-posting";
 import { resolveNewRegistrationCountry } from "@/lib/identity/registration-region";
+import { segmentSearchTerms } from "@/lib/jobs/job-segment-match";
 
 const CONTRACT_VALUES = new Set<string>(CONTRACT_TYPES.map((item) => item.value));
 const WORK_MODE_VALUES = new Set<string>(WORK_MODES.map((item) => item.value));
@@ -16,6 +17,10 @@ export type PeriodFilter = "" | "24h" | "7" | "15" | "30";
 
 export type JobSearchFilters = {
   q: string;
+  /** Cargo / título da vaga (contains em `title`). */
+  role: string;
+  /** Segmento industrial (taxonomia da plataforma; busca em título/descrição/observações). */
+  segment: string;
   contractType: string | null;
   workMode: string | null;
   workplace: string;
@@ -129,6 +134,8 @@ export function parseJobSearch(source: URLSearchParams | Record<string, string |
 
   return {
     q: clip(read(source, "q"), 80),
+    role: clip(read(source, "cargo") || read(source, "titulo") || read(source, "role"), 160),
+    segment: clip(read(source, "segmento") || read(source, "segment"), 80),
     contractType: CONTRACT_VALUES.has(contract) ? contract : null,
     workMode: WORK_MODE_VALUES.has(mode) ? mode : null,
     workplace: clip(read(source, "local"), 120),
@@ -184,6 +191,18 @@ export function publicJobWhere(filters: JobSearchFilters, now = new Date()): Pri
     }
   }
   if (filters.countryCode) and.push({ countryCode: filters.countryCode });
+  if (filters.role) {
+    and.push({ title: { contains: filters.role, mode: "insensitive" } });
+  }
+  if (filters.segment) {
+    const terms = segmentSearchTerms(filters.segment);
+    const textOr: Prisma.JobPostingWhereInput[] = [];
+    for (const term of terms) {
+      const text = { contains: term, mode: "insensitive" as const };
+      textOr.push({ title: text }, { description: text }, { observations: text });
+    }
+    if (textOr.length) and.push({ OR: textOr });
+  }
   // Filtro explícito de moeda (sem exigir faixa)
   if (filters.salaryCurrency && filters.salary !== "negociavel"
     && filters.salary !== "informado"
