@@ -34,9 +34,9 @@ export function registerForeignCatalogHooks(hooks: ForeignCatalogHooks): void {
 }
 
 /**
- * Hidrata o catálogo do idioma ativo no cliente (payload RSC).
- * Sem isso, `t()` no browser só tem pt-BR — os JSON dos outros 11 idiomas
- * não entram no bundle JS.
+ * Instala o catálogo do idioma ativo no store externo do cliente.
+ * O layout servidor passa o catálogo já carregado (um idioma) via prop —
+ * assim não há Suspense nem tela vazia, e os outros 10 JSON ficam fora do JS inicial.
  */
 export function hydrateForeignCatalog(
   locale: SupportedLocale,

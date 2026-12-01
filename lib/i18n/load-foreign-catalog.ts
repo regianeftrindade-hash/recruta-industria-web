@@ -1,11 +1,14 @@
+import {
+  assembleEnCatalog,
+  withBrazilOnly,
+} from "@/lib/i18n/assemble-foreign-catalog";
 import type { ForeignCatalog } from "@/lib/i18n/foreign-catalog-registry";
 import type { SupportedLocale } from "@/lib/i18n/locales";
-import { brazilOnlyDocumentMessages } from "@/lib/i18n/messages/brazil-only-document";
 
 /**
- * Carrega um único catálogo estrangeiro (code-split).
- * Usado no cliente via `use()` — não embute os 11 idiomas no JS inicial
- * nem serializa o JSON inteiro no payload RSC.
+ * Carrega um único catálogo estrangeiro (code-split no cliente; await no servidor).
+ * Fonte de conteúdo = os mesmos módulos que `foreign-catalogs.server.ts`.
+ * Não embute os 11 idiomas no JS inicial.
  */
 export async function loadForeignCatalog(
   locale: SupportedLocale,
@@ -30,14 +33,14 @@ export async function loadForeignCatalog(
         import("@/lib/i18n/messages/rest.en"),
         import("@/lib/i18n/messages/fix.en"),
       ]);
-      base = {
-        ...messagesEn,
-        ...surfacesEn,
-        ...completionMessagesEn,
-        ...internalEn,
-        ...restEn,
-        ...fixEn,
-      };
+      base = assembleEnCatalog({
+        messagesEn,
+        surfacesEn,
+        completionMessagesEn,
+        internalEn,
+        restEn,
+        fixEn,
+      });
       break;
     }
     case "es":
@@ -74,6 +77,5 @@ export async function loadForeignCatalog(
       return null;
   }
 
-  const extra = brazilOnlyDocumentMessages[locale];
-  return extra ? { ...base, ...extra } : base;
+  return withBrazilOnly(locale, base);
 }

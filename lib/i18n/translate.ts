@@ -7,9 +7,9 @@ import { DEFAULT_LOCALE, resolveLocale } from "@/lib/i18n/locales";
 /**
  * Tradução da interface.
  *
- * Catálogos estrangeiros (en + 10 JSON) vivem só no servidor
- * (`foreign-catalogs.server.ts`). No cliente, o layout hidrata o idioma ativo
- * via `hydrateForeignCatalog` — assim a home não baixa ~2 MB de i18n.
+ * No servidor: catálogos via `foreign-catalogs.server` (registry).
+ * No cliente: o layout passa um único catálogo a `Providers` → `hydrateForeignCatalog`.
+ * Os 11 JSON não entram no JS inicial.
  */
 export function translate(key: MessageKey, locale?: string | null): string {
   const requested =

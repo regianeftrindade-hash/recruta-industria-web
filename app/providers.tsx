@@ -1,13 +1,12 @@
 "use client";
 
-import { createContext, use, useContext, type ReactNode } from "react";
+import { createContext, useContext, useRef, type ReactNode } from "react";
 import { bindLocale } from "@/lib/i18n/active-locale";
 import {
   hydrateForeignCatalog,
   type ForeignCatalog,
 } from "@/lib/i18n/foreign-catalog-registry";
-import { loadForeignCatalog } from "@/lib/i18n/load-foreign-catalog";
-import { DEFAULT_LOCALE, type SupportedLocale } from "@/lib/i18n/locales";
+import type { SupportedLocale } from "@/lib/i18n/locales";
 
 const InterfaceLocaleContext = createContext<SupportedLocale>("pt-BR");
 
@@ -16,33 +15,36 @@ export function useInterfaceLocale(): SupportedLocale {
   return useContext(InterfaceLocaleContext);
 }
 
-const catalogPromises = new Map<SupportedLocale, Promise<ForeignCatalog | null>>();
-
-function foreignCatalogPromise(locale: SupportedLocale): Promise<ForeignCatalog | null> {
-  let pending = catalogPromises.get(locale);
-  if (!pending) {
-    pending = loadForeignCatalog(locale);
-    catalogPromises.set(locale, pending);
-  }
-  return pending;
-}
-
-/** Shell leve na home — SessionProvider fica nos layouts autenticados. */
+/**
+ * Shell leve na home — SessionProvider fica nos layouts autenticados.
+ *
+ * O catálogo estrangeiro vem do servidor (um idioma). Instalamos no store
+ * externo *antes* dos filhos renderizarem para `t()` ser síncrono e igual ao SSR —
+ * sem `use()`/Suspense (que apagava o shell com fallback null).
+ */
 export default function Providers({
   locale,
+  foreignCatalog = null,
   children,
 }: {
   locale: SupportedLocale;
+  foreignCatalog?: ForeignCatalog | null;
   children: ReactNode;
 }) {
-  bindLocale(locale);
-  if (locale !== DEFAULT_LOCALE) {
-    // Code-split: um idioma por chunk. `use()` resolve no SSR e na hidratação.
-    const catalog = use(foreignCatalogPromise(locale));
-    hydrateForeignCatalog(locale, catalog);
-  } else {
-    hydrateForeignCatalog(locale, null);
+  const installed = useRef<{ locale: SupportedLocale; catalog: ForeignCatalog | null } | null>(
+    null,
+  );
+  const nextCatalog = foreignCatalog ?? null;
+  if (
+    !installed.current
+    || installed.current.locale !== locale
+    || installed.current.catalog !== nextCatalog
+  ) {
+    bindLocale(locale);
+    hydrateForeignCatalog(locale, nextCatalog);
+    installed.current = { locale, catalog: nextCatalog };
   }
+
   return (
     <InterfaceLocaleContext.Provider value={locale}>
       {children}

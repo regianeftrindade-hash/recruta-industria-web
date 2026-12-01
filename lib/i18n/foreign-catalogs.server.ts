@@ -16,9 +16,12 @@ import ja from "@/lib/i18n/messages/catalogs/ja.json";
 import ko from "@/lib/i18n/messages/catalogs/ko.json";
 import ar from "@/lib/i18n/messages/catalogs/ar.json";
 import hi from "@/lib/i18n/messages/catalogs/hi.json";
-import { brazilOnlyDocumentMessages } from "@/lib/i18n/messages/brazil-only-document";
 import type { MessageKey } from "@/lib/i18n/messages/pt-BR";
 import { DEFAULT_LOCALE, type SupportedLocale } from "@/lib/i18n/locales";
+import {
+  assembleEnCatalog,
+  withBrazilOnly,
+} from "@/lib/i18n/assemble-foreign-catalog";
 import {
   registerForeignCatalogHooks,
   type ForeignCatalog,
@@ -27,18 +30,15 @@ import {
 /** Catálogo ES integral (fonte 755ea070 + CPF/CNPJ Brazil-only). */
 export const esCatalog: ForeignCatalog = es as ForeignCatalog;
 
-const catalogs: Record<
-  Exclude<SupportedLocale, "pt-BR">,
-  ForeignCatalog
-> = {
-  en: {
-    ...messagesEn,
-    ...surfacesEn,
-    ...completionMessagesEn,
-    ...internalEn,
-    ...restEn,
-    ...fixEn,
-  },
+const catalogs: Record<Exclude<SupportedLocale, "pt-BR">, ForeignCatalog> = {
+  en: assembleEnCatalog({
+    messagesEn,
+    surfacesEn,
+    completionMessagesEn,
+    internalEn,
+    restEn,
+    fixEn,
+  }),
   es: esCatalog,
   fr: fr as ForeignCatalog,
   de: de as ForeignCatalog,
@@ -51,28 +51,14 @@ const catalogs: Record<
   hi: hi as ForeignCatalog,
 };
 
-function mergeBrazilOnly(locale: SupportedLocale, base: ForeignCatalog): ForeignCatalog {
-  const extra = brazilOnlyDocumentMessages[locale];
-  if (!extra) return base;
-  return { ...base, ...extra };
-}
-
 function getCatalog(locale: SupportedLocale): ForeignCatalog | undefined {
   if (locale === DEFAULT_LOCALE) return undefined;
   const base = catalogs[locale as Exclude<SupportedLocale, "pt-BR">];
   if (!base) return undefined;
-  return mergeBrazilOnly(locale, base);
+  return withBrazilOnly(locale, base);
 }
 
 registerForeignCatalogHooks({ getCatalog });
-
-/** Payload RSC para hidratar `t()` no cliente no idioma ativo (≠ pt-BR). */
-export function getForeignCatalogPayload(
-  locale: SupportedLocale,
-): ForeignCatalog | null {
-  if (locale === DEFAULT_LOCALE) return null;
-  return getCatalog(locale) ?? null;
-}
 
 /** Lookup pontual (testes / server). */
 export function getForeignMessage(
@@ -80,4 +66,11 @@ export function getForeignMessage(
   key: MessageKey,
 ): string | undefined {
   return getCatalog(locale)?.[key];
+}
+
+/** Snapshot do catálogo montado no servidor (paridade com loadForeignCatalog). */
+export function getForeignCatalog(
+  locale: SupportedLocale,
+): ForeignCatalog | undefined {
+  return getCatalog(locale);
 }
