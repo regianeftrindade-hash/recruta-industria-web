@@ -2,7 +2,6 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Dancing_Script } from "next/font/google";
-import LogoRecruta from "@/app/components/LogoRecruta";
 import HomeAuthProvider from "@/app/components/HomeAuthProvider";
 import LanguageSwitch from "@/components/i18n/LanguageSwitch";
 import { resolveInterfaceLocale } from "@/lib/i18n/resolve-interface-locale";
@@ -127,7 +126,20 @@ export default async function Home() {
 
           <header className={styles.hero}>
             <div className={styles.logoHero}>
-              <LogoRecruta size="hero" depth />
+              {/* Logo RecruitInd — só na home por enquanto (fundo transparente). */}
+              <h1 className={styles.logoRecruitindHome} aria-label="RecruitInd">
+                <picture>
+                  <source srcSet="/logo-recruitind-home.webp" type="image/webp" />
+                  <img
+                    src="/logo-recruitind-home.png"
+                    alt="RecruitInd"
+                    width={1225}
+                    height={499}
+                    decoding="async"
+                    fetchPriority="high"
+                  />
+                </picture>
+              </h1>
             </div>
 
             <div className={styles.heroLineRow}>
