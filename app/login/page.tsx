@@ -190,12 +190,22 @@ function LoginContent() {
       <div className={styles.atmosphereGlow} aria-hidden />
       {loading && <PageLoader message={t('surface.auth.entering')} mode="overlay" />}
 
+      {!isAdminRedirect && (
+        <p className={styles.pageLead}>
+          {tipoLogin === 'company'
+            ? 'Cadastre sua empresa em minutos ou entre se já tiver conta.'
+            : 'Crie seu perfil em minutos ou entre se já for cadastrado.'}
+        </p>
+      )}
+
       <div className={styles.authShell}>
         {!isAdminRedirect && (
-          <LoginQuickRegister role={tipoLogin} redirectTo={redirectTo} />
+          <div className={styles.registerPanel}>
+            <LoginQuickRegister role={tipoLogin} redirectTo={redirectTo} />
+          </div>
         )}
 
-        <div className={styles.card}>
+        <div className={`${styles.card} ${styles.loginPanel}`}>
           <div className={styles.loginHeader}>
             <div className={styles.logoWrap}>
               <LogoRecruta size="sm" as="h1" depth />

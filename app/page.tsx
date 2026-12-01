@@ -39,7 +39,7 @@ const HOME_COMMERCIAL = {
   trust: [
     { value: "12", label: "idiomas na plataforma" },
     { value: "100%", label: "foco no setor industrial" },
-    { value: "2", label: "caminhos claros de acesso" },
+    { value: "BR+", label: "Brasil e exterior" },
   ],
 } as const;
 

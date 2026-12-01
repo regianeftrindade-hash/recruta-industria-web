@@ -508,13 +508,13 @@
   }
 
   .homeDiffList {
-    display: flex;
-    overflow-x: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    overflow: visible;
   }
 
   .homeDiffItem {
-    flex: 0 0 auto;
-    min-width: 11rem;
+    min-width: 0;
   }
 }
 
