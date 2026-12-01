@@ -33,6 +33,7 @@ import { isValidEmail, sanitizeInput } from '../../../lib/security';
 import { t } from '@/lib/i18n/translate';
 import { rotuloOpcao } from '@/lib/i18n/option-label';
 import RegistrationCountryField from '@/components/identity/RegistrationCountryField';
+import LocationFields from '@/components/geo/LocationFields';
 import {
   buildFormEditForLoad,
 } from '../../../lib/professional-profile-map';
@@ -47,7 +48,7 @@ import { focarCampoCadastro } from '@/lib/ui/focar-campo-cadastro';
 import RegisterWizardChrome, { REGISTER_WIZARD_STEPS } from './RegisterWizardChrome';
 import RegisterCollapsibleSection from '@/components/ui/RegisterCollapsibleSection';
 import { sanitizeResumeDraft, type ResumeDraft } from '@/lib/curriculum/resume-draft';
-import { buildResumeFormApplyPatch, matchCidadeIbge } from '@/lib/curriculum/apply-resume-to-form';
+import { buildResumeFormApplyPatch } from '@/lib/curriculum/apply-resume-to-form';
 import { parseResumePatterns } from '@/lib/curriculum/parse-resume-patterns';
 import { CurriculoAnexadoSemLeituraError, requestResumeExtract } from '@/lib/curriculum/resume-read-error';
 import PageLoader from '@/app/components/PageLoader';
@@ -627,9 +628,7 @@ export default function CadastroProfissional({
     marketingConsent: false,
   });
 
-  const [cidades, setCidades] = useState<string[]>([]);
-  const listaEstados = ["AC", "AL", "AP", "AM", "BA", "CE", "DF", "ES", "GO", "MA", "MT", "MS", "MG", "PA", "PB", "PR", "PE", "PI", "RJ", "RN", "RS", "RO", "RR", "SC", "SP", "SE", "TO"];
-  /** Cidade vinda do currículo — aplica quando a lista IBGE do estado carregar. */
+  /** Cidade bruta do currículo — LocationFields mantém o valor mesmo fora da lista. */
   const pendingCidadeImportRef = useRef<string | null>(null);
   const pendingResumeRef = useRef<File | null>(null);
   /** Impede que um reload da sessão ou do perfil apague o que o currículo acabou de preencher. */
@@ -1254,49 +1253,6 @@ export default function CadastroProfissional({
     return null;
   };
 
-  // Carrega cidades a partir do estado selecionado (e aplica cidade pendente do currículo)
-  useEffect(() => {
-    if (!formData.estado) {
-      setCidades([]);
-      return;
-    }
-    let cancelled = false;
-    fetch(`https://servicodados.ibge.gov.br/api/v1/localidades/estados/${formData.estado}/municipios`)
-      .then((res) => res.json())
-      .then((data: Array<{ nome: string }>) => {
-        if (cancelled) return;
-        const lista = (data || []).map((c) => c.nome).sort();
-        const pending = pendingCidadeImportRef.current;
-        let listaFinal = lista;
-        let cidadeFinal: string | null = null;
-        if (pending) {
-          const matched = matchCidadeIbge(pending, lista);
-          pendingCidadeImportRef.current = null;
-          cidadeFinal = matched || pending;
-          if (!matched && !lista.includes(pending)) listaFinal = [pending, ...lista];
-        }
-        setCidades(listaFinal);
-        if (cidadeFinal) {
-          setFormData((prev) =>
-            prev.estado === formData.estado ? { ...prev, cidade: cidadeFinal as string } : prev,
-          );
-        }
-      })
-      .catch(() => {
-        if (cancelled) return;
-        const pending = pendingCidadeImportRef.current;
-        if (!pending) return;
-        pendingCidadeImportRef.current = null;
-        setCidades((prev) => (prev.includes(pending) ? prev : [pending, ...prev]));
-        setFormData((prev) => (
-          prev.estado === formData.estado && !prev.cidade ? { ...prev, cidade: pending } : prev
-        ));
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [formData.estado]);
-
   async function enviarCurriculoPendente(): Promise<string | null> {
     const file = pendingResumeRef.current;
     if (!file) return null;
@@ -1405,18 +1361,8 @@ export default function CadastroProfissional({
     const formDataPatch: Record<string, unknown> = { ...patch.formDataPatch };
     if (patch.cidadePendente) {
       const bruta = patch.cidadePendente;
-      pendingCidadeImportRef.current = bruta;
-      const estadoNovo = typeof formDataPatch.estado === 'string' ? formDataPatch.estado : formData.estado;
-      const matched = estadoNovo === formData.estado && cidades.length
-        ? matchCidadeIbge(bruta, cidades)
-        : null;
-      if (matched) {
-        pendingCidadeImportRef.current = null;
-        formDataPatch.cidade = matched;
-      } else {
-        formDataPatch.cidade = bruta;
-        setCidades((prev) => (prev.includes(bruta) ? prev : [bruta, ...prev]));
-      }
+      pendingCidadeImportRef.current = null;
+      formDataPatch.cidade = bruta;
     }
 
     if (patch.filledLabels.length || patch.preservados.length) curriculoImportadoRef.current = true;
@@ -1977,7 +1923,11 @@ export default function CadastroProfissional({
                 <RegistrationCountryField
                   id="pais"
                   value={pais}
-                  onChange={setPais}
+                  onChange={(next) => {
+                    setPais(next);
+                    pendingCidadeImportRef.current = null;
+                    setFormData((prev) => ({ ...prev, estado: '', cidade: '' }));
+                  }}
                   disabled={isEditMode || sessionStatus === 'authenticated'}
                   labelClassName={styles.label}
                   selectClassName={styles.input}
@@ -2482,68 +2432,26 @@ export default function CadastroProfissional({
           <BlocoCadastro {...propsBloco("localizacao", "📍", t("registration.ui.localizacao"))}>
 
             <div className={styles.fieldsRow}>
-              <div className={fg('estado')}>
-                <LabelMarcador htmlFor="estado" marcador="obrigatorio">
-                  {pais === 'BR' ? t("registration.ui.estado-uf") : t("registration.ui.estado-regiao")}
-                </LabelMarcador>
-                {pais === 'BR' ? (
-                  <div className={styles.selectWrap}>
-                    <select
-                      id="estado"
-                      className={styles.select}
-                      required
-                      value={formData.estado}
-                      onChange={(e) => {
-                        pendingCidadeImportRef.current = null;
-                        setFormData((prev) => ({ ...prev, estado: e.target.value, cidade: '' }));
-                      }}
-                    >
-                      <option value="">{t("registration.ui.selecione")}</option>
-                      {listaEstados.map(uf => <option key={uf} value={uf}>{uf}</option>)}
-                    </select>
-                  </div>
-                ) : (
-                  <input
-                    id="estado"
-                    type="text"
-                    className={styles.input}
-                    required
-                    maxLength={80}
-                    value={formData.estado}
-                    onChange={(e) => {
-                      pendingCidadeImportRef.current = null;
-                      setFormData((prev) => ({ ...prev, estado: e.target.value }));
-                    }}
-                  />
-                )}
-              </div>
-              <div className={fg('cidade')}>
-                <LabelMarcador htmlFor="cidade" marcador="obrigatorio">{t("registration.ui.cidade")}</LabelMarcador>
-                {pais === 'BR' ? (
-                  <div className={styles.selectWrap}>
-                    <select
-                      id="cidade"
-                      className={styles.select}
-                      required
-                      value={formData.cidade}
-                      onChange={e => setFormData((prev) => ({ ...prev, cidade: e.target.value }))}
-                    >
-                      <option value="">{t("registration.ui.escolha-a-cidade")}</option>
-                      {cidades.map((c, i) => <option key={i} value={c}>{c}</option>)}
-                    </select>
-                  </div>
-                ) : (
-                  <input
-                    id="cidade"
-                    type="text"
-                    className={styles.input}
-                    required
-                    maxLength={120}
-                    value={formData.cidade}
-                    onChange={e => setFormData((prev) => ({ ...prev, cidade: e.target.value }))}
-                  />
-                )}
-              </div>
+              <LocationFields
+                className={styles.locationFieldsRow}
+                selectClassName={styles.select}
+                labelClassName={styles.label}
+                showCountry={false}
+                required
+                value={{
+                  countryCode: pais || "BR",
+                  stateCode: formData.estado,
+                  city: formData.cidade,
+                }}
+                onChange={(next) => {
+                  pendingCidadeImportRef.current = null;
+                  setFormData((prev) => ({
+                    ...prev,
+                    estado: next.stateCode,
+                    cidade: next.city,
+                  }));
+                }}
+              />
               <div className={fg('disponibilidadeMudanca')}>
                 <LabelMarcador htmlFor="disponibilidadeMudanca" marcador="recomendado">{t("registration.ui.disponibilidade-para-mudanca")}</LabelMarcador>
                 <div className={styles.selectWrap}>

@@ -6,6 +6,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { t } from "@/lib/i18n/translate";
 import { localizeServerText } from "@/lib/i18n/server-text";
 import RegistrationCountryField from "@/components/identity/RegistrationCountryField";
+import LocationFields from "@/components/geo/LocationFields";
 import { AuthAtmosphere } from "@/components/shared/AuthAtmosphere";
 import LogoRecruta from "@/app/components/LogoRecruta";
 import layout from "./cadastro-empresa.module.css";
@@ -29,6 +30,8 @@ function CadastroEmpresaForm({ incorporado = false }: { incorporado?: boolean })
   const [cnpj, setCnpj] = useState("");
   const [responsavelCpf, setResponsavelCpf] = useState("");
   const [endereco, setEndereco] = useState("");
+  const [estado, setEstado] = useState("");
+  const [cidade, setCidade] = useState("");
   const [aceitoPrivacidade, setAceitoPrivacidade] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -76,6 +79,8 @@ function CadastroEmpresaForm({ incorporado = false }: { incorporado?: boolean })
         emailCorporativo: (emailCorporativo || email).trim().toLowerCase(),
         telefone: telefone.trim(),
         endereco: endereco.trim(),
+        estado: estado.trim(),
+        cidade: cidade.trim(),
         password,
         confirmPassword,
       };
@@ -148,7 +153,27 @@ function CadastroEmpresaForm({ incorporado = false }: { incorporado?: boolean })
         </div>
 
         <form onSubmit={submit} style={{ background: "#E8D5A3", border: "1px solid rgba(200,155,60,0.7)", borderRadius: 16, padding: 20 }}>
-          <RegistrationCountryField id="empresa-pais" value={pais} onChange={setPais} />
+          <RegistrationCountryField
+            id="empresa-pais"
+            value={pais}
+            onChange={(next) => {
+              setPais(next);
+              setEstado("");
+              setCidade("");
+            }}
+          />
+
+          <LocationFields
+            showCountry={false}
+            className={layout.geoRow}
+            labelClassName={layout.geoLabel}
+            selectClassName={layout.geoControl}
+            value={{ countryCode: pais, stateCode: estado, city: cidade }}
+            onChange={(next) => {
+              setEstado(next.stateCode);
+              setCidade(next.city);
+            }}
+          />
 
           <label style={label} htmlFor="empresa-razao-social">{t("registration.ui.razao-social")}</label>
           <input id="empresa-razao-social" name="organization" autoComplete="organization" style={field} value={nome} onChange={(e) => setNome(e.target.value)} required />

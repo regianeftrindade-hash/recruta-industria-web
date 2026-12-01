@@ -3,6 +3,7 @@ import { surfaceMessagesBase } from "@/lib/i18n/messages/surfaces-body";
 
 /** Textos das telas que ainda estavam fora do catálogo. O português é o da interface atual. */
 export const surfaceMessages = {
-  ...homePitchMessagesPt,
   ...surfaceMessagesBase,
+  // Pitch comercial por último — não deixar o body sobrescrever títulos/diffs da home.
+  ...homePitchMessagesPt,
 } as const;

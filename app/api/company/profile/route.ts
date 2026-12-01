@@ -116,6 +116,8 @@ export async function GET() {
         responsavelCpf: extra.responsavelCpf ? formatCPF(extra.responsavelCpf) : null,
         telefone: extra.telefone,
         endereco: extra.endereco,
+        estado: extra.estado,
+        cidade: extra.cidade,
         emailCorporativo: extra.emailCorporativo,
         emailCorporativoVerificado: extra.emailCorporativoVerificado,
         cartaoCnpjUrl: extra.cartaoCnpjUrl,

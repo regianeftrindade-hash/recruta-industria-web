@@ -45,6 +45,8 @@ export type CompanyChromeProfile = {
   responsavelCpf: string | null;
   telefone: string | null;
   endereco: string | null;
+  estado: string | null;
+  cidade: string | null;
   emailCorporativo: string | null;
   emailCorporativoVerificado?: boolean;
   cartaoCnpjUrl?: string | null;
@@ -153,6 +155,8 @@ function parseProfilePayload(data: Record<string, unknown>): Partial<DashData> |
     responsavelCpf?: string | null;
     telefone?: string | null;
     endereco?: string | null;
+    estado?: string | null;
+    cidade?: string | null;
     emailCorporativo?: string | null;
     emailCorporativoVerificado?: boolean;
     cartaoCnpjUrl?: string | null;
@@ -196,6 +200,8 @@ function parseProfilePayload(data: Record<string, unknown>): Partial<DashData> |
           responsavelCpf: company.responsavelCpf ?? null,
           telefone: company.telefone ?? null,
           endereco: company.endereco ?? null,
+          estado: company.estado ?? null,
+          cidade: company.cidade ?? null,
           emailCorporativo: company.emailCorporativo ?? null,
           emailCorporativoVerificado: company.emailCorporativoVerificado === true,
           cartaoCnpjUrl: company.cartaoCnpjUrl ?? null,
@@ -227,6 +233,8 @@ async function fetchSlice(slice: CacheSlice): Promise<{ ok: boolean; patch: Part
               responsavelCpf?: string | null;
               telefone?: string | null;
               endereco?: string | null;
+              estado?: string | null;
+              cidade?: string | null;
               emailCorporativo?: string | null;
               emailCorporativoVerificado?: boolean;
               cartaoCnpjUrl?: string | null;
@@ -251,6 +259,8 @@ async function fetchSlice(slice: CacheSlice): Promise<{ ok: boolean; patch: Part
               responsavelCpf: u.responsavelCpf ?? null,
               telefone: u.telefone ?? null,
               endereco: u.endereco ?? null,
+              estado: u.estado ?? null,
+              cidade: u.cidade ?? null,
               emailCorporativo: u.emailCorporativo ?? null,
               emailCorporativoVerificado: u.emailCorporativoVerificado === true,
               cartaoCnpjUrl: u.cartaoCnpjUrl ?? null,

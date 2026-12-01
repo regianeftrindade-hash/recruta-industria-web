@@ -20,29 +20,24 @@ const taglineFont = Dancing_Script({
   adjustFontFallback: true,
 });
 
-/**
- * Copy comercial da região central (HOME).
- * Mantida no page para não ampliar o catálogo i18n nesta etapa.
- */
-const HOME_COMMERCIAL = {
-  specialty: "Especialistas no setor industrial",
-  title: "Recrutamento especializado para a indústria.",
-  presentation:
-    "Plataforma feita para conectar empresas e profissionais que fazem a indústria acontecer.",
-  highlight: "Escolha seu caminho e comece agora.",
-  professionalBody:
-    "Mostre sua experiência na vitrine industrial e seja encontrado por empresas do setor.",
-  companyBody:
-    "Encontre profissionais qualificados e conecte sua empresa aos talentos certos.",
-  professionalHint: "Cadastro rápido · acesso imediato",
-  companyHint: "Cadastro rápido · busca de talentos",
-  trust: [
-    { value: "12", label: "idiomas na plataforma" },
-    { value: "LGPD", label: "privacidade no cadastro" },
-    { value: "BR+", label: "Brasil e exterior" },
-  ],
-  trustNote: "Plataforma própria para a indústria · sem agência no meio",
-} as const;
+function homeCommercial(locale: string) {
+  return {
+    specialty: t("surface.home.specialty", locale),
+    title: t("surface.home.pitchTitle", locale),
+    presentation: t("surface.home.pitchBody", locale),
+    highlight: t("surface.home.pitchHighlight", locale),
+    professionalBody: t("surface.home.proBody", locale),
+    companyBody: t("surface.home.companyBody", locale),
+    professionalHint: t("surface.home.proHint", locale),
+    companyHint: t("surface.home.companyHint", locale),
+    trust: [
+      { value: "12", label: t("surface.home.trustLanguages", locale) },
+      { value: "LGPD", label: t("surface.home.trustPrivacy", locale) },
+      { value: "BR+", label: t("surface.home.trustReach", locale) },
+    ],
+    trustNote: t("surface.home.trustNote", locale),
+  };
+}
 
 function DiffIcon({ name }: { name: "industrial" | "profiles" | "connect" | "languages" | "international" }) {
   const common = {
@@ -106,6 +101,7 @@ function DiffIcon({ name }: { name: "industrial" | "profiles" | "connect" | "lan
 export default async function Home() {
   const locale = await resolveInterfaceLocale();
   const text = (key: MessageKey) => t(key, locale);
+  const HOME_COMMERCIAL = homeCommercial(locale);
 
   const professionalLabel = text("surface.home.pathProfessionalTitle");
   const companyLabel = text("surface.home.pathCompanyTitle");

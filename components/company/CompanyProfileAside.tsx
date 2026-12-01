@@ -1,5 +1,6 @@
 "use client";
 import { exactUi } from "@/lib/i18n/exact-ui";
+import { t } from "@/lib/i18n/translate";
 
 import React, { useEffect } from "react";
 import { useRouter } from "next/navigation";
@@ -278,6 +279,8 @@ export default function CompanyProfileAside({ compact = false }: { compact?: boo
               [exactUi("E-mail corporativo"), companyProfile.emailCorporativo],
               [exactUi("Telefone"), companyProfile.telefone],
               [exactUi("Endereço"), companyProfile.endereco],
+              [t("surface.jobs.state"), companyProfile.estado],
+              [t("surface.jobs.city"), companyProfile.cidade],
               [exactUi("Cartão CNPJ"), companyProfile.cartaoCnpjUrl],
             ] as const
           ).map(([label, val]) => {

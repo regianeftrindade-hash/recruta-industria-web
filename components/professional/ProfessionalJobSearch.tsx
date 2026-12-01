@@ -5,8 +5,7 @@ import { CONTRACT_TYPES, WORK_MODES, type PublicJob } from "@/lib/jobs/job-posti
 import { paginarLista, paginasDaBarra } from "@/lib/jobs/paginate-list";
 import { comparePublicationDateDesc, jobApplicationDeadline } from "@/lib/jobs/public-job-display";
 import { VAGAS_COMPATIVEIS_ENABLED } from "@/lib/jobs/vagas-compativeis-flag";
-import { registrationCountryChoices } from "@/lib/identity/registration-region";
-import { getBoundLocale } from "@/lib/i18n/active-locale";
+import LocationFields from "@/components/geo/LocationFields";
 import JobFavoriteButton from "@/components/jobs/JobFavoriteButton";
 import { t } from "@/lib/i18n/translate";
 import type { MessageKey } from "@/lib/i18n/messages/pt-BR";
@@ -39,36 +38,6 @@ const EMPTY: SearchState = {
   contrato: "",
   modalidade: "",
 };
-
-const ESTADOS: Array<{ uf: string; nome: string }> = [
-  { uf: "AC", nome: "Acre" },
-  { uf: "AL", nome: "Alagoas" },
-  { uf: "AP", nome: "Amapá" },
-  { uf: "AM", nome: "Amazonas" },
-  { uf: "BA", nome: "Bahia" },
-  { uf: "CE", nome: "Ceará" },
-  { uf: "DF", nome: "Distrito Federal" },
-  { uf: "ES", nome: "Espírito Santo" },
-  { uf: "GO", nome: "Goiás" },
-  { uf: "MA", nome: "Maranhão" },
-  { uf: "MT", nome: "Mato Grosso" },
-  { uf: "MS", nome: "Mato Grosso do Sul" },
-  { uf: "MG", nome: "Minas Gerais" },
-  { uf: "PA", nome: "Pará" },
-  { uf: "PB", nome: "Paraíba" },
-  { uf: "PR", nome: "Paraná" },
-  { uf: "PE", nome: "Pernambuco" },
-  { uf: "PI", nome: "Piauí" },
-  { uf: "RJ", nome: "Rio de Janeiro" },
-  { uf: "RN", nome: "Rio Grande do Norte" },
-  { uf: "RS", nome: "Rio Grande do Sul" },
-  { uf: "RO", nome: "Rondônia" },
-  { uf: "RR", nome: "Roraima" },
-  { uf: "SC", nome: "Santa Catarina" },
-  { uf: "SP", nome: "São Paulo" },
-  { uf: "SE", nome: "Sergipe" },
-  { uf: "TO", nome: "Tocantins" },
-];
 
 const FAIXAS_SALARIO: Array<{ id: string; label: string; minimo: string; maximo: string; negociavel: boolean }> = [
   { id: "1000-2000", label: "1.000,00 a 2.000,00", minimo: "1000", maximo: "2000", negociavel: false },
@@ -362,9 +331,6 @@ function ListaFlutuante({
 
 export default function ProfessionalJobSearch() {
   const [form, setForm] = useState<SearchState>(EMPTY);
-  const [cidades, setCidades] = useState<string[]>([]);
-  const [carregandoCidades, setCarregandoCidades] = useState(false);
-  const [paises, setPaises] = useState<Array<{ code: string; name: string }>>([]);
   const [jobs, setJobs] = useState<PublicJob[]>([]);
   const [compatible, setCompatible] = useState<CompatibleJob[]>([]);
   const [isPremium, setIsPremium] = useState<boolean | null>(null);
@@ -382,39 +348,6 @@ export default function ProfessionalJobSearch() {
   const [paginaFavoritos, setPaginaFavoritos] = useState(1);
   const listaRef = useRef<HTMLHeadingElement>(null);
   const compativeisRef = useRef<HTMLHeadingElement>(null);
-  const filtroBrasil = !form.pais || form.pais === "BR";
-
-  useEffect(() => {
-    const locale =
-      typeof document !== "undefined" && document.documentElement.lang
-        ? document.documentElement.lang
-        : getBoundLocale();
-    setPaises(registrationCountryChoices(locale));
-  }, []);
-
-  useEffect(() => {
-    if (!filtroBrasil || !form.estado) {
-      setCidades([]);
-      return;
-    }
-    let ativo = true;
-    setCarregandoCidades(true);
-    void fetch(`https://servicodados.ibge.gov.br/api/v1/localidades/estados/${form.estado}/municipios`)
-      .then((response) => (response.ok ? response.json() : []))
-      .then((data: Array<{ nome: string }>) => {
-        if (!ativo) return;
-        setCidades(data.map((item) => item.nome).sort((a, b) => a.localeCompare(b, "pt-BR")));
-      })
-      .catch(() => {
-        if (ativo) setCidades([]);
-      })
-      .finally(() => {
-        if (ativo) setCarregandoCidades(false);
-      });
-    return () => {
-      ativo = false;
-    };
-  }, [filtroBrasil, form.estado]);
 
   useEffect(() => {
     setBuscas(lerBuscas());
@@ -458,7 +391,6 @@ export default function ProfessionalJobSearch() {
     setConsulta(next);
     const params = new URLSearchParams();
     const faixa = FAIXAS_SALARIO.find((item) => item.id === next.faixa);
-    const paisNome = paises.find((item) => item.code === next.pais)?.name;
     if (next.q.trim()) params.set("q", next.q.trim());
     if (next.pais.trim()) params.set("pais", next.pais.trim());
     if (next.cidade.trim()) params.set("cidade", next.cidade.trim());
@@ -486,7 +418,7 @@ export default function ProfessionalJobSearch() {
         setCompatible([]);
         setMatchError("");
         setJobs(found);
-        if (salvar) setBuscas(guardarBusca(next, paisNome));
+        if (salvar) setBuscas(guardarBusca(next, next.pais));
         return;
       }
       const matchResponse = await fetch(`/api/professional/vagas-compativeis?${params.toString()}`, { credentials: "include" });
@@ -500,7 +432,7 @@ export default function ProfessionalJobSearch() {
         if (!bloqueado) {
           setMatchError(t("internal.pro.matchError"));
         }
-        if (salvar) setBuscas(guardarBusca(next, paisNome));
+        if (salvar) setBuscas(guardarBusca(next, next.pais));
         return;
       }
       setIsPremium(true);
@@ -508,7 +440,7 @@ export default function ProfessionalJobSearch() {
       const matchedIds = new Set(matches.map((job) => job.id));
       setCompatible(matches);
       setJobs(found.filter((job) => !matchedIds.has(job.id)));
-      if (salvar) setBuscas(guardarBusca(next, paisNome));
+      if (salvar) setBuscas(guardarBusca(next, next.pais));
     } catch {
       setError(t("internal.pro.searchError"));
       setJobs([]);
@@ -556,11 +488,6 @@ export default function ProfessionalJobSearch() {
     listaRef.current?.scrollIntoView({ block: "start" });
   }
 
-  const opcoesEstado = ESTADOS.map((estado) => ({
-    id: estado.uf,
-    label: `${estado.uf} — ${estado.nome}`,
-  }));
-  const opcoesCidade = cidades.map((cidade) => ({ id: cidade, label: cidade }));
   const opcoesFaixa = FAIXAS_SALARIO.map((faixa) => ({
     id: faixa.id,
     label: FAIXA_ROTULO[faixa.id] ? t(FAIXA_ROTULO[faixa.id]) : faixa.label,
@@ -581,61 +508,24 @@ export default function ProfessionalJobSearch() {
           {t("surface.jobs.keyword")}
           <input className={styles.control} value={form.q} onChange={(event) => update("q", event.target.value)} maxLength={80} placeholder={t("surface.jobs.keyword")} />
         </label>
-        <label>
-          {t("surface.jobs.country")}
-          <select
-            className={styles.control}
-            value={form.pais}
-            onChange={(event) => {
-              const pais = event.target.value;
-              setForm((current) => ({
-                ...current,
-                pais,
-                estado: !pais || pais === "BR" ? current.estado : "",
-                cidade: !pais || pais === "BR" ? current.cidade : "",
-              }));
-            }}
-          >
-            <option value="">{t("surface.jobs.allCountries")}</option>
-            {paises.map((pais) => (
-              <option key={pais.code} value={pais.code}>
-                {pais.code} — {pais.name}
-              </option>
-            ))}
-          </select>
-        </label>
-        {filtroBrasil ? (
-          <ListaFlutuante
-            label={t("surface.jobs.state")}
-            value={form.estado}
-            placeholder={t("internal.pro.uf")}
-            options={opcoesEstado}
-            vazio={t("internal.pro.noState")}
-            onChange={(uf) => setForm((current) => ({ ...current, estado: uf, cidade: "" }))}
-          />
-        ) : (
-          <label>
-            {t("surface.jobs.state")}
-            <select className={styles.control} value="" disabled>
-              <option value="">{t("surface.jobs.allStates")}</option>
-            </select>
-          </label>
-        )}
-        {filtroBrasil ? (
-          <ListaFlutuante
-            label={t("surface.jobs.city")}
-            value={form.cidade}
-            placeholder={form.estado ? t("surface.jobs.city") : t("internal.pro.pickState")}
-            options={opcoesCidade}
-            vazio={form.estado ? (carregandoCidades ? t("internal.pro.loadingCities") : t("internal.pro.noCity")) : t("internal.pro.pickStateCities")}
-            onChange={(cidade) => update("cidade", cidade)}
-          />
-        ) : (
-          <label>
-            {t("surface.jobs.city")}
-            <input className={styles.control} value="" disabled placeholder={t("surface.jobs.city")} />
-          </label>
-        )}
+        <LocationFields
+          className={styles.locationFields}
+          selectClassName={styles.control}
+          allowEmptyCountry
+          value={{
+            countryCode: form.pais,
+            stateCode: form.estado,
+            city: form.cidade,
+          }}
+          onChange={(next) => {
+            setForm((current) => ({
+              ...current,
+              pais: next.countryCode,
+              estado: next.stateCode,
+              cidade: next.city,
+            }));
+          }}
+        />
         <label>
           {t("surface.jobs.published")}
           <select className={styles.control} value={form.periodo} onChange={(event) => update("periodo", event.target.value)}>
