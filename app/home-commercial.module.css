@@ -1,16 +1,31 @@
-/* Home comercial — camada visual industrial (dourado RI) */
+/* Home comercial — cabe numa única tela (desktop), sem rolagem */
 
+.homeCenter {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: min(100%, 92rem);
+  margin: 0 auto;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.45rem, 1.1vh, 0.85rem);
+  overflow: hidden;
+}
+
+/* —— Pitch industrial (compacto em vh) —— */
 .homeHeroVisual {
   position: relative;
-  width: min(100%, 52rem);
-  margin: 0.15rem auto 1.15rem;
-  border-radius: 22px;
+  width: 100%;
+  flex: 0 1 auto;
+  max-height: min(32vh, 17.5rem);
+  isolation: isolate;
+  border-radius: 18px;
   overflow: hidden;
-  border: 1.5px solid rgba(200, 155, 60, 0.55);
+  border: 1.5px solid rgba(201, 162, 39, 0.55);
   box-shadow:
-    0 12px 32px rgba(80, 60, 15, 0.14),
-    0 2px 0 rgba(255, 255, 255, 0.35) inset;
-  background: #2a2418;
+    0 10px 24px rgba(80, 60, 18, 0.14),
+    0 1px 0 rgba(255, 255, 255, 0.3) inset;
+  background: #241e14;
 }
 
 .homeHeroMedia {
@@ -21,7 +36,7 @@
 
 .homeHeroMedia img {
   object-fit: cover;
-  object-position: center 35%;
+  object-position: center 28%;
 }
 
 .homeHeroScrim {
@@ -30,17 +45,17 @@
   z-index: 1;
   background:
     linear-gradient(
-      180deg,
-      rgba(40, 34, 22, 0.55) 0%,
-      rgba(40, 34, 22, 0.35) 35%,
-      rgba(243, 230, 200, 0.88) 72%,
-      rgba(243, 230, 200, 0.96) 100%
+      100deg,
+      rgba(28, 24, 16, 0.84) 0%,
+      rgba(28, 24, 16, 0.64) 42%,
+      rgba(28, 24, 16, 0.34) 68%,
+      rgba(243, 230, 200, 0.16) 100%
     ),
     linear-gradient(
-      90deg,
-      rgba(200, 155, 60, 0.12) 0%,
-      transparent 40%,
-      rgba(200, 155, 60, 0.1) 100%
+      180deg,
+      rgba(20, 16, 10, 0.18) 0%,
+      rgba(243, 230, 200, 0.04) 50%,
+      rgba(243, 230, 200, 0.88) 100%
     );
   pointer-events: none;
 }
@@ -48,56 +63,116 @@
 .homeHeroContent {
   position: relative;
   z-index: 2;
-  padding: clamp(4.5rem, 12vw, 6.5rem) clamp(1.1rem, 3vw, 1.75rem) clamp(1.25rem, 3vw, 1.75rem);
-  text-align: center;
-  max-width: 40rem;
-  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: clamp(0.28rem, 0.7vh, 0.45rem);
+  max-width: 44rem;
+  height: 100%;
+  padding: clamp(0.65rem, 1.5vh, 1rem) clamp(1rem, 2.4vw, 1.6rem);
+  text-align: start;
+}
+
+.homeSpecialty {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  margin: 0;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid rgba(232, 197, 71, 0.58);
+  background: rgba(28, 24, 16, 0.58);
+  color: #f3e6c8;
+  font-size: clamp(0.62rem, 1.1vh, 0.74rem);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  backdrop-filter: blur(6px);
+}
+
+.homeSpecialtyMark {
+  width: 0.38rem;
+  height: 0.38rem;
+  border-radius: 50%;
+  background: #e8c547;
+  box-shadow: 0 0 0 3px rgba(232, 197, 71, 0.22);
+  flex-shrink: 0;
 }
 
 .homePitchTitle {
-  margin: 0 0 0.55rem;
-  color: #2f2a18;
-  font-size: clamp(1.45rem, 2.6vw, 1.95rem);
+  margin: 0;
+  color: #f8f1dc;
+  font-size: clamp(1.05rem, 2.4vh, 1.55rem);
   font-weight: 700;
-  line-height: 1.25;
-  letter-spacing: -0.01em;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.35);
 }
 
 .homePitchSubtitle {
   margin: 0;
-  color: #3d3a30;
-  font-size: clamp(0.98rem, 1.35vw, 1.12rem);
-  line-height: 1.5;
+  max-width: 42rem;
+  color: rgba(243, 230, 200, 0.94);
+  font-size: clamp(0.7rem, 1.35vh, 0.88rem);
+  line-height: 1.32;
   font-weight: 500;
 }
 
+.homePitchExclusive {
+  margin: 0.05rem 0 0;
+  max-width: 40rem;
+  color: #2f2a18;
+  font-size: clamp(0.7rem, 1.35vh, 0.88rem);
+  line-height: 1.3;
+  font-weight: 700;
+  padding: 0.35rem 0.65rem;
+  border-radius: 10px;
+  background: rgba(243, 230, 200, 0.94);
+  border: 1px solid rgba(200, 155, 60, 0.4);
+  box-shadow: 0 2px 8px rgba(40, 30, 10, 0.08);
+}
+
+/* —— Dois caminhos: ocupam o espaço restante, grandes e afastados —— */
 .homePaths {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.1rem;
-  max-width: 46rem;
-  margin: 0 auto 1.35rem;
-  padding: 0 1rem;
+  gap: clamp(2.5rem, 6vw, 5.5rem);
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  align-items: stretch;
 }
 
 .homePathCard {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: 0.55rem;
-  padding: 0 0 1.2rem;
-  border-radius: 18px;
+  height: 100%;
+  min-height: 0;
+  border-radius: 20px;
   border: 1.5px solid #c9a227;
-  background: linear-gradient(165deg, #f7efd6 0%, #f0e4c0 55%, #e8d9a8 100%);
-  box-shadow: 0 8px 22px rgba(120, 90, 20, 0.12);
+  background: linear-gradient(168deg, #f9f3e0 0%, #f1e6c4 50%, #e7d7a6 100%);
+  box-shadow: 0 12px 28px rgba(100, 75, 18, 0.15);
   overflow: hidden;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.homePathCard:hover {
+  transform: translateY(-3px);
+  border-color: #b8892e;
+  box-shadow: 0 16px 32px rgba(100, 75, 18, 0.2);
 }
 
 .homePathMedia {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 10;
+  flex: 1 1 auto;
+  min-height: 0;
+  aspect-ratio: auto;
   background: #3a3428;
 }
 
@@ -109,53 +184,68 @@
 .homePathMediaScrim {
   position: absolute;
   inset: auto 0 0 0;
-  height: 42%;
-  background: linear-gradient(180deg, transparent, rgba(40, 34, 22, 0.45));
+  height: 45%;
+  background: linear-gradient(180deg, transparent, rgba(40, 34, 22, 0.5));
   pointer-events: none;
 }
 
+.homePathBodyWrap {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 auto;
+  gap: clamp(0.25rem, 0.6vh, 0.45rem);
+  padding: clamp(0.55rem, 1.2vh, 0.9rem) clamp(0.85rem, 1.5vw, 1.25rem)
+    clamp(0.65rem, 1.3vh, 1rem);
+}
+
 .homePathTitle {
-  margin: 0.15rem 1.15rem 0;
-  color: #3d3d3d;
-  font-size: clamp(1.08rem, 1.55vw, 1.24rem);
-  font-weight: 700;
+  margin: 0;
+  color: #2f2a18;
+  font-size: clamp(1.15rem, 2.3vh, 1.55rem);
+  font-weight: 800;
   text-align: center;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.015em;
+  line-height: 1.15;
 }
 
 .homePathBody {
-  margin: 0 1.15rem;
-  flex: 1;
-  color: #4a4a4a;
-  font-size: clamp(0.9rem, 1.15vw, 1rem);
-  line-height: 1.45;
+  margin: 0;
+  color: #4a4538;
+  font-size: clamp(0.78rem, 1.45vh, 0.98rem);
+  line-height: 1.35;
   text-align: center;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
 }
 
 .homePathCta {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  margin: 0.35rem auto 0;
-  min-width: 9.5rem;
-  padding: 0.62rem 1.35rem;
+  align-self: center;
+  margin-top: 0.2rem;
+  min-width: min(14rem, 90%);
+  padding: clamp(0.55rem, 1.1vh, 0.78rem) 1.5rem;
   border-radius: 999px;
   border: 1px solid #a8841c;
   background: linear-gradient(180deg, #e8c547 0%, #c89b3c 55%, #b8892e 100%);
   color: #2f2a18 !important;
-  font-weight: 700;
-  font-size: 0.95rem;
+  font-weight: 800;
+  font-size: clamp(0.85rem, 1.5vh, 0.98rem);
   letter-spacing: 0.03em;
   text-decoration: none !important;
-  box-shadow: 0 3px 0 #8a6a18, 0 6px 14px rgba(120, 90, 20, 0.18);
+  text-transform: none;
+  box-shadow: 0 3px 0 #8a6a18, 0 8px 16px rgba(120, 90, 20, 0.2);
   transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
 }
 
 .homePathCta:hover {
-  filter: brightness(1.04);
+  filter: brightness(1.05);
   transform: translateY(-1px);
-  box-shadow: 0 4px 0 #8a6a18, 0 10px 18px rgba(120, 90, 20, 0.2);
+  box-shadow: 0 4px 0 #8a6a18, 0 12px 20px rgba(120, 90, 20, 0.24);
 }
 
 .homePathCta:active {
@@ -163,40 +253,57 @@
   box-shadow: 0 1px 0 #8a6a18, 0 3px 8px rgba(120, 90, 20, 0.16);
 }
 
+.homePathCta:focus-visible {
+  outline: 2px solid #8d6b1f;
+  outline-offset: 3px;
+}
+
+/* —— Diferenciais —— */
 .homeDiffs {
-  max-width: 40rem;
-  margin: 0 auto 1.5rem;
-  padding: 0 1.15rem;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  flex: 0 0 auto;
 }
 
 .homeDiffList {
   list-style: none;
   margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 0.55rem;
+  padding: clamp(0.35rem, 0.8vh, 0.55rem) 0.5rem;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 0.35rem;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid rgba(200, 155, 60, 0.28);
+  background: rgba(255, 255, 255, 0.24);
 }
 
 .homeDiffItem {
   display: flex;
-  align-items: flex-start;
-  gap: 0.7rem;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.35rem;
+  flex: 1 1 0;
+  min-width: 0;
   margin: 0;
-  padding: 0.55rem 0.7rem;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.28);
-  border: 1px solid rgba(200, 155, 60, 0.28);
+  padding: 0.3rem 0.4rem;
+  border-radius: 8px;
   color: #414141;
-  font-size: clamp(0.88rem, 1.15vw, 0.98rem);
-  line-height: 1.4;
-  font-weight: 500;
+  font-size: clamp(0.62rem, 1.15vh, 0.78rem);
+  line-height: 1.25;
+  font-weight: 600;
+  text-align: start;
+  white-space: normal;
 }
 
 .homeDiffIcon {
   flex-shrink: 0;
-  width: 1.35rem;
-  height: 1.35rem;
-  margin-top: 0.08rem;
+  width: 1.15rem;
+  height: 1.15rem;
   color: #c89b3c;
 }
 
@@ -207,25 +314,71 @@
 }
 
 @media (max-width: 720px) {
-  .homePaths {
-    grid-template-columns: 1fr;
-    gap: 0.9rem;
+  /* Mobile: permite rolagem — dois cards empilhados não cabem numa tela */
+  .homeCenter {
+    width: 100%;
+    gap: 0.85rem;
+    overflow: visible;
+    flex: none;
+  }
+
+  .homeHeroVisual {
+    max-height: none;
   }
 
   .homeHeroContent {
-    padding-top: clamp(3.6rem, 28vw, 5rem);
+    align-items: center;
+    text-align: center;
+    max-width: none;
+    height: auto;
+    padding: 1.1rem 1rem 1rem;
+  }
+
+  .homePitchSubtitle,
+  .homePathBody {
+    -webkit-line-clamp: unset;
+    line-clamp: unset;
+    display: block;
+    overflow: visible;
+  }
+
+  .homePaths {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    flex: none;
   }
 
   .homePathCard {
-    padding-bottom: 1.05rem;
+    height: auto;
+  }
+
+  .homePathMedia {
+    flex: none;
+    aspect-ratio: 16 / 10;
+    min-height: 10rem;
+  }
+
+  .homePathCta {
+    width: min(100%, 18rem);
+  }
+
+  .homeDiffList {
+    overflow-x: auto;
+  }
+
+  .homeDiffItem {
+    flex: 0 0 auto;
+    min-width: 11rem;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .homePathCard,
   .homePathCta {
     transition: none;
   }
 
+  .homePathCard:hover,
   .homePathCta:hover,
   .homePathCta:active {
     transform: none;

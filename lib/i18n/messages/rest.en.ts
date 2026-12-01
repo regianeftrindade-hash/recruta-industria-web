@@ -269,4 +269,10 @@ export const restEn: Partial<Record<MessageKey, string>> = {
   "rest.entrevistas.scheduled": "Scheduled interviews ({count})",
   "rest.entrevistas.archived": "Archived ({count})",
   "rest.entrevistas.videoPaidOnly": "Video interview is available on paid plans.",
+  "surface.captcha.title": "Security check",
+  "surface.captcha.answer": "Answer",
+  "surface.captcha.invalid": "Invalid captcha",
+  "surface.captcha.refresh": "Refresh",
+  "surface.captcha.verified": "Verified",
+  "surface.captcha.wrong": "Wrong answer. Try again.",
 };

@@ -19,31 +19,35 @@ test.describe("smoke público", () => {
     await expect(page).toHaveURL(/\/login\?tipo=profissional/);
     await expect(page.locator("#login-email")).toBeVisible({ timeout: 15_000 });
     await expect(page.locator("#login-senha")).toBeVisible();
-    // Cadastro a partir do login (texto real: "Fazer cadastro" / "Create account")
-    await page.getByRole("button", { name: /fazer cadastro|create account|cadastrar|register|sign up|registar/i }).click();
-    await expect(page).toHaveURL(/\/professional\/cadastro/);
+    // Cadastro rápido embutido: país, nome, e-mail, senha (sem CPF/telefone/nascimento)
     await expect(page.getByText(/cadastro rápido|registo rápido|quick signup/i).first()).toBeVisible({
       timeout: 15_000,
     });
-    await expect(page.getByLabel(/nome completo|full name/i)).toBeVisible();
-    await expect(page.getByLabel(/^cpf$/i)).toBeVisible();
-    await expect(page.getByLabel(/e-mail|email/i)).toBeVisible();
-    await expect(page.getByLabel(/telefone|phone/i)).toBeVisible();
-    await expect(page.getByLabel(/^senha$|^password$|^palavra-passe$/i)).toBeVisible();
+    await expect(page.locator("#login-cadastro-pais")).toBeVisible();
+    await expect(page.locator("#login-cadastro-nome")).toBeVisible();
+    await expect(page.locator("#login-cadastro-email")).toBeVisible();
+    await expect(page.locator("#login-cadastro-senha")).toBeVisible();
+    await expect(page.locator("#login-cadastro-confirma")).toBeVisible();
+    await expect(page.locator("#login-cadastro-cpf")).toHaveCount(0);
+    await expect(page.locator("#login-cadastro-telefone")).toHaveCount(0);
+    await expect(page.locator("#login-cadastro-nascimento")).toHaveCount(0);
     await expect(page.getByRole("button", { name: /criar conta|create account/i })).toBeVisible();
 
     await page.goto("/", { waitUntil: "domcontentloaded" });
     await page.locator('a[href="/login?tipo=empresa"]').click();
     await expect(page).toHaveURL(/\/login\?tipo=empresa/);
     await expect(page.locator("#login-email")).toBeVisible({ timeout: 15_000 });
-    await page.getByRole("button", { name: /fazer cadastro|create account|cadastrar|register|sign up|registar/i }).click();
-    await expect(page).toHaveURL(/\/company\/cadastro/);
-    await expect(page.getByRole("heading", { name: /cadastro empresa|registo empresa|company/i })).toBeVisible({
-      timeout: 20_000,
+    // Cadastro rápido empresa embutido: país, CNPJ, razão, responsável, e-mail, senha
+    await expect(page.getByText(/cadastro rápido|registo rápido|quick signup/i).first()).toBeVisible({
+      timeout: 15_000,
     });
-    await expect(page.locator("#empresa-pais")).toBeVisible();
-    await expect(page.locator("#empresa-cnpj")).toBeVisible();
-    await expect(page.getByRole("link", { name: /voltar.*página inicial|back to the home/i })).toBeVisible();
+    await expect(page.locator("#login-cadastro-pais")).toBeVisible();
+    await expect(page.locator("#login-cadastro-cnpj")).toBeVisible();
+    await expect(page.locator("#login-cadastro-razao")).toBeVisible();
+    await expect(page.locator("#login-cadastro-responsavel")).toBeVisible();
+    await expect(page.locator("#login-cadastro-email")).toBeVisible();
+    await expect(page.locator("#login-cadastro-senha")).toBeVisible();
+    await expect(page.getByRole("button", { name: /criar conta|create account/i })).toBeVisible();
   });
 
   test("login?tipo=profissional e empresa abrem a página de login (não a home)", async ({ page }) => {
@@ -51,12 +55,14 @@ test.describe("smoke público", () => {
     await expect(page).toHaveURL(/\/login\?tipo=profissional/);
     await expect(page.locator("#login-email")).toBeVisible({ timeout: 15_000 });
     await expect(page.locator("#login-senha")).toBeVisible();
-    await expect(page.getByRole("button", { name: /fazer cadastro|create account|cadastrar|register|sign up|registar/i })).toBeVisible();
+    await expect(page.getByText(/cadastro rápido|registo rápido|quick signup/i).first()).toBeVisible();
+    await expect(page.locator("#login-cadastro-nome")).toBeVisible();
 
     await page.goto("/login?tipo=empresa", { waitUntil: "domcontentloaded" });
     await expect(page).toHaveURL(/\/login\?tipo=empresa/);
     await expect(page.locator("#login-email")).toBeVisible({ timeout: 15_000 });
-    await expect(page.getByRole("button", { name: /fazer cadastro|create account|cadastrar|register|sign up|registar/i })).toBeVisible();
+    await expect(page.locator("#login-cadastro-razao")).toBeVisible();
+    await expect(page.getByRole("button", { name: /criar conta|create account/i })).toBeVisible();
   });
 
   test("login sem tipo público permanece em /login; admin mantém /login", async ({ page }) => {

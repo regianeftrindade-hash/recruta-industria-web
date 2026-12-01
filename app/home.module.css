@@ -1091,7 +1091,7 @@
   }
 }
 
-/* Homes / e /empresa: uma tela no desktop (sem rolagem). */
+/* Home comercial: uma tela no desktop (sem rolagem). */
 .homePage.homePageFlow {
   height: 100vh;
   height: 100dvh;
@@ -1106,10 +1106,10 @@
   display: flex;
   flex-direction: column;
   grid-template-rows: none;
-  gap: clamp(4px, 0.8vh, 8px);
+  gap: clamp(4px, 0.9vh, 10px);
   max-width: none;
   width: 100%;
-  padding: clamp(4px, 1vh, 12px) clamp(4px, 0.7vw, 10px) clamp(4px, 0.8vh, 10px) clamp(14px, 2.8vw, 24px);
+  padding: clamp(4px, 0.9vh, 10px) clamp(14px, 2.5vw, 28px) clamp(4px, 0.8vh, 10px);
 }
 
 .homePage.homePageFlow .hero {
@@ -1151,11 +1151,11 @@
 }
 
 .homePage.homePageFlow .logoHero {
-  padding: clamp(2px, 0.6vh, 8px) 12px clamp(4px, 0.9vh, 12px);
+  padding: clamp(0px, 0.4vh, 6px) 12px clamp(2px, 0.6vh, 8px);
 }
 
 .homePage.homePageFlow .heroTagline {
-  font-size: clamp(1.1rem, 2vw, 1.65rem);
+  font-size: clamp(1rem, 1.9vw, 1.45rem);
 }
 
 .homePage.homePageFlow .footer {

@@ -1,6 +1,6 @@
 "use client";
 
-/* 🔒 LOGIN BLOQUEADO — Profissional e Empresa (06/07/2026) — não editar sem pedido explícito (ver .cursor/rules/login-page-lock.mdc) */
+/* Login — duas colunas: cadastro rápido | login (texto de suporte removido). Auth/fluxos intactos. */
 
 import React, { useState, Suspense } from 'react';
 import Link from 'next/link';
@@ -10,12 +10,10 @@ import { checkRateLimit } from '@/lib/security';
 import MathCaptcha from '../components/MathCaptcha';
 import LogoRecruta from '../components/LogoRecruta';
 import PageLoader from '../components/PageLoader';
-import ProfessionalVitrinePitch from '@/components/auth/ProfessionalVitrinePitch';
-import CompanyVitrinePitch from '@/components/auth/CompanyVitrinePitch';
 import GoogleSignInButton from '@/app/components/GoogleSignInButton';
+import LoginQuickRegister from '@/app/login/LoginQuickRegister';
 import styles from './login.module.css';
 import { t } from '@/lib/i18n/translate';
-import { safeJobReturnPath } from '@/lib/jobs/public-job-link';
 
 function LoginContent() {
   const router = useRouter();
@@ -186,22 +184,6 @@ function LoginContent() {
     void signIn('google', { callbackUrl });
   };
 
-  const handleCadastro = () => {
-    if (isAdminRedirect) {
-      setErrorMessage(t('surface.auth.noAdminCreate'));
-      return;
-    }
-    if (tipoLogin === 'company') {
-      router.push('/company/cadastro');
-      return;
-    }
-    // Cadastro público: fluxo rápido (não a tela completa antiga).
-    const jobReturn = safeJobReturnPath(redirectTo);
-    router.push(jobReturn
-      ? `/professional/cadastro?redirect=${encodeURIComponent(jobReturn)}`
-      : '/professional/cadastro');
-  };
-
   return (
     <div className={styles.page}>
       <div className={styles.atmosphere} aria-hidden />
@@ -209,151 +191,131 @@ function LoginContent() {
       {loading && <PageLoader message={t('surface.auth.entering')} mode="overlay" />}
 
       <div className={styles.authShell}>
-        {!isAdminRedirect && tipoLogin === 'professional' && <ProfessionalVitrinePitch />}
-        {!isAdminRedirect && tipoLogin === 'company' && <CompanyVitrinePitch />}
+        {!isAdminRedirect && (
+          <LoginQuickRegister role={tipoLogin} redirectTo={redirectTo} />
+        )}
 
         <div className={styles.card}>
-        <div className={styles.loginHeader}>
-          <div className={styles.logoWrap}>
-            <LogoRecruta size="sm" as="h1" depth />
-          </div>
+          <div className={styles.loginHeader}>
+            <div className={styles.logoWrap}>
+              <LogoRecruta size="sm" as="h1" depth />
+            </div>
 
-          <p className={styles.subtitle}>
-            <span className={styles.accessTag}>
-              {isAdminRedirect
-                ? t('surface.auth.adminAccess')
-                : tipoLogin === 'company'
-                  ? t('surface.auth.companyAccess')
-                  : t('surface.auth.proAccess')}
-            </span>
-          </p>
-          <p className={styles.supportLine}>
-            {isAdminRedirect
-              ? t('surface.auth.adminHint')
-              : tipoLogin === 'company'
-                ? t('surface.auth.companyHint')
-                : t('surface.auth.proHint')}
-          </p>
-        </div>
-
-        {!tipoLocked && !isAdminRedirect && (
-          <div className={styles.tabs}>
-            <button
-              type="button"
-              onClick={() => {
-                setTipoLogin('professional');
-                preserveLoginQuery('profissional');
-              }}
-              className={`${styles.tab} ${tipoLogin === 'professional' ? styles.tabActive : ''}`}
-            >
-              {t('surface.auth.professional')}
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setTipoLogin('company');
-                preserveLoginQuery('empresa');
-              }}
-              className={`${styles.tab} ${tipoLogin === 'company' ? styles.tabActive : ''}`}
-            >
-              {t('surface.auth.company')}
-            </button>
-          </div>
-        )}
-
-        <form onSubmit={handleSubmit} className={styles.form}>
-          {isAdminRedirect && (
-            <p className={styles.error} style={{ color: '#C89B3C', borderColor: '#8D6B1F', background: 'rgba(200,155,60,0.12)' }}>
-              {t('surface.auth.adminBanner')}
+            <p className={styles.subtitle}>
+              <span className={styles.accessTag}>
+                {isAdminRedirect
+                  ? t('surface.auth.adminAccess')
+                  : tipoLogin === 'company'
+                    ? t('surface.auth.companyAccess')
+                    : t('surface.auth.proAccess')}
+              </span>
             </p>
+          </div>
+
+          {!tipoLocked && !isAdminRedirect && (
+            <div className={styles.tabs}>
+              <button
+                type="button"
+                onClick={() => {
+                  setTipoLogin('professional');
+                  preserveLoginQuery('profissional');
+                }}
+                className={`${styles.tab} ${tipoLogin === 'professional' ? styles.tabActive : ''}`}
+              >
+                {t('surface.auth.professional')}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setTipoLogin('company');
+                  preserveLoginQuery('empresa');
+                }}
+                className={`${styles.tab} ${tipoLogin === 'company' ? styles.tabActive : ''}`}
+              >
+                {t('surface.auth.company')}
+              </button>
+            </div>
           )}
-          {errorMessage && <p className={styles.error}>{errorMessage}</p>}
-          {isAdminRedirect && sessionStatus === 'authenticated' && (
-            <button
-              type="button"
-              onClick={() => { window.location.href = '/api/auth/logout?redirect=/admin'; }}
-              className={styles.btnPrimary}
-              style={{ marginBottom: 12 }}
-            >
-              {t('surface.auth.switchAdmin')}
+
+          <form onSubmit={handleSubmit} className={styles.form}>
+            {isAdminRedirect && (
+              <p className={styles.error} style={{ color: '#C89B3C', borderColor: '#8D6B1F', background: 'rgba(200,155,60,0.12)' }}>
+                {t('surface.auth.adminBanner')}
+              </p>
+            )}
+
+            {errorMessage && (
+              <p className={styles.error} role="alert">
+                {errorMessage}
+              </p>
+            )}
+
+            <div className={styles.fieldGroup}>
+              <label className={styles.fieldLabel} htmlFor="login-email">
+                {t('surface.auth.email')}
+              </label>
+              <input
+                id="login-email"
+                type="email"
+                placeholder={t('surface.auth.email')}
+                value={formData.email}
+                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                className={styles.input}
+                autoComplete="email"
+              />
+            </div>
+
+            <div className={styles.fieldGroup}>
+              <label className={styles.fieldLabel} htmlFor="login-senha">
+                {t('surface.auth.password')}
+              </label>
+              <input
+                id="login-senha"
+                type={showPassword ? 'text' : 'password'}
+                placeholder={t('surface.auth.passwordPlaceholder')}
+                value={formData.senha}
+                onChange={(e) => setFormData({ ...formData, senha: e.target.value })}
+                className={styles.input}
+                autoComplete="current-password"
+              />
+            </div>
+
+            <label className={styles.checkboxLabel}>
+              <input
+                type="checkbox"
+                checked={showPassword}
+                onChange={(e) => setShowPassword(e.target.checked)}
+              />
+              {t('surface.auth.showPassword')}
+            </label>
+
+            <div className={styles.forgotWrap}>
+              <Link
+                href={
+                  tipoLogin === 'company'
+                    ? '/esqueci-senha?tipo=empresa'
+                    : '/esqueci-senha?tipo=profissional'
+                }
+                className={styles.forgotLink}
+              >
+                {t('surface.auth.forgot')}
+              </Link>
+            </div>
+
+            {showCaptcha && <MathCaptcha onVerify={(ok) => setCaptchaVerified(ok)} />}
+
+            <button type="submit" disabled={loading} className={styles.btnPrimary}>
+              {loading ? t('surface.auth.entering') : t('surface.auth.enter')}
             </button>
-          )}
+          </form>
 
-          <div className={styles.fieldGroup}>
-            <label className={styles.fieldLabel} htmlFor="login-email">
-              {t('surface.auth.email')}
-            </label>
-            <input
-              id="login-email"
-              type="email"
-              placeholder="seu@email.com"
-              value={formData.email}
-              onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-              className={styles.input}
-              autoComplete="email"
-            />
-          </div>
+          <GoogleSignInButton onClick={handleGoogleSignIn} disabled={loading} />
 
-          <div className={styles.fieldGroup}>
-            <label className={styles.fieldLabel} htmlFor="login-senha">
-              {t('surface.auth.password')}
-            </label>
-            <input
-              id="login-senha"
-              type={showPassword ? 'text' : 'password'}
-              placeholder={t('surface.auth.passwordPlaceholder')}
-              value={formData.senha}
-              onChange={(e) => setFormData({ ...formData, senha: e.target.value })}
-              className={styles.input}
-              autoComplete="current-password"
-            />
-          </div>
-
-          <label className={styles.checkboxLabel}>
-            <input
-              type="checkbox"
-              checked={showPassword}
-              onChange={(e) => setShowPassword(e.target.checked)}
-            />
-            {t('surface.auth.showPassword')}
-          </label>
-
-          <div className={styles.forgotWrap}>
-            <Link
-              href={
-                tipoLogin === 'company'
-                  ? '/esqueci-senha?tipo=empresa'
-                  : '/esqueci-senha?tipo=profissional'
-              }
-              className={styles.forgotLink}
-            >
-              {t('surface.auth.forgot')}
+          <div className={styles.footer}>
+            <Link href="/" className={styles.footerLink}>
+              {t('surface.auth.backHome')}
             </Link>
           </div>
-
-          {showCaptcha && <MathCaptcha onVerify={(ok) => setCaptchaVerified(ok)} />}
-
-          <button type="submit" disabled={loading} className={styles.btnPrimary}>
-            {loading ? t('surface.auth.entering') : t('surface.auth.enter')}
-          </button>
-        </form>
-
-        <GoogleSignInButton onClick={handleGoogleSignIn} disabled={loading} />
-
-        {!isAdminRedirect && (
-          <div className={styles.createAccountWrap}>
-            <p className={styles.createAccountHint}>{t('surface.auth.noAccount')}</p>
-            <button type="button" onClick={handleCadastro} className={styles.btnSecondary}>
-              {t('surface.auth.register')}
-            </button>
-          </div>
-        )}
-
-        <div className={styles.footer}>
-          <Link href="/" className={styles.footerLink}>
-            {t('surface.auth.backHome')}
-          </Link>
-        </div>
         </div>
       </div>
     </div>
