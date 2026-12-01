@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { listCities } from "@/lib/geo/localities";
+import { matchSupportedLocale } from "@/lib/i18n/locales";
 import { resolveInterfaceLocale } from "@/lib/i18n/resolve-interface-locale";
 
 export const dynamic = "force-dynamic";
@@ -11,6 +12,7 @@ export async function GET(request: NextRequest) {
   if (!/^[A-Z]{2}$/.test(country)) {
     return NextResponse.json({ cities: [] });
   }
-  const locale = await resolveInterfaceLocale();
+  const fromQuery = matchSupportedLocale(request.nextUrl.searchParams.get("locale"));
+  const locale = fromQuery ?? (await resolveInterfaceLocale());
   return NextResponse.json({ cities: listCities(country, state || null, locale) });
 }

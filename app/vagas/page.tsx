@@ -15,13 +15,13 @@ import {
   hrefListaVagas,
   temFiltroDeVaga,
 } from "@/lib/jobs/public-vagas-filtros";
-import { listCountries, listStates } from "@/lib/geo/localities";
 import { caminhoDeVolta, hrefComVolta } from "@/lib/jobs/job-return-path";
 import "@/lib/i18n/active-locale.server";
 import { bindLocale } from "@/lib/i18n/active-locale";
 import { resolveInterfaceLocale } from "@/lib/i18n/resolve-interface-locale";
 import { t } from "@/lib/i18n/translate";
 import type { MessageKey } from "@/lib/i18n/messages/pt-BR";
+import VagasLocationFilters from "./VagasLocationFilters";
 import styles from "./vagas.module.css";
 
 export const dynamic = "force-dynamic";
@@ -121,8 +121,6 @@ export default async function VagasPage({
   const comFiltro = temFiltroDeVaga(params);
   const volta = caminhoDeVolta(params.voltar);
   const paisFiltro = valor(params, "pais");
-  const paises = listCountries(locale);
-  const estadosGeo = listStates(paisFiltro || "BR", locale);
 
   return (
     <main className={styles.page}>
@@ -139,28 +137,11 @@ export default async function VagasPage({
           {text("surface.jobs.keyword")}
           <input className={styles.control} name="q" defaultValue={valor(params, "q")} maxLength={80} placeholder={text("surface.jobs.keyword")} />
         </label>
-        <label>
-          {text("surface.jobs.country")}
-          <select className={styles.control} name="pais" defaultValue={paisFiltro}>
-            <option value="">{text("surface.jobs.allCountries")}</option>
-            {paises.map((pais) => (
-              <option key={pais.code} value={pais.code}>{pais.code} — {pais.name}</option>
-            ))}
-          </select>
-        </label>
-        <label>
-          {text("surface.jobs.state")}
-          <select className={styles.control} name="estado" defaultValue={valor(params, "estado")}>
-            <option value="">{text("surface.jobs.allStates")}</option>
-            {estadosGeo.map((estado) => (
-              <option key={estado.code} value={estado.code}>{estado.code} — {estado.name}</option>
-            ))}
-          </select>
-        </label>
-        <label>
-          {text("surface.jobs.city")}
-          <input className={styles.control} name="cidade" defaultValue={valor(params, "cidade")} maxLength={80} placeholder={text("surface.jobs.city")} />
-        </label>
+        <VagasLocationFilters
+          initialCountry={paisFiltro}
+          initialState={valor(params, "estado")}
+          initialCity={valor(params, "cidade")}
+        />
         <label>
           {text("surface.jobs.currency")}
           <select className={styles.control} name="moeda" defaultValue={valor(params, "moeda")}>

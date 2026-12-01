@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useInterfaceLocale } from "@/app/providers";
 import { t } from "@/lib/i18n/translate";
 
 export type LocationValue = {
@@ -22,6 +23,12 @@ type Props = {
   selectClassName?: string;
   labelClassName?: string;
   allowEmptyCountry?: boolean;
+  /** Nomes HTML para submit de formulário GET/POST. */
+  names?: {
+    country?: string;
+    state?: string;
+    city?: string;
+  };
 };
 
 async function fetchJson<T>(url: string): Promise<T | null> {
@@ -48,7 +55,9 @@ export default function LocationFields({
   selectClassName,
   labelClassName,
   allowEmptyCountry = false,
+  names,
 }: Props) {
+  const locale = useInterfaceLocale();
   const [countries, setCountries] = useState<Choice[]>([]);
   const [states, setStates] = useState<Array<{ code: string; name: string }>>([]);
   const [cities, setCities] = useState<Choice[]>([]);
@@ -61,16 +70,17 @@ export default function LocationFields({
 
   useEffect(() => {
     let ativo = true;
-    void fetchJson<{ countries: Array<{ code: string; name: string }> }>("/api/geo/countries").then(
-      (data) => {
-        if (!ativo || !data?.countries) return;
-        setCountries(data.countries);
-      },
-    );
+    const params = new URLSearchParams({ locale });
+    void fetchJson<{ countries: Array<{ code: string; name: string }> }>(
+      `/api/geo/countries?${params.toString()}`,
+    ).then((data) => {
+      if (!ativo || !data?.countries) return;
+      setCountries(data.countries);
+    });
     return () => {
       ativo = false;
     };
-  }, []);
+  }, [locale]);
 
   useEffect(() => {
     if (!country) {
@@ -81,8 +91,9 @@ export default function LocationFields({
     let ativo = true;
     setLoadingStates(true);
     setStatesReady(false);
+    const params = new URLSearchParams({ country, locale });
     void fetchJson<{ states: Array<{ code: string; name: string }> }>(
-      `/api/geo/states?country=${encodeURIComponent(country)}`,
+      `/api/geo/states?${params.toString()}`,
     )
       .then((data) => {
         if (!ativo) return;
@@ -97,7 +108,7 @@ export default function LocationFields({
     return () => {
       ativo = false;
     };
-  }, [country]);
+  }, [country, locale]);
 
   useEffect(() => {
     if (!country || !statesReady) {
@@ -111,7 +122,7 @@ export default function LocationFields({
     }
     let ativo = true;
     setLoadingCities(true);
-    const params = new URLSearchParams({ country });
+    const params = new URLSearchParams({ country, locale });
     if (value.stateCode) params.set("state", value.stateCode);
     void fetchJson<{ cities: Array<{ name: string }> }>(`/api/geo/cities?${params.toString()}`)
       .then((data) => {
@@ -124,7 +135,7 @@ export default function LocationFields({
     return () => {
       ativo = false;
     };
-  }, [country, statesReady, hasStates, value.stateCode]);
+  }, [country, statesReady, hasStates, value.stateCode, locale]);
 
   return (
     <div className={className}>
@@ -133,6 +144,7 @@ export default function LocationFields({
           {t("surface.jobs.country")}
           <select
             className={selectClassName}
+            name={names?.country}
             value={value.countryCode}
             disabled={disabled}
             required={required && !allowEmptyCountry}
@@ -158,6 +170,7 @@ export default function LocationFields({
           {t("surface.jobs.state")}
           <select
             className={selectClassName}
+            name={names?.state}
             value={value.stateCode}
             disabled={disabled || loadingStates || !hasStates}
             required={required && hasStates}
@@ -175,6 +188,8 @@ export default function LocationFields({
             ))}
           </select>
         </label>
+      ) : names?.state ? (
+        <input type="hidden" name={names.state} value="" />
       ) : null}
 
       {country ? (
@@ -183,6 +198,7 @@ export default function LocationFields({
           {cities.length > 0 || loadingCities ? (
             <select
               className={selectClassName}
+              name={names?.city}
               value={value.city}
               disabled={disabled || loadingCities || (hasStates && !value.stateCode)}
               required={required}
@@ -207,6 +223,7 @@ export default function LocationFields({
           ) : (
             <input
               className={selectClassName}
+              name={names?.city}
               value={value.city}
               disabled={disabled || (hasStates && !value.stateCode)}
               required={required}
@@ -218,6 +235,8 @@ export default function LocationFields({
             />
           )}
         </label>
+      ) : names?.city ? (
+        <input type="hidden" name={names.city} value="" />
       ) : null}
     </div>
   );
