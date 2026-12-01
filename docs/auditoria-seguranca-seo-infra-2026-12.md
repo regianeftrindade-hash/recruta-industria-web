@@ -73,12 +73,18 @@ Escopo: melhorias internas seguras + inventário do que exige autorização (DNS
 
 | Uso | Remetente / canal | Infra |
 |-----|-------------------|--------|
-| Transacional (verificação, reset, candidaturas, notificações) | SMTP `SMTP_USER` (tipicamente `contato@`) | Hostinger `smtp.hostinger.com` (`lib/infra/email.ts`) |
+| Transacional (verificação, reset, candidaturas, notificações) | SMTP `SMTP_USER` (tipicamente `contato@`); From forçado a coincidir com o usuário SMTP | Hostinger `smtp.hostinger.com` (`lib/infra/email.ts`) |
 | Contato institucional (site) | `contato@recrutaindustria.com` | Caixa Hostinger (MX) |
 | Suporte (site) | `suporte@recrutaindustria.com` | Caixa Hostinger (MX) |
-| Admin IMAP | Documentado no admin | Hostinger IMAP |
+| Alias admin / caixa | `recrutamento@recrutaindustria.com` (`ADMIN_MAILBOX_ALIAS`) | Mesma infra Hostinger |
+| Admin IMAP | `IMAP_*` (fallback `SMTP_*`) | Hostinger IMAP |
 
-Não há provedores extras (Resend/SES/SendGrid) no repositório nesta data.
+Não há provedores extras (Resend/SES/SendGrid) no repositório nesta data. Asaas é só pagamento.
+
+### Performance — resíduos (não alterados nesta entrega)
+
+- Logo hero usa `<img>`/`<picture>` (não `next/image`) com `fetchPriority=high` — adequado ao LCP; não mexer sem pedido explícito de logo.
+- Home carrega `SessionProvider` via `HomeAuthProvider` e fonte `Dancing_Script` — trade-off funcional; evitar “otimizar” a home além do escopo semântico já feito.
 
 ## Analytics — recomendação (não instalado nesta entrega)
 

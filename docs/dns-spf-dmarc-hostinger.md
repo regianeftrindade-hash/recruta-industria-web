@@ -17,7 +17,7 @@ Só pode existir **um** SPF e **um** DMARC no domínio.
 | DMARC `_dmarc` | `v=DMARC1; p=none` | **Já ativo** em monitoramento; falta `rua`/`ruf` |
 | DKIM | Nenhum seletor público encontrado | **Pendente** — gerar no painel Hostinger |
 
-Remetente transacional no código: SMTP Hostinger via `lib/infra/email.ts` (`SMTP_HOST`/`SMTP_USER`/`SMTP_PASS`). Caixas públicas usadas: `contato@` e `suporte@`. Não há Resend/SendGrid/SES no código atual — **não** adicione `include:` de outros provedores sem necessidade.
+Remetente transacional no código: SMTP Hostinger via `lib/infra/email.ts` (`SMTP_HOST`/`SMTP_USER`/`SMTP_PASS`; From alinhado ao `SMTP_USER`). Caixas/aliases: `contato@`, `suporte@` e `recrutamento@` (`ADMIN_MAILBOX_ALIAS`). Não há Resend/SendGrid/SES no código atual — **não** adicione `include:` de outros provedores sem necessidade.
 
 ---
 
