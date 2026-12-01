@@ -5,6 +5,7 @@ import { bindLocale } from "@/lib/i18n/active-locale";
 import { htmlLang, textDirection, type SupportedLocale } from "@/lib/i18n/locales";
 import { resolveInterfaceLocale } from "@/lib/i18n/resolve-interface-locale";
 import { t } from "@/lib/i18n/translate";
+import { getForeignCatalogPayload } from "@/lib/i18n/foreign-catalogs.server";
 import { Geist, Geist_Mono, Oswald } from "next/font/google";
 import "./globals.css";
 import ServiceWorkerRegister from "@/components/app-shell/ServiceWorkerRegister";
@@ -169,6 +170,7 @@ export default async function RootLayout({
 }>) {
   const locale = await resolveUiLocale();
   bindLocale(locale);
+  const foreignCatalog = getForeignCatalogPayload(locale);
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -209,7 +211,7 @@ export default async function RootLayout({
         <GoogleAdsLoader />
         <ManifestInjector />
         <ServiceWorkerRegister />
-        <Providers locale={locale}>
+        <Providers locale={locale} foreignCatalog={foreignCatalog}>
           <InstallPromptProvider>
             <SiteVisitTracker />
             <SiteLocaleBar locale={locale} />
