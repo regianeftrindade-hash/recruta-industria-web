@@ -59,7 +59,7 @@
   min-height: 0;
   width: 100%;
   border-radius: 22px;
-  border: 2px solid #B87333;
+  border: 2px solid #4A5560;
   background: linear-gradient(180deg, #E2E5EA 0%, #D0D4DA 100%);
   box-shadow:
     0 16px 36px rgba(60, 70, 85, 0.14),
@@ -245,8 +245,8 @@
   isolation: isolate;
   border-radius: 14px;
   overflow: hidden;
-  border: 1px solid rgba(193, 122, 74, 0.45);
-  box-shadow: 0 6px 16px rgba(80, 60, 18, 0.1);
+  border: 1px solid rgba(110, 120, 132, 0.45);
+  box-shadow: 0 6px 16px rgba(60, 70, 85, 0.12);
   background: #241e14;
   animation: homeFadeIn 0.45s 0.16s ease both;
 }
