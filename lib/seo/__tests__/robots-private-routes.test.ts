@@ -18,6 +18,14 @@ describe("robots.txt — rotas privadas", () => {
       "/admin",
       "/admin/",
       "/admin-verify-2fa",
+      "/login",
+      "/login/",
+      "/esqueci-senha",
+      "/esqueci-senha/",
+      "/reset-password",
+      "/reset-password/",
+      "/pagamento",
+      "/pagamento/",
       "/professional/dashboard",
       "/professional/dashboard/",
       "/professional/pagamento",
@@ -31,9 +39,6 @@ describe("robots.txt — rotas privadas", () => {
       "/company/professional/",
       "/company/pagamento",
       "/company/success",
-      "/pagamento",
-      "/reset-password",
-      "/esqueci-senha",
     ]) {
       expect(disallow.has(path), path).toBe(true);
     }
