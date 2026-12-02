@@ -106,11 +106,11 @@ export const restEn: Partial<Record<MessageKey, string>> = {
   "seo.site.titleDefault": "Recruta Indústria | Industrial jobs and talent",
   "seo.site.titleTemplate": "%s | Recruta Indústria",
   "seo.site.description":
-    "Specialized industrial recruiting. Find jobs, create your profile, or connect your company with qualified professionals.",
+    "Specialized industrial recruiting that connects factories and skilled talent. Create your profile or find qualified professionals for the shop floor.",
   "seo.site.ogDescription":
-    "Specialized industrial recruiting. Find jobs, create your profile, or connect your company with qualified professionals.",
+    "Specialized industrial recruiting that connects factories and skilled talent. Create your profile or find qualified professionals for the shop floor.",
   "seo.site.twitterDescription":
-    "Specialized industrial recruiting. Find jobs, create your profile, or connect your company with qualified professionals.",
+    "Specialized industrial recruiting that connects factories and skilled talent. Create your profile or find qualified professionals for the shop floor.",
   "seo.layout.professionalArea": "Professional area",
   "seo.layout.professionalDashboard": "Professional dashboard",
   "seo.layout.companyInvite": "Team invitation",

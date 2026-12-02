@@ -37,3 +37,15 @@ Meta: elevar a nota técnica/operacional do site de ~8,0 para o teto realista **
 6. **Varredura axe autenticada** estável em CI com secrets E2E.
 
 Quando 1–4 estiverem feitos por você, a nota operacional sobe para **10**.
+
+## Resposta à heurística WEHSOFT (02/12/2026)
+
+| Achado | Realidade / ação |
+|--------|------------------|
+| SPF/DMARC/MX/DKIM “ausentes” | **Falso positivo** se o scanner olha só `www` (CNAME Vercel). No **apex** os quatro estão publicados (ver `docs/dns-spf-dmarc-hostinger.md`). |
+| Meta description curta (115) | Ajustada para ~146 caracteres (pt-BR) nesta trilha. |
+| 2× H1 / H1 vazio | Logo passou a `div`; H1 único = pitch “Vagas e talentos…”. |
+| `nav` ausente | Já presente no markup da home (`homePaths` + rodapé); sobe com este PR. |
+| CNPJ no rodapé | **Bloqueio humano** — não inventar; publicar quando a empresa informar. |
+| HTTP/3 / Alt-Svc | Edge Vercel; sem mudança de app. Validar no Chrome (`h3`). |
+| CSP `unsafe-inline` | Trade-off consciente (Google OAuth/Ads); PoC nonce depois. |

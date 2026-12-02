@@ -25,6 +25,10 @@ Remetente transacional no código: SMTP Hostinger via `lib/infra/email.ts` (`SMT
 - **Autenticação real ainda não validada nesta auditoria:** cabeçalhos `Authentication-Results` / mail-tester em um envio transacional com `SMTP_*` na Vercel. Publicar o registro **não** substitui o teste de e-mail real.
 - Detalhes e fila de prioridades: `docs/prioridades-pos-auditoria-2026-12.md`.
 
+### Falso positivo em scanners no `www`
+
+Ferramentas que consultam **apenas** `www.recrutaindustria.com` (CNAME → Vercel) **não** veem MX/SPF/DKIM/DMARC — esses registros vivem no **apex** `recrutaindustria.com`. Em 2026-12-02 a zona apex continua com SPF + MX Hostinger + DKIM + DMARC (`p=none` + `rua`). Não republicar registros no `www`.
+
 ---
 
 ## 1. SPF (TXT) — já publicado

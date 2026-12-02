@@ -125,7 +125,7 @@ export default async function Home() {
 
           <header className={styles.hero}>
             <div className={styles.logoHero}>
-              <LogoRecruta size="hero" as="h1" depth />
+              <LogoRecruta size="hero" as="div" depth />
             </div>
 
             <div className={styles.heroLineRow}>
