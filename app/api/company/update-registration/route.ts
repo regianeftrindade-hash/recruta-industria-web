@@ -233,7 +233,7 @@ export async function POST(request: NextRequest) {
         telefone: telefone || null,
         endereco: endereco || null,
         emailCorporativo: emailCorporativo || null,
-        emailCorporativoVerificado,
+        emailCorporativoVerificado: emailPessoalVerificado,
         cartaoCnpjUrl: cartaoCnpjUrl || null,
         logoUrl: logoUrl || null,
         fotoResponsavelUrl: fotoResponsavelUrl || null,
