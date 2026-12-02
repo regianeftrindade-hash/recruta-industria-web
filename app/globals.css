@@ -5,8 +5,8 @@
 }
 
 :root {
-  --ri-preto: #F3E6C8;
-  --ri-card-bg: #E8D4C0;
+  --ri-preto: #E8EAED;
+  --ri-card-bg: #D5D8DD;
   /* Cobre (marca) — nomes legados --ri-dourado* mantidos por compatibilidade */
   --ri-dourado: #C17A4A;
   --ri-dourado-escuro: #6B3F24;
@@ -31,8 +31,8 @@
   justify-content: flex-start;
   align-items: center;
   padding: 6px 12px;
-  background: #F3E6C8;
-  border-bottom: 1px solid rgba(141, 107, 31, 0.55);
+  background: var(--ri-preto);
+  border-bottom: 1px solid rgba(120, 128, 140, 0.35);
 }
 
 .ri-locale-switch {
