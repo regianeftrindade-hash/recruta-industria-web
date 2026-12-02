@@ -6,8 +6,8 @@
   --card-bg: #D5D8DD;
   --text-primary: #414141;
   --text-secondary: #414141;
-  --border-color: #6B3F24;
-  --focus-outline: rgba(200, 155, 60, 0.35);
+  --border-color: #4A5560;
+  --focus-outline: rgba(110, 120, 132, 0.35);
   --field-width: 310px;
   --fields-per-row: 4;
   --field-gap: 20px;
@@ -74,8 +74,8 @@
   background: #D5D8DD;
   padding: clamp(20px, 3vw, 36px) clamp(20px, 4vw, 40px);
   border-radius: 16px;
-  border: 2px solid #6B3F24;
-  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(200, 155, 60, 0.12);
+  border: 2px solid #4A5560;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(110, 120, 132, 0.12);
   box-sizing: border-box;
 }
 
@@ -97,7 +97,7 @@
 .sectionCard {
   margin: 0;
   background-color: #D5D8DD;
-  border: 2px solid #6B3F24;
+  border: 2px solid #4A5560;
   border-radius: 12px;
   padding: clamp(14px, 2.5vw, 20px) clamp(14px, 2.5vw, 18px);
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
@@ -108,7 +108,7 @@
   margin: 0 0 18px;
   padding: 12px 12px 10px;
   border-radius: 12px;
-  border: 1px solid rgba(141, 107, 31, 0.4);
+  border: 1px solid rgba(74, 85, 96, 0.4);
   background: #D5D8DD;
 }
 
@@ -129,7 +129,7 @@
   gap: 4px;
   padding: 8px 4px;
   border-radius: 10px;
-  border: 2px solid #6B3F24;
+  border: 2px solid #4A5560;
   background: #E8EAED;
   color: #414141;
   cursor: pointer;
@@ -137,13 +137,13 @@
 }
 
 .wizardStepBtnActive {
-  border-color: #6B3F24;
+  border-color: #4A5560;
   background: var(--ri-steel-gradient);
   color: #414141;
 }
 
 .wizardStepBtnDone {
-  border-color: rgba(200, 155, 60, 0.35);
+  border-color: rgba(110, 120, 132, 0.35);
 }
 
 .wizardStepNum {
@@ -155,8 +155,8 @@
   justify-content: center;
   font-size: 11px;
   font-weight: 700;
-  background: rgba(200, 155, 60, 0.2);
-  color: var(--primary-color, #B06A3A);
+  background: rgba(110, 120, 132, 0.2);
+  color: var(--primary-color, #6E7884);
   -webkit-text-stroke: 0.75px #000;
   paint-order: stroke fill;
 }
@@ -185,7 +185,7 @@
   gap: 10px;
   margin: 18px -4px 0;
   padding: 12px 10px calc(12px + env(safe-area-inset-bottom, 0px));
-  border-top: 1px solid rgba(200, 155, 60, 0.35);
+  border-top: 1px solid rgba(110, 120, 132, 0.35);
   background: linear-gradient(180deg, rgba(32, 32, 32, 0.92) 0%, rgba(24, 24, 24, 0.98) 100%);
   backdrop-filter: blur(8px);
   box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.35);
@@ -215,8 +215,8 @@
 }
 
 .wizardNavBtnPrimary {
-  border: 1px solid rgba(200, 155, 60, 0.7);
-  background: rgba(200, 155, 60, 0.22);
+  border: 1px solid rgba(110, 120, 132, 0.7);
+  background: rgba(110, 120, 132, 0.22);
   color: #f5f5f5;
 }
 
@@ -271,7 +271,7 @@
   margin: 0 0 16px;
   padding: 10px 12px;
   border-radius: 12px;
-  border: 1px solid rgba(200, 155, 60, 0.55);
+  border: 1px solid rgba(110, 120, 132, 0.55);
   background: #D5D8DD;
   backdrop-filter: blur(8px);
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
@@ -281,8 +281,8 @@
   margin: 0 0 16px;
   padding: 10px 12px;
   border-radius: 10px;
-  border: 1px solid rgba(200, 155, 60, 0.35);
-  background: rgba(200, 155, 60, 0.08);
+  border: 1px solid rgba(110, 120, 132, 0.35);
+  background: rgba(110, 120, 132, 0.08);
   color: var(--text-primary);
   font-size: 13px;
   line-height: 1.45;
@@ -297,7 +297,7 @@
   margin: 0 0 4px;
   font-size: 15px;
   font-weight: 700;
-  color: #B06A3A;
+  color: #6E7884;
   -webkit-text-stroke: 0.75px #000;
   paint-order: stroke fill;
   letter-spacing: 0.02em;
@@ -323,7 +323,7 @@
 
 .importCurriculoBtn {
   background: transparent;
-  border: 1px solid rgba(200, 155, 60, 0.45);
+  border: 1px solid rgba(110, 120, 132, 0.45);
   border-radius: 8px;
   color: var(--text-primary);
   padding: 6px 10px;
@@ -335,7 +335,7 @@
 }
 
 .importCurriculoBtn:hover:not(:disabled) {
-  border-color: #B06A3A;
+  border-color: #6E7884;
   color: #414141;
 }
 
@@ -347,7 +347,7 @@
 .importCurriculoDivider {
   margin: 10px 0 8px;
   border: none;
-  border-top: 1px solid rgba(200, 155, 60, 0.35);
+  border-top: 1px solid rgba(110, 120, 132, 0.35);
   height: 0;
 }
 
@@ -409,7 +409,7 @@
   min-height: 140px;
   padding: 8px 10px;
   border-radius: 8px;
-  border: 1px solid rgba(200, 155, 60, 0.35);
+  border: 1px solid rgba(110, 120, 132, 0.35);
   background: #D5D8DD;
   color: #414141;
   font-size: 11px;
@@ -457,7 +457,7 @@
   line-height: 1.3;
   letter-spacing: 0.02em;
   border-radius: 999px;
-  border: 1.5px solid #6B3F24;
+  border: 1.5px solid #4A5560;
   background: var(--ri-steel-gradient);
   color: #24180a;
   cursor: pointer;
@@ -470,7 +470,7 @@
 
 .sectionDivider {
   border: none;
-  border-top: 1px solid rgba(141, 107, 31, 0.45);
+  border-top: 1px solid rgba(74, 85, 96, 0.45);
   margin: 14px 0;
 }
 
@@ -653,7 +653,7 @@
   margin-top: 0;
   padding: 6px 14px;
   border-radius: 999px;
-  border: 2px solid #6B3F24;
+  border: 2px solid #4A5560;
   background-color: #E8EAED;
   letter-spacing: normal;
   width: fit-content;
@@ -663,7 +663,7 @@
   width: 100%;
   padding: clamp(8px, 2vw, 10px) clamp(10px, 2vw, 12px);
   border-radius: 8px;
-  border: 2px solid #6B3F24 !important;
+  border: 2px solid #4A5560 !important;
   background-color: var(--background);
   box-sizing: border-box;
   display: flex;
@@ -683,7 +683,7 @@
 .tagChip {
   padding: 5px 8px;
   border-radius: 999px;
-  border: 2px solid #6B3F24 !important;
+  border: 2px solid #4A5560 !important;
   background-color: #E8EAED;
   color: var(--text-primary);
   font-size: 11px;
@@ -702,7 +702,7 @@
 
 .tagChipActive {
   background: var(--ri-steel-gradient);
-  border: 2px solid #6B3F24;
+  border: 2px solid #4A5560;
   color: #000;
   font-weight: 700;
 }
@@ -738,19 +738,19 @@
 .badge_obrigatorio {
   background: #E8EAED;
   color: #414141;
-  border: 2px solid #6B3F24;
+  border: 2px solid #4A5560;
 }
 
 .badge_opcional {
   background: #E8EAED;
   color: #414141;
-  border: 2px solid #6B3F24;
+  border: 2px solid #4A5560;
 }
 
 .badge_recomendado {
   background: #4A2A18;
   color: #414141;
-  border: 1px solid #B06A3A;
+  border: 1px solid #6E7884;
 }
 
 .sectionHint {
@@ -768,7 +768,7 @@
 }
 
 .checkboxFieldset {
-  border: 2px solid #6B3F24 !important;
+  border: 2px solid #4A5560 !important;
   border-radius: 8px;
   padding: 12px;
   margin: 10px 0;
@@ -784,7 +784,7 @@
   padding: 10px 14px;
   background: var(--ri-steel-gradient);
   color: #000;
-  border: 2px solid #6B3F24;
+  border: 2px solid #4A5560;
   border-radius: 6px;
   cursor: pointer;
   font-size: 14px;
@@ -808,7 +808,7 @@
   padding: 5px 10px;
   background: var(--ri-steel-gradient);
   color: #000;
-  border: 2px solid #6B3F24;
+  border: 2px solid #4A5560;
   border-radius: 4px;
   cursor: pointer;
   font-size: 11px;
@@ -825,7 +825,7 @@
 
 .completionWrap {
   background: #D5D8DD;
-  border: 1px solid #B06A3A;
+  border: 1px solid #6E7884;
   border-radius: 10px;
   padding: 14px;
   margin-bottom: 20px;
@@ -839,7 +839,7 @@
 }
 
 .completionTitle {
-  color: #B06A3A;
+  color: #6E7884;
   -webkit-text-stroke: 0.75px #000;
   paint-order: stroke fill;
   font-weight: 400;
@@ -857,12 +857,12 @@
   background: #D5D8DD;
   border-radius: 5px;
   overflow: hidden;
-  border: 2px solid #6B3F24;
+  border: 2px solid #4A5560;
 }
 
 .completionFill {
   height: 100%;
-  background: linear-gradient(90deg, #6B3F24, #B06A3A);
+  background: linear-gradient(90deg, #4A5560, #6E7884);
   transition: width 0.3s ease;
 }
 
@@ -878,7 +878,7 @@
 }
 
 .milestoneActive {
-  color: #B06A3A;
+  color: #6E7884;
   -webkit-text-stroke: 0.75px #000;
   paint-order: stroke fill;
   font-weight: bold;
@@ -893,7 +893,7 @@
 
 .completionHighlight {
   font-size: 12px;
-  color: #B06A3A;
+  color: #6E7884;
   -webkit-text-stroke: 0.75px #000;
   paint-order: stroke fill;
   margin: 10px 0 0;
@@ -905,7 +905,7 @@
   height: 128px;
   border-radius: 50%;
   object-fit: cover;
-  border: 2px solid #6B3F24 !important;
+  border: 2px solid #4A5560 !important;
   image-rendering: auto;
   flex-shrink: 0;
   display: block;
@@ -915,7 +915,7 @@
   margin-bottom: 8px;
   padding: 12px 14px;
   background-color: #E8EAED;
-  border: 2px solid #6B3F24 !important;
+  border: 2px solid #4A5560 !important;
   border-radius: 8px;
 }
 
@@ -930,7 +930,7 @@
   background: var(--ri-steel-gradient);
   color: #000;
   padding: 8px 14px;
-  border: 2px solid #6B3F24;
+  border: 2px solid #4A5560;
   border-radius: 6px;
   cursor: pointer;
   font-weight: 600;
@@ -972,7 +972,7 @@
   display: flex;
   align-items: stretch;
   width: 100%;
-  border: 2px solid #6B3F24 !important;
+  border: 2px solid #4A5560 !important;
   border-radius: 8px;
   overflow: hidden;
   background-color: #E8EAED;
@@ -1006,8 +1006,8 @@
   flex-shrink: 0;
   align-self: stretch;
   padding: 10px 16px;
-  border: 2px solid #6B3F24;
-  border-left: 2px solid #6B3F24;
+  border: 2px solid #4A5560;
+  border-left: 2px solid #4A5560;
   border-radius: 0 8px 8px 0;
   background: var(--ri-steel-gradient);
   color: #000;
@@ -1071,13 +1071,13 @@
 }
 
 .feedbackBannerSuccess {
-  border: 1px solid rgba(200, 155, 60, 0.65);
-  background: rgba(200, 155, 60, 0.14);
+  border: 1px solid rgba(110, 120, 132, 0.65);
+  background: rgba(110, 120, 132, 0.14);
   color: #414141;
 }
 
 .feedbackBanner a {
-  color: #B06A3A;
+  color: #6E7884;
   -webkit-text-stroke: 0.75px #000;
   paint-order: stroke fill;
   font-weight: 700;
@@ -1165,7 +1165,7 @@
   max-width: 100%;
   margin: 0 0 14px;
   padding: 10px 12px;
-  border: 1px solid rgba(141, 107, 31, 0.55);
+  border: 1px solid rgba(74, 85, 96, 0.55);
   border-radius: 10px;
   background: rgba(232, 234, 237, 0.72);
 }
@@ -1222,7 +1222,7 @@
   margin-top: 4px;
   padding: 12px 14px;
   background-color: #D5D8DD;
-  border: 2px solid #6B3F24;
+  border: 2px solid #4A5560;
   border-radius: 8px;
   box-sizing: border-box;
 }
@@ -1234,7 +1234,7 @@
   margin: 10px auto 0;
   padding: 6px 14px;
   border-radius: 999px;
-  border: 2px solid #6B3F24;
+  border: 2px solid #4A5560;
   background: #E8EAED;
   color: #414141;
   font-size: 13px;
@@ -1281,8 +1281,8 @@
 }
 
 .legendaBolinhaAmarela {
-  background: #B06A3A;
-  box-shadow: 0 0 0 1px rgba(200, 155, 60, 0.55);
+  background: #6E7884;
+  box-shadow: 0 0 0 1px rgba(110, 120, 132, 0.55);
 }
 
 .labelMarcadorObrigatorio::before,
@@ -1309,8 +1309,8 @@
 
 .labelMarcadorRecomendado::before,
 .sectionTitleMarcadorRecomendado::before {
-  background: #B06A3A;
-  box-shadow: 0 0 0 1px rgba(200, 155, 60, 0.55);
+  background: #6E7884;
+  box-shadow: 0 0 0 1px rgba(110, 120, 132, 0.55);
 }
 
 .checkboxLabel.labelMarcadorObrigatorio,
@@ -1346,7 +1346,7 @@
   min-width: 0;
   font-size: clamp(13px, 2vw, 15px);
   font-weight: 600;
-  color: #B06A3A;
+  color: #6E7884;
   -webkit-text-stroke: 0.75px #000;
   paint-order: stroke fill;
   line-height: 1.45;
@@ -1355,13 +1355,13 @@
 }
 
 .termoTituloLink:hover {
-  color: #B06A3A;
+  color: #6E7884;
   -webkit-text-stroke: 0.75px #000;
   paint-order: stroke fill;
 }
 
 .termoTituloLink:focus {
-  outline: 2px solid #B06A3A;
+  outline: 2px solid #6E7884;
   outline-offset: 2px;
   border-radius: 4px;
 }
@@ -1411,7 +1411,7 @@
   z-index: 1;
   /* Moldura por fora — a imagem preenche o círculo até a borda */
   border: none;
-  box-shadow: 0 0 0 2px #6B3F24;
+  box-shadow: 0 0 0 2px #4A5560;
   background: #D5D8DD;
 }
 
@@ -1425,7 +1425,7 @@
   width: 88px;
   height: 88px;
   z-index: 2;
-  border: 3px solid #6B3F24;
+  border: 3px solid #4A5560;
   background: #D5D8DD;
   box-shadow: 0 0 0 5px #2b2b2b;
   display: flex;
@@ -1463,17 +1463,17 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #B06A3A;
+  color: #6E7884;
   -webkit-text-stroke: 0.75px #000;
   paint-order: stroke fill;
   text-shadow: none;
   margin: 0;
-  background: linear-gradient(160deg, #B06A3A 0%, #6B3F24 55%, #5A321C 100%);
+  background: linear-gradient(160deg, #6E7884 0%, #4A5560 55%, #5A321C 100%);
   border-radius: 50%;
 }
 
 .circlePlaceholder {
-  color: #B06A3A;
+  color: #6E7884;
   -webkit-text-stroke: 0.75px #000;
   paint-order: stroke fill;
   font-size: 12px;
@@ -1520,7 +1520,7 @@
 .anexoFormatosHint {
   margin: 0 0 8px;
   font-size: 12px;
-  color: #B06A3A;
+  color: #6E7884;
   -webkit-text-stroke: 0.75px #000;
   paint-order: stroke fill;
   line-height: 1.45;
@@ -1529,7 +1529,7 @@
 
 .anexoCard {
   background-color: #D5D8DD;
-  border: 2px solid #6B3F24;
+  border: 2px solid #4A5560;
   border-radius: 12px;
   padding: clamp(12px, 2vw, 16px);
   box-sizing: border-box;
@@ -1541,7 +1541,7 @@
   border-radius: 8px;
   object-fit: cover;
   background: #D5D8DD;
-  border: 2px solid #6B3F24;
+  border: 2px solid #4A5560;
   display: block;
 }
 
@@ -1550,7 +1550,7 @@
   aspect-ratio: 16 / 9;
   border-radius: 8px;
   background: #D5D8DD;
-  border: 1px dashed rgba(141, 107, 31, 0.45);
+  border: 1px dashed rgba(74, 85, 96, 0.45);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1574,7 +1574,7 @@
 
 .formSubCard {
   background-color: #D5D8DD;
-  border: 2px solid #6B3F24;
+  border: 2px solid #4A5560;
   border-radius: 12px;
   padding: clamp(12px, 2vw, 16px);
   display: flex;
@@ -1611,7 +1611,7 @@
   margin: 0;
   font-size: clamp(13px, 2.5vw, 15px);
   font-weight: 700;
-  color: #B06A3A;
+  color: #6E7884;
   -webkit-text-stroke: 0.75px #000;
   paint-order: stroke fill;
 }
@@ -1624,7 +1624,7 @@
 
 .cursoItem + .cursoItem {
   padding-top: 14px;
-  border-top: 1px solid rgba(141, 107, 31, 0.35);
+  border-top: 1px solid rgba(74, 85, 96, 0.35);
 }
 
 .input,
@@ -1633,7 +1633,7 @@
   width: 100%;
   padding: clamp(10px, 2vw, 12px);
   border-radius: 8px;
-  border: 2px solid #6B3F24 !important;
+  border: 2px solid #4A5560 !important;
   font-weight: 500;
   font-size: clamp(15px, 3vw, 16px);
   color: var(--text-primary) !important;
@@ -1701,13 +1701,13 @@
   padding: 8px;
   background-color: #E8EAED !important;
   color: #414141 !important;
-  border: 2px solid #6B3F24 !important;
+  border: 2px solid #4A5560 !important;
 }
 
 .input[type="file"]::file-selector-button {
   background: var(--ri-steel-gradient);
   color: #000000;
-  border: 2px solid #6B3F24;
+  border: 2px solid #4A5560;
   border-radius: 6px;
   padding: 8px 14px;
   margin-right: 12px;
@@ -1770,7 +1770,7 @@
   background: var(--ri-steel-gradient);
   color: #000000;
   padding: 18px;
-  border: 2px solid #6B3F24;
+  border: 2px solid #4A5560;
   border-radius: 10px;
   font-weight: 700;
   font-size: 17px;
@@ -1799,7 +1799,7 @@
   width: 100%;
   text-align: center;
   background: var(--ri-steel-gradient);
-  border: 2px solid #6B3F24;
+  border: 2px solid #4A5560;
   border-radius: 10px;
   color: #000;
   padding: 14px 16px;
@@ -1813,7 +1813,7 @@
 }
 
 .secondaryLinkBtn:hover {
-  border-color: #6B3F24;
+  border-color: #4A5560;
   color: #000;
 }
 
@@ -2025,7 +2025,7 @@
   --card-bg: #3D3428;
   --text-primary: #E8EAED;
   --text-secondary: #E8EAED;
-  --border-color: #C4A15A;
+  --border-color: #8B929A;
   color: #E8EAED;
 }
 
@@ -2033,7 +2033,7 @@
 :global(.ri-dashboard[data-theme="dark"]) .completionSticky {
   background: #3D3428;
   color: #E8EAED;
-  border: 2px solid #C4A15A;
+  border: 2px solid #8B929A;
 }
 
 :global(.ri-dashboard[data-theme="dark"]) .sectionCard,
@@ -2042,7 +2042,7 @@
 :global(.ri-dashboard[data-theme="dark"]) .completionTrack {
   background: #3D3428;
   color: #E8EAED;
-  border: 2px solid #C4A15A;
+  border: 2px solid #8B929A;
 }
 
 :global(.ri-dashboard[data-theme="dark"]) .sectionTitle,
@@ -2064,13 +2064,13 @@
 :global(.ri-dashboard[data-theme="dark"]) .tagFieldBox {
   background: var(--ri-steel-gradient);
   color: #414141 !important;
-  border: 2px solid #6B3F24 !important;
+  border: 2px solid #4A5560 !important;
 }
 
 :global(.ri-dashboard[data-theme="dark"]) .tagChipActive {
   background: var(--ri-steel-gradient);
   color: #000 !important;
-  border: 2px solid #6B3F24 !important;
+  border: 2px solid #4A5560 !important;
 }
 
 :global(.ri-dashboard[data-theme="dark"]) .input,
@@ -2085,7 +2085,7 @@
 :global(.ri-dashboard[data-theme="dark"]) .input[type="number"] {
   background-color: #241F1A !important;
   color: #E8EAED !important;
-  border: 2px solid #C4A15A !important;
+  border: 2px solid #8B929A !important;
 }
 
 :global(.ri-dashboard[data-theme="light"]) .containerIncorporado {
@@ -2093,7 +2093,7 @@
   --card-bg: #D5D8DD;
   --text-primary: #414141;
   --text-secondary: #414141;
-  --border-color: #6B3F24;
+  --border-color: #4A5560;
   color: #414141;
 }
 
@@ -2101,14 +2101,14 @@
 :global(.ri-dashboard[data-theme="light"]) .completionSticky {
   background: #D5D8DD;
   color: #414141;
-  border-color: #6B3F24;
+  border-color: #4A5560;
 }
 
 :global(.ri-dashboard[data-theme="light"]) .sectionCard,
 :global(.ri-dashboard[data-theme="light"]) .formSubCard,
 :global(.ri-dashboard[data-theme="light"]) .legendaPreenchimentoCard {
   background: #D5D8DD;
-  border-color: #6B3F24;
+  border-color: #4A5560;
   color: #414141;
 }
 
@@ -2117,7 +2117,7 @@
 :global(.ri-dashboard[data-theme="light"]) .tagChip,
 :global(.ri-dashboard[data-theme="light"]) .completionWrap {
   background: #E8EAED;
-  border: 2px solid #6B3F24;
+  border: 2px solid #4A5560;
   color: #414141;
   font-weight: 800;
 }
@@ -2125,7 +2125,7 @@
 :global(.ri-dashboard[data-theme="light"]) .tagChipActive {
   background: var(--ri-steel-gradient);
   color: #000;
-  border: 2px solid #6B3F24;
+  border: 2px solid #4A5560;
 }
 
 :global(.ri-dashboard[data-theme="light"]) .label,
@@ -2154,7 +2154,7 @@
 :global(.ri-dashboard[data-theme="light"]) .input[type="number"] {
   background-color: #E8EAED !important;
   color: #414141 !important;
-  border: 2px solid #6B3F24;
+  border: 2px solid #4A5560;
   font-weight: 700;
   color-scheme: light;
 }
@@ -2175,7 +2175,7 @@
 
 :global(.ri-dashboard[data-theme="light"]) .completionTrack {
   background: #D5D8DD;
-  border-color: #6B3F24;
+  border-color: #4A5560;
 }
 
 :global(.ri-dashboard[data-theme="light"]) .completionNote,

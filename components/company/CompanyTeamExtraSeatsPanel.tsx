@@ -91,7 +91,7 @@ export default function CompanyTeamExtraSeatsPanel({
         padding: 16,
         display: "grid",
         gap: 12,
-        border: `2px solid #6B3F24`,
+        border: `2px solid #4A5560`,
       }}
     >
       <p style={{ margin: 0, fontSize: 13, fontWeight: 800, color: DASH.gold }}>{exactUi("Sua empresa atingiu o limite do plano")}</p>
@@ -117,8 +117,8 @@ export default function CompanyTeamExtraSeatsPanel({
                     textAlign: "left",
                     padding: "12px 12px",
                     borderRadius: 10,
-                    border: `2px solid #6B3F24`,
-                    background: selected ? "rgba(200,155,60,0.2)" : DASH.inner,
+                    border: `2px solid #4A5560`,
+                    background: selected ? "rgba(110,120,132,0.2)" : DASH.inner,
                     color: DASH.text,
                     cursor: "pointer",
                     fontFamily: "inherit",

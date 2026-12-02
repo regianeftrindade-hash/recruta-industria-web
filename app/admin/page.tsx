@@ -361,7 +361,7 @@ export default function AdminDashboardPage() {
             <div className={styles.warnBox}>
               {inboxError}
               {!inboxConfigured && (
-                <pre style={{ marginTop: 8, whiteSpace: 'pre-wrap', color: '#B06A3A', fontSize: 12 }}>
+                <pre style={{ marginTop: 8, whiteSpace: 'pre-wrap', color: '#6E7884', fontSize: 12 }}>
 {`IMAP_HOST=imap.hostinger.com
 IMAP_PORT=993
 IMAP_SECURE=true
@@ -704,7 +704,7 @@ IMAP_PASS=sua-senha
           <section className={`${styles.panel} ${styles.dataCard}`}>
             <h2 className={styles.sectionTag}>{exactUi("Tendência · 14 dias")}</h2>
             <div className={styles.charts}>
-              <BarChart title={exactUi("Visitas")} series={series} dataKey="visits" color="#B06A3A" />
+              <BarChart title={exactUi("Visitas")} series={series} dataKey="visits" color="#6E7884" />
               <BarChart title={exactUi("Cadastros profissionais")} series={series} dataKey="professionals" color="#4ade80" />
               <BarChart title={exactUi("Cadastros empresas")} series={series} dataKey="companies" color="#60a5fa" />
             </div>

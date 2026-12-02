@@ -61,8 +61,8 @@ export default function CompanyInterviewConfirmBanner({ onOpenEntrevistas }: Pro
         ...dashCard,
         margin: "12px 16px 0",
         padding: "12px 14px",
-        borderColor: "rgba(200,155,60,0.55)",
-        background: "rgba(200,155,60,0.12)",
+        borderColor: "rgba(110,120,132,0.55)",
+        background: "rgba(110,120,132,0.12)",
       }}
     >
       <p style={{ margin: "0 0 8px", fontSize: 13, fontWeight: 800, color: DASH.gold }}>

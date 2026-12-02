@@ -1,8 +1,8 @@
 /* Login — polimento visual autorizado (07/09/2026). Ver .cursor/rules/login-page-lock.mdc */
 
 .page {
-  --ri-gold: #C17A4A;
-  --ri-gold-dark: #6B3F24;
+  --ri-gold: #8B929A;
+  --ri-gold-dark: #4A5560;
   --ri-ink: #E8EAED;
   --ri-panel: #D5D8DD;
   --ri-text: #414141;
@@ -86,7 +86,7 @@
 .atmosphereGlow {
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse 60% 40% at 50% 20%, rgba(200, 155, 60, 0.14), transparent 65%);
+  background: radial-gradient(ellipse 60% 40% at 50% 20%, rgba(110, 120, 132, 0.14), transparent 65%);
   pointer-events: none;
   z-index: 0;
 }
@@ -97,7 +97,7 @@
   background: #D5D8DD;
   padding: clamp(12px, 1.5vh, 16px) 16px clamp(10px, 1.3vh, 14px);
   border-radius: 16px;
-  border: 1px solid rgba(200, 155, 60, 0.7);
+  border: 1px solid rgba(110, 120, 132, 0.7);
   box-shadow: 0 12px 32px rgba(80, 60, 20, 0.18);
   max-width: 440px;
   width: 100%;
@@ -168,7 +168,7 @@
   margin: 0;
   padding: 36px 32px;
   border-radius: 16px;
-  border: 1px solid rgba(200, 155, 60, 0.7);
+  border: 1px solid rgba(110, 120, 132, 0.7);
   background: #D5D8DD;
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
   text-align: left;
@@ -334,7 +334,7 @@
 .input {
   width: 100%;
   padding: 10px 12px;
-  border: 2px solid #6B3F24;
+  border: 2px solid #4A5560;
   border-radius: 8px;
   background-color: #FFFEFB;
   color: var(--ri-text);
@@ -354,7 +354,7 @@
 
 .input:focus {
   border-color: var(--ri-gold);
-  box-shadow: 0 0 0 2px rgba(200, 155, 60, 0.25);
+  box-shadow: 0 0 0 2px rgba(110, 120, 132, 0.25);
 }
 
 .passwordField {
@@ -386,10 +386,10 @@
 }
 
 .passwordEyeBtn:hover {
-  color: #C17A4A;
+  color: #8B929A;
   -webkit-text-stroke: 0.75px #000;
   paint-order: stroke fill;
-  background: rgba(200, 155, 60, 0.12);
+  background: rgba(110, 120, 132, 0.12);
 }
 
 .passwordEyeBtn:focus-visible {
@@ -449,7 +449,7 @@
 }
 
 .forgotLink:hover {
-  color: #C17A4A;
+  color: #8B929A;
   -webkit-text-stroke: 0.75px #000;
   paint-order: stroke fill;
 }

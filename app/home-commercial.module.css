@@ -79,7 +79,7 @@
 
 .homePathCard:hover {
   transform: translateY(-8px);
-  border-color: #8B5528;
+  border-color: #6E7884;
   box-shadow:
     0 28px 52px rgba(100, 75, 18, 0.32),
     0 1px 0 rgba(255, 255, 255, 0.75) inset;
@@ -413,7 +413,7 @@
 }
 
 .homeTrustValue {
-  color: #6B3F24;
+  color: #4A5560;
   font-size: clamp(1.15rem, 2.4vh, 1.55rem);
   font-weight: 800;
   line-height: 1;
@@ -446,7 +446,7 @@
   gap: 0.35rem;
   overflow: hidden;
   border-radius: 12px;
-  border: 1px solid rgba(200, 155, 60, 0.4);
+  border: 1px solid rgba(110, 120, 132, 0.4);
   background: rgba(213, 216, 221, 0.85);
 }
 

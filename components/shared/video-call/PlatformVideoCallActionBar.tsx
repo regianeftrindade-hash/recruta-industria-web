@@ -83,7 +83,7 @@ export default function PlatformVideoCallActionBar({
           onClick={onEnd}
           style={{
             background: "transparent",
-            border: `2px solid #6B3F24`,
+            border: `2px solid #4A5560`,
             color: DASH.gold,
             borderRadius: 8,
             padding: "8px 12px",
@@ -101,7 +101,7 @@ export default function PlatformVideoCallActionBar({
           onClick={onEnd}
           style={{
             background: "transparent",
-            border: `2px solid #6B3F24`,
+            border: `2px solid #4A5560`,
             color: DASH.gold,
             borderRadius: 8,
             padding: "8px 12px",

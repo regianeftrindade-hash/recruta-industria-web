@@ -110,7 +110,7 @@ function AdminVerify2faContent() {
             </p>
           )}
           {devCode && (
-            <p style={{ margin: 0, fontSize: 12, color: "#B06A3A" }}>
+            <p style={{ margin: 0, fontSize: 12, color: "#6E7884" }}>
               Dev — código: <strong>{devCode}</strong>
             </p>
           )}

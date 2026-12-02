@@ -28,7 +28,7 @@ export default function Error({
       }}
     >
       <div style={{ maxWidth: 420, textAlign: "center" }}>
-        <h1 style={{ color: "#B06A3A", fontSize: 22, margin: "0 0 12px" }}>
+        <h1 style={{ color: "#6E7884", fontSize: 22, margin: "0 0 12px" }}>
           {t("error.global.title")}
         </h1>
         <p style={{ margin: "0 0 20px", fontSize: 14, lineHeight: 1.5 }}>

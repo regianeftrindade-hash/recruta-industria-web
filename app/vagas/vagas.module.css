@@ -61,7 +61,7 @@
 .card {
   display: block;
   padding: 18px 18px 16px;
-  border: 1px solid rgba(141, 107, 31, 0.65);
+  border: 1px solid rgba(74, 85, 96, 0.65);
   border-radius: 14px;
   background: #D5D8DD;
   color: inherit;
@@ -91,14 +91,14 @@
 .meta li {
   padding: 6px 10px;
   border-radius: 999px;
-  background: rgba(200, 155, 60, 0.12);
+  background: rgba(110, 120, 132, 0.12);
   color: #414141;
   font-size: 13px;
 }
 
 .article {
   padding: 22px 20px 24px;
-  border: 1px solid rgba(141, 107, 31, 0.65);
+  border: 1px solid rgba(74, 85, 96, 0.65);
   border-radius: 16px;
   background: #D5D8DD;
 }
@@ -199,7 +199,7 @@
   font-size: 14px;
   font-weight: 700;
   background: var(--ri-steel-gradient);
-  border: 2px solid #6B3F24;
+  border: 2px solid #4A5560;
   border-radius: 8px;
   box-shadow: var(--ri-btn-3d-gold-shadow);
   cursor: pointer;
@@ -323,7 +323,7 @@
 .apply {
   margin-top: 28px;
   padding-top: 18px;
-  border-top: 1px solid rgba(141, 107, 31, 0.45);
+  border-top: 1px solid rgba(74, 85, 96, 0.45);
 }
 
 .apply button,
@@ -362,7 +362,7 @@
 
 .empty {
   padding: 20px;
-  border: 1px dashed rgba(141, 107, 31, 0.7);
+  border: 1px dashed rgba(74, 85, 96, 0.7);
   border-radius: 14px;
   color: #000;
 }
@@ -373,7 +373,7 @@
   gap: 12px;
   margin: 0 0 18px;
   padding: 16px;
-  border: 1px solid rgba(141, 107, 31, 0.65);
+  border: 1px solid rgba(74, 85, 96, 0.65);
   border-radius: 14px;
   background: #D5D8DD;
 }
@@ -411,7 +411,7 @@
   width: 100%;
   min-height: 42px;
   padding: 8px 12px;
-  border: 2px solid #6B3F24;
+  border: 2px solid #4A5560;
   border-radius: 12px;
   background: #E8EAED;
   color: #414141;
@@ -433,7 +433,7 @@
   justify-content: center;
   min-height: 42px;
   padding: 8px 16px;
-  border: 2px solid #6B3F24;
+  border: 2px solid #4A5560;
   border-radius: 8px;
   background: var(--ri-steel-gradient);
   color: #414141;
@@ -445,7 +445,9 @@
 }
 
 .pager a[aria-current="page"] {
-  background: #C17A4A;
+  background: #4A5560;
+  color: #E8EAED;
+  box-shadow: none;
 }
 
 .pager {

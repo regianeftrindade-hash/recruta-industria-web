@@ -249,7 +249,7 @@ function LoginContent() {
 
           <form onSubmit={handleSubmit} className={styles.form}>
             {isAdminRedirect && (
-              <p className={styles.error} style={{ color: '#B06A3A', borderColor: '#6B3F24', background: 'rgba(200,155,60,0.12)' }}>
+              <p className={styles.error} style={{ color: '#6E7884', borderColor: '#4A5560', background: 'rgba(110,120,132,0.12)' }}>
                 {t('surface.auth.adminBanner')}
               </p>
             )}

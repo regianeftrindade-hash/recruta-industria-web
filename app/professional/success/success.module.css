@@ -1,13 +1,13 @@
 /* Tema industrial — alinhado à Home */
 :root {
-  --primary-color: #B06A3A;
-  --secondary-color: #6B3F24;
+  --primary-color: #6E7884;
+  --secondary-color: #4A5560;
   --background: #E8EAED;
   --card-bg: #D5D8DD;
   --text-primary: #414141;
   --text-secondary: #414141;
-  --border-color: #6B3F24;
-  --focus-outline: rgba(200, 155, 60, 0.35);
+  --border-color: #4A5560;
+  --focus-outline: rgba(110, 120, 132, 0.35);
 }
 
 .container {

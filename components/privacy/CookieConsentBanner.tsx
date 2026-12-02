@@ -56,7 +56,7 @@ export default function CookieConsentBanner() {
         padding: "10px 12px",
         borderRadius: 10,
         background: "rgba(232, 234, 237, 0.97)",
-        border: "1px solid rgba(141, 107, 31, 0.55)",
+        border: "1px solid rgba(74, 85, 96, 0.55)",
         color: "#414141",
         boxShadow: "0 6px 18px rgba(0,0,0,0.14)",
         display: "flex",
@@ -96,7 +96,7 @@ export default function CookieConsentBanner() {
           style={{
             padding: "7px 12px",
             borderRadius: 8,
-            border: "2px solid #6B3F24",
+            border: "2px solid #4A5560",
             background: "radial-gradient(ellipse 120% 55% at 50% 0%, rgba(255,255,255,0.55) 0%, transparent 50%), linear-gradient(180deg, #E4E8ED 0%, #A8B0BA 48%, #6E7884 100%)",
             color: "#414141",
             fontWeight: 700,
@@ -114,7 +114,7 @@ export default function CookieConsentBanner() {
           style={{
             padding: "7px 12px",
             borderRadius: 8,
-            border: "1.5px solid rgba(141, 107, 31, 0.65)",
+            border: "1.5px solid rgba(74, 85, 96, 0.65)",
             background: "#D5D8DD",
             color: "#414141",
             fontWeight: 600,

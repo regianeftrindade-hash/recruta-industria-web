@@ -77,7 +77,7 @@ export async function POST(request: NextRequest) {
         text: t('mail.passwordReset.text', locale).replace('{url}', resetUrl),
         html: `
           <p>${t('mail.passwordReset.intro', locale)}</p>
-          <p><a href="${resetUrl}" style="display:inline-block;padding:12px 18px;background:#B06A3A;color:#000;font-weight:700;text-decoration:none;border-radius:8px;">${t('mail.passwordReset.cta', locale)}</a></p>
+          <p><a href="${resetUrl}" style="display:inline-block;padding:12px 18px;background:#6E7884;color:#000;font-weight:700;text-decoration:none;border-radius:8px;">${t('mail.passwordReset.cta', locale)}</a></p>
           <p style="font-size:13px;color:#555;">${t('mail.passwordReset.validity', locale)}</p>
         `,
       })

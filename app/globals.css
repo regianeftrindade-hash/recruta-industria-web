@@ -7,9 +7,9 @@
 :root {
   --ri-preto: #E8EAED;
   --ri-card-bg: #D5D8DD;
-  /* Cobre (marca) — nomes legados --ri-dourado* mantidos por compatibilidade */
-  --ri-dourado: #C17A4A;
-  --ri-dourado-escuro: #6B3F24;
+  /* Cinza de UI (legado --ri-dourado*); cobre só no logotipo/PNG */
+  --ri-dourado: #8B929A;
+  --ri-dourado-escuro: #4A5560;
   --ri-prata: #C8CDD4;
   --ri-prata-escuro: #8B929A;
   --ri-branco: #414141;
@@ -46,7 +46,7 @@
 }
 
 .ri-locale-switch select {
-  border: 1px solid #6B3F24;
+  border: 1px solid #4A5560;
   border-radius: 6px;
   padding: 4px 8px;
   font-size: 0.85rem;
@@ -82,7 +82,7 @@ select,
 textarea {
   background: #FFFEFB !important;
   color: #414141 !important;
-  border: 2px solid #6B3F24 !important;
+  border: 2px solid #4A5560 !important;
   border-radius: 12px;
   color-scheme: light;
   font-family: inherit;
@@ -95,7 +95,7 @@ input[type="file"] {
   color-scheme: light;
   background-color: #FFFEFB !important;
   color: #414141 !important;
-  border: 2px solid #6B3F24 !important;
+  border: 2px solid #4A5560 !important;
 }
 
 input[type="file"]::file-selector-button {
@@ -282,10 +282,10 @@ video {
 /* Texto dourado com contorno preto, para não sumir no amarelo */
 [style*="--dash-gold"],
 [style*="--ri-gold"],
-[style*="#C17A4A"],
-[style*="#C17A4A"],
-[style*="#B06A3A"],
-[style*="#B06A3A"] {
+[style*="#8B929A"],
+[style*="#8B929A"],
+[style*="#6E7884"],
+[style*="#6E7884"] {
   -webkit-text-stroke: 0.75px #000;
   paint-order: stroke fill;
 }
@@ -330,7 +330,7 @@ html[lang="hi"] select {
 }
 
 :focus-visible {
-  outline: 2px solid #6B3F24;
+  outline: 2px solid #4A5560;
   outline-offset: 2px;
 }
 

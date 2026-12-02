@@ -24,7 +24,7 @@ function buildConfirmationEmail(confirmUrl: string) {
 
   const html = `
     <div style="font-family: Arial, sans-serif; max-width: 520px; margin: 0 auto; color: #111;">
-      <h2 style="color: #6B3F24; margin-bottom: 8px;">Recruta Indústria</h2>
+      <h2 style="color: #4A5560; margin-bottom: 8px;">Recruta Indústria</h2>
       <p style="font-size: 15px; line-height: 1.5;">
         Recebemos o cadastro da sua empresa. Para continuar, confirme seu <strong>e-mail corporativo</strong>:
       </p>
@@ -37,7 +37,7 @@ function buildConfirmationEmail(confirmUrl: string) {
       </p>
       <p style="font-size: 13px; color: #555; line-height: 1.5;">
         Ou copie e cole este link no navegador:<br />
-        <a href="${confirmUrl}" style="color: #6B3F24; word-break: break-all;">${confirmUrl}</a>
+        <a href="${confirmUrl}" style="color: #4A5560; word-break: break-all;">${confirmUrl}</a>
       </p>
       <p style="font-size: 12px; color: #888; margin-top: 24px;">
         Este link expira em 24 horas. Se você não solicitou este cadastro, ignore esta mensagem.

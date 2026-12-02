@@ -295,7 +295,7 @@ function CardPerfil({
       className="dash-card"
       style={{
       backgroundColor: DASH.card,
-      border: `2px solid #6B3F24`,
+      border: `2px solid #4A5560`,
       borderRadius: 16,
       overflow: "hidden",
       padding: isFull ? 24 : 14,
@@ -303,7 +303,7 @@ function CardPerfil({
       position: "relative",
       cursor: onOpen && !isFull ? "pointer" : "default",
       boxShadow: p.emDestaque
-        ? "inset 0 1px 0 rgba(255, 228, 150, 0.25), 0 0 0 1px rgba(200, 155, 60, 0.45), 0 4px 14px rgba(200, 155, 60, 0.2)"
+        ? "inset 0 1px 0 rgba(255, 228, 150, 0.25), 0 0 0 1px rgba(110, 120, 132, 0.45), 0 4px 14px rgba(110, 120, 132, 0.2)"
         : "inset 0 1px 0 rgba(255, 228, 150, 0.12), 0 2px 8px rgba(0, 0, 0, 0.25)",
       ...dashboardFont,
     }}>
@@ -351,7 +351,7 @@ function CardPerfil({
             height: avatarSize,
             borderRadius: "50%",
             background: DASH.inner,
-            border: `2px solid #6B3F24`,
+            border: `2px solid #4A5560`,
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
@@ -466,7 +466,7 @@ function BarraPaginacaoPerfis({
       : {
           background: "transparent",
           color: DASH.text,
-          border: `2px solid #6B3F24`,
+          border: `2px solid #4A5560`,
           boxShadow: "none",
         }),
   });

@@ -68,7 +68,7 @@
 }
 
 .listaArquivadas::-webkit-scrollbar-thumb {
-  background: rgba(200, 155, 60, 0.75);
+  background: rgba(110, 120, 132, 0.75);
   border-radius: 999px;
 }
 
@@ -81,7 +81,7 @@
   display: flex;
   flex-direction: column;
   gap: 0;
-  border-top: 1px solid rgba(141, 107, 31, 0.55);
+  border-top: 1px solid rgba(74, 85, 96, 0.55);
 }
 
 .candidatura {
@@ -92,7 +92,7 @@
   gap: 12px;
   margin: 0;
   padding: 12px 0 10px;
-  border-bottom: 1px solid rgba(141, 107, 31, 0.55);
+  border-bottom: 1px solid rgba(74, 85, 96, 0.55);
 }
 
 .tagNome {
@@ -102,7 +102,7 @@
   max-width: 46%;
   margin: 0;
   padding: 4px 10px;
-  border: 2px solid #6B3F24;
+  border: 2px solid #4A5560;
   border-radius: 999px;
   background: var(--ri-steel-gradient);
   box-shadow: none;
@@ -140,7 +140,7 @@
 }
 
 .listaScroll::-webkit-scrollbar-thumb {
-  background: rgba(200, 155, 60, 0.75);
+  background: rgba(110, 120, 132, 0.75);
   border-radius: 999px;
 }
 

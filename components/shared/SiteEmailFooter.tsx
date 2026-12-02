@@ -15,7 +15,7 @@ export default function SiteEmailFooter() {
         padding: "12px 16px 16px",
         textAlign: "center",
         background: "#E8EAED",
-        borderTop: "1px solid rgba(141, 107, 31, 0.65)",
+        borderTop: "1px solid rgba(74, 85, 96, 0.65)",
       }}
     >
       <div style={{ marginBottom: 8 }}>

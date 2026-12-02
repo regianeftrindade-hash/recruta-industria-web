@@ -283,7 +283,7 @@ export default function CompanyTeamPage() {
                   key={m.id}
                   style={{
                     ...dashInnerBox,
-                    border: `2px solid #6B3F24`,
+                    border: `2px solid #4A5560`,
                     padding: "10px 12px",
                     display: "flex",
                     justifyContent: "space-between",

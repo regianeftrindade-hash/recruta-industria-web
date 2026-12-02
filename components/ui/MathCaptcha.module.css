@@ -1,6 +1,6 @@
 .wrap {
   background-color: #E8EAED;
-  border: 1px solid #6B3F24;
+  border: 1px solid #4A5560;
   border-radius: 8px;
   padding: 16px;
   margin-top: 4px;
@@ -22,7 +22,7 @@
   margin: 0;
   font-size: 15px;
   font-weight: 600;
-  color: #B06A3A;
+  color: #6E7884;
   -webkit-text-stroke: 0.75px #000;
   paint-order: stroke fill;
   letter-spacing: normal;
@@ -32,7 +32,7 @@
   background-color: #D5D8DD;
   padding: 12px;
   border-radius: 8px;
-  border: 1px solid #6B3F24;
+  border: 1px solid #4A5560;
   margin-bottom: 12px;
   text-align: center;
 }
@@ -55,7 +55,7 @@
 .input {
   flex: 1;
   padding: 11px 12px;
-  border: 1px solid #6B3F24;
+  border: 1px solid #4A5560;
   border-radius: 8px;
   font-size: 15px;
   outline: none;
@@ -66,7 +66,7 @@
 }
 
 .input:focus {
-  border-color: #B06A3A;
+  border-color: #6E7884;
 }
 
 .inputError {
@@ -74,7 +74,7 @@
 }
 
 .inputOk {
-  border-color: #B06A3A;
+  border-color: #6E7884;
 }
 
 .btnOk,
@@ -112,7 +112,7 @@
   background-color: #D5D8DD;
   padding: 11px 14px;
   border-radius: 8px;
-  border: 1px solid #B06A3A;
+  border: 1px solid #6E7884;
   font-size: 14px;
   font-weight: 600;
   color: #414141;

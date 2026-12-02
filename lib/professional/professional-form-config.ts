@@ -261,15 +261,15 @@ export const CURSO_STATUS_META: Record<
   },
   enviado: {
     label: '📎 Certificado enviado',
-    bg: 'rgba(200, 155, 60, 0.22)',
-    border: 'rgba(200, 155, 60, 0.6)',
-    color: '#B06A3A',
+    bg: 'rgba(110, 120, 132, 0.22)',
+    border: 'rgba(110, 120, 132, 0.6)',
+    color: '#6E7884',
   },
   nao_enviado: {
     label: '⚠ Certificado não enviado',
-    bg: 'rgba(200, 155, 60, 0.14)',
-    border: 'rgba(200, 155, 60, 0.4)',
-    color: '#B06A3A',
+    bg: 'rgba(110, 120, 132, 0.14)',
+    border: 'rgba(110, 120, 132, 0.4)',
+    color: '#6E7884',
   },
   vencido: {
     label: '⌛ Certificado vencido',

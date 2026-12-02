@@ -233,7 +233,7 @@ export function formatInterviewComprovante(input: InterviewComprovanteInput): {
 
   const text = lines.join("\n");
   const html = `
-    <div style="border:1px solid #B06A3A;border-radius:8px;padding:16px;background:#fffdf6;margin:16px 0;">
+    <div style="border:1px solid #6E7884;border-radius:8px;padding:16px;background:#fffdf6;margin:16px 0;">
       <p style="margin:0 0 10px;font-weight:700;color:#b8860b;text-transform:uppercase;font-size:13px;">${escapePlain(label("fix.proof.title"))}</p>
       <p style="margin:0 0 6px;"><strong>${escapePlain(label("fix.proof.company"))}:</strong> ${escapePlain(input.companyName)}</p>
       <p style="margin:0 0 6px;"><strong>${escapePlain(label("fix.proof.date"))}:</strong> ${escapePlain(dataLabel)}</p>

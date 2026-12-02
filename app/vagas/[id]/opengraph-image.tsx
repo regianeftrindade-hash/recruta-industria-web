@@ -54,7 +54,7 @@ export default async function OpenGraphImage({ params }: { params: Promise<{ id:
             gap: 18,
           }}
         >
-          <div style={{ display: "flex", fontSize: 22, color: "#6B3F24", fontWeight: 700 }}>
+          <div style={{ display: "flex", fontSize: 22, color: "#4A5560", fontWeight: 700 }}>
             RECRUTA INDÚSTRIA
           </div>
           <div
@@ -77,7 +77,7 @@ export default async function OpenGraphImage({ params }: { params: Promise<{ id:
               justifyContent: "center",
               textAlign: "center",
               fontSize: 32,
-              color: "#6B3F24",
+              color: "#4A5560",
               fontWeight: 700,
             }}
           >

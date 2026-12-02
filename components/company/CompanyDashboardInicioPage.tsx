@@ -301,8 +301,8 @@ export default function CompanyDashboardInicioPage() {
                 ...dashCard,
                 margin: "0 0 10px",
                 padding: 16,
-                border: `2px solid #6B3F24`,
-                background: "linear-gradient(180deg, rgba(200,155,60,0.18) 0%, #D5D8DD 100%)",
+                border: `2px solid #4A5560`,
+                background: "linear-gradient(180deg, rgba(110,120,132,0.18) 0%, #D5D8DD 100%)",
               }}
             >
               <h2 style={{ margin: "0 0 8px", fontSize: 15, fontWeight: 800, color: DASH.gold, lineHeight: 1.35 }}>
@@ -401,7 +401,7 @@ export default function CompanyDashboardInicioPage() {
               marginTop: 2,
               padding: "8px 10px",
               borderRadius: 8,
-              border: "1px solid rgba(200,155,60,0.28)",
+              border: "1px solid rgba(110,120,132,0.28)",
               background: "rgba(0,0,0,0.18)",
             }}
           >

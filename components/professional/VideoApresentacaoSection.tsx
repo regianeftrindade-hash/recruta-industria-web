@@ -33,7 +33,7 @@ type Props = {
 
 const btnSecondary: React.CSSProperties = {
   background: "transparent",
-  border: `2px solid #6B3F24`,
+  border: `2px solid #4A5560`,
   color: DASH.text,
   borderRadius: 6,
   padding: "8px 12px",
@@ -440,7 +440,7 @@ export default function VideoApresentacaoSection({
     borderRadius: 8,
     objectFit: "cover",
     background: "#000",
-    border: "1px solid rgba(141, 107, 31, 0.45)",
+    border: "1px solid rgba(74, 85, 96, 0.45)",
     display: "block",
     marginInline: compact ? "auto" : undefined,
   };
@@ -450,7 +450,7 @@ export default function VideoApresentacaoSection({
     aspectRatio: "16 / 9",
     borderRadius: 8,
     background: "#E8EAED",
-    border: "1px dashed rgba(141, 107, 31, 0.45)",
+    border: "1px dashed rgba(74, 85, 96, 0.45)",
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
@@ -537,8 +537,8 @@ export default function VideoApresentacaoSection({
                     width: 36,
                     height: 36,
                     borderRadius: 8,
-                    background: "rgba(200, 155, 60, 0.2)",
-                    border: `2px solid #6B3F24`,
+                    background: "rgba(110, 120, 132, 0.2)",
+                    border: `2px solid #4A5560`,
                     display: "inline-flex",
                     alignItems: "center",
                     justifyContent: "center",
@@ -632,7 +632,7 @@ export default function VideoApresentacaoSection({
                   borderRadius: 6,
                   fontSize: 14,
                   fontWeight: 800,
-                  border: "1px solid #B06A3A",
+                  border: "1px solid #6E7884",
                 }}
               >
                 {countdown}s

@@ -242,9 +242,9 @@ export default function CompanyDashboardVitrineSearchFilters({
               fontWeight: 600,
               borderRadius: 8,
               cursor: "pointer",
-              borderColor: buscaAvancadaAberta ? "rgba(200,155,60,0.45)" : undefined,
+              borderColor: buscaAvancadaAberta ? "rgba(110,120,132,0.45)" : undefined,
               color: buscaAvancadaAberta ? DASH.gold : undefined,
-              background: buscaAvancadaAberta ? "rgba(200,155,60,0.1)" : undefined,
+              background: buscaAvancadaAberta ? "rgba(110,120,132,0.1)" : undefined,
             }}
           >
             {buscaAvancadaAberta ? exactUi("▲ Ocultar avançada") : exactUi("Busca avançada")}
