@@ -144,12 +144,12 @@ export default async function Home() {
           </header>
 
           <div className={commercial.homeCenter}>
-            <section className={commercial.homePaths} aria-label={text("surface.home.pathsLabel")}>
+            <nav className={commercial.homePaths} aria-label={text("surface.home.pathsLabel")}>
               <article className={commercial.homePathCard}>
                 <div className={commercial.homePathMedia}>
                   <Image
                     src="/profissional.webp"
-                    alt=""
+                    alt={professionalLabel}
                     fill
                     priority
                     sizes="(max-width: 720px) 100vw, 44rem"
@@ -177,7 +177,7 @@ export default async function Home() {
                 <div className={commercial.homePathMedia}>
                   <Image
                     src="/empresa.webp"
-                    alt=""
+                    alt={companyLabel}
                     fill
                     priority
                     sizes="(max-width: 720px) 100vw, 44rem"
@@ -196,7 +196,7 @@ export default async function Home() {
                   </Link>
                 </div>
               </article>
-            </section>
+            </nav>
 
             <section className={commercial.homeHeroVisual} aria-labelledby="home-pitch-title">
               <div className={commercial.homeHeroMedia}>
@@ -255,7 +255,7 @@ export default async function Home() {
 
           <div className={styles.homeBottom}>
             <div className={styles.homeContactsWrap}>
-              <div className={styles.homeContacts}>
+              <address className={styles.homeContacts}>
                 <a href="mailto:contato@recrutaindustria.com" className={styles.homeContactLink}>
                   contato@recrutaindustria.com
                 </a>
@@ -265,7 +265,7 @@ export default async function Home() {
                 <a href="mailto:suporte@recrutaindustria.com" className={styles.homeContactLink}>
                   suporte@recrutaindustria.com
                 </a>
-              </div>
+              </address>
               <div className={styles.homeContactLine} aria-hidden />
             </div>
 
@@ -274,7 +274,7 @@ export default async function Home() {
               <p className={styles.footerCopy} suppressHydrationWarning>
                 © {new Date().getFullYear()} Recruta Indústria · {text("surface.home.rights")}
               </p>
-              <p className={styles.footerPrivacy}>
+              <nav className={styles.footerPrivacy} aria-label={text("surface.home.privacy")}>
                 <Link href="/termos/uso" className="footer-privacy-link">
                   {text("surface.home.termsOfUse")}
                 </Link>
@@ -286,7 +286,7 @@ export default async function Home() {
                 <Link href="/termos/lgpd" className="footer-privacy-link">
                   LGPD
                 </Link>
-              </p>
+              </nav>
               <style>{`.footer-privacy-link{color:#414141!important;font-size:0.58rem!important;font-weight:400!important;letter-spacing:0.01em!important;text-decoration:none!important}.footer-privacy-link:hover{color:#414141!important;text-decoration:underline!important}`}</style>
             </footer>
           </div>

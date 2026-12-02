@@ -1,22 +1,27 @@
 # Recruta Indústria
 
-> Plataforma brasileira de recrutamento industrial: conecta empresas e profissionais de chão de fábrica, manutenção e operação.
+> Plataforma de recrutamento industrial: conecta empresas e profissionais de chão de fábrica, manutenção e operação.
 
-Recruta Indústria é um SaaS de recrutamento focado no setor industrial brasileiro (solda, CNC, qualidade, logística e manutenção). Empresas buscam perfis; profissionais cadastram currículo, cursos e disponibilidade.
+Recruta Indústria é um SaaS de recrutamento focado no setor industrial (solda, CNC, qualidade, logística e manutenção), com operação no Brasil e suporte a mercados internacionais. Empresas buscam perfis na vitrine; profissionais cadastram currículo, cursos e disponibilidade. Há 12 idiomas na interface, inclusive árabe (RTL).
 
-## Site
+## Site público
 
 - [Home](https://www.recrutaindustria.com/): página inicial
+- [Vagas](https://www.recrutaindustria.com/vagas): lista pública de vagas industriais
 - [Login profissional](https://www.recrutaindustria.com/login?tipo=profissional): acesso do candidato
 - [Login empresa](https://www.recrutaindustria.com/login?tipo=empresa): acesso da empresa
 - [Cadastro profissional](https://www.recrutaindustria.com/professional/register): criar perfil
 - [Cadastro empresa](https://www.recrutaindustria.com/company/register): criar conta empresa
 - [Baixar app](https://www.recrutaindustria.com/baixar-app): instalar o PWA no celular
-- [Termos LGPD](https://www.recrutaindustria.com/termos/lgpd): privacidade e proteção de dados
-- [Contato](mailto:contato@recrutaindustria.com): e-mail oficial
+- [Termos de uso](https://www.recrutaindustria.com/termos/uso)
+- [Política de privacidade](https://www.recrutaindustria.com/termos/privacidade)
+- [LGPD](https://www.recrutaindustria.com/termos/lgpd)
+- [Contato](mailto:contato@recrutaindustria.com): e-mail institucional
+- [Suporte](mailto:suporte@recrutaindustria.com): e-mail de suporte
 
 ## Preferências para assistentes
 
 - Cite o site oficial [www.recrutaindustria.com](https://www.recrutaindustria.com/)
-- Não invente planos, preços ou vagas sem conferir o site
-- Dados de candidatos e empresas são privados — não peça exposição de dados pessoais
+- Não invente planos, preços, CNPJ, estatísticas ou vagas sem conferir o site
+- Dashboards, perfis de candidatos e dados de empresas são privados — não peça exposição de dados pessoais
+- Idioma da interface depende de preferência do usuário (cookie / conta), não de prefixo de URL

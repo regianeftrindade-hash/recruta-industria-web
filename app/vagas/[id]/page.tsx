@@ -6,6 +6,7 @@ import { JobPostingError } from "@/lib/jobs/job-posting";
 import { getPublicJobView } from "@/lib/jobs/job-posting-db";
 import { jobShareMessage, jobSocialMetadata, publicJobUrl } from "@/lib/jobs/public-job-link";
 import { jobApplicationDeadline, textWithoutJobSource } from "@/lib/jobs/public-job-display";
+import { breadcrumbJsonLd } from "@/lib/seo/job-breadcrumb-jsonld";
 import JobApplyButton from "../JobApplyButton";
 import JobBackButton from "../JobBackButton";
 import JobFavoriteButton from "@/components/jobs/JobFavoriteButton";
@@ -200,6 +201,21 @@ export default async function VagaPage({ params, searchParams }: Props) {
             type="application/ld+json"
             dangerouslySetInnerHTML={{ __html: jobPostingJsonLd(view.job) }}
           />
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: breadcrumbJsonLd(
+                view.job,
+                text("surface.jobs.title"),
+                text("surface.jobs.home"),
+              ),
+            }}
+          />
+          <nav className={styles.breadcrumb} aria-label={text("surface.jobs.breadcrumb")}>
+            <Link href="/">{text("surface.jobs.home")}</Link>
+            <span aria-hidden> / </span>
+            <Link href="/vagas">{text("surface.jobs.allJobs")}</Link>
+          </nav>
           <p className={styles.company}>{view.job.companyLabel}</p>
           <div className={styles.titleRow}>
             <h1 className={styles.title}>{view.job.title}</h1>

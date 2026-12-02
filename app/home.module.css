@@ -883,6 +883,7 @@
   align-items: center;
   justify-content: center;
   gap: 4px 10px;
+  font-style: normal;
   padding: 6px 6px 4px;
 }
 

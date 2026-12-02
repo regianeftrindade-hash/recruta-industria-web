@@ -205,6 +205,7 @@ export const surfaceMessagesBaseA = {
   "surface.jobs.onSite": "Presencial",
   "surface.jobs.hybrid": "Híbrido",
   "surface.jobs.allJobs": "Todas as vagas",
+  "surface.jobs.breadcrumb": "Navegação da vaga",
   "surface.jobs.unavailable": "Esta vaga não está mais disponível para candidatura.",
   "surface.jobs.publishedOn": "Data da publicação",
   "surface.jobs.workplace": "Local de trabalho",
