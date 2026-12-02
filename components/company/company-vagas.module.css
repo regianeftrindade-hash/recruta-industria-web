@@ -160,8 +160,8 @@
 }
 
 .tabOn {
-  background: #4A5560;
-  color: #E8EAED;
+  background: var(--ri-steel-gradient);
+  color: #414141;
   border-color: #4A5560;
 }
 

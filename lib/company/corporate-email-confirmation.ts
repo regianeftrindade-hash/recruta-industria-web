@@ -156,6 +156,14 @@ export async function confirmCorporateEmailByToken(token: string): Promise<{
   }
 
   const confirmedEmail = normalizeCorporateEmail(row.email);
+  // Confirmação do e-mail pessoal (login) — marca a empresa do usuário correspondente.
+  await prisma.$executeRaw`
+    UPDATE "Company" AS c
+    SET "emailCorporativoVerificado" = true, "updatedAt" = NOW()
+    FROM "User" AS u
+    WHERE c."userId" = u.id
+      AND lower(trim(u.email)) = ${confirmedEmail}
+  `;
   await prisma.$executeRaw`
     UPDATE "Company"
     SET "emailCorporativoVerificado" = true, "updatedAt" = NOW()
@@ -169,7 +177,7 @@ export async function assertCorporateEmailVerified(email: string): Promise<strin
   const normalized = normalizeCorporateEmail(email);
   const verified = await isCorporateEmailVerified(normalized);
   if (!verified) {
-    return 'Confirme o e-mail corporativo pelo link enviado antes de finalizar o cadastro.';
+    return 'Confirme o e-mail pessoal pelo link enviado antes de finalizar o cadastro.';
   }
   return null;
 }

@@ -526,7 +526,7 @@ export const fixEn: Partial<Record<MessageKey, string>> = {
   "fix.u.357": "Application by WhatsApp",
   "fix.u.358": "Application on the company website",
   "fix.u.359": "Application through Recruta Indústria",
-  "fix.u.360": "Until the corporate email and the CNPJ card are verified, the account cannot open professionals or post jobs.",
+  "fix.u.360": "Until the company registration is verified, the account cannot open professionals or post jobs.",
   "fix.u.361": "The application is recorded in Recruta Indústria. The other contacts for this job are not shown.",
   "fix.u.362": "Required to publish. The professional opens this address to finish the application. Recruta Indústria does not fill in the company website.",
   "fix.u.363": "Email to receive résumés",

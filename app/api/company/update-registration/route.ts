@@ -159,9 +159,8 @@ export async function POST(request: NextRequest) {
       },
     })
 
-    const emailCorporativoVerificado = emailCorporativo
-      ? await isCorporateEmailVerified(emailCorporativo)
-      : false
+    const personalEmail = normalizeCorporateEmail(user.email)
+    const emailPessoalVerificado = await isCorporateEmailVerified(personalEmail)
 
     const extraUpdate: Parameters<typeof saveCompanyExtraData>[1] = {}
 
@@ -172,9 +171,10 @@ export async function POST(request: NextRequest) {
     if (endereco) extraUpdate.endereco = endereco
 
     if (emailInformado) {
-      extraUpdate.emailCorporativo = emailCorporativo
-      extraUpdate.emailCorporativoVerificado = Boolean(emailCorporativo) && emailCorporativoVerificado
+      // Contato corporativo opcional; a confirmação é sempre do e-mail pessoal de login.
+      extraUpdate.emailCorporativo = emailCorporativo || personalEmail
     }
+    extraUpdate.emailCorporativoVerificado = emailPessoalVerificado
 
     if (cartaoCnpjUrl) {
       extraUpdate.cartaoCnpjUrl = cartaoCnpjUrl
@@ -195,22 +195,22 @@ export async function POST(request: NextRequest) {
       await saveCompanyExtraData(user.id, extraUpdate)
     }
 
-    if (emailCorporativo && !emailCorporativoVerificado) {
+    if (!emailPessoalVerificado) {
       try {
-        const { token, cooldownActive, alreadyVerified } = await createCorporateEmailConfirmation(emailCorporativo)
+        const { token, cooldownActive, alreadyVerified } = await createCorporateEmailConfirmation(personalEmail)
         if (!alreadyVerified && !cooldownActive) {
           const confirmUrl = `${getAppBaseUrl()}/api/company/confirm-corporate-email?token=${token}`
           const subject = t("registration.ui.confirme-seu-e-mail-corporativo-recruta-industria")
           const text = t("registration.ui.confirme-email-texto").replace("{url}", confirmUrl)
           const html = `<p>${t("registration.ui.confirme-seu-e-mail-corporativo-para-seguirmos-com-a-analise-da-")}</p><p><a href="${confirmUrl}">${t("registration.ui.confirmar-e-mail")}</a></p>`
           if (isEmailConfigured()) {
-            await sendEmail({ to: emailCorporativo, subject, html, text })
+            await sendEmail({ to: personalEmail, subject, html, text })
           } else if (process.env.NODE_ENV === 'development') {
-            console.info(`[DEV] Confirmação corporativa para ${emailCorporativo}: ${confirmUrl}`)
+            console.info(`[DEV] Confirmação pessoal para ${personalEmail}: ${confirmUrl}`)
           }
         }
       } catch (err) {
-        console.error('Falha ao enviar confirmação do e-mail corporativo:', err)
+        console.error('Falha ao enviar confirmação do e-mail pessoal:', err)
       }
     }
 
@@ -233,7 +233,7 @@ export async function POST(request: NextRequest) {
         telefone: telefone || null,
         endereco: endereco || null,
         emailCorporativo: emailCorporativo || null,
-        emailCorporativoVerificado,
+        emailCorporativoVerificado: emailPessoalVerificado,
         cartaoCnpjUrl: cartaoCnpjUrl || null,
         logoUrl: logoUrl || null,
         fotoResponsavelUrl: fotoResponsavelUrl || null,

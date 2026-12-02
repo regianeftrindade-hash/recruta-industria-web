@@ -525,7 +525,7 @@ export const fixMessages = {
   "fix.u.357": "Candidatura por WhatsApp",
   "fix.u.358": "Candidatura pelo site da empresa",
   "fix.u.359": "Candidatura pelo Recruta Indústria",
-  "fix.u.360": "Enquanto o e-mail corporativo e o cartão CNPJ não forem verificados, a conta não tem acesso a profissionais nem à publicação de vagas.",
+  "fix.u.360": "Enquanto o cadastro empresarial não for verificado, a conta não tem acesso a profissionais nem à publicação de vagas.",
   "fix.u.361": "A candidatura fica registrada no Recruta Indústria. Os outros contatos desta vaga não são exibidos.",
   "fix.u.362": "Obrigatório para publicar. O profissional acessa este endereço para concluir a candidatura. O Recruta Indústria não preenche o site da empresa.",
   "fix.u.363": "E-mail para receber os currículos",
