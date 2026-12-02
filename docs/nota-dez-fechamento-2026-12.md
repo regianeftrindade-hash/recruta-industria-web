@@ -46,6 +46,6 @@ Quando 1–4 estiverem feitos por você, a nota operacional sobe para **10**.
 | Meta description curta (115) | Ajustada para ~146 caracteres (pt-BR) nesta trilha. |
 | 2× H1 / H1 vazio | Logo passou a `div`; H1 único = pitch “Vagas e talentos…”. |
 | `nav` ausente | Já presente no markup da home (`homePaths` + rodapé); sobe com este PR. |
-| CNPJ no rodapé | **Bloqueio humano** — não inventar; publicar quando a empresa informar. |
+| CNPJ no rodapé | Publicado `51.989.529/0001-10` (fornecido 02/12/2026). Endereço ainda pendente. |
 | HTTP/3 / Alt-Svc | Edge Vercel; sem mudança de app. Validar no Chrome (`h3`). |
 | CSP `unsafe-inline` | Trade-off consciente (Google OAuth/Ads); PoC nonce depois. |

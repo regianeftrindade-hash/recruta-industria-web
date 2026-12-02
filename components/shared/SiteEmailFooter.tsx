@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { CONTROLLER_PUBLIC_LINE } from "@/lib/legal/controller-identity";
 import { t } from "@/lib/i18n/translate";
 
 export default function SiteEmailFooter() {
@@ -29,6 +30,15 @@ export default function SiteEmailFooter() {
           contato@recrutaindustria.com
         </a>
       </div>
+      <p
+        style={{
+          margin: "0 0 8px",
+          color: "#414141",
+          fontSize: "0.72rem",
+        }}
+      >
+        Recruta Indústria · {CONTROLLER_PUBLIC_LINE}
+      </p>
       <nav
         aria-label={t("legal.termsOfUse")}
         style={{ fontSize: "0.72rem", color: "#414141" }}

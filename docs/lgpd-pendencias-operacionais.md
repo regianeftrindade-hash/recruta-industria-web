@@ -30,7 +30,7 @@ Documentos relacionados: `lgpd-dispensa-encarregado-anpd-2-2022.md`, `conformida
 |-------|-------|--------|
 | Forma | Empresário Individual | Informado |
 | Porte | ME (Microempresa) | Informado |
-| CNPJ | _não informado nesta rodada_ | Pendente (não inventar) |
+| CNPJ | `51.989.529/0001-10` | Informado em 02/12/2026 — publicado no rodapé e na política de privacidade |
 | Endereço | _não informado nesta rodada_ | Pendente (não inventar) |
 
 ### Encarregado (DPO)
@@ -41,7 +41,7 @@ Documentos relacionados: `lgpd-dispensa-encarregado-anpd-2-2022.md`, `conformida
 | Canal com titulares (art. 11, § 1º) | `contato@recrutaindustria.com` | **Mantido** |
 | Autoavaliação art. 3º / 4º (alto risco, receita, grupo) | Dever contínuo da controladora | Ressalva — comprovar à ANPD se solicitado (art. 5º) |
 
-Publicar CNPJ/endereço nos textos de `/termos/privacidade` e `/termos/lgpd` **somente** após a empresa fornecer os dados e com autorização explícita para alterar conteúdo jurídico.
+CNPJ publicado no rodapé e em `/termos/privacidade` após fornecimento pela empresa (02/12/2026). Endereço ainda pendente — **não inventar**.
 
 ---
 

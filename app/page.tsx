@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Dancing_Script } from "next/font/google";
 import LogoRecruta from "@/app/components/LogoRecruta";
+import { CONTROLLER_PUBLIC_LINE } from "@/lib/legal/controller-identity";
 import HomeAuthProvider from "@/app/components/HomeAuthProvider";
 import LanguageSwitch from "@/components/i18n/LanguageSwitch";
 import { resolveInterfaceLocale } from "@/lib/i18n/resolve-interface-locale";
@@ -272,7 +273,8 @@ export default async function Home() {
             <footer className={styles.footer} suppressHydrationWarning>
               <p className={styles.footerTrust}>{text("surface.home.trust")}</p>
               <p className={styles.footerCopy} suppressHydrationWarning>
-                © {new Date().getFullYear()} Recruta Indústria · {text("surface.home.rights")}
+                © {new Date().getFullYear()} Recruta Indústria · {CONTROLLER_PUBLIC_LINE} ·{" "}
+                {text("surface.home.rights")}
               </p>
               <nav className={styles.footerPrivacy} aria-label={text("surface.home.privacy")}>
                 <Link href="/termos/uso" className="footer-privacy-link">
