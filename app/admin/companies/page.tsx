@@ -121,9 +121,10 @@ export default function AdminCompaniesPage() {
               borderRadius: 999,
               border: '2px solid #4A5560',
               background: filtro === item.id ? '#4A5560' : '#E8EAED',
-              color: '#24180a',
-              fontWeight: 800,
+              color: filtro === item.id ? '#FFFFFF' : '#414141',
+              fontWeight: 600,
               cursor: 'pointer',
+              boxShadow: 'none',
             }}
           >
             {exactUi(item.label)}

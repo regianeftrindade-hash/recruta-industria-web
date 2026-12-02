@@ -177,7 +177,7 @@ function CardPerfil({
     borderRadius: 6,
     fontWeight: 800,
     border: "1px solid #000",
-    boxShadow: "0 2px 0 #4A2A18",
+    boxShadow: "0 2px 0 #4A5560",
     whiteSpace: "nowrap" as const,
   };
 
@@ -322,7 +322,7 @@ function CardPerfil({
             fontWeight: 800,
             border: "1px solid #000",
             zIndex: 2,
-            boxShadow: "0 2px 0 #4A2A18",
+            boxShadow: "0 2px 0 #4A5560",
           }}
         >
           ⭐ Destaque

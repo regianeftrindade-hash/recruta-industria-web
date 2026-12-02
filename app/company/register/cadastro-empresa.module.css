@@ -13,7 +13,7 @@
 }
 
 .voltarHomeLink:hover {
-  color: #24180a;
+  color: #414141;
 }
 
 .linhaTripla,
@@ -95,7 +95,7 @@
   margin: 0 0 8px;
   font-size: 14px;
   font-weight: 800;
-  color: #24180a;
+  color: #414141;
   line-height: 1.35;
 }
 

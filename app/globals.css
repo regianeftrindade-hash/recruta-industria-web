@@ -15,13 +15,13 @@
   --ri-branco: #414141;
   --ri-texto-suave: #414141;
   /* Aço azulado polido — liso, brilho no topo, SEM listas/faixas */
-  --ri-steel-gradient: radial-gradient(ellipse 120% 55% at 50% 0%, rgba(255, 255, 255, 0.55) 0%, transparent 50%), linear-gradient(180deg, #E4E8ED 0%, #A8B0BA 48%, #6E7884 100%);
+  --ri-steel-gradient: radial-gradient(ellipse 120% 55% at 50% 0%, rgba(255, 255, 255, 0.65) 0%, transparent 50%), linear-gradient(180deg, #F5F6F8 0%, #D8DCE2 52%, #B8C0C9 100%);
   --ri-gold-gradient: var(--ri-steel-gradient);
   --ri-letter-spacing: normal;
-  --ri-btn-3d-gold-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), inset 0 6px 10px rgba(255, 255, 255, 0.25), inset 0 -1px 2px rgba(60, 70, 80, 0.25), 0 4px 0 #4A5560, 0 10px 18px rgba(40, 50, 60, 0.28);
-  --ri-btn-3d-gold-active: inset 0 2px 4px rgba(60, 70, 80, 0.3), 0 1px 0 #4A5560;
-  --ri-btn-3d-outline-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 2px 0 rgba(60, 70, 80, 0.35), 0 4px 10px rgba(40, 50, 60, 0.22);
-  --ri-btn-3d-dark-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 2px 0 rgba(0, 0, 0, 0.28), 0 3px 8px rgba(0, 0, 0, 0.2);
+  --ri-btn-3d-gold-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), inset 0 5px 8px rgba(255, 255, 255, 0.35), inset 0 -1px 1px rgba(90, 100, 110, 0.18), 0 3px 0 #8B929A, 0 8px 14px rgba(40, 50, 60, 0.16);
+  --ri-btn-3d-gold-active: inset 0 2px 3px rgba(90, 100, 110, 0.22), 0 1px 0 #8B929A;
+  --ri-btn-3d-outline-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 2px 0 rgba(90, 100, 110, 0.28), 0 4px 10px rgba(40, 50, 60, 0.14);
+  --ri-btn-3d-dark-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 2px 0 rgba(90, 100, 110, 0.25), 0 3px 8px rgba(40, 50, 60, 0.14);
 }
 
 .ri-locale-bar {
@@ -51,6 +51,10 @@
   padding: 4px 8px;
   font-size: 0.85rem;
   max-width: 100%;
+  background: #E8EAED !important;
+  color: #414141 !important;
+  accent-color: #4A5560;
+  color-scheme: light;
 }
 
 @media (max-width: 768px) {
@@ -198,12 +202,12 @@ input[type="button"],
   color: #1A1F24;
   border: 2px solid #4A5560;
   font-family: inherit;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: inherit;
   cursor: pointer;
   border-radius: 8px;
   box-shadow: var(--ri-btn-3d-gold-shadow);
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
   transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
 }
 

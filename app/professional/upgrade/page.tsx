@@ -49,10 +49,10 @@ function UpgradePageContent() {
             type="button"
             onClick={() => router.push("/professional/dashboard")}
             style={{
-              background: "radial-gradient(ellipse 120% 55% at 50% 0%, rgba(255,255,255,0.55) 0%, transparent 50%), linear-gradient(180deg, #E4E8ED 0%, #A8B0BA 48%, #6E7884 100%)",
+              background: "radial-gradient(ellipse 120% 55% at 50% 0%, rgba(255,255,255,0.55) 0%, transparent 50%), linear-gradient(180deg, #F2F4F6 0%, #D5D8DD 48%, #B0B7C0 100%)",
               color: "#000",
               padding: "14px 40px",
-              border: "1px solid #5A321C",
+              border: "1px solid #4A5560",
               borderRadius: "8px",
               cursor: "pointer",
               fontWeight: "bold",
@@ -190,15 +190,15 @@ function UpgradePageContent() {
             <button
               onClick={() => router.push('/professional/dashboard')}
               style={{
-                background: 'radial-gradient(ellipse 120% 55% at 50% 0%, rgba(255,255,255,0.55) 0%, transparent 50%), linear-gradient(180deg, #E4E8ED 0%, #A8B0BA 48%, #6E7884 100%)',
+                background: 'radial-gradient(ellipse 120% 55% at 50% 0%, rgba(255,255,255,0.55) 0%, transparent 50%), linear-gradient(180deg, #F2F4F6 0%, #D5D8DD 48%, #B0B7C0 100%)',
                 color: '#000',
                 padding: '14px 40px',
-                border: '1px solid #5A321C',
+                border: '1px solid #4A5560',
                 borderRadius: '8px',
                 cursor: 'pointer',
                 fontWeight: 'bold',
                 fontSize: '16px',
-                boxShadow: 'inset 0 1px 0 rgba(110, 120, 132, 0.45), inset 0 -2px 0 rgba(74, 50, 12, 0.42), 0 3px 0 #4A2A18, 0 4px 10px rgba(0, 0, 0, 0.45)',
+                boxShadow: 'inset 0 1px 0 rgba(110, 120, 132, 0.45), inset 0 -2px 0 rgba(74, 85, 96, 0.35), 0 3px 0 #4A5560, 0 4px 10px rgba(0, 0, 0, 0.45)',
               }}
             >
               {t("fix.upgrade.back")}
@@ -206,15 +206,15 @@ function UpgradePageContent() {
             <button
               onClick={() => router.push('/professional/pagamento')}
               style={{
-                background: 'radial-gradient(ellipse 120% 55% at 50% 0%, rgba(255,255,255,0.55) 0%, transparent 50%), linear-gradient(180deg, #E4E8ED 0%, #A8B0BA 48%, #6E7884 100%)',
+                background: 'radial-gradient(ellipse 120% 55% at 50% 0%, rgba(255,255,255,0.55) 0%, transparent 50%), linear-gradient(180deg, #F2F4F6 0%, #D5D8DD 48%, #B0B7C0 100%)',
                 color: '#000',
                 padding: '14px 40px',
-                border: '1px solid #5A321C',
+                border: '1px solid #4A5560',
                 borderRadius: '8px',
                 cursor: 'pointer',
                 fontWeight: 'bold',
                 fontSize: '16px',
-                boxShadow: 'inset 0 1px 0 rgba(110, 120, 132, 0.45), inset 0 -2px 0 rgba(74, 50, 12, 0.42), 0 3px 0 #4A2A18, 0 4px 10px rgba(0, 0, 0, 0.45)',
+                boxShadow: 'inset 0 1px 0 rgba(110, 120, 132, 0.45), inset 0 -2px 0 rgba(74, 85, 96, 0.35), 0 3px 0 #4A5560, 0 4px 10px rgba(0, 0, 0, 0.45)',
               }}
             >
               💳 {t("fix.upgrade.now")}

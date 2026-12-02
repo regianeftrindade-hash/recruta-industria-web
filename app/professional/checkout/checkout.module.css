@@ -38,9 +38,9 @@
   flex: 1;
   max-width: 150px;
   padding: 1rem;
-  border: 1px solid #5A321C;
+  border: 1px solid #4A5560;
   border-radius: 8px;
-  background: linear-gradient(180deg, #4A2A18 0%, #7a5f1c 45%, #4A5560 100%);
+  background: linear-gradient(180deg, #F2F4F6 0%, #D5D8DD 48%, #B0B7C0 100%);
   cursor: pointer;
   font-size: 0.95em;
   font-weight: 700;
@@ -50,13 +50,13 @@
 }
 
 .methodBtn:hover {
-  border-color: #5A321C;
+  border-color: #4A5560;
   background: var(--ri-steel-gradient);
   color: #414141;
 }
 
 .methodBtn.active {
-  border-color: #5A321C;
+  border-color: #4A5560;
   background: var(--ri-steel-gradient);
   color: #414141;
   box-shadow: var(--ri-btn-3d-gold-shadow);
@@ -133,7 +133,7 @@
   padding: 0.75rem 1.5rem;
   background: var(--ri-steel-gradient);
   color: #414141;
-  border: 1px solid #5A321C;
+  border: 1px solid #4A5560;
   border-radius: 8px;
   cursor: pointer;
   font-weight: 700;
@@ -284,7 +284,7 @@
   padding: 1rem;
   background: var(--ri-steel-gradient);
   color: #414141;
-  border: 1px solid #5A321C;
+  border: 1px solid #4A5560;
   border-radius: 8px;
   font-size: 1.1em;
   font-weight: 700;

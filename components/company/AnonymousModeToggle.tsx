@@ -123,7 +123,7 @@ export default function AnonymousModeToggle({
             background: active
               ? "linear-gradient(160deg, #fff6d6 0%, #f0d78a 100%)"
               : "linear-gradient(160deg, #ddd 0%, #999 100%)",
-            border: "1px solid #4A2A18",
+            border: "1px solid #4A5560",
             boxShadow: "0 2px 4px rgba(0,0,0,0.35)",
             transition: "left 0.22s ease",
           }}
@@ -138,7 +138,7 @@ export default function AnonymousModeToggle({
           fontWeight: 700,
           lineHeight: 1.35,
           textAlign: "right",
-          color: "#24180a",
+          color: "#414141",
         }}
       >
         Quando selecionado, vagas, dicas e mensagens serão enviadas anonimamente.

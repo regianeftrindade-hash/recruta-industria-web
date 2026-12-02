@@ -182,7 +182,7 @@
   justify-content: center;
   padding: 10px 16px;
   border-radius: 10px;
-  border: 1px solid #5A321C;
+  border: 1px solid #4A5560;
   background: var(--ri-steel-gradient);
   color: #000;
   font-weight: 700;
@@ -201,7 +201,7 @@
 .btnGhost {
   padding: 10px 14px;
   border-radius: 10px;
-  border: 1px solid #5A321C;
+  border: 1px solid #4A5560;
   background: var(--ri-steel-gradient);
   color: #000;
   font-weight: 700;
@@ -217,7 +217,7 @@
 }
 
 .btnGhostActive {
-  border-color: #5A321C;
+  border-color: #4A5560;
   color: #000;
   filter: brightness(1.06);
 }
@@ -620,7 +620,7 @@
 
 .btnApprove {
   padding: 8px 12px;
-  border: 1px solid #5A321C;
+  border: 1px solid #4A5560;
   border-radius: 14px;
   background: var(--ri-steel-gradient);
   color: #000;
@@ -638,9 +638,9 @@
 
 .btnReject {
   padding: 8px 12px;
-  border: 1px solid #5A321C;
+  border: 1px solid #4A5560;
   border-radius: 14px;
-  background: linear-gradient(180deg, #4A2A18 0%, #7a5f1c 45%, #4A5560 100%);
+  background: linear-gradient(180deg, #F2F4F6 0%, #D5D8DD 48%, #B0B7C0 100%);
   color: #414141;
   font-weight: 700;
   font-size: 12px;
@@ -1066,7 +1066,7 @@
 .servicosNavLinkActive {
   background: var(--ri-steel-gradient);
   color: #000;
-  border-color: #5A321C;
+  border-color: #4A5560;
 }
 
 .servicosGrid {
