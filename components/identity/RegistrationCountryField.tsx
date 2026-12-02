@@ -38,7 +38,7 @@ export default function RegistrationCountryField({
   return (
     <div>
       <label className={labelClassName} htmlFor={id}>
-        {t("registration.country.label")}
+        {t("registration.country.label")} *
       </label>
       <select
         id={id}
