@@ -22,8 +22,6 @@
 
 .checkoutCard h1 {
   color: #6E7884;
-  -webkit-text-stroke: 0.75px #000;
-  paint-order: stroke fill;
   margin-bottom: 2rem;
   text-align: center;
   font-size: 1.8em;
@@ -79,8 +77,6 @@
 
 .paymentSection h2 {
   color: #6E7884;
-  -webkit-text-stroke: 0.75px #000;
-  paint-order: stroke fill;
   margin-bottom: 1.5rem;
   font-size: 1.4em;
 }
@@ -96,8 +92,6 @@
 
 .label {
   color: #6E7884;
-  -webkit-text-stroke: 0.75px #000;
-  paint-order: stroke fill;
   font-weight: 600;
   margin-bottom: 1rem;
   display: block;
@@ -202,8 +196,6 @@
 
 .infoRow span {
   color: #6E7884;
-  -webkit-text-stroke: 0.75px #000;
-  paint-order: stroke fill;
   font-weight: 600;
 }
 
@@ -226,8 +218,6 @@
 .formGroup label {
   display: block;
   color: #6E7884;
-  -webkit-text-stroke: 0.75px #000;
-  paint-order: stroke fill;
   font-weight: 600;
   margin-bottom: 0.5rem;
 }
@@ -261,8 +251,6 @@
   border-radius: 4px;
   margin: 1.5rem 0;
   color: #6E7884;
-  -webkit-text-stroke: 0.75px #000;
-  paint-order: stroke fill;
   text-align: center;
   border: 2px solid #4A5560;
 }
@@ -280,8 +268,6 @@
   margin-top: 0;
   margin-bottom: 1rem;
   color: #6E7884;
-  -webkit-text-stroke: 0.75px #000;
-  paint-order: stroke fill;
 }
 
 .instructions ol {
@@ -327,8 +313,6 @@
 
 .orderSummary h3 {
   color: #6E7884;
-  -webkit-text-stroke: 0.75px #000;
-  paint-order: stroke fill;
   margin-top: 0;
 }
 
@@ -355,8 +339,6 @@
 
 .customerInfo h3 {
   color: #6E7884;
-  -webkit-text-stroke: 0.75px #000;
-  paint-order: stroke fill;
   margin-bottom: 1rem;
 }
 
@@ -367,8 +349,6 @@
 
 .customerInfo strong {
   color: #6E7884;
-  -webkit-text-stroke: 0.75px #000;
-  paint-order: stroke fill;
 }
 
 @media (max-width: 768px) {

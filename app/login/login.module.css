@@ -387,8 +387,6 @@
 
 .passwordEyeBtn:hover {
   color: #8B929A;
-  -webkit-text-stroke: 0.75px #000;
-  paint-order: stroke fill;
   background: rgba(110, 120, 132, 0.12);
 }
 
@@ -450,8 +448,6 @@
 
 .forgotLink:hover {
   color: #8B929A;
-  -webkit-text-stroke: 0.75px #000;
-  paint-order: stroke fill;
 }
 
 .btnPrimary {

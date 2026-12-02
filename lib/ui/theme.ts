@@ -31,12 +31,16 @@ export const STEEL_GRADIENT_MUTED =
 export const STEEL_GRADIENT_DISABLED =
   "linear-gradient(180deg, #D8DDE3 0%, #A8B0BA 100%)";
 
-export const FONT_STACK =
-  "var(--font-oswald), 'Oswald', 'Bebas Neue', 'Teko', Impact, sans-serif";
+/** Display (títulos de marca / home) — não usar em corpo de painéis */
+export const DISPLAY_FONT_STACK =
+  "var(--font-oswald), 'Oswald', sans-serif";
 
-/** Tipografia legível para formulários, painéis e dashboards */
+/** Tipografia legível para formulários, painéis, admin e dashboards */
 export const READABLE_FONT_STACK =
   'var(--font-geist-sans), system-ui, -apple-system, "Segoe UI", sans-serif';
+
+/** Padrão do site: legível. Oswald fica só onde DISPLAY_FONT_STACK for explícito. */
+export const FONT_STACK = READABLE_FONT_STACK;
 
 export const READABLE_TEXT_STYLE: CSSProperties = {
   fontFamily: READABLE_FONT_STACK,
@@ -110,8 +114,10 @@ export const pageStyle: CSSProperties = {
   background: COLORS.preto,
   minHeight: "100vh",
   color: COLORS.branco,
-  fontFamily: FONT_STACK,
+  fontFamily: READABLE_FONT_STACK,
   letterSpacing: LETTER_SPACING,
+  WebkitFontSmoothing: "antialiased",
+  MozOsxFontSmoothing: "grayscale",
 };
 
 export const readablePageStyle: CSSProperties = {

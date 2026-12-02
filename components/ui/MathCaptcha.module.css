@@ -23,8 +23,6 @@
   font-size: 15px;
   font-weight: 600;
   color: #6E7884;
-  -webkit-text-stroke: 0.75px #000;
-  paint-order: stroke fill;
   letter-spacing: normal;
 }
 

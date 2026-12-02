@@ -26,8 +26,6 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #6E7884;
-  -webkit-text-stroke: 0.75px #000;
-  paint-order: stroke fill;
 }
 
 .title {
@@ -59,7 +57,5 @@
 
 .back a {
   color: #6E7884;
-  -webkit-text-stroke: 0.75px #000;
-  paint-order: stroke fill;
   font-weight: 600;
 }

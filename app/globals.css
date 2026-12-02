@@ -73,8 +73,13 @@ body {
   height: 100%;
   background: var(--ri-preto);
   color: var(--ri-branco);
-  font-family: var(--font-oswald), "Oswald", "Bebas Neue", "Teko", Impact, sans-serif;
+  /* Geist: UI legível. Oswald só em destaques (home/display). */
+  font-family: var(--font-geist-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
   letter-spacing: var(--ri-letter-spacing);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-synthesis: none;
+  -webkit-text-stroke: 0;
 }
 
 input,
@@ -277,17 +282,6 @@ video {
 .ri-avatar-lg {
   width: 128px;
   height: 128px;
-}
-
-/* Texto dourado com contorno preto, para não sumir no amarelo */
-[style*="--dash-gold"],
-[style*="--ri-gold"],
-[style*="#8B929A"],
-[style*="#8B929A"],
-[style*="#6E7884"],
-[style*="#6E7884"] {
-  -webkit-text-stroke: 0.75px #000;
-  paint-order: stroke fill;
 }
 
 html[dir="rtl"] {

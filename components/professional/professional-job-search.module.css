@@ -8,8 +8,6 @@
 .title {
   margin: 0;
   color: var(--dash-title, #8B929A);
-  -webkit-text-stroke: 0.75px #000;
-  paint-order: stroke fill;
   font-size: 16px;
   font-weight: 400 !important;
 }
