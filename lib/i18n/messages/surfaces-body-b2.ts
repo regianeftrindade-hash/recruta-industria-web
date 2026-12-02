@@ -79,6 +79,7 @@ export const surfaceMessagesBaseB2 = {
   "surface.admin.companies": "Empresas",
   "surface.admin.accounts": "Contas",
   "surface.admin.inbox": "Caixa de e-mail",
+  "surface.admin.reports": "Relatórios",
   "surface.admin.services": "Serviços",
   "surface.admin.security": "Segurança",
   "surface.dash.company.advancedLocked": "Filtros avançados disponíveis a partir do plano",

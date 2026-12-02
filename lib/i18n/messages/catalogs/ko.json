@@ -791,6 +791,7 @@
   "surface.admin.manual": "수동 지원",
   "surface.admin.companies": "기업",
   "surface.admin.inbox": "메일함",
+  "surface.admin.reports": "보고서",
   "surface.admin.services": "서비스",
   "surface.admin.security": "보안",
   "internal.pro.loadingProfile": "프로필을 불러오는 중...",

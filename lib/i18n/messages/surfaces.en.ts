@@ -436,6 +436,7 @@ export const surfacesEn: Partial<Record<MessageKey, string>> = {
   "surface.admin.companies": "Companies",
   "surface.admin.accounts": "Accounts",
   "surface.admin.inbox": "Inbox",
+  "surface.admin.reports": "Reports",
   "surface.admin.services": "Services",
   "surface.admin.security": "Security",
   "surface.dash.company.advancedLocked": "Advanced filters are available from the",
