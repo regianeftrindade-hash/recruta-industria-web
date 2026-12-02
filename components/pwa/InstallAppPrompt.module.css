@@ -6,7 +6,7 @@
   text-align: center;
   border: 1px solid rgba(200, 155, 60, 0.55);
   border-radius: 12px;
-  background: linear-gradient(180deg, #F3E6C8 0%, rgba(0, 0, 0, 0.98) 100%);
+  background: linear-gradient(180deg, #E8EAED 0%, rgba(0, 0, 0, 0.98) 100%);
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
 }
 
@@ -166,7 +166,7 @@
   padding: 22px 20px;
   border-radius: 14px;
   border: 2px solid #6B3F24;
-  background: #E8D5A3;
+  background: #D5D8DD;
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
 }
 

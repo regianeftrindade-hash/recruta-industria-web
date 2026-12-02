@@ -210,7 +210,7 @@ export default function PlatformVideoCall({
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
-                    color: "#F3E6C8",
+                    color: "#E8EAED",
                     fontSize: 12,
                     textAlign: "center",
                     padding: 8,

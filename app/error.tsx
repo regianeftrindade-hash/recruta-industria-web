@@ -23,7 +23,7 @@ export default function Error({
         alignItems: "center",
         justifyContent: "center",
         padding: 24,
-        background: "#F3E6C8",
+        background: "#E8EAED",
         color: "#414141",
       }}
     >

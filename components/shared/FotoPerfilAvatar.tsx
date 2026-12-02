@@ -30,7 +30,7 @@ export default function FotoPerfilAvatar({
           display: "inline-flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#E8D5A3",
+          background: "#D5D8DD",
           fontSize: Math.max(12, Math.round(size * 0.46)),
           lineHeight: 1,
         }}

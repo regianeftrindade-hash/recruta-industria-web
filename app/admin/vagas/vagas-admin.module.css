@@ -10,7 +10,7 @@
 .applications {
   border: 1px solid rgba(141, 107, 31, 0.55);
   border-radius: 14px;
-  background: #F3E6C8;
+  background: #E8EAED;
 }
 
 .list,
@@ -38,7 +38,7 @@
   margin-bottom: 8px;
   padding: 10px 12px;
   text-align: left;
-  background: #E8D5A3;
+  background: #D5D8DD;
   color: #414141;
   border: 2px solid #6B3F24;
   border-radius: 16px;
@@ -123,7 +123,7 @@
 
 .choice {
   padding: 8px 14px;
-  background: #F3E6C8;
+  background: #E8EAED;
   color: #414141;
   border: 2px solid #6B3F24;
   border-radius: 16px;

@@ -12,7 +12,7 @@ export default function CheckoutPage() {
   }, [router]);
 
   return (
-    <div style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", background: "#F3E6C8", color: "#414141" }}>
+    <div style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", background: "#E8EAED", color: "#414141" }}>
       {t("ui.opening")}
     </div>
   );

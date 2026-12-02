@@ -6,7 +6,7 @@
   padding: 16px;
   border: 1px solid rgba(141, 107, 31, 0.55);
   border-radius: 14px;
-  background: rgba(243, 230, 200, 0.72);
+  background: rgba(232, 234, 237, 0.72);
   color: #24180a;
 }
 
@@ -72,7 +72,7 @@
 .secondary,
 .fileLabel {
   border: 2px solid #6B3F24;
-  background: #f3e6c8;
+  background: #E8EAED;
   color: #24180a;
   cursor: pointer;
   text-decoration: none;
@@ -154,7 +154,7 @@
 
 .modelOn {
   border-color: #6B3F24;
-  background: #f3e6c8;
+  background: #E8EAED;
 }
 
 .preview {
