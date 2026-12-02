@@ -168,6 +168,7 @@ export default function LocationFields({
       {country && (loadingStates || hasStates) ? (
         <label className={labelClassName}>
           {t("surface.jobs.state")}
+          {required ? " *" : ""}
           <select
             className={selectClassName}
             name={names?.state}
@@ -195,6 +196,7 @@ export default function LocationFields({
       {country ? (
         <label className={labelClassName}>
           {t("surface.jobs.city")}
+          {required ? " *" : ""}
           {cities.length > 0 || loadingCities ? (
             <select
               className={selectClassName}

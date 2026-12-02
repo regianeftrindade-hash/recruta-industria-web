@@ -299,6 +299,7 @@ export const registrationUiMessages = {
   "registration.ui.nome-do-responsavel-e-obrigatorio": "Nome do responsável é obrigatório",
   "registration.ui.o-arquivo-esta-vazio": "O arquivo está vazio.",
   "registration.ui.obrigatorio": "obrigatório",
+  "registration.ui.opcional": "opcional",
   "registration.ui.orientacao-sexual": "Orientação sexual",
   "registration.ui.outro": "Outro",
   "registration.ui.paizaonacozinha": "paizaonacozinha",

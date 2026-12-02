@@ -12,6 +12,7 @@ const userSelect = {
   email: true,
   name: true,
   role: true,
+  countryCode: true,
 } as const
 
 export async function GET(_request: NextRequest) {
@@ -124,6 +125,9 @@ export async function GET(_request: NextRequest) {
         responsavelCpf: extra?.responsavelCpf ? formatCPF(extra.responsavelCpf) : null,
         telefone: extra?.telefone || null,
         endereco: extra?.endereco || null,
+        estado: extra?.estado || null,
+        cidade: extra?.cidade || null,
+        countryCode: user.countryCode || null,
         emailCorporativo: extra?.emailCorporativo || null,
         emailCorporativoVerificado: extra?.emailCorporativoVerificado ?? false,
         cartaoCnpjUrl: extra?.cartaoCnpjUrl || null,

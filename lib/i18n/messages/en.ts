@@ -336,6 +336,7 @@ export const messagesEn: Record<string, string> = {
   "registration.ui.nome-do-responsavel-e-obrigatorio": "Responsible person's name is required",
   "registration.ui.o-arquivo-esta-vazio": "The file is empty.",
   "registration.ui.obrigatorio": "required",
+  "registration.ui.opcional": "optional",
   "registration.ui.orientacao-sexual": "Sexual orientation",
   "registration.ui.outro": "Other",
   "registration.ui.paizaonacozinha": "paizaonacozinha",

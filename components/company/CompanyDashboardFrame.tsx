@@ -21,10 +21,7 @@ import {
 import CompanyDashboardTabContent from "@/components/company/CompanyDashboardTabContent";
 import CompanyInterviewConfirmBanner from "@/components/company/CompanyInterviewConfirmBanner";
 import { matchesCompanyTestBypass } from "@/lib/company/company-test-bypass-shared";
-import {
-  COMPANY_FIELDS_NOTICE,
-  COMPANY_VIEW_ONLY_NOTICE,
-} from "@/lib/company/company-verification";
+import { COMPANY_VIEW_ONLY_NOTICE } from "@/lib/company/company-verification";
 import { btnGoldStyle as btnGold } from "@/lib/button-3d";
 import {
   DASH,
@@ -135,8 +132,6 @@ function CompanyDashboardFrameInner({ children: _children }: { children: React.R
   if (status === "unauthenticated" && !bypass) return null;
 
   const navBadges = dash.getBadges();
-  const camposVerificacaoVazios = !dash.companyProfile?.cartaoCnpjUrl?.trim()
-    || !dash.companyProfile?.emailCorporativo?.trim();
 
   return (
       <DashboardThemeShell className="ri-company-dash">
@@ -203,11 +198,6 @@ function CompanyDashboardFrameInner({ children: _children }: { children: React.R
           <p style={{ margin: 0, fontSize: 13, color: DASH.text, lineHeight: 1.5 }}>
             {COMPANY_VIEW_ONLY_NOTICE}
           </p>
-          {camposVerificacaoVazios ? (
-            <p style={{ margin: "6px 0 0", fontSize: 12, color: DASH.muted, lineHeight: 1.45 }}>
-              {COMPANY_FIELDS_NOTICE}
-            </p>
-          ) : null}
         </div>
       ) : null}
 

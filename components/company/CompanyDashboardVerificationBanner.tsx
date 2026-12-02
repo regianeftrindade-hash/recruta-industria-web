@@ -4,7 +4,6 @@
 import React from "react";
 import Link from "next/link";
 import {
-  COMPANY_FIELDS_NOTICE,
   COMPANY_VIEW_ONLY_NOTICE,
   type CompanyVerificationStatus,
 } from "@/lib/company/company-verification";
@@ -27,9 +26,10 @@ export default function CompanyDashboardVerificationBanner({
   verificationReason,
   emailCorporativoVerificado,
   cartaoCnpjPreenchido = false,
-  emailCorporativoPreenchido = false,
+  emailCorporativoPreenchido: _emailCorporativoPreenchido = false,
   countryCode = "BR",
 }: CompanyDashboardVerificationBannerProps) {
+  void _emailCorporativoPreenchido;
   const isBrazil = (countryCode || "BR").trim().toUpperCase() === "BR";
   const isRejected = verificationStatus === "REJECTED";
   const isPending = verificationStatus === "PENDING";
@@ -37,9 +37,6 @@ export default function CompanyDashboardVerificationBanner({
   const awaitingAdmin = isBrazil
     ? emailCorporativoVerificado && cartaoCnpjPreenchido && isPending
     : emailCorporativoVerificado && isPending;
-  const camposVazios = isBrazil
-    ? !cartaoCnpjPreenchido || !emailCorporativoPreenchido
-    : !emailCorporativoPreenchido;
   const showCtas = !emailCorporativoVerificado || isPending || isRejected;
 
   return (
@@ -54,13 +51,6 @@ export default function CompanyDashboardVerificationBanner({
         <strong>{isRejected ? exactUi("Negado") : exactUi("Em análise")}</strong>
         {" "}— {isBrazil ? COMPANY_VIEW_ONLY_NOTICE : exactUi("Enquanto o cadastro empresarial não for verificado, o acesso a profissionais e à publicação de vagas fica limitado.")}
       </p>
-      {camposVazios ? (
-        <p style={{ margin: "8px 0 0", fontSize: 12, color: DASH.muted, lineHeight: 1.45 }}>
-          {isBrazil
-            ? COMPANY_FIELDS_NOTICE
-            : exactUi("O e-mail corporativo em branco não impede a entrada. Ele trava a publicação de vagas e a busca de profissionais até a verificação.")}
-        </p>
-      ) : null}
       <ul style={{ margin: "8px 0 0", paddingLeft: 18, fontSize: 12, color: DASH.muted, lineHeight: 1.6 }}>
         <li>{emailCorporativoVerificado ? "✓" : "○"} {exactUi("E-mail pessoal confirmado por link")}</li>
         {isBrazil ? (
