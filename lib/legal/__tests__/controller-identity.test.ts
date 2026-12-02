@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   CONTROLLER_CNPJ_DIGITS,
   CONTROLLER_CNPJ_DISPLAY,
+  CONTROLLER_LEGAL_NAME,
   CONTROLLER_PUBLIC_LINE,
 } from "@/lib/legal/controller-identity";
 
@@ -18,10 +19,13 @@ function cnpjChecksumOk(digits: string): boolean {
 }
 
 describe("controller-identity", () => {
-  it("mantém CNPJ válido e formatado", () => {
+  it("mantém CNPJ válido e formatado sob Imperium Corporate", () => {
+    expect(CONTROLLER_LEGAL_NAME).toBe("Imperium Corporate");
     expect(CONTROLLER_CNPJ_DIGITS).toBe("51989529000110");
     expect(cnpjChecksumOk(CONTROLLER_CNPJ_DIGITS)).toBe(true);
     expect(CONTROLLER_CNPJ_DISPLAY).toBe("51.989.529/0001-10");
+    expect(CONTROLLER_PUBLIC_LINE).toContain(CONTROLLER_LEGAL_NAME);
     expect(CONTROLLER_PUBLIC_LINE).toContain(CONTROLLER_CNPJ_DISPLAY);
+    expect(CONTROLLER_PUBLIC_LINE).not.toMatch(/Recruta/i);
   });
 });

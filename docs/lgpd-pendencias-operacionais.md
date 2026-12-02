@@ -28,6 +28,7 @@ Documentos relacionados: `lgpd-dispensa-encarregado-anpd-2-2022.md`, `conformida
 
 | Campo | Valor | Status |
 |-------|-------|--------|
+| Empresa (controladora) | Imperium Corporate | Informado — titular do CNPJ; Recruta Indústria é a marca/plataforma |
 | Forma | Empresário Individual | Informado |
 | Porte | ME (Microempresa) | Informado |
 | CNPJ | `51.989.529/0001-10` | Informado em 02/12/2026 — publicado no rodapé e na política de privacidade |

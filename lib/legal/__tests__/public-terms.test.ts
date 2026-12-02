@@ -21,6 +21,8 @@ describe("public-terms", () => {
       // CNPJ oficial só na privacidade (fornecido pela controladora); não inventar endereço.
       if (slug === "privacidade") {
         expect(body).toContain("51.989.529/0001-10");
+        expect(body).toContain("Imperium Corporate");
+        expect(body).toMatch(/operada por Imperium Corporate/i);
       } else {
         expect(body).not.toMatch(/\d{2}\.\d{3}\.\d{3}\/\d{4}-\d{2}/);
       }
