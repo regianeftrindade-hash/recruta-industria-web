@@ -298,26 +298,23 @@ export async function POST(request: NextRequest) {
       }
     }
 
-    if (userType === 'company' && cnpj) {
-      if (!isBrazil) {
-        incrementRegisterAttempts(ip)
-        return NextResponse.json({ error: t("registration.simple.cnpjBrazilOnly") }, { status: 400 })
-      }
-      const cnpjLimpo = cnpj.replace(/\D/g, '')
-      const cnpjErro = registrationDocumentError(cnpjLimpo, 'CNPJ', 'BR', t("registration.ui.cnpj-invalido"))
-      if (cnpjErro) {
-        incrementRegisterAttempts(ip)
-        return NextResponse.json({ error: cnpjErro }, { status: 400 })
-      }
-    }
-
     if (userType === 'company') {
-      const cpfResp = String(responsavelCpf || '').replace(/\D/g, '')
+      if (!String(name || '').trim()) {
+        incrementRegisterAttempts(ip)
+        return NextResponse.json({ error: t("registration.ui.informe-a-razao-social-da-empresa") }, { status: 400 })
+      }
       if (!responsavelNome?.trim()) {
         incrementRegisterAttempts(ip)
         return NextResponse.json({ error: t("registration.ui.nome-do-responsavel-e-obrigatorio") }, { status: 400 })
       }
       if (isBrazil) {
+        const cnpjLimpo = String(cnpj || '').replace(/\D/g, '')
+        const cnpjErro = registrationDocumentError(cnpjLimpo, 'CNPJ', 'BR', t("registration.ui.cnpj-invalido"))
+        if (cnpjErro) {
+          incrementRegisterAttempts(ip)
+          return NextResponse.json({ error: cnpjErro }, { status: 400 })
+        }
+        const cpfResp = String(responsavelCpf || '').replace(/\D/g, '')
         const cpfRespErro = registrationDocumentError(cpfResp, 'CPF', 'BR', t("registration.ui.cpf-do-responsavel-invalido"))
         if (cpfRespErro) {
           incrementRegisterAttempts(ip)
@@ -328,6 +325,9 @@ export async function POST(request: NextRequest) {
           incrementRegisterAttempts(ip)
           return NextResponse.json({ error: t("registration.ui.cpf-do-responsavel-ja-cadastrado") }, { status: 409 })
         }
+      } else if (cnpj) {
+        incrementRegisterAttempts(ip)
+        return NextResponse.json({ error: t("registration.simple.cnpjBrazilOnly") }, { status: 400 })
       }
       const telefoneEmpresa = String(telefone || '').trim()
       const telefoneErro = telefoneEmpresa
@@ -337,18 +337,17 @@ export async function POST(request: NextRequest) {
         incrementRegisterAttempts(ip)
         return NextResponse.json({ error: telefoneErro }, { status: 400 })
       }
+      // Confirmação é do e-mail pessoal (login). Corporativo opcional só como contato.
       const emailsEmpresa = resolveCompanyRegistrationEmails({
         loginEmail: normalizedEmail,
         emailCorporativo: typeof emailCorporativoBody === 'string' ? emailCorporativoBody : '',
       })
-      if (!emailsEmpresa.emailCorporativo) {
-        incrementRegisterAttempts(ip)
-        return NextResponse.json({ error: t("registration.ui.informe-o-e-mail-corporativo-da-empresa") }, { status: 400 })
-      }
-      const emailValidationError = corporateEmailError(emailsEmpresa.emailCorporativo)
-      if (emailValidationError) {
-        incrementRegisterAttempts(ip)
-        return NextResponse.json({ error: emailValidationError }, { status: 400 })
+      if (emailsEmpresa.emailCorporativo) {
+        const emailValidationError = corporateEmailError(emailsEmpresa.emailCorporativo)
+        if (emailValidationError) {
+          incrementRegisterAttempts(ip)
+          return NextResponse.json({ error: emailValidationError }, { status: 400 })
+        }
       }
     }
 
@@ -390,13 +389,11 @@ export async function POST(request: NextRequest) {
           ...region.region,
         },
       })
-      const { emailCorporativo } = resolveCompanyRegistrationEmails({
+      const { emailCorporativo: emailCorporativoOpcional } = resolveCompanyRegistrationEmails({
         loginEmail: normalizedEmail,
         emailCorporativo: typeof emailCorporativoBody === 'string' ? emailCorporativoBody : '',
       })
-      const emailCorporativoVerificado = emailCorporativo
-        ? await isCorporateEmailVerified(emailCorporativo)
-        : false
+      const emailPessoalVerificado = await isCorporateEmailVerified(normalizedEmail)
       const cartaoUrl = String(cartaoCnpjUrl || '').trim()
 
       const extraData: Parameters<typeof saveCompanyExtraData>[1] = {
@@ -407,11 +404,9 @@ export async function POST(request: NextRequest) {
         endereco: String(endereco || '').trim(),
         estado: String(estado || '').trim() || undefined,
         cidade: String(cidade || '').trim() || undefined,
-      }
-
-      if (emailCorporativo) {
-        extraData.emailCorporativo = emailCorporativo
-        extraData.emailCorporativoVerificado = emailCorporativoVerificado
+        // Contato corporativo opcional; flag de verificação acompanha o e-mail pessoal.
+        emailCorporativo: emailCorporativoOpcional || normalizedEmail,
+        emailCorporativoVerificado: emailPessoalVerificado,
       }
 
       if (cartaoUrl && isBrazil) {

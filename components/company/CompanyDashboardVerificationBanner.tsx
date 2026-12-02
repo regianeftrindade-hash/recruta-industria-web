@@ -52,7 +52,7 @@ export default function CompanyDashboardVerificationBanner({
     }}>
       <p style={{ margin: 0, fontSize: 13, color: DASH.text, lineHeight: 1.5 }}>
         <strong>{isRejected ? exactUi("Negado") : exactUi("Em análise")}</strong>
-        {" "}— {isBrazil ? COMPANY_VIEW_ONLY_NOTICE : exactUi("Enquanto o e-mail corporativo não for verificado e a conta não for aprovada, o acesso a profissionais e à publicação de vagas fica limitado.")}
+        {" "}— {isBrazil ? COMPANY_VIEW_ONLY_NOTICE : exactUi("Enquanto o cadastro empresarial não for verificado, o acesso a profissionais e à publicação de vagas fica limitado.")}
       </p>
       {camposVazios ? (
         <p style={{ margin: "8px 0 0", fontSize: 12, color: DASH.muted, lineHeight: 1.45 }}>
@@ -62,7 +62,7 @@ export default function CompanyDashboardVerificationBanner({
         </p>
       ) : null}
       <ul style={{ margin: "8px 0 0", paddingLeft: 18, fontSize: 12, color: DASH.muted, lineHeight: 1.6 }}>
-        <li>{emailCorporativoVerificado ? "✓" : "○"} {exactUi("E-mail corporativo confirmado por link")}</li>
+        <li>{emailCorporativoVerificado ? "✓" : "○"} {exactUi("E-mail pessoal confirmado por link")}</li>
         {isBrazil ? (
           <li>{docVerified ? "✓" : "○"} {exactUi("Cartão CNPJ anexado e aprovado pelo admin")}</li>
         ) : (
@@ -92,7 +92,7 @@ export default function CompanyDashboardVerificationBanner({
                 textDecoration: "none",
               }}
             >
-              {exactUi("Confirmar e-mail corporativo")}
+              {exactUi("Confirmar e-mail pessoal")}
             </Link>
           )}
           {isBrazil && (isPending || isRejected) && (

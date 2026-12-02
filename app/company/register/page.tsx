@@ -43,8 +43,16 @@ function CadastroEmpresaForm({ incorporado = false }: { incorporado?: boolean })
     e.preventDefault();
     setError("");
     setOk("");
-    if (!nome.trim() || !responsavelNome.trim() || !email.trim()) {
-      setError(t("registration.simple.nameRequired"));
+    if (!nome.trim()) {
+      setError(t("registration.ui.informe-a-razao-social-da-empresa"));
+      return;
+    }
+    if (!responsavelNome.trim()) {
+      setError(t("registration.ui.nome-do-responsavel-e-obrigatorio"));
+      return;
+    }
+    if (!email.trim()) {
+      setError(t("registration.ui.informe-o-e-mail-pessoal-de-login"));
       return;
     }
     if (!isEdit && (!password || password !== confirmPassword)) {
@@ -76,7 +84,8 @@ function CadastroEmpresaForm({ incorporado = false }: { incorporado?: boolean })
         name: nome.trim(),
         responsavelNome: responsavelNome.trim(),
         email: email.trim().toLowerCase(),
-        emailCorporativo: (emailCorporativo || email).trim().toLowerCase(),
+        // Confirmação é do e-mail pessoal (login). Corporativo opcional só como contato.
+        emailCorporativo: emailCorporativo.trim().toLowerCase(),
         telefone: telefone.trim(),
         endereco: endereco.trim(),
         estado: estado.trim(),
@@ -215,9 +224,9 @@ function CadastroEmpresaForm({ incorporado = false }: { incorporado?: boolean })
           {isBrazil && (
             <>
               <label style={label} htmlFor="empresa-cnpj">{t("registration.ui.cnpj")}</label>
-              <input id="empresa-cnpj" name="cnpj" autoComplete="off" style={field} value={cnpj} onChange={(e) => setCnpj(e.target.value)} placeholder="00.000.000/0000-00" />
+              <input id="empresa-cnpj" name="cnpj" autoComplete="off" style={field} value={cnpj} onChange={(e) => setCnpj(e.target.value)} placeholder="00.000.000/0000-00" required />
               <label style={label} htmlFor="empresa-cpf">{t("registration.ui.cpf-do-responsavel")}</label>
-              <input id="empresa-cpf" name="cpf" autoComplete="off" style={field} value={responsavelCpf} onChange={(e) => setResponsavelCpf(e.target.value)} placeholder="000.000.000-00" />
+              <input id="empresa-cpf" name="cpf" autoComplete="off" style={field} value={responsavelCpf} onChange={(e) => setResponsavelCpf(e.target.value)} placeholder="000.000.000-00" required />
             </>
           )}
 

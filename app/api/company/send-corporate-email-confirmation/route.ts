@@ -1,19 +1,19 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { isEmailConfigured, sendEmail } from '@/lib/email';
 import {
-  corporateEmailError,
   getAppBaseUrl,
   normalizeCorporateEmail,
 } from '@/lib/company/corporate-email';
 import { createCorporateEmailConfirmation } from '@/lib/company/corporate-email-confirmation';
+import { isValidEmail } from '@/lib/security';
 
 function buildConfirmationEmail(confirmUrl: string) {
-  const subject = 'Confirme seu e-mail corporativo — Recruta Indústria';
+  const subject = 'Confirme seu e-mail pessoal — Recruta Indústria';
   const text = [
     'Olá,',
     '',
     'Recebemos o cadastro da sua empresa no Recruta Indústria.',
-    'Para continuar, confirme seu e-mail corporativo acessando o link abaixo:',
+    'Para continuar, confirme seu e-mail pessoal acessando o link abaixo:',
     '',
     confirmUrl,
     '',
@@ -26,13 +26,13 @@ function buildConfirmationEmail(confirmUrl: string) {
     <div style="font-family: Arial, sans-serif; max-width: 520px; margin: 0 auto; color: #111;">
       <h2 style="color: #4A5560; margin-bottom: 8px;">Recruta Indústria</h2>
       <p style="font-size: 15px; line-height: 1.5;">
-        Recebemos o cadastro da sua empresa. Para continuar, confirme seu <strong>e-mail corporativo</strong>:
+        Recebemos o cadastro da sua empresa. Para continuar, confirme seu <strong>e-mail pessoal</strong>:
       </p>
       <p style="margin: 28px 0;">
         <a href="${confirmUrl}"
            style="display: inline-block; background: radial-gradient(ellipse 120% 55% at 50% 0%, rgba(255,255,255,0.55) 0%, transparent 50%), linear-gradient(180deg, #F2F4F6 0%, #D5D8DD 48%, #B0B7C0 100%);
                   color: #000; text-decoration: none; font-weight: bold; padding: 14px 22px; border-radius: 8px;">
-          Confirmar e-mail corporativo
+          Confirmar e-mail pessoal
         </a>
       </p>
       <p style="font-size: 13px; color: #555; line-height: 1.5;">
@@ -53,13 +53,12 @@ export async function POST(req: NextRequest) {
     const { email: rawEmail } = await req.json();
 
     if (!rawEmail || typeof rawEmail !== 'string') {
-      return NextResponse.json({ error: 'E-mail corporativo é obrigatório.' }, { status: 400 });
+      return NextResponse.json({ error: 'E-mail pessoal é obrigatório.' }, { status: 400 });
     }
 
     const email = normalizeCorporateEmail(rawEmail);
-    const validationError = corporateEmailError(email);
-    if (validationError) {
-      return NextResponse.json({ error: validationError }, { status: 400 });
+    if (!isValidEmail(email)) {
+      return NextResponse.json({ error: 'E-mail inválido.' }, { status: 400 });
     }
 
     const { token, cooldownActive, alreadyVerified } = await createCorporateEmailConfirmation(email);
@@ -68,7 +67,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({
         success: true,
         verified: true,
-        message: 'E-mail corporativo já confirmado.',
+        message: 'E-mail pessoal já confirmado.',
         email,
       });
     }
@@ -87,7 +86,7 @@ export async function POST(req: NextRequest) {
 
     if (!isEmailConfigured()) {
       if (process.env.NODE_ENV === 'development') {
-        console.info(`[DEV] Link de confirmação corporativo para ${email}: ${confirmUrl}`);
+        console.info(`[DEV] Link de confirmação pessoal para ${email}: ${confirmUrl}`);
         return NextResponse.json({
           success: true,
           message: `Enviamos um e-mail de confirmação para ${email}. Acesse o link no e-mail para continuar o cadastro.`,
@@ -116,7 +115,7 @@ export async function POST(req: NextRequest) {
       email,
     });
   } catch (error) {
-    console.error('Erro ao enviar confirmação de e-mail corporativo:', error);
+    console.error('Erro ao enviar confirmação de e-mail pessoal:', error);
     return NextResponse.json({ error: 'Erro ao enviar e-mail de confirmação.' }, { status: 500 });
   }
 }

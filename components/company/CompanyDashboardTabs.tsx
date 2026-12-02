@@ -129,8 +129,8 @@ export function CompanyDashboardNav({
               letterSpacing: "0.02em",
               textDecoration: "none",
               whiteSpace: "nowrap",
-              color: ativo ? "#E8EAED" : "#414141",
-              background: ativo ? "#4A5560" : "#E8EAED",
+              color: "#414141",
+              background: ativo ? "var(--ri-steel-gradient)" : "#E8EAED",
               border: "2px solid #4A5560",
               borderBottom: ativo ? "2px solid var(--dash-bg)" : "2px solid #4A5560",
               borderRadius: "14px 14px 0 0",
@@ -147,8 +147,9 @@ export function CompanyDashboardNav({
             {typeof badge === "number" && badge > 0 ? (
               <span
                 style={{
-                  background: "#4A5560",
-                  color: "#E8EAED",
+                  background: "#D5D8DD",
+                  color: "#414141",
+                  border: "1px solid #4A5560",
                   borderRadius: 999,
                   fontSize: 9,
                   fontWeight: 800,
