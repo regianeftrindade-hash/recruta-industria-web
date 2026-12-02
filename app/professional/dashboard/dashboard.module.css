@@ -43,7 +43,7 @@
 .updateBtn {
   background: var(--ri-steel-gradient);
   color: #000000;
-  border: 1px solid #5A321C;
+  border: 1px solid #4A5560;
   padding: clamp(8px, 2vw, 10px) clamp(15px, 3vw, 20px);
   border-radius: 8px;
   font-weight: bold;
@@ -61,7 +61,7 @@
 .logoutBtn {
   background: var(--ri-steel-gradient);
   color: #000000;
-  border: 1px solid #5A321C;
+  border: 1px solid #4A5560;
   padding: clamp(8px, 2vw, 10px) clamp(15px, 3vw, 20px);
   border-radius: 8px;
   cursor: pointer;

@@ -23,13 +23,13 @@ export const COLORS = {
  * liso, brilho no topo, SEM faixas/listas.
  */
 export const STEEL_GRADIENT =
-  "radial-gradient(ellipse 120% 55% at 50% 0%, rgba(255,255,255,0.55) 0%, transparent 50%), linear-gradient(180deg, #E4E8ED 0%, #A8B0BA 48%, #6E7884 100%)";
+  "radial-gradient(ellipse 120% 55% at 50% 0%, rgba(255,255,255,0.65) 0%, transparent 50%), linear-gradient(180deg, #F5F6F8 0%, #D8DCE2 52%, #B8C0C9 100%)";
 
 export const STEEL_GRADIENT_MUTED =
-  "linear-gradient(180deg, #C5CCD4 0%, #8A939E 100%)";
+  "linear-gradient(180deg, #EEF0F3 0%, #C8CDD4 100%)";
 
 export const STEEL_GRADIENT_DISABLED =
-  "linear-gradient(180deg, #D8DDE3 0%, #A8B0BA 100%)";
+  "linear-gradient(180deg, #F0F2F4 0%, #D0D4DA 100%)";
 
 /** Display (títulos de marca / home) — não usar em corpo de painéis */
 export const DISPLAY_FONT_STACK =
@@ -74,10 +74,10 @@ export const goldButtonStyle: CSSProperties = {
   background: STEEL_GRADIENT,
   color: COLORS.tinta,
   border: "2px solid #4A5560",
-  fontWeight: 700,
+  fontWeight: 600,
   cursor: "pointer",
   boxShadow:
-    "inset 0 1px 0 rgba(255,255,255,0.7), inset 0 6px 10px rgba(255,255,255,0.25), inset 0 -1px 2px rgba(60,70,80,0.25), 0 3px 0 #4A5560, 0 8px 16px rgba(40,50,60,0.28)",
+    "inset 0 1px 0 rgba(255,255,255,0.85), inset 0 5px 8px rgba(255,255,255,0.35), inset 0 -1px 1px rgba(90,100,110,0.18), 0 3px 0 #8B929A, 0 8px 14px rgba(40,50,60,0.16)",
 };
 
 export const inputStyle: CSSProperties = {

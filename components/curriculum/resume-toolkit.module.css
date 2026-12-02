@@ -7,7 +7,7 @@
   border: 1px solid rgba(74, 85, 96, 0.55);
   border-radius: 14px;
   background: rgba(232, 234, 237, 0.72);
-  color: #24180a;
+  color: #414141;
 }
 
 .compact {
@@ -73,7 +73,7 @@
 .fileLabel {
   border: 2px solid #4A5560;
   background: #E8EAED;
-  color: #24180a;
+  color: #414141;
   cursor: pointer;
   text-decoration: none;
 }
@@ -99,7 +99,7 @@
   border: 1px solid rgba(74, 85, 96, 0.7);
   border-radius: 8px;
   background: #fff;
-  color: #24180a;
+  color: #414141;
   font: inherit;
   font-weight: 500;
 }
@@ -134,7 +134,7 @@
   border-radius: 10px;
   border: 2px solid rgba(74, 85, 96, 0.35);
   background: #fff;
-  color: #24180a;
+  color: #414141;
   text-align: left;
   cursor: pointer;
 }

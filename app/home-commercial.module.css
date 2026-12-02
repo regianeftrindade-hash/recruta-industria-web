@@ -22,12 +22,12 @@
 .homeCenter {
   flex: 1 1 auto;
   min-height: 0;
-  width: min(100%, 72rem);
-  margin: clamp(0.2rem, 0.8vh, 0.55rem) auto 0;
+  width: min(100%, 58rem);
+  margin: clamp(0.1rem, 0.5vh, 0.4rem) auto 0;
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: clamp(0.55rem, 1.4vh, 1.1rem);
+  gap: clamp(0.35rem, 0.9vh, 0.7rem);
   overflow: visible;
 }
 
@@ -37,13 +37,13 @@
   z-index: 2;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(0.85rem, 1.8vw, 1.6rem);
+  gap: clamp(0.65rem, 1.4vw, 1.15rem);
   width: 100%;
   margin: 0;
   flex: 0 1 auto;
   min-height: 0;
-  max-height: min(42vh, 22rem);
-  padding: 0 0 0.35rem;
+  max-height: min(34vh, 17.5rem);
+  padding: 0 0 0.25rem;
   align-items: stretch;
   overflow: visible;
 }
@@ -87,10 +87,10 @@
   position: relative;
   width: 100%;
   flex: 1 1 0;
-  min-height: clamp(5.25rem, 11vh, 8.25rem);
+  min-height: clamp(4rem, 8.5vh, 6.5rem);
   background: #2a251c;
   overflow: hidden;
-  border-radius: 20px 20px 0 0;
+  border-radius: 16px 16px 0 0;
 }
 
 .homePathMedia img {
@@ -141,16 +141,16 @@
 .homePathTitle {
   margin: 0;
   width: 100%;
-  color: #1f1a10;
-  font-size: clamp(0.95rem, 1.8vh, 1.28rem);
-  font-weight: 800;
+  color: #414141;
+  font-size: clamp(0.88rem, 1.5vh, 1.1rem);
+  font-weight: 700;
   text-align: center;
   letter-spacing: 0.01em;
-  line-height: 1.1;
+  line-height: 1.15;
   text-decoration: underline;
-  text-decoration-thickness: 0.08em;
-  text-underline-offset: 0.16em;
-  text-decoration-color: rgba(74, 85, 96, 0.85);
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.14em;
+  text-decoration-color: rgba(74, 85, 96, 0.7);
 }
 
 .homePathBody {
@@ -173,28 +173,23 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.45rem;
+  gap: 0.4rem;
   align-self: center;
-  margin: 0.18rem auto 0.2rem;
-  width: min(14rem, 72%);
+  margin: 0.12rem auto 0.15rem;
+  width: min(12.5rem, 70%);
   max-width: calc(100% - 1rem);
-  padding: clamp(0.42rem, 0.85vh, 0.62rem) 1.15rem;
+  padding: clamp(0.35rem, 0.7vh, 0.52rem) 1rem;
   border-radius: 999px;
   border: 1.5px solid #4a5560;
   background: var(--ri-steel-gradient);
   color: #1a1f24 !important;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
-  font-weight: 800;
-  font-size: clamp(0.82rem, 1.35vh, 0.98rem);
-  letter-spacing: 0.02em;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
+  font-weight: 600;
+  font-size: clamp(0.76rem, 1.2vh, 0.9rem);
+  letter-spacing: 0.01em;
   text-decoration: none !important;
   text-transform: none;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.7),
-    inset 0 6px 10px rgba(255, 255, 255, 0.25),
-    inset 0 -1px 2px rgba(60, 70, 80, 0.25),
-    0 3px 0 #4a5560,
-    0 8px 14px rgba(40, 50, 60, 0.24);
+  box-shadow: var(--ri-btn-3d-gold-shadow);
   transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
 }
 
@@ -205,14 +200,9 @@
 }
 
 .homePathCta:hover {
-  filter: brightness(1.05);
-  transform: translateY(-3px);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.8),
-    inset 0 8px 12px rgba(255, 255, 255, 0.3),
-    inset 0 -1px 2px rgba(60, 70, 80, 0.2),
-    0 6px 0 #4a5560,
-    0 16px 24px rgba(40, 50, 60, 0.32);
+  filter: brightness(1.04);
+  transform: translateY(-2px);
+  box-shadow: var(--ri-btn-3d-gold-shadow);
 }
 
 .homePathCta:hover .homePathCtaArrow {
@@ -221,10 +211,7 @@
 
 .homePathCta:active {
   transform: translateY(1px);
-  box-shadow:
-    inset 0 2px 4px rgba(60, 70, 80, 0.3),
-    0 1px 0 #4a5560,
-    0 6px 12px rgba(40, 50, 60, 0.2);
+  box-shadow: var(--ri-btn-3d-gold-active);
 }
 
 .homePathCta:focus-visible {
@@ -451,25 +438,25 @@
 /* Notebooks / zoom 100%: comprimir mais e evitar cards cobrindo a faixa */
 @media (max-height: 900px) {
   .homeCenter {
-    gap: clamp(0.4rem, 1vh, 0.75rem);
+    gap: clamp(0.28rem, 0.7vh, 0.5rem);
   }
 
   .homePaths {
-    max-height: min(38vh, 18.5rem);
-    gap: clamp(0.65rem, 1.4vw, 1.1rem);
+    max-height: min(30vh, 15rem);
+    gap: clamp(0.5rem, 1.1vw, 0.9rem);
   }
 
   .homePathMedia {
-    min-height: clamp(4.5rem, 9vh, 6.75rem);
+    min-height: clamp(3.5rem, 7vh, 5.25rem);
   }
 
   .homePathBodyWrap {
-    padding: 0.4rem 0.55rem 0.95rem;
+    padding: 0.32rem 0.45rem 0.75rem;
   }
 
   .homeHeroVisual {
-    max-height: min(10vh, 5.5rem);
-    min-height: 3.5rem;
+    max-height: min(9vh, 4.75rem);
+    min-height: 3.1rem;
   }
 
   .homePathCard:hover {
@@ -479,11 +466,11 @@
 
 @media (max-height: 780px) {
   .homePaths {
-    max-height: min(34vh, 16rem);
+    max-height: min(28vh, 13.5rem);
   }
 
   .homePathMedia {
-    min-height: clamp(3.75rem, 8vh, 5.5rem);
+    min-height: clamp(3rem, 6.5vh, 4.5rem);
   }
 
   .homeTrustNote {

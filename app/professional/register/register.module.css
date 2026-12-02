@@ -53,7 +53,7 @@
 }
 
 .voltarHomeLink:hover {
-  color: #24180a;
+  color: #414141;
 }
 
 .cardAcoes {
@@ -455,7 +455,7 @@
   border-radius: 999px;
   border: 1.5px solid #4A5560;
   background: var(--ri-steel-gradient);
-  color: #24180a;
+  color: #414141;
   cursor: pointer;
 }
 
@@ -744,7 +744,7 @@
 }
 
 .badge_recomendado {
-  background: #4A2A18;
+  background: #4A5560;
   color: #414141;
   border: 1px solid #6E7884;
 }
@@ -1450,7 +1450,7 @@
   color: #6E7884;
   text-shadow: none;
   margin: 0;
-  background: linear-gradient(160deg, #6E7884 0%, #4A5560 55%, #5A321C 100%);
+  background: linear-gradient(160deg, #E8EAED 0%, #C8CDD4 55%, #8B929A 100%);
   border-radius: 50%;
 }
 

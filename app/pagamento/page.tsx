@@ -29,14 +29,14 @@ const COLORS = {
 };
 
 const BTN_GOLD: React.CSSProperties = {
-  background: "radial-gradient(ellipse 120% 55% at 50% 0%, rgba(255,255,255,0.55) 0%, transparent 50%), linear-gradient(180deg, #E4E8ED 0%, #A8B0BA 48%, #6E7884 100%)",
+  background: "radial-gradient(ellipse 120% 55% at 50% 0%, rgba(255,255,255,0.55) 0%, transparent 50%), linear-gradient(180deg, #F2F4F6 0%, #D5D8DD 48%, #B0B7C0 100%)",
   color: "#414141",
   border: "2px solid #4A5560",
   borderRadius: 12,
   fontWeight: 700,
   cursor: "pointer",
   boxShadow:
-    "inset 0 1px 0 rgba(255, 228, 150, 0.55), inset 0 -2px 0 rgba(74, 50, 12, 0.42), 0 3px 0 #4A2A18, 0 4px 10px rgba(0, 0, 0, 0.45)",
+    "inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -2px 0 rgba(74, 85, 96, 0.35), 0 3px 0 #4A5560, 0 4px 10px rgba(0, 0, 0, 0.45)",
 };
 
 export default function Pagamento() {
@@ -216,12 +216,12 @@ export default function Pagamento() {
             <button
               type="button"
               onClick={() => setMethod('card')}
-              style={{ flex: 1, padding: '10px', borderRadius: '10px', border: method === 'card' ? '2px solid #6E7884' : '2px solid #4A5560', background: method === 'card' ? 'radial-gradient(ellipse 120% 55% at 50% 0%, rgba(255,255,255,0.55) 0%, transparent 50%), linear-gradient(180deg, #E4E8ED 0%, #A8B0BA 48%, #6E7884 100%)' : 'linear-gradient(180deg, #4A2A18 0%, #7a5f1c 45%, #4A5560 100%)', fontWeight: 800, color: method === 'card' ? '#000' : '#F2F2F2', cursor: 'pointer' }}
+              style={{ flex: 1, padding: '10px', borderRadius: '10px', border: method === 'card' ? '2px solid #6E7884' : '2px solid #4A5560', background: method === 'card' ? 'radial-gradient(ellipse 120% 55% at 50% 0%, rgba(255,255,255,0.55) 0%, transparent 50%), linear-gradient(180deg, #F2F4F6 0%, #D5D8DD 48%, #B0B7C0 100%)' : 'linear-gradient(180deg, #F2F4F6 0%, #D5D8DD 48%, #B0B7C0 100%)', fontWeight: 800, color: method === 'card' ? '#000' : '#F2F2F2', cursor: 'pointer' }}
             >Cartão</button>
             <button
               type="button"
               onClick={() => setMethod('pix')}
-              style={{ flex: 1, padding: '10px', borderRadius: '10px', border: method === 'pix' ? '2px solid #6E7884' : '2px solid #4A5560', background: method === 'pix' ? 'radial-gradient(ellipse 120% 55% at 50% 0%, rgba(255,255,255,0.55) 0%, transparent 50%), linear-gradient(180deg, #E4E8ED 0%, #A8B0BA 48%, #6E7884 100%)' : 'linear-gradient(180deg, #4A2A18 0%, #7a5f1c 45%, #4A5560 100%)', fontWeight: 800, color: method === 'pix' ? '#000' : '#F2F2F2', cursor: 'pointer' }}
+              style={{ flex: 1, padding: '10px', borderRadius: '10px', border: method === 'pix' ? '2px solid #6E7884' : '2px solid #4A5560', background: method === 'pix' ? 'radial-gradient(ellipse 120% 55% at 50% 0%, rgba(255,255,255,0.55) 0%, transparent 50%), linear-gradient(180deg, #F2F4F6 0%, #D5D8DD 48%, #B0B7C0 100%)' : 'linear-gradient(180deg, #F2F4F6 0%, #D5D8DD 48%, #B0B7C0 100%)', fontWeight: 800, color: method === 'pix' ? '#000' : '#F2F2F2', cursor: 'pointer' }}
             >Pix</button>
           </div>
 

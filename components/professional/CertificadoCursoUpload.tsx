@@ -170,15 +170,15 @@ export default function CertificadoCursoUpload({
                   style={{
                     padding: "6px 12px",
                     fontSize: 11,
-                    border: "1px solid #5A321C",
+                    border: "1px solid #4A5560",
                     borderRadius: 4,
-                    background: "radial-gradient(ellipse 120% 55% at 50% 0%, rgba(255,255,255,0.55) 0%, transparent 50%), linear-gradient(180deg, #E4E8ED 0%, #A8B0BA 48%, #6E7884 100%)",
+                    background: "radial-gradient(ellipse 120% 55% at 50% 0%, rgba(255,255,255,0.55) 0%, transparent 50%), linear-gradient(180deg, #F2F4F6 0%, #D5D8DD 48%, #B0B7C0 100%)",
                     color: "#000",
                     fontWeight: 700,
                     cursor: enviando ? "not-allowed" : "pointer",
                     opacity: enviando ? 0.7 : 1,
                     boxShadow:
-                      "inset 0 1px 0 rgba(110, 120, 132, 0.45), inset 0 -2px 0 rgba(74, 50, 12, 0.42), 0 3px 0 #4A2A18, 0 4px 10px rgba(0, 0, 0, 0.45)",
+                      "inset 0 1px 0 rgba(110, 120, 132, 0.45), inset 0 -2px 0 rgba(74, 85, 96, 0.35), 0 3px 0 #4A5560, 0 4px 10px rgba(0, 0, 0, 0.45)",
                   }}
                 >
                   {enviando ? t("surface.jobs.sending") : t("rest.cert.replace")}
@@ -194,15 +194,15 @@ export default function CertificadoCursoUpload({
                 style={{
                   padding: "8px 14px",
                   fontSize: 12,
-                  border: "1px solid #5A321C",
+                  border: "1px solid #4A5560",
                   borderRadius: 4,
-                  background: "radial-gradient(ellipse 120% 55% at 50% 0%, rgba(255,255,255,0.55) 0%, transparent 50%), linear-gradient(180deg, #E4E8ED 0%, #A8B0BA 48%, #6E7884 100%)",
+                  background: "radial-gradient(ellipse 120% 55% at 50% 0%, rgba(255,255,255,0.55) 0%, transparent 50%), linear-gradient(180deg, #F2F4F6 0%, #D5D8DD 48%, #B0B7C0 100%)",
                   color: "#000",
                   fontWeight: 700,
                   cursor: enviando ? "not-allowed" : "pointer",
                   opacity: enviando ? 0.7 : 1,
                   boxShadow:
-                    "inset 0 1px 0 rgba(110, 120, 132, 0.45), inset 0 -2px 0 rgba(74, 50, 12, 0.42), 0 3px 0 #4A2A18, 0 4px 10px rgba(0, 0, 0, 0.45)",
+                    "inset 0 1px 0 rgba(110, 120, 132, 0.45), inset 0 -2px 0 rgba(74, 85, 96, 0.35), 0 3px 0 #4A5560, 0 4px 10px rgba(0, 0, 0, 0.45)",
                 }}
               >
                 {enviando ? t("rest.cert.sending") : t("rest.cert.send")}

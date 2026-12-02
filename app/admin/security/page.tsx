@@ -15,14 +15,14 @@ const COLORS = {
 }
 
 const BTN_GOLD: React.CSSProperties = {
-  background: 'radial-gradient(ellipse 120% 55% at 50% 0%, rgba(255,255,255,0.55) 0%, transparent 50%), linear-gradient(180deg, #E4E8ED 0%, #A8B0BA 48%, #6E7884 100%)',
+  background: 'radial-gradient(ellipse 120% 55% at 50% 0%, rgba(255,255,255,0.55) 0%, transparent 50%), linear-gradient(180deg, #F2F4F6 0%, #D5D8DD 48%, #B0B7C0 100%)',
   color: '#414141',
   border: '2px solid #4A5560',
   borderRadius: 12,
   fontWeight: 700,
   cursor: 'pointer',
   boxShadow:
-    'inset 0 1px 0 rgba(255, 228, 150, 0.55), inset 0 -2px 0 rgba(74, 50, 12, 0.42), 0 3px 0 #4A2A18, 0 4px 10px rgba(0, 0, 0, 0.45)',
+    'inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -2px 0 rgba(74, 85, 96, 0.35), 0 3px 0 #4A5560, 0 4px 10px rgba(0, 0, 0, 0.45)',
 }
 
 interface AuditLog {
@@ -171,7 +171,7 @@ export default function SecurityDashboard() {
           onClick={() => setActiveTab('logs')}
           style={{
             padding: '12px 20px',
-            background: activeTab === 'logs' ? 'radial-gradient(ellipse 120% 55% at 50% 0%, rgba(255,255,255,0.55) 0%, transparent 50%), linear-gradient(180deg, #E4E8ED 0%, #A8B0BA 48%, #6E7884 100%)' : 'linear-gradient(180deg, #4A2A18 0%, #7a5f1c 45%, #4A5560 100%)',
+            background: activeTab === 'logs' ? 'radial-gradient(ellipse 120% 55% at 50% 0%, rgba(255,255,255,0.55) 0%, transparent 50%), linear-gradient(180deg, #F2F4F6 0%, #D5D8DD 48%, #B0B7C0 100%)' : 'linear-gradient(180deg, #F2F4F6 0%, #D5D8DD 48%, #B0B7C0 100%)',
             color: activeTab === 'logs' ? COLORS.tinta : COLORS.branco,
             border: 'none',
             cursor: 'pointer',
@@ -185,7 +185,7 @@ export default function SecurityDashboard() {
           onClick={() => setActiveTab('locks')}
           style={{
             padding: '12px 20px',
-            background: activeTab === 'locks' ? 'radial-gradient(ellipse 120% 55% at 50% 0%, rgba(255,255,255,0.55) 0%, transparent 50%), linear-gradient(180deg, #E4E8ED 0%, #A8B0BA 48%, #6E7884 100%)' : 'linear-gradient(180deg, #4A2A18 0%, #7a5f1c 45%, #4A5560 100%)',
+            background: activeTab === 'locks' ? 'radial-gradient(ellipse 120% 55% at 50% 0%, rgba(255,255,255,0.55) 0%, transparent 50%), linear-gradient(180deg, #F2F4F6 0%, #D5D8DD 48%, #B0B7C0 100%)' : 'linear-gradient(180deg, #F2F4F6 0%, #D5D8DD 48%, #B0B7C0 100%)',
             color: activeTab === 'locks' ? COLORS.tinta : COLORS.branco,
             border: 'none',
             cursor: 'pointer',
@@ -199,7 +199,7 @@ export default function SecurityDashboard() {
           onClick={() => setActiveTab('tools')}
           style={{
             padding: '12px 20px',
-            background: activeTab === 'tools' ? 'radial-gradient(ellipse 120% 55% at 50% 0%, rgba(255,255,255,0.55) 0%, transparent 50%), linear-gradient(180deg, #E4E8ED 0%, #A8B0BA 48%, #6E7884 100%)' : 'linear-gradient(180deg, #4A2A18 0%, #7a5f1c 45%, #4A5560 100%)',
+            background: activeTab === 'tools' ? 'radial-gradient(ellipse 120% 55% at 50% 0%, rgba(255,255,255,0.55) 0%, transparent 50%), linear-gradient(180deg, #F2F4F6 0%, #D5D8DD 48%, #B0B7C0 100%)' : 'linear-gradient(180deg, #F2F4F6 0%, #D5D8DD 48%, #B0B7C0 100%)',
             color: activeTab === 'tools' ? COLORS.tinta : COLORS.branco,
             border: 'none',
             cursor: 'pointer',
@@ -276,7 +276,7 @@ export default function SecurityDashboard() {
               }}
             >
               <thead>
-                <tr style={{ background: 'radial-gradient(ellipse 120% 55% at 50% 0%, rgba(255,255,255,0.55) 0%, transparent 50%), linear-gradient(180deg, #E4E8ED 0%, #A8B0BA 48%, #6E7884 100%)', color: COLORS.tinta }}>
+                <tr style={{ background: 'radial-gradient(ellipse 120% 55% at 50% 0%, rgba(255,255,255,0.55) 0%, transparent 50%), linear-gradient(180deg, #F2F4F6 0%, #D5D8DD 48%, #B0B7C0 100%)', color: COLORS.tinta }}>
                   <th style={{ padding: '12px', textAlign: 'left' }}>{exactUi("Data")}</th>
                   <th style={{ padding: '12px', textAlign: 'left' }}>{exactUi("Evento")}</th>
                   <th style={{ padding: '12px', textAlign: 'left' }}>{exactUi("Usuário")}</th>
