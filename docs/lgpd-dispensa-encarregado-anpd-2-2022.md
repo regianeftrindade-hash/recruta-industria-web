@@ -12,7 +12,7 @@
 |------|-----------------|------------|
 | Forma | **Empresário Individual** (art. 966 do Código Civil) | Declarado pela controladora nesta atualização |
 | Porte | **ME (Microempresa)** — LC nº 123/2006 | Declarado pela controladora |
-| CNPJ / endereço / nome civil | CNPJ `51.989.529/0001-10` informado em 02/12/2026; endereço e nome civil ainda pendentes | CNPJ publicado; endereço/nome **não inventados** |
+| Empresa / CNPJ / endereço | Controladora **Imperium Corporate**; CNPJ `51.989.529/0001-10` (02/12/2026); endereço ainda pendente | Recruta Indústria = marca/plataforma; endereço **não inventado** |
 | Canal de titulares | `contato@recrutaindustria.com` | Já publicado na Política de Privacidade / termos |
 
 ---
