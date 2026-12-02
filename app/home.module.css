@@ -1159,25 +1159,25 @@
 .homePage.homePageFlow .logoHero :global(img),
 .homePage.homePageFlow .logoHero :global(picture),
 .homePage.homePageFlow .logoHero :global(span) {
-  max-width: min(320px, 42vw) !important;
-  width: min(320px, 42vw) !important;
+  max-width: min(460px, 58vw) !important;
+  width: min(460px, 58vw) !important;
   height: auto !important;
 }
 
 .homePage.homePageFlow .heroTagline {
-  font-size: clamp(0.88rem, 1.45vw, 1.12rem);
+  font-size: clamp(1.05rem, 1.9vw, 1.4rem);
 }
 
 @media (max-height: 900px) {
   .homePage.homePageFlow .logoHero :global(img),
   .homePage.homePageFlow .logoHero :global(picture),
   .homePage.homePageFlow .logoHero :global(span) {
-    max-width: min(260px, 38vw) !important;
-    width: min(260px, 38vw) !important;
+    max-width: min(380px, 50vw) !important;
+    width: min(380px, 50vw) !important;
   }
 
   .homePage.homePageFlow .heroTagline {
-    font-size: clamp(0.8rem, 1.3vw, 0.98rem);
+    font-size: clamp(0.95rem, 1.6vw, 1.2rem);
   }
 }
 
@@ -1185,8 +1185,8 @@
   .homePage.homePageFlow .logoHero :global(img),
   .homePage.homePageFlow .logoHero :global(picture),
   .homePage.homePageFlow .logoHero :global(span) {
-    max-width: min(220px, 34vw) !important;
-    width: min(220px, 34vw) !important;
+    max-width: min(320px, 44vw) !important;
+    width: min(320px, 44vw) !important;
   }
 }
 
