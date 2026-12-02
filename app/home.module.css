@@ -161,7 +161,7 @@
   padding: 10px 12px;
   border-radius: 18px;
   border: 2px solid #6B3F24;
-  background: #E8D5A3;
+  background: #D5D8DD;
   box-shadow: inset 0 1px 0 rgba(240, 215, 140, 0.08), 0 8px 20px rgba(0, 0, 0, 0.28);
 }
 
@@ -193,7 +193,7 @@
   padding: 6px 12px;
   border-radius: 999px;
   border: 2px solid #6B3F24;
-  background: #F3E6C8;
+  background: #E8EAED;
   color: #414141;
   font-family: var(--font-oswald), "Oswald", "Bebas Neue", "Teko", Impact, sans-serif;
   font-size: 0.68rem;
@@ -236,7 +236,7 @@
 }
 
 .homeAccessEmpresa .homeAccessRegister:hover {
-  background: #E8D5A3;
+  background: #D5D8DD;
   color: #414141;
   text-decoration: none;
   filter: none;
@@ -301,7 +301,7 @@
   padding: 6px 12px;
   border-radius: 6px;
   border: 2px solid #6B3F24;
-  background: #E8D5A3;
+  background: #D5D8DD;
   color: #414141;
   font-weight: 700;
   font-size: 0.72rem;
@@ -312,7 +312,7 @@
 }
 
 .homeAccessGoogle:hover:not(:disabled) {
-  background: #F3E6C8;
+  background: #E8EAED;
   filter: brightness(1.05);
 }
 
@@ -396,7 +396,7 @@
   padding: clamp(8px, 1vh, 12px) clamp(8px, 1vw, 12px);
   border-radius: 18px;
   border: 2px solid #6B3F24;
-  background: #E8D5A3;
+  background: #D5D8DD;
   box-shadow: inset 0 1px 0 rgba(240, 215, 140, 0.08), 0 8px 20px rgba(0, 0, 0, 0.28);
   align-items: stretch;
   gap: 8px;
@@ -412,7 +412,7 @@
   padding: 6px 14px;
   border-radius: 999px;
   border: 2px solid #6B3F24;
-  background: #F3E6C8;
+  background: #E8EAED;
   text-align: center;
   color: #414141;
   font-family: var(--font-oswald), "Oswald", "Bebas Neue", "Teko", Impact, sans-serif;
@@ -547,7 +547,7 @@
   padding: 3px 8px;
   border-radius: 999px;
   border: 2px solid #6B3F24;
-  background: #F3E6C8;
+  background: #E8EAED;
   color: #414141;
   font-size: 0.6rem;
   font-weight: 600;
@@ -559,9 +559,9 @@
 }
 
 .homeForgotLink:hover {
-  background: #E8D5A3;
+  background: #D5D8DD;
   color: #414141;
-  border-color: #E8D5A3;
+  border-color: #D5D8DD;
   text-decoration: none;
 }
 
@@ -652,7 +652,7 @@
 }
 
 .proLoginRegisterTag:hover {
-  background: #E8D5A3;
+  background: #D5D8DD;
   color: #414141;
   filter: none;
 }
@@ -688,7 +688,7 @@
   max-height: min(320px, 38vh);
   text-decoration: none;
   color: var(--ri-text);
-  background: #E8D5A3;
+  background: #D5D8DD;
   border: 2px solid #6B3F24;
   border-radius: 12px;
   padding: 10px;
@@ -738,7 +738,7 @@
   padding: 10px 12px;
   border-radius: 9px;
   border: 2px solid #6B3F24;
-  background: #F3E6C8;
+  background: #E8EAED;
   box-shadow: inset 0 1px 0 rgba(240, 215, 140, 0.08);
 }
 
@@ -799,7 +799,7 @@
 
 .homeAccessGoogle:hover:not(:disabled),
 .proLoginGoogleIconOnly button:hover {
-  background: #F3E6C8;
+  background: #E8EAED;
   filter: none;
 }
 
@@ -831,7 +831,7 @@
   overflow: hidden;
   border-radius: 10px;
   border: 2px solid #6B3F24;
-  background: #E8D5A3;
+  background: #D5D8DD;
   height: clamp(64px, 8vh, 96px);
 }
 
@@ -860,7 +860,7 @@
   justify-content: center;
   padding: 10px 16px;
   text-align: center;
-  background: #E8D5A3;
+  background: #D5D8DD;
   border-left: 1px solid var(--ri-copper-dark);
   border-right: 1px solid var(--ri-copper-dark);
 }

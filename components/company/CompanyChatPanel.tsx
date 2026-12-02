@@ -276,7 +276,7 @@ export function CompanyChatPanel() {
               minWidth: 0,
               border: `2px solid #6B3F24`,
               borderRadius: 28,
-              background: "var(--dash-card, #E8D5A3)",
+              background: "var(--dash-card, #D5D8DD)",
               color: DASH.text,
               padding: "9px 10px",
               fontSize: 12,

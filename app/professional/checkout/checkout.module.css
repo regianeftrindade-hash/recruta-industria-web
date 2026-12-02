@@ -2,7 +2,7 @@
   max-width: 1000px;
   margin: 0 auto;
   padding: 2rem;
-  background: #F3E6C8;
+  background: #E8EAED;
   min-height: 100vh;
   color: #414141;
   font-family: var(--font-geist-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -12,7 +12,7 @@
 }
 
 .checkoutCard {
-  background: #E8D5A3;
+  background: #D5D8DD;
   border-radius: 12px;
   padding: 2rem;
   border: 2px solid #6B3F24;
@@ -72,7 +72,7 @@
 .paymentSection {
   margin: 2rem 0;
   padding: 2rem;
-  background: #F3E6C8;
+  background: #E8EAED;
   border-radius: 8px;
   border: 2px solid #6B3F24;
 }
@@ -89,7 +89,7 @@
   text-align: center;
   margin: 2rem 0;
   padding: 1.5rem;
-  background: #E8D5A3;
+  background: #D5D8DD;
   border-radius: 8px;
   border: 2px dashed #6B3F24;
 }
@@ -113,7 +113,7 @@
 .keySection {
   margin: 2rem 0;
   padding: 1.5rem;
-  background: #E8D5A3;
+  background: #D5D8DD;
   border-radius: 8px;
   border: 2px solid #6B3F24;
 }
@@ -131,7 +131,7 @@
   font-family: var(--font-geist-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
   font-size: 0.95em;
   letter-spacing: normal;
-  background: #F3E6C8;
+  background: #E8EAED;
   color: #414141;
 }
 
@@ -161,7 +161,7 @@
   text-align: center;
   margin: 2rem 0;
   padding: 1.5rem;
-  background: #E8D5A3;
+  background: #D5D8DD;
   border-radius: 8px;
   border: 2px solid #6B3F24;
 }
@@ -172,7 +172,7 @@
   align-items: center;
   margin: 1rem 0;
   padding: 1rem;
-  background: #F3E6C8;
+  background: #E8EAED;
   border-radius: 4px;
 }
 
@@ -182,7 +182,7 @@
 }
 
 .boletoInfo {
-  background: #E8D5A3;
+  background: #D5D8DD;
   padding: 1.5rem;
   border-radius: 8px;
   margin: 1.5rem 0;
@@ -213,7 +213,7 @@
 }
 
 .cardForm {
-  background: #E8D5A3;
+  background: #D5D8DD;
   padding: 1.5rem;
   border-radius: 8px;
   border: 2px solid #6B3F24;
@@ -238,7 +238,7 @@
   border: 2px solid #6B3F24;
   border-radius: 4px;
   font-size: 1em;
-  background: #F3E6C8;
+  background: #E8EAED;
   color: #414141;
   transition: border-color 0.3s ease;
 }
@@ -256,7 +256,7 @@
 }
 
 .security {
-  background: #F3E6C8;
+  background: #E8EAED;
   padding: 1rem;
   border-radius: 4px;
   margin: 1.5rem 0;
@@ -268,7 +268,7 @@
 }
 
 .instructions {
-  background: #F3E6C8;
+  background: #E8EAED;
   padding: 1.5rem;
   border-radius: 8px;
   margin: 1.5rem 0;
@@ -318,7 +318,7 @@
 }
 
 .orderSummary {
-  background: #F3E6C8;
+  background: #E8EAED;
   padding: 1.5rem;
   border-radius: 8px;
   border-left: 4px solid #B06A3A;
@@ -346,7 +346,7 @@
 }
 
 .customerInfo {
-  background: #E8D5A3;
+  background: #D5D8DD;
   padding: 2rem;
   border-radius: 12px;
   border: 2px solid #6B3F24;

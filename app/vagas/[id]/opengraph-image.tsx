@@ -39,7 +39,7 @@ export default async function OpenGraphImage({ params }: { params: Promise<{ id:
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#F3E6C8",
+          background: "#E8EAED",
           color: "#2A241C",
         }}
       >

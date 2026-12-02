@@ -572,7 +572,7 @@ export default function DashboardProfissional() {
                   fontWeight: 700,
                   whiteSpace: "nowrap",
                   color: "#000",
-                  background: ativo ? "#D4A074" : "#F3E6C8",
+                  background: ativo ? "#D4A074" : "#E8EAED",
                   border: "2px solid #6B3F24",
                   borderBottom: ativo ? "2px solid var(--dash-bg)" : "2px solid #6B3F24",
                   borderRadius: "14px 14px 0 0",
@@ -590,7 +590,7 @@ export default function DashboardProfissional() {
                   <span
                     style={{
                       background: "#6B3F24",
-                      color: "#F3E6C8",
+                      color: "#E8EAED",
                       borderRadius: 999,
                       fontSize: 9,
                       fontWeight: 800,

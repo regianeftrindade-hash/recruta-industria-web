@@ -112,7 +112,7 @@ export default function DeleteAccountControl({ variant = "card" }: Props) {
               padding: "8px 10px",
               borderRadius: 8,
               border: `1px solid ${DASH.border}`,
-              background: "#F3E6C8",
+              background: "#E8EAED",
               color: "#414141",
               fontSize: 13,
               marginBottom: 8,

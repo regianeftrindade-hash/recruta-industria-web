@@ -5,8 +5,8 @@ import { exactUi } from "@/lib/i18n/exact-ui";
 import { useState, useEffect } from 'react'
 
 const COLORS = {
-  preto: '#F3E6C8',
-  cardBg: '#E8D5A3',
+  preto: '#E8EAED',
+  cardBg: '#D5D8DD',
   tinta: '#414141',
   dourado: '#C17A4A',
   douradoEscuro: '#6B3F24',

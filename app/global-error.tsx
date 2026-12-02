@@ -32,7 +32,7 @@ export default function GlobalError({
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#F3E6C8",
+          background: "#E8EAED",
           color: "#414141",
           fontFamily: "system-ui, sans-serif",
           padding: 24,

@@ -38,8 +38,8 @@ function UpgradePageContent() {
 
   if (offering !== true) {
     return (
-      <div style={{ minHeight: "100vh", backgroundColor: "#F3E6C8", color: "#414141", display: "flex", alignItems: "center", justifyContent: "center", padding: 24 }}>
-        <div style={{ maxWidth: 520, backgroundColor: "#E8D5A3", border: "2px solid #6B3F24", borderRadius: 15, padding: 32, textAlign: "center" }}>
+      <div style={{ minHeight: "100vh", backgroundColor: "#E8EAED", color: "#414141", display: "flex", alignItems: "center", justifyContent: "center", padding: 24 }}>
+        <div style={{ maxWidth: 520, backgroundColor: "#D5D8DD", border: "2px solid #6B3F24", borderRadius: 15, padding: 32, textAlign: "center" }}>
           <p style={{ margin: "0 0 16px", lineHeight: 1.5 }}>
             {offering === null
               ? t("fix.upgrade.loading")
@@ -69,12 +69,12 @@ function UpgradePageContent() {
   return (
     <div style={{
       minHeight: '100vh',
-      backgroundColor: '#F3E6C8',
+      backgroundColor: '#E8EAED',
       color: '#414141',
     }}>
       {/* CABEÇALHO */}
       <div style={{
-        backgroundColor: '#E8D5A3',
+        backgroundColor: '#D5D8DD',
         color: '#414141',
         borderBottom: '2px solid #6B3F24',
         padding: '20px 40px',
@@ -95,7 +95,7 @@ function UpgradePageContent() {
       {/* CONTEÚDO */}
       <div style={{ padding: '40px', maxWidth: '1000px', margin: '0 auto' }}>
         <div style={{
-          backgroundColor: '#E8D5A3',
+          backgroundColor: '#D5D8DD',
           padding: '40px',
           borderRadius: '15px',
           border: '2px solid #6B3F24',
@@ -108,7 +108,7 @@ function UpgradePageContent() {
 
           {/* CARD DE PREÇO */}
           <div style={{
-            backgroundColor: '#F3E6C8',
+            backgroundColor: '#E8EAED',
             padding: '40px',
             borderRadius: '15px',
             border: '2px solid #6B3F24',

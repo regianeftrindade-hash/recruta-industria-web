@@ -116,7 +116,7 @@ function CadastroEmpresaForm({ incorporado = false }: { incorporado?: boolean })
     padding: "10px 12px",
     borderRadius: 8,
     border: "2px solid #6B3F24",
-    background: "#F3E6C8",
+    background: "#E8EAED",
     color: "#414141",
     marginBottom: 12,
     boxSizing: "border-box" as const,
@@ -128,7 +128,7 @@ function CadastroEmpresaForm({ incorporado = false }: { incorporado?: boolean })
       style={{
         position: "relative",
         minHeight: incorporado ? undefined : "100vh",
-        background: "#F3E6C8",
+        background: "#E8EAED",
         color: "#414141",
         padding: incorporado ? "16px" : "32px 16px",
       }}
@@ -152,7 +152,7 @@ function CadastroEmpresaForm({ incorporado = false }: { incorporado?: boolean })
           </p>
         </div>
 
-        <form onSubmit={submit} style={{ background: "#E8D5A3", border: "1px solid rgba(200,155,60,0.7)", borderRadius: 16, padding: 20 }}>
+        <form onSubmit={submit} style={{ background: "#D5D8DD", border: "1px solid rgba(200,155,60,0.7)", borderRadius: 16, padding: 20 }}>
           <RegistrationCountryField
             id="empresa-pais"
             value={pais}
@@ -299,7 +299,7 @@ function CadastroEmpresaForm({ incorporado = false }: { incorporado?: boolean })
 
 function CadastroEmpresaPageInner({ incorporado = false }: { incorporado?: boolean }) {
   return (
-    <Suspense fallback={<div style={{ minHeight: incorporado ? 120 : "100vh", background: "#F3E6C8" }} />}>
+    <Suspense fallback={<div style={{ minHeight: incorporado ? 120 : "100vh", background: "#E8EAED" }} />}>
       <CadastroEmpresaForm incorporado={incorporado} />
     </Suspense>
   );

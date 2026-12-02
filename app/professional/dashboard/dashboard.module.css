@@ -1,7 +1,7 @@
 /* 🔒 BLOQUEADO (06/07/2026) — não editar sem pedido explícito. Ver .cursor/rules/dashboard-page-lock.mdc */
 /* Tema industrial — alinhado à Home */
 .container {
-  background-color: #F3E6C8;
+  background-color: #E8EAED;
   min-height: 100vh;
   padding: clamp(15px, 4vw, 30px);
   font-family: var(--font-geist-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -12,7 +12,7 @@
 }
 
 .header {
-  background-color: #E8D5A3;
+  background-color: #D5D8DD;
   color: #414141;
   padding: clamp(15px, 4vw, 20px) clamp(20px, 5vw, 40px);
   border-radius: 15px;
@@ -102,7 +102,7 @@
 }
 
 .profileSection {
-  background-color: #E8D5A3;
+  background-color: #D5D8DD;
   padding: clamp(25px, 5vw, 40px);
   border-radius: 20px;
   border: 2px solid #6B3F24;
@@ -136,7 +136,7 @@
 }
 
 .tag {
-  background-color: #F3E6C8;
+  background-color: #E8EAED;
   padding: clamp(12px, 2vw, 15px);
   border-radius: 10px;
   border: 2px solid #6B3F24;
@@ -169,7 +169,7 @@
 }
 
 .visitsCard {
-  background-color: #E8D5A3;
+  background-color: #D5D8DD;
   color: #414141;
   padding: clamp(30px, 5vw, 40px) clamp(15px, 3vw, 20px);
   border-radius: 20px;
@@ -200,7 +200,7 @@
 }
 
 .tipsCard {
-  background-color: #F3E6C8;
+  background-color: #E8EAED;
   padding: 25px;
   border-radius: 20px;
   border-left: 8px solid #B06A3A;
@@ -232,7 +232,7 @@
 }
 
 .hiringCard {
-  background-color: #E8D5A3;
+  background-color: #D5D8DD;
   padding: 20px;
   border-radius: 20px;
   border: 2px solid #6B3F24;

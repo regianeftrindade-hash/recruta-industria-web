@@ -71,7 +71,7 @@ export default function CompanyProfileAside({ compact = false }: { compact?: boo
             overflow: "hidden",
             flexShrink: 0,
             border: "2px solid #6B3F24",
-            background: "#E8D5A3",
+            background: "#D5D8DD",
           }}
         >
           {companyProfile?.fotoResponsavelUrl ? (
@@ -133,7 +133,7 @@ export default function CompanyProfileAside({ compact = false }: { compact?: boo
                 border: "none",
                 boxShadow: `0 0 0 2px ${DASH.gold}`,
                 background: companyProfile.logoUrl
-                  ? "#E8D5A3"
+                  ? "#D5D8DD"
                   : "linear-gradient(160deg, #e2c66c 0%, #B06A3A 45%, #6B3F24 100%)",
               }}
             >
@@ -188,7 +188,7 @@ export default function CompanyProfileAside({ compact = false }: { compact?: boo
                 borderRadius: "50%",
                 border: `3px solid ${DASH.gold}`,
                 overflow: "hidden",
-                background: companyProfile.fotoResponsavelUrl ? DASH.inner : "#E8D5A3",
+                background: companyProfile.fotoResponsavelUrl ? DASH.inner : "#D5D8DD",
                 zIndex: 2,
                 boxShadow: `0 0 0 4px ${DASH.card}`,
               }}
@@ -222,7 +222,7 @@ export default function CompanyProfileAside({ compact = false }: { compact?: boo
             <p style={{ margin: "0 0 4px", fontSize: 10, fontWeight: 800, letterSpacing: "0.04em", color: "#414141" }}>
               CADASTRO {completude}%
             </p>
-            <div style={{ height: 10, borderRadius: 8, border: `2px solid #6B3F24`, background: "#E8D5A3", overflow: "hidden" }}>
+            <div style={{ height: 10, borderRadius: 8, border: `2px solid #6B3F24`, background: "#D5D8DD", overflow: "hidden" }}>
               <div
                 style={{
                   width: `${completude}%`,
@@ -259,7 +259,7 @@ export default function CompanyProfileAside({ compact = false }: { compact?: boo
             style={{
               margin: "0 0 12px",
               padding: "12px 14px",
-              background: "#E8D5A3",
+              background: "#D5D8DD",
               border: "2px solid #6B3F24",
               borderRadius: 14,
             }}

@@ -1,29 +1,29 @@
 .ri-dashboard {
   --dash-gold: #C17A4A;
-  --dash-gold-soft: #F3E6C8;
+  --dash-gold-soft: #E8EAED;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: subpixel-antialiased;
   -moz-osx-font-smoothing: auto;
 }
 
-/* Modo claro — creme e dourado */
+/* Modo claro — cinza claro + cards um pouco mais escuros */
 .ri-dashboard[data-theme="light"] {
-  --dash-bg: #F3E6C8;
-  --dash-sidebar: #F3E6C8;
-  --dash-card: #E8D5A3;
-  --dash-inner: #F3E6C8;
+  --dash-bg: #E8EAED;
+  --dash-sidebar: #E8EAED;
+  --dash-card: #D5D8DD;
+  --dash-inner: #E8EAED;
   --dash-input-bg: #FFFEFB;
-  --dash-tag-bg: #F3E6C8;
+  --dash-tag-bg: #E8EAED;
   --dash-text: #414141;
   --dash-title: #414141;
   --dash-text-muted: #414141;
   --dash-border: #6B3F24;
-  --dash-compat-low: #F3E6C8;
+  --dash-compat-low: #E8EAED;
   --dash-compat-low-text: #414141;
   --dash-shadow: 0 8px 20px rgba(65, 65, 65, 0.08);
-  background-color: #F3E6C8;
-  background-image: radial-gradient(ellipse 70% 36% at 50% -8%, rgba(243, 230, 200, 0.85), transparent 58%);
+  background-color: #E8EAED;
+  background-image: radial-gradient(ellipse 70% 36% at 50% -8%, rgba(232, 234, 237, 0.85), transparent 58%);
   background-attachment: fixed;
   color: #414141;
 }
@@ -36,17 +36,17 @@
   --dash-inner: #4A4034;
   --dash-input-bg: #241F1A;
   --dash-tag-bg: #D4A074;
-  --dash-text: #F3E6C8;
-  --dash-title: #F3E6C8;
+  --dash-text: #E8EAED;
+  --dash-title: #E8EAED;
   --dash-text-muted: #E4D3B0;
   --dash-border: #C4A15A;
   --dash-compat-low: #4A4034;
-  --dash-compat-low-text: #F3E6C8;
+  --dash-compat-low-text: #E8EAED;
   --dash-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
   --dash-gold: #D4A074;
   background-color: #2A241C;
   background-image: none;
-  color: #F3E6C8;
+  color: #E8EAED;
 }
 
 .ri-dashboard .dash-theme-toggle {
@@ -91,7 +91,7 @@
   padding: 2px 8px;
   border-radius: 999px;
   border: 2px solid #6B3F24;
-  background: #F3E6C8;
+  background: #E8EAED;
   color: #414141;
   font-size: 10px;
   font-weight: 700;
@@ -509,18 +509,18 @@
 .ri-dashboard[data-theme="dark"] select,
 .ri-dashboard[data-theme="dark"] textarea {
   background: #241F1A !important;
-  color: #F3E6C8 !important;
+  color: #E8EAED !important;
   border: 2px solid #C4A15A !important;
   color-scheme: dark;
 }
 
 .ri-dashboard[data-theme="dark"] select option {
   background: #241F1A;
-  color: #F3E6C8;
+  color: #E8EAED;
 }
 
 .ri-dashboard .ri-cream-field input,
 .ri-dashboard .ri-cream-field select,
 .ri-dashboard .ri-cream-field textarea {
-  background-color: var(--dash-card, #E8D5A3) !important;
+  background-color: var(--dash-card, #D5D8DD) !important;
 }

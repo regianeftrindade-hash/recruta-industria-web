@@ -13,7 +13,7 @@ export default function SiteEmailFooter() {
       style={{
         padding: "12px 16px 16px",
         textAlign: "center",
-        background: "#F3E6C8",
+        background: "#E8EAED",
         borderTop: "1px solid rgba(141, 107, 31, 0.65)",
       }}
     >

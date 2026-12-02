@@ -106,7 +106,7 @@
   padding: 0 12px;
   border: 2px solid #6B3F24;
   border-radius: 999px;
-  background-color: var(--dash-card, #E8D5A3) !important;
+  background-color: var(--dash-card, #D5D8DD) !important;
   color: #414141;
   font-size: 12px;
   font-weight: 600;
@@ -227,7 +227,7 @@
   list-style: none;
   border: 2px solid #6B3F24;
   border-radius: 14px;
-  background: var(--dash-card, #E8D5A3);
+  background: var(--dash-card, #D5D8DD);
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
 }
 
@@ -341,14 +341,14 @@
 
 .pagerOn {
   background: #6B3F24 !important;
-  color: #f3e6c8 !important;
+  color: #E8EAED !important;
 }
 
 .card {
   padding: 12px;
   border: 2px solid #6B3F24;
   border-radius: 14px;
-  background: #E8D5A3;
+  background: #D5D8DD;
 }
 
 .card h3 {

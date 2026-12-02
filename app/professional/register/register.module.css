@@ -2,8 +2,8 @@
 :root {
   --primary-color: #414141;
   --secondary-color: #E8E1D5;
-  --background: #F3E6C8;
-  --card-bg: #E8D5A3;
+  --background: #E8EAED;
+  --card-bg: #D5D8DD;
   --text-primary: #414141;
   --text-secondary: #414141;
   --border-color: #6B3F24;
@@ -71,7 +71,7 @@
   width: 100%;
   max-width: min(1320px, 100%);
   margin: 0 auto;
-  background: #E8D5A3;
+  background: #D5D8DD;
   padding: clamp(20px, 3vw, 36px) clamp(20px, 4vw, 40px);
   border-radius: 16px;
   border: 2px solid #6B3F24;
@@ -96,7 +96,7 @@
 
 .sectionCard {
   margin: 0;
-  background-color: #E8D5A3;
+  background-color: #D5D8DD;
   border: 2px solid #6B3F24;
   border-radius: 12px;
   padding: clamp(14px, 2.5vw, 20px) clamp(14px, 2.5vw, 18px);
@@ -109,7 +109,7 @@
   padding: 12px 12px 10px;
   border-radius: 12px;
   border: 1px solid rgba(141, 107, 31, 0.4);
-  background: #E8D5A3;
+  background: #D5D8DD;
 }
 
 .wizardSteps {
@@ -130,7 +130,7 @@
   padding: 8px 4px;
   border-radius: 10px;
   border: 2px solid #6B3F24;
-  background: #F3E6C8;
+  background: #E8EAED;
   color: #414141;
   cursor: pointer;
   font: inherit;
@@ -272,7 +272,7 @@
   padding: 10px 12px;
   border-radius: 12px;
   border: 1px solid rgba(200, 155, 60, 0.55);
-  background: #E8D5A3;
+  background: #D5D8DD;
   backdrop-filter: blur(8px);
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
 }
@@ -410,7 +410,7 @@
   padding: 8px 10px;
   border-radius: 8px;
   border: 1px solid rgba(200, 155, 60, 0.35);
-  background: #E8D5A3;
+  background: #D5D8DD;
   color: #414141;
   font-size: 11px;
   line-height: 1.45;
@@ -654,7 +654,7 @@
   padding: 6px 14px;
   border-radius: 999px;
   border: 2px solid #6B3F24;
-  background-color: #F3E6C8;
+  background-color: #E8EAED;
   letter-spacing: normal;
   width: fit-content;
 }
@@ -684,7 +684,7 @@
   padding: 5px 8px;
   border-radius: 999px;
   border: 2px solid #6B3F24 !important;
-  background-color: #F3E6C8;
+  background-color: #E8EAED;
   color: var(--text-primary);
   font-size: 11px;
   font-weight: 500;
@@ -736,13 +736,13 @@
 }
 
 .badge_obrigatorio {
-  background: #F3E6C8;
+  background: #E8EAED;
   color: #414141;
   border: 2px solid #6B3F24;
 }
 
 .badge_opcional {
-  background: #F3E6C8;
+  background: #E8EAED;
   color: #414141;
   border: 2px solid #6B3F24;
 }
@@ -824,7 +824,7 @@
 }
 
 .completionWrap {
-  background: #E8D5A3;
+  background: #D5D8DD;
   border: 1px solid #B06A3A;
   border-radius: 10px;
   padding: 14px;
@@ -854,7 +854,7 @@
 
 .completionTrack {
   height: 10px;
-  background: #E8D5A3;
+  background: #D5D8DD;
   border-radius: 5px;
   overflow: hidden;
   border: 2px solid #6B3F24;
@@ -914,7 +914,7 @@
 .anexoBox {
   margin-bottom: 8px;
   padding: 12px 14px;
-  background-color: #F3E6C8;
+  background-color: #E8EAED;
   border: 2px solid #6B3F24 !important;
   border-radius: 8px;
 }
@@ -975,7 +975,7 @@
   border: 2px solid #6B3F24 !important;
   border-radius: 8px;
   overflow: hidden;
-  background-color: #F3E6C8;
+  background-color: #E8EAED;
 }
 
 .anexoCampoInput {
@@ -1167,7 +1167,7 @@
   padding: 10px 12px;
   border: 1px solid rgba(141, 107, 31, 0.55);
   border-radius: 10px;
-  background: rgba(243, 230, 200, 0.72);
+  background: rgba(232, 234, 237, 0.72);
 }
 
 .anexoCurriculoAviso,
@@ -1221,7 +1221,7 @@
   width: 100%;
   margin-top: 4px;
   padding: 12px 14px;
-  background-color: #E8D5A3;
+  background-color: #D5D8DD;
   border: 2px solid #6B3F24;
   border-radius: 8px;
   box-sizing: border-box;
@@ -1235,7 +1235,7 @@
   padding: 6px 14px;
   border-radius: 999px;
   border: 2px solid #6B3F24;
-  background: #F3E6C8;
+  background: #E8EAED;
   color: #414141;
   font-size: 13px;
   font-weight: 600;
@@ -1412,11 +1412,11 @@
   /* Moldura por fora — a imagem preenche o círculo até a borda */
   border: none;
   box-shadow: 0 0 0 2px #6B3F24;
-  background: #E8D5A3;
+  background: #D5D8DD;
 }
 
 .logoCircleFilled {
-  background: #E8D5A3;
+  background: #D5D8DD;
 }
 
 .fotoCircle {
@@ -1426,7 +1426,7 @@
   height: 88px;
   z-index: 2;
   border: 3px solid #6B3F24;
-  background: #E8D5A3;
+  background: #D5D8DD;
   box-shadow: 0 0 0 5px #2b2b2b;
   display: flex;
   align-items: center;
@@ -1528,7 +1528,7 @@
 }
 
 .anexoCard {
-  background-color: #E8D5A3;
+  background-color: #D5D8DD;
   border: 2px solid #6B3F24;
   border-radius: 12px;
   padding: clamp(12px, 2vw, 16px);
@@ -1540,7 +1540,7 @@
   aspect-ratio: 16 / 9;
   border-radius: 8px;
   object-fit: cover;
-  background: #E8D5A3;
+  background: #D5D8DD;
   border: 2px solid #6B3F24;
   display: block;
 }
@@ -1549,7 +1549,7 @@
   width: min(200px, 100%);
   aspect-ratio: 16 / 9;
   border-radius: 8px;
-  background: #E8D5A3;
+  background: #D5D8DD;
   border: 1px dashed rgba(141, 107, 31, 0.45);
   display: flex;
   align-items: center;
@@ -1573,7 +1573,7 @@
 }
 
 .formSubCard {
-  background-color: #E8D5A3;
+  background-color: #D5D8DD;
   border: 2px solid #6B3F24;
   border-radius: 12px;
   padding: clamp(12px, 2vw, 16px);
@@ -1661,8 +1661,8 @@
 .textarea:-webkit-autofill:hover,
 .textarea:-webkit-autofill:focus,
 .textarea:-webkit-autofill:active {
-  -webkit-box-shadow: 0 0 0 1000px #E8D5A3 inset !important;
-  box-shadow: 0 0 0 1000px #E8D5A3 inset !important;
+  -webkit-box-shadow: 0 0 0 1000px #D5D8DD inset !important;
+  box-shadow: 0 0 0 1000px #D5D8DD inset !important;
   -webkit-text-fill-color: #414141 !important;
   caret-color: #414141;
 }
@@ -1674,7 +1674,7 @@
 .input[type="email"],
 .input[type="password"],
 .input[type="number"] {
-  background-color: #F3E6C8 !important;
+  background-color: #E8EAED !important;
   color: #414141 !important;
 }
 
@@ -1699,7 +1699,7 @@
 
 .input[type="file"] {
   padding: 8px;
-  background-color: #F3E6C8 !important;
+  background-color: #E8EAED !important;
   color: #414141 !important;
   border: 2px solid #6B3F24 !important;
 }
@@ -1717,7 +1717,7 @@
 }
 
 .select option {
-  background-color: #F3E6C8;
+  background-color: #E8EAED;
   color: #414141;
 }
 
@@ -1729,7 +1729,7 @@
   resize: vertical;
   min-height: 80px;
   color: #414141 !important;
-  background-color: #F3E6C8 !important;
+  background-color: #E8EAED !important;
 }
 
 .input:focus,
@@ -2023,16 +2023,16 @@
 :global(.ri-dashboard[data-theme="dark"]) .containerIncorporado {
   --background: #2A241C;
   --card-bg: #3D3428;
-  --text-primary: #F3E6C8;
-  --text-secondary: #F3E6C8;
+  --text-primary: #E8EAED;
+  --text-secondary: #E8EAED;
   --border-color: #C4A15A;
-  color: #F3E6C8;
+  color: #E8EAED;
 }
 
 :global(.ri-dashboard[data-theme="dark"]) .card,
 :global(.ri-dashboard[data-theme="dark"]) .completionSticky {
   background: #3D3428;
-  color: #F3E6C8;
+  color: #E8EAED;
   border: 2px solid #C4A15A;
 }
 
@@ -2041,7 +2041,7 @@
 :global(.ri-dashboard[data-theme="dark"]) .legendaPreenchimentoCard,
 :global(.ri-dashboard[data-theme="dark"]) .completionTrack {
   background: #3D3428;
-  color: #F3E6C8;
+  color: #E8EAED;
   border: 2px solid #C4A15A;
 }
 
@@ -2056,7 +2056,7 @@
 :global(.ri-dashboard[data-theme="dark"]) .milestone,
 :global(.ri-dashboard[data-theme="dark"]) .legendaPreenchimentoTitulo,
 :global(.ri-dashboard[data-theme="dark"]) .legendaPreenchimentoItem {
-  color: #F3E6C8 !important;
+  color: #E8EAED !important;
 }
 
 :global(.ri-dashboard[data-theme="dark"]) .tagChip,
@@ -2084,13 +2084,13 @@
 :global(.ri-dashboard[data-theme="dark"]) .input[type="password"],
 :global(.ri-dashboard[data-theme="dark"]) .input[type="number"] {
   background-color: #241F1A !important;
-  color: #F3E6C8 !important;
+  color: #E8EAED !important;
   border: 2px solid #C4A15A !important;
 }
 
 :global(.ri-dashboard[data-theme="light"]) .containerIncorporado {
-  --background: #F3E6C8;
-  --card-bg: #E8D5A3;
+  --background: #E8EAED;
+  --card-bg: #D5D8DD;
   --text-primary: #414141;
   --text-secondary: #414141;
   --border-color: #6B3F24;
@@ -2099,7 +2099,7 @@
 
 :global(.ri-dashboard[data-theme="light"]) .card,
 :global(.ri-dashboard[data-theme="light"]) .completionSticky {
-  background: #E8D5A3;
+  background: #D5D8DD;
   color: #414141;
   border-color: #6B3F24;
 }
@@ -2107,7 +2107,7 @@
 :global(.ri-dashboard[data-theme="light"]) .sectionCard,
 :global(.ri-dashboard[data-theme="light"]) .formSubCard,
 :global(.ri-dashboard[data-theme="light"]) .legendaPreenchimentoCard {
-  background: #E8D5A3;
+  background: #D5D8DD;
   border-color: #6B3F24;
   color: #414141;
 }
@@ -2116,7 +2116,7 @@
 :global(.ri-dashboard[data-theme="light"]) .avisoSalvarTag,
 :global(.ri-dashboard[data-theme="light"]) .tagChip,
 :global(.ri-dashboard[data-theme="light"]) .completionWrap {
-  background: #F3E6C8;
+  background: #E8EAED;
   border: 2px solid #6B3F24;
   color: #414141;
   font-weight: 800;
@@ -2152,7 +2152,7 @@
 :global(.ri-dashboard[data-theme="light"]) .input[type="email"],
 :global(.ri-dashboard[data-theme="light"]) .input[type="password"],
 :global(.ri-dashboard[data-theme="light"]) .input[type="number"] {
-  background-color: #F3E6C8 !important;
+  background-color: #E8EAED !important;
   color: #414141 !important;
   border: 2px solid #6B3F24;
   font-weight: 700;
@@ -2162,19 +2162,19 @@
 :global(.ri-dashboard[data-theme="light"]) .input:-webkit-autofill,
 :global(.ri-dashboard[data-theme="light"]) .select:-webkit-autofill,
 :global(.ri-dashboard[data-theme="light"]) .textarea:-webkit-autofill {
-  -webkit-box-shadow: 0 0 0 1000px #F3E6C8 inset !important;
-  box-shadow: 0 0 0 1000px #F3E6C8 inset !important;
+  -webkit-box-shadow: 0 0 0 1000px #E8EAED inset !important;
+  box-shadow: 0 0 0 1000px #E8EAED inset !important;
   -webkit-text-fill-color: #414141 !important;
   caret-color: #414141;
 }
 
 :global(.ri-dashboard[data-theme="light"]) .select option {
-  background-color: #F3E6C8;
+  background-color: #E8EAED;
   color: #414141;
 }
 
 :global(.ri-dashboard[data-theme="light"]) .completionTrack {
-  background: #E8D5A3;
+  background: #D5D8DD;
   border-color: #6B3F24;
 }
 

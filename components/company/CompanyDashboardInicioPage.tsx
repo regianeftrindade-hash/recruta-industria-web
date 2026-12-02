@@ -302,7 +302,7 @@ export default function CompanyDashboardInicioPage() {
                 margin: "0 0 10px",
                 padding: 16,
                 border: `2px solid #6B3F24`,
-                background: "linear-gradient(180deg, rgba(200,155,60,0.18) 0%, #E8D5A3 100%)",
+                background: "linear-gradient(180deg, rgba(200,155,60,0.18) 0%, #D5D8DD 100%)",
               }}
             >
               <h2 style={{ margin: "0 0 8px", fontSize: 15, fontWeight: 800, color: DASH.gold, lineHeight: 1.35 }}>

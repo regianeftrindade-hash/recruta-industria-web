@@ -39,7 +39,7 @@ type PaymentData = {
 export default function PagamentoEmpresaPage() {
   return (
     <Suspense fallback={
-      <div style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", background: "#F3E6C8", color: "#414141" }}>{exactUi("Carregando...")}</div>
+      <div style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", background: "#E8EAED", color: "#414141" }}>{exactUi("Carregando...")}</div>
     }>
       <PagamentoEmpresa />
     </Suspense>
@@ -305,12 +305,12 @@ function PagamentoEmpresa() {
 
   if (status === "loading") {
     return (
-      <div style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", background: "#F3E6C8", color: "#414141" }}>{exactUi("Carregando...")}</div>
+      <div style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", background: "#E8EAED", color: "#414141" }}>{exactUi("Carregando...")}</div>
     );
   }
 
   return (
-    <div style={{ position: "relative", minHeight: "100vh", background: "#F3E6C8", color: "#414141", padding: "32px 20px", overflow: "hidden" }}>
+    <div style={{ position: "relative", minHeight: "100vh", background: "#E8EAED", color: "#414141", padding: "32px 20px", overflow: "hidden" }}>
       <AuthAtmosphere />
       <div style={{ position: "relative", zIndex: 1, maxWidth: 900, margin: "0 auto" }}>
         <button
@@ -327,14 +327,14 @@ function PagamentoEmpresa() {
         <p style={{ color: "rgba(242,242,242,0.82)", margin: "0 0 24px", lineHeight: 1.5 }}>{planDef.descricao}</p>
 
         {gatewayReady === false && (
-          <div style={{ background: "#E8D5A3", border: "2px solid #6B3F24", borderRadius: 8, padding: 14, marginBottom: 20, fontSize: 13, lineHeight: 1.5 }}>
+          <div style={{ background: "#D5D8DD", border: "2px solid #6B3F24", borderRadius: 8, padding: 14, marginBottom: 20, fontSize: 13, lineHeight: 1.5 }}>
             <strong style={{ color: "#B06A3A" }}>Pagamento em configuração.</strong>{" "}
             Cobranças reais ainda não estão disponíveis neste ambiente. Tente mais tarde ou fale com o suporte.
           </div>
         )}
 
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 24 }}>
-          <div style={{ background: "#E8D5A3", border: "1px solid rgba(200,155,60,0.7)", borderRadius: 16, padding: 20, boxShadow: "0 16px 40px rgba(0,0,0,0.45)" }}>
+          <div style={{ background: "#D5D8DD", border: "1px solid rgba(200,155,60,0.7)", borderRadius: 16, padding: 20, boxShadow: "0 16px 40px rgba(0,0,0,0.45)" }}>
             <p style={{ color: "#B06A3A", fontWeight: "bold", fontSize: 28, margin: "0 0 4px" }}>
               {priceLabel.price}<span style={{ fontSize: 14, color: "var(--dash-text, #414141)" }}>{priceLabel.period}</span>
             </p>
@@ -355,7 +355,7 @@ function PagamentoEmpresa() {
             )}
           </div>
 
-          <div style={{ background: "#E8D5A3", border: "1px solid rgba(200,155,60,0.7)", borderRadius: 16, padding: 20, boxShadow: "0 16px 40px rgba(0,0,0,0.45)" }}>
+          <div style={{ background: "#D5D8DD", border: "1px solid rgba(200,155,60,0.7)", borderRadius: 16, padding: 20, boxShadow: "0 16px 40px rgba(0,0,0,0.45)" }}>
             {!paymentData ? (
               <>
                 <h2 style={{ color: "#B06A3A", margin: "0 0 16px", fontSize: 16 }}>{exactUi("Pagamento")}</h2>

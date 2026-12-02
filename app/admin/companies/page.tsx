@@ -120,7 +120,7 @@ export default function AdminCompaniesPage() {
               padding: '8px 14px',
               borderRadius: 999,
               border: '2px solid #6B3F24',
-              background: filtro === item.id ? '#D4A074' : '#F3E6C8',
+              background: filtro === item.id ? '#D4A074' : '#E8EAED',
               color: '#24180a',
               fontWeight: 800,
               cursor: 'pointer',
@@ -140,7 +140,7 @@ export default function AdminCompaniesPage() {
 
       <div style={{ display: 'grid', gap: 16, marginTop: 20 }}>
         {companies.map((company) => (
-          <div key={company.userId} style={{ border: '2px solid #6B3F24', borderRadius: 12, padding: 16, background: '#F3E6C8' }}>
+          <div key={company.userId} style={{ border: '2px solid #6B3F24', borderRadius: 12, padding: 16, background: '#E8EAED' }}>
             <h2 style={{ margin: '0 0 8px', fontSize: 18 }}>{company.razaoSocial}</h2>
             <p style={{ margin: '4px 0', fontSize: 13 }}>CNPJ: {company.cnpj || '—'}</p>
             <p style={{ margin: '4px 0', fontSize: 13 }}>Responsável: {company.responsavelNome || '—'}</p>
@@ -174,7 +174,7 @@ export default function AdminCompaniesPage() {
                 type="button"
                 disabled={busyId === company.userId}
                 onClick={() => void removeCompany(company)}
-                style={{ padding: '8px 14px', background: '#F3E6C8', color: '#414141', border: '2px solid #6B3F24', borderRadius: 8, cursor: 'pointer', fontWeight: 800 }}
+                style={{ padding: '8px 14px', background: '#E8EAED', color: '#414141', border: '2px solid #6B3F24', borderRadius: 8, cursor: 'pointer', fontWeight: 800 }}
               >{exactUi("Excluir")}</button>
             </div>
           </div>

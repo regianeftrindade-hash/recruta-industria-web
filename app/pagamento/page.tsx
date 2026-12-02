@@ -19,8 +19,8 @@ type PaymentData = {
 };
 
 const COLORS = {
-  preto: "#F3E6C8",
-  cardBg: "#E8D5A3",
+  preto: "#E8EAED",
+  cardBg: "#D5D8DD",
   tinta: "#414141",
   dourado: "#C17A4A",
   douradoEscuro: "#6B3F24",
@@ -153,7 +153,7 @@ export default function Pagamento() {
     return (
       <div style={{ position: "relative", minHeight: "100vh", background: COLORS.preto, padding: "30px", color: COLORS.branco, overflow: "hidden" }}>
         <AuthAtmosphere />
-        <div style={{ position: "relative", zIndex: 1, maxWidth: 560, margin: "80px auto", background: "#E8D5A3", borderRadius: 16, padding: 28, border: "2px solid #6B3F24", textAlign: "center" }}>
+        <div style={{ position: "relative", zIndex: 1, maxWidth: 560, margin: "80px auto", background: "#D5D8DD", borderRadius: 16, padding: 28, border: "2px solid #6B3F24", textAlign: "center" }}>
           <h1 style={{ margin: "0 0 12px", fontSize: 24, color: COLORS.dourado }}>{exactUi("Plano profissional")}</h1>
           <p style={{ margin: "0 0 18px", lineHeight: 1.5 }}>
             {offering === null
@@ -172,7 +172,7 @@ export default function Pagamento() {
     <div style={{ position: "relative", minHeight: "100vh", background: COLORS.preto, padding: "30px", color: COLORS.branco, overflow: "hidden" }}>
       <AuthAtmosphere />
       <div style={{ position: "relative", zIndex: 1, maxWidth: "1100px", margin: "0 auto", display: "grid", gridTemplateColumns: "1.2fr 1fr", gap: "24px" }}>
-        <div style={{ background: "#E8D5A3", borderRadius: "16px", padding: "28px", boxShadow: "0 16px 40px rgba(0,0,0,0.45)", border: "1px solid rgba(200,155,60,0.7)" }}>
+        <div style={{ background: "#D5D8DD", borderRadius: "16px", padding: "28px", boxShadow: "0 16px 40px rgba(0,0,0,0.45)", border: "1px solid rgba(200,155,60,0.7)" }}>
           <span style={{ display: "inline-block", fontWeight: 900, color: COLORS.dourado, background: "rgba(200, 155, 60, 0.15)", padding: "8px 14px", borderRadius: "999px", marginBottom: "12px", fontSize: "12px", border: `2px solid ${COLORS.douradoEscuro}` }}>{t("pay.premium.badge")}</span>
           <h1 style={{ margin: "0 0 8px 0", fontSize: "28px", color: COLORS.dourado }}>Plano completo do profissional</h1>
           <p style={{ margin: "0 0 18px 0", color: "rgba(242,242,242,0.82)", lineHeight: 1.6 }}>{t("pay.premium.blurb")}</p>
@@ -208,7 +208,7 @@ export default function Pagamento() {
           </div>
         </div>
 
-        <div style={{ background: "#E8D5A3", borderRadius: "16px", padding: "24px", boxShadow: "0 16px 40px rgba(0,0,0,0.45)", border: "1px solid rgba(200,155,60,0.7)" }}>
+        <div style={{ background: "#D5D8DD", borderRadius: "16px", padding: "24px", boxShadow: "0 16px 40px rgba(0,0,0,0.45)", border: "1px solid rgba(200,155,60,0.7)" }}>
           <h2 style={{ margin: "0 0 12px 0", color: COLORS.dourado, fontSize: "20px" }}>{exactUi("Pagamento")}</h2>
           <p style={{ margin: "0 0 18px 0", color: "rgba(242,242,242,0.82)", fontSize: "14px" }}>{t("pay.chooseMethod")}</p>
 

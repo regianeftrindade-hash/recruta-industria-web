@@ -1,5 +1,5 @@
 .wrap {
-  background-color: #F3E6C8;
+  background-color: #E8EAED;
   border: 1px solid #6B3F24;
   border-radius: 8px;
   padding: 16px;
@@ -29,7 +29,7 @@
 }
 
 .questionBox {
-  background-color: #E8D5A3;
+  background-color: #D5D8DD;
   padding: 12px;
   border-radius: 8px;
   border: 1px solid #6B3F24;
@@ -59,7 +59,7 @@
   border-radius: 8px;
   font-size: 15px;
   outline: none;
-  background: #F3E6C8;
+  background: #E8EAED;
   color: #414141;
   font-family: inherit;
   letter-spacing: normal;
@@ -109,7 +109,7 @@
 }
 
 .verified {
-  background-color: #E8D5A3;
+  background-color: #D5D8DD;
   padding: 11px 14px;
   border-radius: 8px;
   border: 1px solid #B06A3A;

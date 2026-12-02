@@ -97,7 +97,7 @@ export const dashInput: CSSProperties = {
 };
 
 export const dashTag: CSSProperties = {
-  background: "#F3E6C8",
+  background: "#E8EAED",
   color: "#414141",
   border: "2px solid #6B3F24",
   fontSize: 10,
@@ -154,7 +154,7 @@ export const dashGhostBtn: CSSProperties = {
 
 export function compatBadgeStyle(_score: number, compact = true): CSSProperties {
   return {
-    background: "#F3E6C8",
+    background: "#E8EAED",
     color: "#414141",
     fontSize: compact ? 11 : 13,
     padding: compact ? "4px 10px" : "6px 12px",

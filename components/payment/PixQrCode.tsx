@@ -64,7 +64,7 @@ export function PixQrCode({ copyPasteKey, qrCodeDataUrl, expiresAt }: PixQrCodeP
         style={{
           fontSize: 10,
           wordBreak: "break-all",
-          background: "#E8D5A3",
+          background: "#D5D8DD",
           padding: 10,
           borderRadius: 6,
           marginTop: 12,

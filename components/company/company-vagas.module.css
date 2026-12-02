@@ -2,7 +2,7 @@
   margin-top: 18px;
   padding: 22px 20px 28px;
   min-width: 0;
-  background: var(--dash-card, #E8D5A3);
+  background: var(--dash-card, #D5D8DD);
   border: 2px solid var(--dash-border, #6B3F24);
   border-radius: 32px;
 }
@@ -10,7 +10,7 @@
 .page input,
 .page select,
 .page textarea {
-  background-color: #F3E6C8 !important;
+  background-color: #E8EAED !important;
   box-shadow: none !important;
 }
 
@@ -156,7 +156,7 @@
 }
 
 .tab:not(.tabOn) {
-  background: #F3E6C8;
+  background: #E8EAED;
 }
 
 .tabOn {
@@ -344,7 +344,7 @@
   padding: 8px;
   border: 1px solid rgba(141, 107, 31, 0.55);
   border-radius: 10px;
-  background: #F3E6C8;
+  background: #E8EAED;
 }
 
 .shareMenu {
@@ -539,7 +539,7 @@
   padding: 0 36px 0 12px;
   border: 2px solid #6B3F24 !important;
   border-radius: 999px !important;
-  background: #F3E6C8 !important;
+  background: #E8EAED !important;
   color: #000 !important;
   font-size: 14px;
   font-weight: 600;
@@ -597,7 +597,7 @@
   list-style: none;
   border: 2px solid #6B3F24;
   border-radius: 16px;
-  background: #F3E6C8;
+  background: #E8EAED;
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
 }
 

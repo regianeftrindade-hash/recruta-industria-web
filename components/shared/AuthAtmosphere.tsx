@@ -14,7 +14,7 @@ export function AuthAtmosphere({
         style={{
           position: "absolute",
           inset: 0,
-          background: "#F3E6C8",
+          background: "#E8EAED",
           opacity: 1,
           pointerEvents: "none",
           zIndex: 0,
@@ -25,7 +25,7 @@ export function AuthAtmosphere({
         style={{
           position: "absolute",
           inset: 0,
-          background: "radial-gradient(ellipse 70% 45% at 50% 12%, rgba(243,230,200,0.7), transparent 62%)",
+          background: "radial-gradient(ellipse 70% 45% at 50% 12%, rgba(232,234,237,0.7), transparent 62%)",
           pointerEvents: "none",
           zIndex: 0,
         }}
