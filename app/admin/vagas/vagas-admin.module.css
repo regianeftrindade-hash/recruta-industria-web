@@ -27,8 +27,6 @@
 .formTitle {
   margin: 0 0 12px;
   color: #6E7884;
-  -webkit-text-stroke: 0.75px #000;
-  paint-order: stroke fill;
   font-size: 16px;
 }
 
@@ -163,8 +161,6 @@
 
 .publicLink {
   color: #6E7884;
-  -webkit-text-stroke: 0.75px #000;
-  paint-order: stroke fill;
 }
 
 .tableWrap {
@@ -188,8 +184,6 @@
 
 .table th {
   color: #6E7884;
-  -webkit-text-stroke: 0.75px #000;
-  paint-order: stroke fill;
   font-size: 12px;
   text-transform: uppercase;
 }

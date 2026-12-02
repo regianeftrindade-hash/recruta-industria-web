@@ -157,8 +157,6 @@
   font-weight: 700;
   background: rgba(110, 120, 132, 0.2);
   color: var(--primary-color, #6E7884);
-  -webkit-text-stroke: 0.75px #000;
-  paint-order: stroke fill;
 }
 
 .wizardStepLabel {
@@ -298,8 +296,6 @@
   font-size: 15px;
   font-weight: 700;
   color: #6E7884;
-  -webkit-text-stroke: 0.75px #000;
-  paint-order: stroke fill;
   letter-spacing: 0.02em;
 }
 
@@ -840,8 +836,6 @@
 
 .completionTitle {
   color: #6E7884;
-  -webkit-text-stroke: 0.75px #000;
-  paint-order: stroke fill;
   font-weight: 400;
   font-size: 15px;
 }
@@ -879,8 +873,6 @@
 
 .milestoneActive {
   color: #6E7884;
-  -webkit-text-stroke: 0.75px #000;
-  paint-order: stroke fill;
   font-weight: bold;
 }
 
@@ -894,8 +886,6 @@
 .completionHighlight {
   font-size: 12px;
   color: #6E7884;
-  -webkit-text-stroke: 0.75px #000;
-  paint-order: stroke fill;
   margin: 10px 0 0;
   font-weight: 600;
 }
@@ -1078,8 +1068,6 @@
 
 .feedbackBanner a {
   color: #6E7884;
-  -webkit-text-stroke: 0.75px #000;
-  paint-order: stroke fill;
   font-weight: 700;
 }
 
@@ -1347,8 +1335,6 @@
   font-size: clamp(13px, 2vw, 15px);
   font-weight: 600;
   color: #6E7884;
-  -webkit-text-stroke: 0.75px #000;
-  paint-order: stroke fill;
   line-height: 1.45;
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -1356,8 +1342,6 @@
 
 .termoTituloLink:hover {
   color: #6E7884;
-  -webkit-text-stroke: 0.75px #000;
-  paint-order: stroke fill;
 }
 
 .termoTituloLink:focus {
@@ -1464,8 +1448,6 @@
   align-items: center;
   justify-content: center;
   color: #6E7884;
-  -webkit-text-stroke: 0.75px #000;
-  paint-order: stroke fill;
   text-shadow: none;
   margin: 0;
   background: linear-gradient(160deg, #6E7884 0%, #4A5560 55%, #5A321C 100%);
@@ -1474,8 +1456,6 @@
 
 .circlePlaceholder {
   color: #6E7884;
-  -webkit-text-stroke: 0.75px #000;
-  paint-order: stroke fill;
   font-size: 12px;
   font-weight: 700;
   text-align: center;
@@ -1521,8 +1501,6 @@
   margin: 0 0 8px;
   font-size: 12px;
   color: #6E7884;
-  -webkit-text-stroke: 0.75px #000;
-  paint-order: stroke fill;
   line-height: 1.45;
   font-weight: 600;
 }
@@ -1612,8 +1590,6 @@
   font-size: clamp(13px, 2.5vw, 15px);
   font-weight: 700;
   color: #6E7884;
-  -webkit-text-stroke: 0.75px #000;
-  paint-order: stroke fill;
 }
 
 .cursoItem {
