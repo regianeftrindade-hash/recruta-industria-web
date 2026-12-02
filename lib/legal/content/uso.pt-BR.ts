@@ -26,7 +26,7 @@ export const usoPtBR: PublicTermDocument = {
     ],
   },
   pendingLegalValidation: [
-    "Razão social completa, CNPJ e endereço da controladora/operadora",
+    "Razão social completa e endereço da controladora/operadora (CNPJ já publicado na Política de Privacidade)",
     "Identificação de representante legal / DPO (quando aplicável)",
     "Foro, lei aplicável e cláusulas de limitação de responsabilidade detalhadas",
     "Prazos contratuais de aviso prévio, SLA e condições de reembolso",

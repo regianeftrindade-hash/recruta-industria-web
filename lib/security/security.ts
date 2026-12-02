@@ -51,7 +51,8 @@ export function getSecurityHeaders(): Record<string, string> {
       ? { 'Strict-Transport-Security': 'max-age=31536000; includeSubDomains; preload' }
       : {}),
     'Referrer-Policy': 'strict-origin-when-cross-origin',
-    'Permissions-Policy': 'geolocation=(), microphone=(self), camera=(self), payment=()',
+    'Permissions-Policy':
+      'geolocation=(), microphone=(self), camera=(self), payment=(), browsing-topics=(), interest-cohort=()',
     'Cross-Origin-Opener-Policy': 'same-origin-allow-popups',
     'Cross-Origin-Resource-Policy': 'same-site',
     'X-Permitted-Cross-Domain-Policies': 'none',

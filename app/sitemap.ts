@@ -1,18 +1,11 @@
 import type { MetadataRoute } from "next";
 import { listPublicJobs } from "@/lib/jobs/job-posting-db";
-import { SUPPORTED_LOCALES } from "@/lib/i18n/locales";
+import {
+  languageAlternates,
+  SEO_SITE_ORIGIN,
+} from "@/lib/seo/language-alternates";
 
-const SITE = "https://www.recrutaindustria.com";
-
-/** Preferência de idioma via cookie / Accept-Language (sem prefixo de rota). */
-function languageAlternates(path: string): Record<string, string> {
-  const url = `${SITE}${path === "/" ? "/" : path}`;
-  const languages: Record<string, string> = { "x-default": url };
-  for (const locale of SUPPORTED_LOCALES) {
-    languages[locale] = url;
-  }
-  return languages;
-}
+const SITE = SEO_SITE_ORIGIN;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
@@ -22,9 +15,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: MetadataRoute.Sitemap[0]["changeFrequency"];
   }> = [
     { path: "/", priority: 1, changeFrequency: "weekly" },
-    { path: "/login", priority: 0.9, changeFrequency: "monthly" },
-    { path: "/login?tipo=profissional", priority: 0.8, changeFrequency: "monthly" },
-    { path: "/login?tipo=empresa", priority: 0.8, changeFrequency: "monthly" },
     { path: "/professional/register", priority: 0.85, changeFrequency: "monthly" },
     { path: "/company/cadastro", priority: 0.85, changeFrequency: "monthly" },
     { path: "/company/register", priority: 0.7, changeFrequency: "monthly" },

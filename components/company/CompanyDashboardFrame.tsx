@@ -196,8 +196,8 @@ function CompanyDashboardFrameInner({ children: _children }: { children: React.R
             margin: "10px 16px 0",
             padding: "10px 12px",
             borderRadius: 14,
-            border: "1px solid #6B3F24",
-            background: "rgba(200,155,60,0.12)",
+            border: "1px solid #4A5560",
+            background: "rgba(110,120,132,0.12)",
           }}
         >
           <p style={{ margin: 0, fontSize: 13, color: DASH.text, lineHeight: 1.5 }}>

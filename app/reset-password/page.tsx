@@ -133,7 +133,7 @@ function ResetPasswordContent() {
         ) : (
           <form onSubmit={handleSubmit} className={styles.form}>
             {email && (
-              <p style={{ margin: 0, fontSize: 13, color: "#B06A3A" }}>
+              <p style={{ margin: 0, fontSize: 13, color: "#6E7884" }}>
                 {t("surface.reset.account")} {email}
               </p>
             )}

@@ -5,3 +5,8 @@ Policy: https://www.recrutaindustria.com/termos/privacidade
 Expires: 2027-11-26T00:00:00.000Z
 # Relatar vulnerabilidades de forma responsável. Não incluir dados pessoais de titulares.
 # Este arquivo não declara conformidade LGPD/ISO — apenas canal técnico de contato.
+#
+# E-mail (apex recrutaindustria.com — não em www):
+# MX mx1/mx2.hostinger.com | SPF v=spf1 include:_spf.mail.hostinger.com ~all
+# DKIM hostingermail-a._domainkey | DMARC _dmarc p=none + rua=contato@
+# Ver docs/dns-spf-dmarc-hostinger.md

@@ -158,7 +158,7 @@ export default function CertificadoCursoUpload({
                     href={curso.certificadoUrl!}
                     target="_blank"
                     rel="noopener noreferrer"
-                    style={{ fontSize: 11, color: "#B06A3A", WebkitTextStroke: "0.75px #000", paintOrder: "stroke fill", textDecoration: "underline" }}
+                    style={{ fontSize: 11, color: "#6E7884", WebkitTextStroke: "0.75px #000", paintOrder: "stroke fill", textDecoration: "underline" }}
                   >
                     Ver certificado
                   </a>
@@ -178,7 +178,7 @@ export default function CertificadoCursoUpload({
                     cursor: enviando ? "not-allowed" : "pointer",
                     opacity: enviando ? 0.7 : 1,
                     boxShadow:
-                      "inset 0 1px 0 rgba(200, 155, 60, 0.45), inset 0 -2px 0 rgba(74, 50, 12, 0.42), 0 3px 0 #4A2A18, 0 4px 10px rgba(0, 0, 0, 0.45)",
+                      "inset 0 1px 0 rgba(110, 120, 132, 0.45), inset 0 -2px 0 rgba(74, 50, 12, 0.42), 0 3px 0 #4A2A18, 0 4px 10px rgba(0, 0, 0, 0.45)",
                   }}
                 >
                   {enviando ? t("surface.jobs.sending") : t("rest.cert.replace")}
@@ -202,7 +202,7 @@ export default function CertificadoCursoUpload({
                   cursor: enviando ? "not-allowed" : "pointer",
                   opacity: enviando ? 0.7 : 1,
                   boxShadow:
-                    "inset 0 1px 0 rgba(200, 155, 60, 0.45), inset 0 -2px 0 rgba(74, 50, 12, 0.42), 0 3px 0 #4A2A18, 0 4px 10px rgba(0, 0, 0, 0.45)",
+                    "inset 0 1px 0 rgba(110, 120, 132, 0.45), inset 0 -2px 0 rgba(74, 50, 12, 0.42), 0 3px 0 #4A2A18, 0 4px 10px rgba(0, 0, 0, 0.45)",
                 }}
               >
                 {enviando ? t("rest.cert.sending") : t("rest.cert.send")}

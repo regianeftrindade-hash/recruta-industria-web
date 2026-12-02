@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 
-/** Paleta alinhada ao logo RecruitInd: cobre + prata */
+/** Paleta UI: cinza + aço. Cobre fica só na arte do logotipo. */
 export const COLORS = {
   /** Fundo de página (cinza claro) */
   preto: "#E8EAED",
@@ -8,8 +8,10 @@ export const COLORS = {
   cardBg: "#D5D8DD",
   /** Texto em botões de aço (prata azulada) — não usar como fundo */
   tinta: "#1A1F24",
-  dourado: "#C17A4A",
-  douradoEscuro: "#6B3F24",
+  /** @deprecated nome legado — cinza médio de UI */
+  dourado: "#8B929A",
+  /** @deprecated nome legado — cinza escuro (bordas / selecionado) */
+  douradoEscuro: "#4A5560",
   prata: "#C8CDD4",
   prataEscuro: "#8B929A",
   branco: "#414141",
@@ -48,7 +50,7 @@ export const LETTER_SPACING = "normal";
 
 export const goldTextGradient: CSSProperties = {
   backgroundImage:
-    "linear-gradient(180deg, #6B3F24 0%, #C17A4A 50%, #8B5528 100%)",
+    "linear-gradient(180deg, #4A5560 0%, #8B929A 50%, #6E7884 100%)",
   WebkitBackgroundClip: "text",
   backgroundClip: "text",
   color: "transparent",
@@ -77,7 +79,7 @@ export const goldButtonStyle: CSSProperties = {
 export const inputStyle: CSSProperties = {
   padding: "12px",
   borderRadius: 10,
-  border: "2px solid #6B3F24",
+  border: "2px solid #4A5560",
   background: "#FFFEFB",
   color: COLORS.branco,
   fontFamily: READABLE_FONT_STACK,
@@ -89,7 +91,7 @@ export const inputStyle: CSSProperties = {
 
 export const cardStyle: CSSProperties = {
   background: COLORS.cardBg,
-  border: "2px solid #6B3F24",
+  border: "2px solid #4A5560",
   borderRadius: "14px",
   color: COLORS.branco,
 };

@@ -80,19 +80,19 @@ export function BillingOptions({
             ))}
           </div>
           {billingMode === "recurring" && (
-            <p style={{ color: "#6B3F24", fontSize: 11, margin: "10px 0 0", lineHeight: 1.5 }}>
+            <p style={{ color: "#4A5560", fontSize: 11, margin: "10px 0 0", lineHeight: 1.5 }}>
               Renovação automática via PagBank (boleto). Cada cobrança chega no e-mail cadastrado.
             </p>
           )}
         </>
       ) : (
-        <p style={{ color: "#6B3F24", fontSize: 11, margin: "0 0 4px", lineHeight: 1.5 }}>
+        <p style={{ color: "#4A5560", fontSize: 11, margin: "0 0 4px", lineHeight: 1.5 }}>
           Pagamento único via Pix ou Boleto.
         </p>
       )}
 
       {billingPeriod === "annual" && billingMode === "one_time" && (
-        <p style={{ color: "#6B3F24", fontSize: 11, margin: "10px 0 0", lineHeight: 1.5 }}>
+        <p style={{ color: "#4A5560", fontSize: 11, margin: "10px 0 0", lineHeight: 1.5 }}>
           Plano anual com 2 meses de desconto — pagamento único.
         </p>
       )}

@@ -194,7 +194,7 @@ function ManualCard({ section, forceOpen }: { section: ManualSection; forceOpen?
     <div
       style={{
         ...dashInnerBox,
-        border: `2px solid #6B3F24`,
+        border: `2px solid #4A5560`,
         padding: 0,
         overflow: "hidden",
       }}
@@ -209,7 +209,7 @@ function ManualCard({ section, forceOpen }: { section: ManualSection; forceOpen?
           justifyContent: "space-between",
           gap: 12,
           padding: "12px 14px",
-          background: expanded ? "rgba(200,155,60,0.12)" : "transparent",
+          background: expanded ? "rgba(110,120,132,0.12)" : "transparent",
           border: "none",
           color: DASH.text,
           cursor: "pointer",
@@ -238,7 +238,7 @@ function ManualCard({ section, forceOpen }: { section: ManualSection; forceOpen?
               style={{
                 padding: 10,
                 borderRadius: 8,
-                background: "rgba(200,155,60,0.08)",
+                background: "rgba(110,120,132,0.08)",
                 border: `1px dashed ${DASH.gold}`,
               }}
             >
@@ -388,7 +388,7 @@ export default function CompanyMeuPlanoPage() {
                   fontSize: 11,
                   background: expandAll ? DASH.gold : "transparent",
                   color: expandAll ? "#000" : DASH.gold,
-                  border: `2px solid #6B3F24`,
+                  border: `2px solid #4A5560`,
                   boxShadow: expandAll ? undefined : "none",
                 }}
               >

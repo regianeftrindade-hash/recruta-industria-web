@@ -17,10 +17,15 @@ describe("public-terms", () => {
       expect(doc).toBeTruthy();
       expect(doc!.paragraphsByLocale["pt-BR"].length).toBeGreaterThan(5);
       expect(doc!.pendingLegalValidation.length).toBeGreaterThan(3);
-      // Não inventar CNPJ/endereço no texto
       const body = doc!.paragraphsByLocale["pt-BR"].join("\n");
-      expect(body).not.toMatch(/\d{2}\.\d{3}\.\d{3}\/\d{4}-\d{2}/);
+      // CNPJ oficial só na privacidade (fornecido pela controladora); não inventar endereço.
+      if (slug === "privacidade") {
+        expect(body).toContain("51.989.529/0001-10");
+      } else {
+        expect(body).not.toMatch(/\d{2}\.\d{3}\.\d{3}\/\d{4}-\d{2}/);
+      }
       expect(body.toLowerCase()).not.toContain("representante legal nomeado");
+      expect(body.toLowerCase()).not.toMatch(/rua\s+\w+.+\d{5}-?\d{3}/);
     }
   });
 

@@ -63,12 +63,12 @@ export default function AnonymousModeToggle({
           width: 64,
           height: 28,
           borderRadius: 999,
-          border: `2px solid #6B3F24`,
+          border: `2px solid #4A5560`,
           padding: 0,
           cursor: disabled ? "wait" : "pointer",
           opacity: disabled ? 0.7 : 1,
           background: active
-            ? "linear-gradient(90deg, #6B3F24 0%, #B06A3A 55%, #e2c66c 100%)"
+            ? "linear-gradient(90deg, #4A5560 0%, #6E7884 55%, #C8CDD4 100%)"
             : "rgba(0,0,0,0.35)",
           boxShadow: active
             ? "inset 0 1px 0 rgba(255,228,150,0.35)"

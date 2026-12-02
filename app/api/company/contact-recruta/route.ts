@@ -85,7 +85,7 @@ export async function POST(request: NextRequest) {
 
     const html = `
       <div style="font-family:system-ui,sans-serif;line-height:1.5;color:#222">
-        <h2 style="margin:0 0 12px;color:#6B3F24">Mensagem da empresa (plano ${planLabel})</h2>
+        <h2 style="margin:0 0 12px;color:#4A5560">Mensagem da empresa (plano ${planLabel})</h2>
         <p style="margin:0 0 8px"><strong>Empresa:</strong> ${escapeHtml(company?.name || '—')}</p>
         <p style="margin:0 0 8px"><strong>CNPJ:</strong> ${escapeHtml(company?.cnpj || '—')}</p>
         <p style="margin:0 0 8px"><strong>Responsável:</strong> ${escapeHtml(company?.responsavelNome || '—')}</p>

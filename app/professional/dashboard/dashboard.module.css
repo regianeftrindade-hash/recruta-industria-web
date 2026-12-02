@@ -16,7 +16,7 @@
   color: #414141;
   padding: clamp(15px, 4vw, 20px) clamp(20px, 5vw, 40px);
   border-radius: 15px;
-  border: 2px solid #6B3F24;
+  border: 2px solid #4A5560;
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
@@ -31,7 +31,7 @@
   margin: 0;
   font-weight: 900;
   flex: 1;
-  color: #B06A3A;
+  color: #6E7884;
   -webkit-text-stroke: 0.75px #000;
   paint-order: stroke fill;
 }
@@ -105,7 +105,7 @@
   background-color: #D5D8DD;
   padding: clamp(25px, 5vw, 40px);
   border-radius: 20px;
-  border: 2px solid #6B3F24;
+  border: 2px solid #4A5560;
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
   display: flex;
   flex-direction: column;
@@ -114,10 +114,10 @@
 
 .profileTitle {
   font-size: clamp(16px, 4vw, 18px);
-  color: #B06A3A;
+  color: #6E7884;
   -webkit-text-stroke: 0.75px #000;
   paint-order: stroke fill;
-  border-bottom: 2px solid #6B3F24;
+  border-bottom: 2px solid #4A5560;
   padding-bottom: 15px;
   margin-bottom: 10px;
   font-weight: 900;
@@ -139,7 +139,7 @@
   background-color: #E8EAED;
   padding: clamp(12px, 2vw, 15px);
   border-radius: 10px;
-  border: 2px solid #6B3F24;
+  border: 2px solid #4A5560;
   flex: 1;
   min-width: 150px;
   display: flex;
@@ -149,7 +149,7 @@
 
 .tagLabel {
   font-size: clamp(10px, 1.5vw, 11px);
-  color: #B06A3A;
+  color: #6E7884;
   -webkit-text-stroke: 0.75px #000;
   paint-order: stroke fill;
   font-weight: bold;
@@ -173,7 +173,7 @@
   color: #414141;
   padding: clamp(30px, 5vw, 40px) clamp(15px, 3vw, 20px);
   border-radius: 20px;
-  border: 2px solid #B06A3A;
+  border: 2px solid #6E7884;
   text-align: center;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
 }
@@ -181,7 +181,7 @@
 .visitsLabel {
   font-size: 14px;
   text-transform: uppercase;
-  color: #B06A3A;
+  color: #6E7884;
   -webkit-text-stroke: 0.75px #000;
   paint-order: stroke fill;
 }
@@ -203,14 +203,14 @@
   background-color: #E8EAED;
   padding: 25px;
   border-radius: 20px;
-  border-left: 8px solid #B06A3A;
+  border-left: 8px solid #6E7884;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
 }
 
 .tipsTitle {
   margin: 0 0 15px 0;
   font-size: 16px;
-  color: #B06A3A;
+  color: #6E7884;
   -webkit-text-stroke: 0.75px #000;
   paint-order: stroke fill;
   font-weight: bold;
@@ -226,7 +226,7 @@
 }
 
 .tipsItem {
-  border-bottom: 2px solid #6B3F24;
+  border-bottom: 2px solid #4A5560;
   padding-bottom: 8px;
   margin: 0;
 }
@@ -235,13 +235,13 @@
   background-color: #D5D8DD;
   padding: 20px;
   border-radius: 20px;
-  border: 2px solid #6B3F24;
+  border: 2px solid #4A5560;
 }
 
 .hiringTitle {
   margin: 0 0 10px 0;
   font-size: 14px;
-  color: #B06A3A;
+  color: #6E7884;
   -webkit-text-stroke: 0.75px #000;
   paint-order: stroke fill;
   font-weight: bold;

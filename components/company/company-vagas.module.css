@@ -3,7 +3,7 @@
   padding: 22px 20px 28px;
   min-width: 0;
   background: var(--dash-card, #D5D8DD);
-  border: 2px solid var(--dash-border, #6B3F24);
+  border: 2px solid var(--dash-border, #4A5560);
   border-radius: 32px;
 }
 
@@ -17,9 +17,9 @@
 .page button:not([data-combo-arrow]):not([role="option"]),
 .page summary {
   background: var(--ri-steel-gradient) !important;
-  background-color: #D4A074 !important;
+  background-color: #4A5560 !important;
   color: #000 !important;
-  border: 2px solid #6B3F24 !important;
+  border: 2px solid #4A5560 !important;
   box-shadow: var(--ri-btn-3d-gold-shadow) !important;
   transition: transform 0.12s ease, box-shadow 0.12s ease !important;
 }
@@ -54,9 +54,9 @@
 .page a.ghost,
 .page button.ghost:disabled {
   background: var(--ri-steel-gradient) !important;
-  background-color: #D4A074 !important;
+  background-color: #4A5560 !important;
   color: #000 !important;
-  border: 2px solid #6B3F24 !important;
+  border: 2px solid #4A5560 !important;
   box-shadow: var(--ri-btn-3d-gold-shadow) !important;
   transform: none !important;
 }
@@ -118,7 +118,7 @@
   width: 52px;
   height: 52px;
   margin-top: 6px;
-  border: 2px solid #6B3F24;
+  border: 2px solid #4A5560;
   border-radius: 50%;
   background: var(--ri-steel-gradient);
   color: #000;
@@ -142,7 +142,7 @@
   justify-content: center;
   background: var(--ri-steel-gradient);
   color: #414141;
-  border: 2px solid #6B3F24;
+  border: 2px solid #4A5560;
   box-shadow: none;
   border-radius: 16px;
   font-weight: 700;
@@ -160,8 +160,9 @@
 }
 
 .tabOn {
-  background: var(--ri-steel-gradient);
-  color: #414141;
+  background: #4A5560;
+  color: #E8EAED;
+  border-color: #4A5560;
 }
 
 .card {
@@ -242,7 +243,7 @@
 .listFilters select {
   min-height: 40px;
   padding: 8px 10px;
-  border: 2px solid #6B3F24;
+  border: 2px solid #4A5560;
   border-radius: 12px;
   background: #FFFEFB;
   color: #414141;
@@ -263,7 +264,7 @@
   align-items: center;
   padding: 12px 0;
   border: none;
-  border-bottom: 1px solid rgba(141, 107, 31, 0.35);
+  border-bottom: 1px solid rgba(74, 85, 96, 0.35);
   background: transparent;
 }
 
@@ -285,7 +286,7 @@
   margin-left: 8px;
   padding: 2px 8px;
   border-radius: 999px;
-  border: 2px solid #6B3F24;
+  border: 2px solid #4A5560;
   background: var(--ri-steel-gradient);
   color: #414141;
   font-size: 12px;
@@ -342,7 +343,7 @@
   z-index: 2;
   margin-top: 6px;
   padding: 8px;
-  border: 1px solid rgba(141, 107, 31, 0.55);
+  border: 1px solid rgba(74, 85, 96, 0.55);
   border-radius: 10px;
   background: #E8EAED;
 }
@@ -367,7 +368,7 @@
 }
 
 .candidateList {
-  border-top: 1px solid rgba(141, 107, 31, 0.55);
+  border-top: 1px solid rgba(74, 85, 96, 0.55);
   margin-top: 4px;
 }
 
@@ -381,7 +382,7 @@
   align-items: center;
   column-gap: 12px;
   padding: 12px 0 10px;
-  border-bottom: 1px solid rgba(141, 107, 31, 0.55);
+  border-bottom: 1px solid rgba(74, 85, 96, 0.55);
 }
 
 .candidateMain {
@@ -466,7 +467,7 @@
 .stageSelect {
   min-width: 160px;
   padding: 8px 10px;
-  border: 2px solid #6B3F24;
+  border: 2px solid #4A5560;
   border-radius: 12px;
   background: var(--dash-input-bg, #FFFEFB);
   color: var(--dash-text, #414141);
@@ -537,7 +538,7 @@
   width: 100%;
   height: 42px;
   padding: 0 36px 0 12px;
-  border: 2px solid #6B3F24 !important;
+  border: 2px solid #4A5560 !important;
   border-radius: 999px !important;
   background: #E8EAED !important;
   color: #000 !important;
@@ -595,7 +596,7 @@
   padding: 6px;
   overflow: auto;
   list-style: none;
-  border: 2px solid #6B3F24;
+  border: 2px solid #4A5560;
   border-radius: 16px;
   background: #E8EAED;
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);

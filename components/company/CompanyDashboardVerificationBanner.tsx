@@ -48,7 +48,7 @@ export default function CompanyDashboardVerificationBanner({
       padding: 12,
       borderRadius: 16,
       border: `1px solid ${isRejected ? "#dc3545" : DASH.gold}`,
-      background: isRejected ? "rgba(220,53,69,0.12)" : "rgba(200,155,60,0.12)",
+      background: isRejected ? "rgba(220,53,69,0.12)" : "rgba(110,120,132,0.12)",
     }}>
       <p style={{ margin: 0, fontSize: 13, color: DASH.text, lineHeight: 1.5 }}>
         <strong>{isRejected ? exactUi("Negado") : exactUi("Em análise")}</strong>

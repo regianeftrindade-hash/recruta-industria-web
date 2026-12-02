@@ -22,8 +22,8 @@ const COLORS = {
   preto: "#E8EAED",
   cardBg: "#D5D8DD",
   tinta: "#414141",
-  dourado: "#C17A4A",
-  douradoEscuro: "#6B3F24",
+  dourado: "#8B929A",
+  douradoEscuro: "#4A5560",
   branco: "#414141",
   textoSuave: "#414141",
 };
@@ -31,7 +31,7 @@ const COLORS = {
 const BTN_GOLD: React.CSSProperties = {
   background: "radial-gradient(ellipse 120% 55% at 50% 0%, rgba(255,255,255,0.55) 0%, transparent 50%), linear-gradient(180deg, #E4E8ED 0%, #A8B0BA 48%, #6E7884 100%)",
   color: "#414141",
-  border: "2px solid #6B3F24",
+  border: "2px solid #4A5560",
   borderRadius: 12,
   fontWeight: 700,
   cursor: "pointer",
@@ -153,7 +153,7 @@ export default function Pagamento() {
     return (
       <div style={{ position: "relative", minHeight: "100vh", background: COLORS.preto, padding: "30px", color: COLORS.branco, overflow: "hidden" }}>
         <AuthAtmosphere />
-        <div style={{ position: "relative", zIndex: 1, maxWidth: 560, margin: "80px auto", background: "#D5D8DD", borderRadius: 16, padding: 28, border: "2px solid #6B3F24", textAlign: "center" }}>
+        <div style={{ position: "relative", zIndex: 1, maxWidth: 560, margin: "80px auto", background: "#D5D8DD", borderRadius: 16, padding: 28, border: "2px solid #4A5560", textAlign: "center" }}>
           <h1 style={{ margin: "0 0 12px", fontSize: 24, color: COLORS.dourado }}>{exactUi("Plano profissional")}</h1>
           <p style={{ margin: "0 0 18px", lineHeight: 1.5 }}>
             {offering === null
@@ -172,8 +172,8 @@ export default function Pagamento() {
     <div style={{ position: "relative", minHeight: "100vh", background: COLORS.preto, padding: "30px", color: COLORS.branco, overflow: "hidden" }}>
       <AuthAtmosphere />
       <div style={{ position: "relative", zIndex: 1, maxWidth: "1100px", margin: "0 auto", display: "grid", gridTemplateColumns: "1.2fr 1fr", gap: "24px" }}>
-        <div style={{ background: "#D5D8DD", borderRadius: "16px", padding: "28px", boxShadow: "0 16px 40px rgba(0,0,0,0.45)", border: "1px solid rgba(200,155,60,0.7)" }}>
-          <span style={{ display: "inline-block", fontWeight: 900, color: COLORS.dourado, background: "rgba(200, 155, 60, 0.15)", padding: "8px 14px", borderRadius: "999px", marginBottom: "12px", fontSize: "12px", border: `2px solid ${COLORS.douradoEscuro}` }}>{t("pay.premium.badge")}</span>
+        <div style={{ background: "#D5D8DD", borderRadius: "16px", padding: "28px", boxShadow: "0 16px 40px rgba(0,0,0,0.45)", border: "1px solid rgba(110,120,132,0.7)" }}>
+          <span style={{ display: "inline-block", fontWeight: 900, color: COLORS.dourado, background: "rgba(110, 120, 132, 0.15)", padding: "8px 14px", borderRadius: "999px", marginBottom: "12px", fontSize: "12px", border: `2px solid ${COLORS.douradoEscuro}` }}>{t("pay.premium.badge")}</span>
           <h1 style={{ margin: "0 0 8px 0", fontSize: "28px", color: COLORS.dourado }}>Plano completo do profissional</h1>
           <p style={{ margin: "0 0 18px 0", color: "rgba(242,242,242,0.82)", lineHeight: 1.6 }}>{t("pay.premium.blurb")}</p>
 
@@ -192,14 +192,14 @@ export default function Pagamento() {
               t("pay.premium.feature5"),
               t("pay.premium.feature6")
             ].map((item) => (
-              <div key={item} style={{ display: "flex", alignItems: "center", gap: "10px", background: "rgba(200, 155, 60, 0.08)", padding: "10px 12px", borderRadius: "10px", border: `2px solid ${COLORS.douradoEscuro}` }}>
+              <div key={item} style={{ display: "flex", alignItems: "center", gap: "10px", background: "rgba(110, 120, 132, 0.08)", padding: "10px 12px", borderRadius: "10px", border: `2px solid ${COLORS.douradoEscuro}` }}>
                 <span style={{ color: COLORS.branco, fontWeight: "bold" }}>✓</span>
                 <span style={{ color: COLORS.branco, fontWeight: 600 }}>{item}</span>
               </div>
             ))}
           </div>
 
-          <div style={{ ...BTN_GOLD, borderRadius: "12px", padding: "16px", display: "flex", justifyContent: "space-between", alignItems: "center", boxShadow: "0 8px 20px rgba(200, 155, 60, 0.25)" }}>
+          <div style={{ ...BTN_GOLD, borderRadius: "12px", padding: "16px", display: "flex", justifyContent: "space-between", alignItems: "center", boxShadow: "0 8px 20px rgba(110, 120, 132, 0.25)" }}>
             <div>
               <div style={{ fontWeight: 900, fontSize: "16px" }}>Garantia de 7 dias</div>
               <div style={{ fontSize: "13px", opacity: 0.85 }}>Cancele dentro de 7 dias e tenha reembolso integral.</div>
@@ -208,7 +208,7 @@ export default function Pagamento() {
           </div>
         </div>
 
-        <div style={{ background: "#D5D8DD", borderRadius: "16px", padding: "24px", boxShadow: "0 16px 40px rgba(0,0,0,0.45)", border: "1px solid rgba(200,155,60,0.7)" }}>
+        <div style={{ background: "#D5D8DD", borderRadius: "16px", padding: "24px", boxShadow: "0 16px 40px rgba(0,0,0,0.45)", border: "1px solid rgba(110,120,132,0.7)" }}>
           <h2 style={{ margin: "0 0 12px 0", color: COLORS.dourado, fontSize: "20px" }}>{exactUi("Pagamento")}</h2>
           <p style={{ margin: "0 0 18px 0", color: "rgba(242,242,242,0.82)", fontSize: "14px" }}>{t("pay.chooseMethod")}</p>
 
@@ -216,18 +216,18 @@ export default function Pagamento() {
             <button
               type="button"
               onClick={() => setMethod('card')}
-              style={{ flex: 1, padding: '10px', borderRadius: '10px', border: method === 'card' ? '2px solid #B06A3A' : '2px solid #6B3F24', background: method === 'card' ? 'radial-gradient(ellipse 120% 55% at 50% 0%, rgba(255,255,255,0.55) 0%, transparent 50%), linear-gradient(180deg, #E4E8ED 0%, #A8B0BA 48%, #6E7884 100%)' : 'linear-gradient(180deg, #4A2A18 0%, #7a5f1c 45%, #6B3F24 100%)', fontWeight: 800, color: method === 'card' ? '#000' : '#F2F2F2', cursor: 'pointer' }}
+              style={{ flex: 1, padding: '10px', borderRadius: '10px', border: method === 'card' ? '2px solid #6E7884' : '2px solid #4A5560', background: method === 'card' ? 'radial-gradient(ellipse 120% 55% at 50% 0%, rgba(255,255,255,0.55) 0%, transparent 50%), linear-gradient(180deg, #E4E8ED 0%, #A8B0BA 48%, #6E7884 100%)' : 'linear-gradient(180deg, #4A2A18 0%, #7a5f1c 45%, #4A5560 100%)', fontWeight: 800, color: method === 'card' ? '#000' : '#F2F2F2', cursor: 'pointer' }}
             >Cartão</button>
             <button
               type="button"
               onClick={() => setMethod('pix')}
-              style={{ flex: 1, padding: '10px', borderRadius: '10px', border: method === 'pix' ? '2px solid #B06A3A' : '2px solid #6B3F24', background: method === 'pix' ? 'radial-gradient(ellipse 120% 55% at 50% 0%, rgba(255,255,255,0.55) 0%, transparent 50%), linear-gradient(180deg, #E4E8ED 0%, #A8B0BA 48%, #6E7884 100%)' : 'linear-gradient(180deg, #4A2A18 0%, #7a5f1c 45%, #6B3F24 100%)', fontWeight: 800, color: method === 'pix' ? '#000' : '#F2F2F2', cursor: 'pointer' }}
+              style={{ flex: 1, padding: '10px', borderRadius: '10px', border: method === 'pix' ? '2px solid #6E7884' : '2px solid #4A5560', background: method === 'pix' ? 'radial-gradient(ellipse 120% 55% at 50% 0%, rgba(255,255,255,0.55) 0%, transparent 50%), linear-gradient(180deg, #E4E8ED 0%, #A8B0BA 48%, #6E7884 100%)' : 'linear-gradient(180deg, #4A2A18 0%, #7a5f1c 45%, #4A5560 100%)', fontWeight: 800, color: method === 'pix' ? '#000' : '#F2F2F2', cursor: 'pointer' }}
             >Pix</button>
           </div>
 
           {method === "card" ? (
             <div style={{ display: "grid", gap: "12px" }}>
-              <div style={{ background: "rgba(200, 155, 60, 0.12)", border: `2px solid ${COLORS.douradoEscuro}`, borderRadius: "10px", padding: "12px", color: COLORS.branco, fontWeight: 700 }}>
+              <div style={{ background: "rgba(110, 120, 132, 0.12)", border: `2px solid ${COLORS.douradoEscuro}`, borderRadius: "10px", padding: "12px", color: COLORS.branco, fontWeight: 700 }}>
                 Cartão ficará disponível em breve. Use Pix para concluir agora.
               </div>
               <button
@@ -281,7 +281,7 @@ export default function Pagamento() {
                 type="button"
                 onClick={handlePixCheckout}
                 disabled={processing}
-                style={{ ...BTN_GOLD, fontWeight: 900, padding: "14px", borderRadius: "12px", border: "none", fontSize: "16px", cursor: processing ? "not-allowed" : "pointer", boxShadow: "0 10px 25px rgba(200, 155, 60, 0.25)", opacity: processing ? 0.6 : 1 }}
+                style={{ ...BTN_GOLD, fontWeight: 900, padding: "14px", borderRadius: "12px", border: "none", fontSize: "16px", cursor: processing ? "not-allowed" : "pointer", boxShadow: "0 10px 25px rgba(110, 120, 132, 0.25)", opacity: processing ? 0.6 : 1 }}
               >
                 {processing
                   ? t("pay.cta.processing")
@@ -299,7 +299,7 @@ export default function Pagamento() {
               </button>
 
               {statusMessage && (
-                <div style={{ background: "rgba(200, 155, 60, 0.12)", border: `2px solid ${COLORS.douradoEscuro}`, borderRadius: "10px", padding: "10px", color: COLORS.branco, fontWeight: 700 }}>
+                <div style={{ background: "rgba(110, 120, 132, 0.12)", border: `2px solid ${COLORS.douradoEscuro}`, borderRadius: "10px", padding: "10px", color: COLORS.branco, fontWeight: 700 }}>
                   {statusMessage}
                 </div>
               )}

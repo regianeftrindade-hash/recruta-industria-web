@@ -18,7 +18,7 @@ export default function FotoPerfilAvatar({
     height: size,
     borderRadius: "50%",
     flexShrink: 0,
-    border: "2px solid #6B3F24",
+    border: "2px solid #4A5560",
   } as const;
 
   if (!src) {

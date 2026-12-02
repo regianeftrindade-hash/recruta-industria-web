@@ -58,7 +58,7 @@
   display: inline-block;
   padding: 6px 14px;
   border-radius: 999px;
-  border: 2px solid #6B3F24;
+  border: 2px solid #4A5560;
   font-size: 13px;
   font-weight: 800;
   letter-spacing: 0.04em;
@@ -87,7 +87,7 @@
   margin-top: 14px;
   padding: 12px 14px;
   background: #D5D8DD;
-  border: 2px solid #6B3F24;
+  border: 2px solid #4A5560;
   border-radius: 14px;
 }
 
@@ -133,7 +133,7 @@
   width: 100%;
   padding: 10px 12px;
   border-radius: 8px;
-  border: 2px solid #6B3F24;
+  border: 2px solid #4A5560;
   background: #E8EAED;
   color: #414141;
   margin-top: 4px;

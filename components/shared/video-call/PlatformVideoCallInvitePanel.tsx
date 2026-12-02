@@ -44,7 +44,7 @@ export default function PlatformVideoCallInvitePanel({
   return (
     <div
       style={{
-        border: `2px solid #6B3F24`,
+        border: `2px solid #4A5560`,
         borderRadius: 8,
         padding: 8,
         marginBottom: 10,
@@ -141,7 +141,7 @@ export default function PlatformVideoCallInvitePanel({
                         gap: 8,
                         alignItems: "center",
                         padding: "6px 8px",
-                        border: `2px solid #6B3F24`,
+                        border: `2px solid #4A5560`,
                         borderRadius: 10,
                         background: DASH.inner,
                         color: DASH.text,

@@ -129,7 +129,7 @@ export default function ProfessionalInterviewsPanel({ proposals, onChanged }: Pr
     whiteSpace: "nowrap",
     flexShrink: 0,
     border: `1px solid ${active ? DASH.gold : DASH.border}`,
-    background: active ? "rgba(200,155,60,0.22)" : "transparent",
+    background: active ? "rgba(110,120,132,0.22)" : "transparent",
     color: active ? DASH.gold : DASH.muted,
     fontFamily: "inherit",
   });

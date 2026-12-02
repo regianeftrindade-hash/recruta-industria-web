@@ -149,7 +149,7 @@ export default function PlatformVideoCall({
 
   const panelBase: React.CSSProperties = {
     ...dashCard,
-    border: `2px solid #6B3F24`,
+    border: `2px solid #4A5560`,
     borderRadius: overlayPip ? 12 : 16,
     overflow: "hidden",
     padding: overlayPip ? 4 : compact ? 12 : 14,
@@ -189,7 +189,7 @@ export default function PlatformVideoCall({
                 aspectRatio: "4 / 3",
                 borderRadius: 10,
                 overflow: "hidden",
-                border: "2px solid #6B3F24",
+                border: "2px solid #4A5560",
                 background: "#0a0a0a",
                 position: "relative",
                 marginBottom: 10,
@@ -280,7 +280,7 @@ export default function PlatformVideoCall({
             display: "inline-block",
             padding: "2px 8px",
             borderRadius: 14,
-            border: "2px solid #6B3F24",
+            border: "2px solid #4A5560",
             background: "radial-gradient(ellipse 120% 55% at 50% 0%, rgba(255,255,255,0.55) 0%, transparent 50%), linear-gradient(180deg, #E4E8ED 0%, #A8B0BA 48%, #6E7884 100%)",
             fontSize: 12,
             fontWeight: 700,
@@ -331,7 +331,7 @@ export default function PlatformVideoCall({
         call.participants.length > 0 && (
           <div
             style={{
-              border: `2px solid #6B3F24`,
+              border: `2px solid #4A5560`,
               borderRadius: 8,
               padding: 8,
               marginBottom: 10,

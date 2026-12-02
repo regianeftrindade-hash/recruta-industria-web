@@ -25,11 +25,15 @@ export default function RegistrationCountryField({
   hintClassName,
 }: RegistrationCountryFieldProps) {
   const locale = useInterfaceLocale();
-  const [choices, setChoices] = useState(() => registrationCountryChoices(locale));
+  // Nomes via Intl.DisplayNames divergem entre Node e browser (ex.: HK) —
+  // montar a lista só no cliente evita mismatch de hidratação.
+  const [choices, setChoices] = useState<{ code: string; name: string }[] | null>(null);
 
   useEffect(() => {
     setChoices(registrationCountryChoices(locale));
   }, [locale]);
+
+  const options = choices ?? [{ code: value || "BR", name: value || "BR" }];
 
   return (
     <div>
@@ -43,7 +47,7 @@ export default function RegistrationCountryField({
         disabled={disabled}
         onChange={(event) => onChange(event.target.value)}
       >
-        {choices.map((country) => (
+        {options.map((country) => (
           <option key={country.code} value={country.code}>
             {country.name}
           </option>

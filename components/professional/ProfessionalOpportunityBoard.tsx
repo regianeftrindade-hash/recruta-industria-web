@@ -257,7 +257,7 @@ export default function ProfessionalOpportunityBoard({ proposals, onChanged }: P
     whiteSpace: "nowrap",
     flexShrink: 0,
     border: `1px solid ${active ? DASH.gold : DASH.border}`,
-    background: active ? "rgba(200,155,60,0.22)" : "transparent",
+    background: active ? "rgba(110,120,132,0.22)" : "transparent",
     color: active ? DASH.gold : DASH.muted,
     fontFamily: "inherit",
   });
@@ -632,8 +632,8 @@ export default function ProfessionalOpportunityBoard({ proposals, onChanged }: P
             margin: "0 0 12px",
             padding: "10px 12px",
             borderRadius: 10,
-            border: `2px solid #6B3F24`,
-            background: "rgba(200,155,60,0.14)",
+            border: `2px solid #4A5560`,
+            background: "rgba(110,120,132,0.14)",
           }}
         >
           <p style={{ margin: "0 0 8px", fontSize: 12, fontWeight: 800, color: DASH.gold }}>

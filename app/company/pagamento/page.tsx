@@ -321,25 +321,25 @@ function PagamentoEmpresa() {
           ← Voltar ao dashboard
         </button>
 
-        <h1 style={{ color: "#B06A3A", margin: "0 0 8px" }}>
+        <h1 style={{ color: "#6E7884", margin: "0 0 8px" }}>
           {fillMessage(t("pay.cta.subscribePlan"), { emoji: planDef.emoji, name: planDef.nome })}
         </h1>
         <p style={{ color: "rgba(242,242,242,0.82)", margin: "0 0 24px", lineHeight: 1.5 }}>{planDef.descricao}</p>
 
         {gatewayReady === false && (
-          <div style={{ background: "#D5D8DD", border: "2px solid #6B3F24", borderRadius: 8, padding: 14, marginBottom: 20, fontSize: 13, lineHeight: 1.5 }}>
-            <strong style={{ color: "#B06A3A" }}>Pagamento em configuração.</strong>{" "}
+          <div style={{ background: "#D5D8DD", border: "2px solid #4A5560", borderRadius: 8, padding: 14, marginBottom: 20, fontSize: 13, lineHeight: 1.5 }}>
+            <strong style={{ color: "#6E7884" }}>Pagamento em configuração.</strong>{" "}
             Cobranças reais ainda não estão disponíveis neste ambiente. Tente mais tarde ou fale com o suporte.
           </div>
         )}
 
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 24 }}>
-          <div style={{ background: "#D5D8DD", border: "1px solid rgba(200,155,60,0.7)", borderRadius: 16, padding: 20, boxShadow: "0 16px 40px rgba(0,0,0,0.45)" }}>
-            <p style={{ color: "#B06A3A", fontWeight: "bold", fontSize: 28, margin: "0 0 4px" }}>
+          <div style={{ background: "#D5D8DD", border: "1px solid rgba(110,120,132,0.7)", borderRadius: 16, padding: 20, boxShadow: "0 16px 40px rgba(0,0,0,0.45)" }}>
+            <p style={{ color: "#6E7884", fontWeight: "bold", fontSize: 28, margin: "0 0 4px" }}>
               {priceLabel.price}<span style={{ fontSize: 14, color: "var(--dash-text, #414141)" }}>{priceLabel.period}</span>
             </p>
             {priceLabel.savings && (
-              <p style={{ color: "#6B3F24", fontSize: 11, margin: "0 0 12px" }}>{priceLabel.savings}</p>
+              <p style={{ color: "#4A5560", fontSize: 11, margin: "0 0 12px" }}>{priceLabel.savings}</p>
             )}
             <p style={{ color: "var(--dash-text, #414141)", fontSize: 12, margin: "0 0 16px" }}>{exactUi("Inclui:")}</p>
             <ul style={{ margin: 0, paddingLeft: 18, fontSize: 12, lineHeight: 1.7 }}>
@@ -347,7 +347,7 @@ function PagamentoEmpresa() {
             </ul>
             {planDef.limites && (
               <>
-                <p style={{ color: "#B06A3A", fontSize: 12, margin: "16px 0 8px" }}>Limites:</p>
+                <p style={{ color: "#6E7884", fontSize: 12, margin: "16px 0 8px" }}>Limites:</p>
                 <ul style={{ margin: 0, paddingLeft: 18, fontSize: 12, lineHeight: 1.7 }}>
                   {planDef.limites.map((item) => <li key={item}>⚠️ {item}</li>)}
                 </ul>
@@ -355,10 +355,10 @@ function PagamentoEmpresa() {
             )}
           </div>
 
-          <div style={{ background: "#D5D8DD", border: "1px solid rgba(200,155,60,0.7)", borderRadius: 16, padding: 20, boxShadow: "0 16px 40px rgba(0,0,0,0.45)" }}>
+          <div style={{ background: "#D5D8DD", border: "1px solid rgba(110,120,132,0.7)", borderRadius: 16, padding: 20, boxShadow: "0 16px 40px rgba(0,0,0,0.45)" }}>
             {!paymentData ? (
               <>
-                <h2 style={{ color: "#B06A3A", margin: "0 0 16px", fontSize: 16 }}>{exactUi("Pagamento")}</h2>
+                <h2 style={{ color: "#6E7884", margin: "0 0 16px", fontSize: 16 }}>{exactUi("Pagamento")}</h2>
 
                 <BillingOptions
                   billingPeriod={billingPeriod}
@@ -442,12 +442,12 @@ function PagamentoEmpresa() {
                           : fillMessage(t("pay.cta.generateBoleto"), { price: priceLabel.price })}
                 </button>
                 {statusMessage && (
-                  <p style={{ color: "#B06A3A", fontSize: 12, marginTop: 12, lineHeight: 1.45 }}>{statusMessage}</p>
+                  <p style={{ color: "#6E7884", fontSize: 12, marginTop: 12, lineHeight: 1.45 }}>{statusMessage}</p>
                 )}
               </>
             ) : (
               <div>
-                <h2 style={{ color: "#B06A3A", fontSize: 16, marginBottom: 16 }}>
+                <h2 style={{ color: "#6E7884", fontSize: 16, marginBottom: 16 }}>
                   {paymentData.recurring ? "Finalize sua assinatura" : "Finalize o pagamento"}
                 </h2>
                 {paymentData.copyPasteKey ? (
@@ -462,7 +462,7 @@ function PagamentoEmpresa() {
                   </p>
                 )}
                 {paymentData.boletoUrl && (
-                  <a href={paymentData.boletoUrl} target="_blank" rel="noreferrer" style={{ color: "#B06A3A", display: "block", marginTop: 12, fontWeight: 700 }}>
+                  <a href={paymentData.boletoUrl} target="_blank" rel="noreferrer" style={{ color: "#6E7884", display: "block", marginTop: 12, fontWeight: 700 }}>
                     Abrir boleto {paymentData.recurring ? "da assinatura" : ""}
                   </a>
                 )}
@@ -485,7 +485,7 @@ function PagamentoEmpresa() {
                     style={{ ...btnGold, width: "100%", padding: 12, fontSize: 13 }}
                   >{exactUi("Voltar e escolher outra forma")}</button>
                 </div>
-                {statusMessage && <p style={{ fontSize: 12, marginTop: 12, color: "#B06A3A", lineHeight: 1.45 }}>{statusMessage}</p>}
+                {statusMessage && <p style={{ fontSize: 12, marginTop: 12, color: "#6E7884", lineHeight: 1.45 }}>{statusMessage}</p>}
               </div>
             )}
           </div>

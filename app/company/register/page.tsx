@@ -115,7 +115,7 @@ function CadastroEmpresaForm({ incorporado = false }: { incorporado?: boolean })
     width: "100%",
     padding: "10px 12px",
     borderRadius: 8,
-    border: "2px solid #6B3F24",
+    border: "2px solid #4A5560",
     background: "#E8EAED",
     color: "#414141",
     marginBottom: 12,
@@ -144,7 +144,7 @@ function CadastroEmpresaForm({ incorporado = false }: { incorporado?: boolean })
         ) : null}
         <div style={{ textAlign: "center", marginBottom: 20 }}>
           {!incorporado ? <LogoRecruta /> : null}
-          <h1 style={{ color: "#B06A3A", margin: "12px 0 4px" }}>{t("registration.ui.cadastro-empresa")}</h1>
+          <h1 style={{ color: "#6E7884", margin: "12px 0 4px" }}>{t("registration.ui.cadastro-empresa")}</h1>
           <p style={{ fontSize: 13, opacity: 0.85 }}>
             {isBrazil
               ? t("registration.company.brDocumentsHint")
@@ -152,7 +152,7 @@ function CadastroEmpresaForm({ incorporado = false }: { incorporado?: boolean })
           </p>
         </div>
 
-        <form onSubmit={submit} style={{ background: "#D5D8DD", border: "1px solid rgba(200,155,60,0.7)", borderRadius: 16, padding: 20 }}>
+        <form onSubmit={submit} style={{ background: "#D5D8DD", border: "1px solid rgba(110,120,132,0.7)", borderRadius: 16, padding: 20 }}>
           <RegistrationCountryField
             id="empresa-pais"
             value={pais}
@@ -271,7 +271,7 @@ function CadastroEmpresaForm({ incorporado = false }: { incorporado?: boolean })
               marginTop: 8,
               padding: 14,
               borderRadius: 12,
-              border: "2px solid #6B3F24",
+              border: "2px solid #4A5560",
               background: "radial-gradient(ellipse 120% 55% at 50% 0%, rgba(255,255,255,0.55) 0%, transparent 50%), linear-gradient(180deg, #E4E8ED 0%, #A8B0BA 48%, #6E7884 100%)",
               color: "#414141",
               fontWeight: 700,

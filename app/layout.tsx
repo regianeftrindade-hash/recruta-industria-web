@@ -107,6 +107,7 @@ export async function generateMetadata(): Promise<Metadata> {
       ],
     },
     twitter: {
+      // Logo existente não é card 1.91:1 — `summary` evita inventar asset social.
       card: "summary",
       title: titleDefault,
       description: twitterDescription,
@@ -182,8 +183,28 @@ export default async function RootLayout({
         url: "https://www.recrutaindustria.com/",
         logo: "https://www.recrutaindustria.com/logo-recruta.png?v=20261201b",
         email: "contato@recrutaindustria.com",
-        description:
-          "Plataforma de recrutamento industrial que conecta empresas e profissionais no Brasil e em mercados internacionais.",
+        description: t("seo.site.description", locale),
+        contactPoint: [
+          {
+            "@type": "ContactPoint",
+            contactType: "customer support",
+            email: "contato@recrutaindustria.com",
+            availableLanguage: [
+              "pt-BR",
+              "en",
+              "es",
+              "fr",
+              "de",
+              "it",
+              "pt-PT",
+              "zh-CN",
+              "ja",
+              "ko",
+              "ar",
+              "hi",
+            ],
+          },
+        ],
         areaServed: [
           { "@type": "Country", name: "Brazil" },
           { "@type": "Place", name: "International" },
@@ -194,10 +215,17 @@ export default async function RootLayout({
         "@id": "https://www.recrutaindustria.com/#website",
         url: "https://www.recrutaindustria.com/",
         name: "Recruta Indústria",
-        description:
-          "Recrutamento industrial para empresas e profissionais, com suporte a múltiplos idiomas e países.",
+        description: t("seo.site.description", locale),
         publisher: { "@id": "https://www.recrutaindustria.com/#organization" },
         inLanguage: locale,
+        potentialAction: {
+          "@type": "SearchAction",
+          target: {
+            "@type": "EntryPoint",
+            urlTemplate: "https://www.recrutaindustria.com/vagas?q={search_term_string}",
+          },
+          "query-input": "required name=search_term_string",
+        },
       },
     ],
   };

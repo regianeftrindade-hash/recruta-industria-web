@@ -8,7 +8,7 @@
 .list,
 .form,
 .applications {
-  border: 1px solid rgba(141, 107, 31, 0.55);
+  border: 1px solid rgba(74, 85, 96, 0.55);
   border-radius: 14px;
   background: #E8EAED;
 }
@@ -26,7 +26,7 @@
 .listTitle,
 .formTitle {
   margin: 0 0 12px;
-  color: #B06A3A;
+  color: #6E7884;
   -webkit-text-stroke: 0.75px #000;
   paint-order: stroke fill;
   font-size: 16px;
@@ -40,14 +40,14 @@
   text-align: left;
   background: #D5D8DD;
   color: #414141;
-  border: 2px solid #6B3F24;
+  border: 2px solid #4A5560;
   border-radius: 16px;
   box-shadow: none;
 }
 
 .jobButtonActive {
-  border-color: #B06A3A;
-  background: rgba(200, 155, 60, 0.16);
+  border-color: #6E7884;
+  background: rgba(110, 120, 132, 0.16);
 }
 
 .jobButton strong,
@@ -79,7 +79,7 @@
 .field textarea {
   width: 100%;
   padding: 10px 12px;
-  border: 2px solid #6B3F24;
+  border: 2px solid #4A5560;
   border-radius: 12px;
   background: #FFFEFB;
   color: #414141;
@@ -111,7 +111,7 @@
 .check input {
   width: 18px;
   height: 18px;
-  accent-color: #B06A3A;
+  accent-color: #6E7884;
 }
 
 .choices {
@@ -125,7 +125,7 @@
   padding: 8px 14px;
   background: #E8EAED;
   color: #414141;
-  border: 2px solid #6B3F24;
+  border: 2px solid #4A5560;
   border-radius: 16px;
   box-shadow: none;
 }
@@ -162,7 +162,7 @@
 }
 
 .publicLink {
-  color: #B06A3A;
+  color: #6E7884;
   -webkit-text-stroke: 0.75px #000;
   paint-order: stroke fill;
 }
@@ -181,13 +181,13 @@
 .table th,
 .table td {
   padding: 10px 8px;
-  border-bottom: 1px solid rgba(141, 107, 31, 0.35);
+  border-bottom: 1px solid rgba(74, 85, 96, 0.35);
   text-align: left;
   vertical-align: top;
 }
 
 .table th {
-  color: #B06A3A;
+  color: #6E7884;
   -webkit-text-stroke: 0.75px #000;
   paint-order: stroke fill;
   font-size: 12px;

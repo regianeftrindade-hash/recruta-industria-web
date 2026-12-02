@@ -3,7 +3,8 @@ import type { PublicTermDocument } from "@/lib/legal/public-terms";
 /**
  * Política de Privacidade — conteúdo inicial em pt-BR.
  * Compatível com LGPD em linhas gerais; sem inventar prazos de retenção,
- * CNPJ, endereço ou bases legais específicas não confirmadas.
+ * endereço ou bases legais específicas não confirmadas.
+ * CNPJ da controladora informado pela empresa em 02/12/2026.
  */
 export const privacidadePtBR: PublicTermDocument = {
   slug: "privacidade",
@@ -11,7 +12,7 @@ export const privacidadePtBR: PublicTermDocument = {
   paragraphsByLocale: {
     "pt-BR": [
       "Esta Política de Privacidade explica, de forma geral, como o Recruta Indústria trata dados pessoais de profissionais, representantes de empresas e visitantes, em conformidade com a Lei nº 13.709/2018 (LGPD) e com princípios de proteção de dados aplicáveis à operação internacional da plataforma.",
-      "Quem somos. O Recruta Indústria opera uma plataforma de recrutamento industrial acessível pela internet. Dados de contato institucional públicos incluem o e-mail contato@recrutaindustria.com. Demais dados societários e de encarregado serão publicados após validação jurídica.",
+      "Quem somos. O Recruta Indústria opera uma plataforma de recrutamento industrial acessível pela internet, na forma de Empresário Individual / ME, CNPJ 51.989.529/0001-10. Contato institucional: contato@recrutaindustria.com. Endereço completo e demais dados societários serão publicados quando fornecidos e validados.",
       "Dados que podemos tratar. Conforme o uso da plataforma: dados de identificação e contato; dados profissionais (experiência, formação, habilidades, currículo, mídia de apresentação); dados demográficos eventualmente informados no perfil completo (incluindo, se o titular preencher, informações que a LGPD trata como sensíveis — por exemplo, religião, orientação sexual, identidade de gênero ou antecedentes —, sujeitas a bases legais e salvaguardas específicas a validar juridicamente); dados de conta e autenticação; dados de navegação e segurança (por exemplo, registros técnicos e IP, quando necessário); dados de pagamento processados por prestadores especializados (a plataforma não armazena dados completos de cartão); e comunicações enviadas por meio dos canais da plataforma.",
       "Finalidades. Os dados são tratados para criar e gerir contas; apresentar perfis a empresas autorizadas; publicar e candidatar-se a vagas; viabilizar mensagens, propostas e entrevistas; processar planos e cobranças; cumprir obrigações legais; prevenir fraude e abuso; e melhorar a segurança e o funcionamento do serviço.",
       "Bases legais (LGPD). A depender do contexto, o tratamento pode fundamentar-se em execução de contrato ou procedimentos preliminares; cumprimento de obrigação legal ou regulatória; legítimo interesse na operação segura da plataforma; e consentimento, quando exigido (por exemplo, certas comunicações ou tratamentos opcionais).",
@@ -29,8 +30,8 @@ export const privacidadePtBR: PublicTermDocument = {
     ],
   },
   pendingLegalValidation: [
-    "Identificação completa do controlador e do encarregado (DPO/encarregado de dados)",
-    "CNPJ, endereço e dados societários oficiais",
+    "Identificação completa do controlador (razão/nome civil e endereço) — CNPJ já publicado; encarregado dispensado para ME conforme Res. CD/ANPD nº 2/2022",
+    "Endereço e demais dados societários oficiais (além do CNPJ)",
     "Tabela de retenção por categoria de dado com prazos definidos",
     "Lista de subprocessadores e países de tratamento",
     "Mecanismos formais de transferência internacional (SCC, cláusulas etc.)",

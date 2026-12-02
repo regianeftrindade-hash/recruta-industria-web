@@ -4,7 +4,7 @@
   margin: 0 auto;
   padding: clamp(14px, 2vw, 20px) clamp(16px, 3vw, 24px);
   text-align: center;
-  border: 1px solid rgba(200, 155, 60, 0.55);
+  border: 1px solid rgba(110, 120, 132, 0.55);
   border-radius: 12px;
   background: linear-gradient(180deg, #E8EAED 0%, rgba(0, 0, 0, 0.98) 100%);
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
@@ -16,7 +16,7 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #B06A3A;
+  color: #6E7884;
   -webkit-text-stroke: 0.75px #000;
   paint-order: stroke fill;
 }
@@ -44,7 +44,7 @@
 }
 
 .guideLink {
-  color: #B06A3A;
+  color: #6E7884;
   -webkit-text-stroke: 0.75px #000;
   paint-order: stroke fill;
   font-weight: 600;
@@ -108,7 +108,7 @@
 .menuCard {
   margin-top: 14px;
   padding: 12px;
-  border: 1px solid rgba(200, 155, 60, 0.45);
+  border: 1px solid rgba(110, 120, 132, 0.45);
   border-radius: 10px;
   background: rgba(0, 0, 0, 0.25);
 }
@@ -117,7 +117,7 @@
   margin: 0 0 6px;
   font-size: 12px;
   font-weight: 700;
-  color: #B06A3A;
+  color: #6E7884;
   -webkit-text-stroke: 0.75px #000;
   paint-order: stroke fill;
   text-transform: uppercase;
@@ -165,7 +165,7 @@
   max-width: 420px;
   padding: 22px 20px;
   border-radius: 14px;
-  border: 2px solid #6B3F24;
+  border: 2px solid #4A5560;
   background: #D5D8DD;
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
 }
@@ -200,7 +200,7 @@
   text-transform: uppercase;
   color: #414141;
   background: var(--ri-steel-gradient);
-  border: 2px solid #6B3F24;
+  border: 2px solid #4A5560;
   border-radius: 12px;
   cursor: pointer;
   box-shadow: var(--ri-btn-3d-gold-shadow);

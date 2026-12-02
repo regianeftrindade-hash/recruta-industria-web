@@ -79,7 +79,7 @@ export default function ProfessionalRecruitmentHistory({ history }: Props) {
                     fontSize: 13,
                     fontWeight: 400,
                     border: `2px solid ${active ? DASH.gold : DASH.border}`,
-                    background: active ? "rgba(200,155,60,0.18)" : DASH.inner,
+                    background: active ? "rgba(110,120,132,0.18)" : DASH.inner,
                     color: active ? DASH.gold : DASH.muted,
                   }}
                 >

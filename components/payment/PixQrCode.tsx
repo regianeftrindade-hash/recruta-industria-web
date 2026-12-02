@@ -30,7 +30,7 @@ export function PixQrCode({ copyPasteKey, qrCodeDataUrl, expiresAt }: PixQrCodeP
 
   return (
     <div style={{ textAlign: "center" }}>
-      <p style={{ color: "#B06A3A", fontWeight: 700, margin: "0 0 12px", fontSize: 14 }}>{exactUi("Escaneie o QR Code ou copie o código Pix")}</p>
+      <p style={{ color: "#6E7884", fontWeight: 700, margin: "0 0 12px", fontSize: 14 }}>{exactUi("Escaneie o QR Code ou copie o código Pix")}</p>
       <img
         src={imgSrc}
         alt={exactUi("QR Code Pix")}

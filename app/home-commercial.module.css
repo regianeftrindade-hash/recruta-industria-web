@@ -12,10 +12,10 @@
 @keyframes homePulse {
   0%,
   100% {
-    box-shadow: 0 0 0 0 rgba(232, 197, 71, 0.35);
+    box-shadow: 0 0 0 0 rgba(110, 120, 132, 0.35);
   }
   50% {
-    box-shadow: 0 0 0 5px rgba(232, 197, 71, 0.08);
+    box-shadow: 0 0 0 5px rgba(110, 120, 132, 0.08);
   }
 }
 
@@ -59,7 +59,7 @@
   min-height: 0;
   width: 100%;
   border-radius: 22px;
-  border: 2px solid #B87333;
+  border: 2px solid #4A5560;
   background: linear-gradient(180deg, #E2E5EA 0%, #D0D4DA 100%);
   box-shadow:
     0 16px 36px rgba(60, 70, 85, 0.14),
@@ -79,7 +79,7 @@
 
 .homePathCard:hover {
   transform: translateY(-8px);
-  border-color: #8B5528;
+  border-color: #6E7884;
   box-shadow:
     0 28px 52px rgba(100, 75, 18, 0.32),
     0 1px 0 rgba(255, 255, 255, 0.75) inset;
@@ -245,8 +245,8 @@
   isolation: isolate;
   border-radius: 14px;
   overflow: hidden;
-  border: 1px solid rgba(193, 122, 74, 0.45);
-  box-shadow: 0 6px 16px rgba(80, 60, 18, 0.1);
+  border: 1px solid rgba(110, 120, 132, 0.45);
+  box-shadow: 0 6px 16px rgba(60, 70, 85, 0.12);
   background: #241e14;
   animation: homeFadeIn 0.45s 0.16s ease both;
 }
@@ -413,7 +413,7 @@
 }
 
 .homeTrustValue {
-  color: #6B3F24;
+  color: #4A5560;
   font-size: clamp(1.15rem, 2.4vh, 1.55rem);
   font-weight: 800;
   line-height: 1;
@@ -446,7 +446,7 @@
   gap: 0.35rem;
   overflow: hidden;
   border-radius: 12px;
-  border: 1px solid rgba(200, 155, 60, 0.4);
+  border: 1px solid rgba(110, 120, 132, 0.4);
   background: rgba(213, 216, 221, 0.85);
 }
 
@@ -472,7 +472,7 @@
   flex-shrink: 0;
   width: 1.3rem;
   height: 1.3rem;
-  color: #b8892e;
+  color: #6E7884;
 }
 
 .homeDiffIcon svg {
