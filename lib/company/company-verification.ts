@@ -22,9 +22,6 @@ export function isCompanyVerificationStatus(value: string | null | undefined): v
 export const COMPANY_VIEW_ONLY_NOTICE =
   'Enquanto o cadastro empresarial não for verificado, a conta não tem acesso a profissionais nem à publicação de vagas.';
 
-export const COMPANY_FIELDS_NOTICE =
-  'O cartão CNPJ e o e-mail corporativo em branco não impedem a entrada nem a visualização. Eles travam a publicação de vagas e a busca de profissionais.';
-
 export function companyVerificationLabel(status: CompanyVerificationStatus): string {
   switch (status) {
     case 'VERIFIED':

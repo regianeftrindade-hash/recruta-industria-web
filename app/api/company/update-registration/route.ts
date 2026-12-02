@@ -39,6 +39,8 @@ export async function POST(request: NextRequest) {
     const cpfLimpo = String(data.responsavelCpf || data.cpf || '').replace(/\D/g, '')
     const telefone = String(data.telefone || '').trim()
     const endereco = String(data.endereco || '').trim()
+    const estado = String(data.estado || '').trim()
+    const cidade = String(data.cidade || '').trim()
     const cartaoCnpjUrl = String(data.cartaoCnpjUrl || '').trim()
     const logoUrl = String(data.logoUrl || '').trim()
     const fotoResponsavelUrl = String(data.fotoResponsavelUrl || '').trim()
@@ -169,6 +171,8 @@ export async function POST(request: NextRequest) {
     if (cpfLimpo) extraUpdate.responsavelCpf = cpfLimpo
     if (telefone) extraUpdate.telefone = telefone
     if (endereco) extraUpdate.endereco = endereco
+    if (estado) extraUpdate.estado = estado
+    if (cidade) extraUpdate.cidade = cidade
 
     if (emailInformado) {
       // Contato corporativo opcional; a confirmação é sempre do e-mail pessoal de login.
