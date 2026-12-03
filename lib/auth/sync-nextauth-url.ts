@@ -1,4 +1,4 @@
-const PRODUCTION_AUTH_URL = "https://www.recrutaindustria.com";
+import { resolveConfiguredSiteOrigin } from "@/lib/site/origin";
 
 function isLocalhostUrl(value: string): boolean {
   return /localhost|127\.0\.0\.1/i.test(value);
@@ -7,11 +7,13 @@ function isLocalhostUrl(value: string): boolean {
 /**
  * Fixa NEXTAUTH_URL no domínio público.
  *
- * Production: sempre www.recrutaindustria.com.
+ * Production: origem pública resolvida (fallback = domínio atual).
  * Preview: preserva NEXTAUTH_URL estável já configurada (ex.: alias
  * recruta-industria-preview-stripe.vercel.app) para cookies de sessão e
  * retorno do Stripe. Só usa o host efêmero VERCEL_URL se a env estiver
  * ausente ou em localhost.
+ *
+ * Não ativa recruitind.com sem SITE_ORIGIN / NEXT_PUBLIC_SITE_ORIGIN.
  */
 export function ensureProductionNextAuthUrl(): void {
   if (process.env.VERCEL_ENV === "preview") {
@@ -28,7 +30,7 @@ export function ensureProductionNextAuthUrl(): void {
   const onVercel = process.env.VERCEL === "1" || process.env.VERCEL_ENV === "production";
   if (!onVercel) return;
 
-  process.env.NEXTAUTH_URL = PRODUCTION_AUTH_URL;
+  process.env.NEXTAUTH_URL = resolveConfiguredSiteOrigin();
 }
 
 export function syncNextAuthUrlFromRequest(_req: Request): void {

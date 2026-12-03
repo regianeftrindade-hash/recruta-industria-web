@@ -108,11 +108,11 @@ export const restMessages = {
   "seo.site.titleDefault": "Recruta Indústria | Vagas e talentos do setor industrial",
   "seo.site.titleTemplate": "%s | Recruta Indústria",
   "seo.site.description":
-    "Recrutamento industrial especializado: conecte empresas e profissionais do chão de fábrica. Cadastre seu perfil ou encontre talentos qualificados.",
+    "Recrutamento industrial especializado: conecte empresas e profissionais do chão de fábrica e encontre talentos qualificados.",
   "seo.site.ogDescription":
-    "Recrutamento industrial especializado: conecte empresas e profissionais do chão de fábrica. Cadastre seu perfil ou encontre talentos qualificados.",
+    "Recrutamento industrial especializado: conecte empresas e profissionais do chão de fábrica e encontre talentos qualificados.",
   "seo.site.twitterDescription":
-    "Recrutamento industrial especializado: conecte empresas e profissionais do chão de fábrica. Cadastre seu perfil ou encontre talentos qualificados.",
+    "Recrutamento industrial especializado: conecte empresas e profissionais do chão de fábrica e encontre talentos qualificados.",
   "seo.layout.professionalArea": "Área profissional",
   "seo.layout.professionalDashboard": "Painel profissional",
   "seo.layout.companyInvite": "Convite de equipe",

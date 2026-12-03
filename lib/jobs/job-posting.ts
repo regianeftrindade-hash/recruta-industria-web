@@ -123,8 +123,14 @@ export type PublicJob = {
   publicationDateIso: string | null;
   title: string;
   salaryLabel: string | null;
+  /** Centavos reais para JSON-LD; nulo quando negociável ou ausente. */
+  salaryCents: number | null;
+  salaryNegotiable: boolean;
   contractLabel: string | null;
+  /** Valor interno (CLT, PJ, …) para mapear employmentType Schema.org. */
+  contractType: string | null;
   workModeLabel: string | null;
+  workMode: string | null;
   workplace: string | null;
   description: string;
   observations: string | null;
@@ -135,6 +141,8 @@ export type PublicJob = {
   countryCode: string;
   locale: string;
   timeZone: string;
+  /** ISO da data de encerramento, quando houver — base de validThrough. */
+  closedAtIso: string | null;
   /** ADMIN = publicada pelo Recruta | COMPANY = publicada pela empresa */
   origin: "ADMIN" | "COMPANY";
 };
@@ -577,8 +585,12 @@ export function toPublicJob(job: JobRecord): PublicJob {
     publicationDateIso: toDateInputValue(job.publicationDate) || null,
     title: job.title,
     salaryLabel: publicSalaryLabel(job),
+    salaryCents: job.salaryNegotiable ? null : job.salaryCents,
+    salaryNegotiable: Boolean(job.salaryNegotiable),
     contractLabel: contractLabel(job.contractType, job.contractTypeOther),
+    contractType: job.contractType,
     workModeLabel: workModeLabel(job.workMode),
+    workMode: job.workMode,
     workplace: statedJobFact(job.workplace),
     description: publicJobCopy(job.description) ?? "",
     observations: publicJobCopy(job.observations),
@@ -592,6 +604,7 @@ export function toPublicJob(job: JobRecord): PublicJob {
     countryCode,
     locale: job.locale || "pt-BR",
     timeZone: job.timeZone || "America/Sao_Paulo",
+    closedAtIso: job.closedAt ? job.closedAt.toISOString() : null,
     origin: job.origin === "COMPANY" ? "COMPANY" : "ADMIN",
   };
 }

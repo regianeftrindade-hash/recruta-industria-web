@@ -1,14 +1,17 @@
 import { SUPPORTED_LOCALES } from "@/lib/i18n/locales";
-
-const SITE = "https://www.recrutaindustria.com";
+import {
+  DEFAULT_PUBLIC_SITE_ORIGIN,
+  getSeoSiteOrigin,
+} from "@/lib/site/origin";
 
 /**
  * Estratégia SEO: uma URL por recurso; idioma via cookie / Accept-Language.
  * Gera mapa hreflang (12 locales + x-default) apontando para a mesma URL.
  */
 export function absoluteSiteUrl(path: string): string {
-  if (!path || path === "/") return `${SITE}/`;
-  return path.startsWith("http") ? path : `${SITE}${path.startsWith("/") ? path : `/${path}`}`;
+  const site = getSeoSiteOrigin();
+  if (!path || path === "/") return `${site}/`;
+  return path.startsWith("http") ? path : `${site}${path.startsWith("/") ? path : `/${path}`}`;
 }
 
 export function languageAlternates(path: string): Record<string, string> {
@@ -30,4 +33,8 @@ export function languageAlternatesRelative(path = "/"): Record<string, string> {
   return languages;
 }
 
-export const SEO_SITE_ORIGIN = SITE;
+/**
+ * Constante de fallback (domínio atual). Preferir `getSeoSiteOrigin()` /
+ * `absoluteSiteUrl()` para refletir o ambiente em runtime.
+ */
+export const SEO_SITE_ORIGIN = DEFAULT_PUBLIC_SITE_ORIGIN;

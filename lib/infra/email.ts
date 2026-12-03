@@ -3,6 +3,8 @@ import nodemailer from "nodemailer";
 import type { Transporter } from "nodemailer";
 import type SMTPTransport from "nodemailer/lib/smtp-transport";
 import MailComposer from "nodemailer/lib/mail-composer";
+import { brandFromHeader } from "@/lib/site/brand";
+import { DEFAULT_EMAIL_ADMIN_ALIAS, siteEmails } from "@/lib/site/emails";
 
 // Vercel/Node às vezes tenta IPv6 primeiro; Hostinger responde melhor em IPv4.
 try {
@@ -148,10 +150,10 @@ export function isEmailConfigured(): boolean {
 }
 
 /** Alias da caixa do admin. A autenticação SMTP continua na caixa principal. */
-export const ADMIN_MAILBOX_ALIAS = "recrutamento@recrutaindustria.com";
+export const ADMIN_MAILBOX_ALIAS = DEFAULT_EMAIL_ADMIN_ALIAS;
 
 export function adminMailboxFromHeader(): string {
-  return `Recruta Indústria <${ADMIN_MAILBOX_ALIAS}>`;
+  return brandFromHeader(siteEmails().adminAlias);
 }
 
 export interface SendEmailOptions {
@@ -180,12 +182,12 @@ export function resolveSmtpFromHeader(env: NodeJS.ProcessEnv = process.env): str
     configured.match(/<([^>]+)>/)?.[1]?.trim() ||
     (configured.includes("@") ? configured : "");
   if (user && extracted && extracted.toLowerCase() !== user.toLowerCase()) {
-    return `"Recruta Indústria" <${user}>`;
+    return brandFromHeader(user, env);
   }
   if (configured && extracted.toLowerCase() === user.toLowerCase()) {
     return configured;
   }
-  return user ? `"Recruta Indústria" <${user}>` : configured;
+  return user ? brandFromHeader(user, env) : configured;
 }
 
 export function smtpFailureHint(error: unknown): string {
@@ -238,7 +240,7 @@ export function smtpFailureHint(error: unknown): string {
   if (snippet) {
     return `A Hostinger recusou o envio: ${snippet}`;
   }
-  return "O servidor de e-mail recusou o envio. Confira SMTP_HOST=smtp.hostinger.com, SMTP_USER=contato@recrutaindustria.com e a senha da caixa.";
+  return `O servidor de e-mail recusou o envio. Confira SMTP_HOST=smtp.hostinger.com, SMTP_USER=${siteEmails().contact} e a senha da caixa.`;
 }
 
 async function sendWithTransport(
@@ -389,10 +391,11 @@ export async function sendEmailKeepingRaw(
 
 /** Caixa de contato Recruta Indústria (mensagens de empresas pagas). */
 export function getRecrutaSupportEmail(): string {
+  const emails = siteEmails();
   return (
     unquoteEnv(process.env.SUPPORT_EMAIL)
     || unquoteEnv(process.env.CONTACT_EMAIL)
     || unquoteEnv(process.env.SMTP_USER)
-    || "contato@recrutaindustria.com"
+    || emails.contact
   );
 }

@@ -4,10 +4,15 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { CONTROLLER_PUBLIC_LINE } from "@/lib/legal/controller-identity";
 import { t } from "@/lib/i18n/translate";
+import { activeBrandName } from "@/lib/site/brand";
+import { siteEmails } from "@/lib/site/emails";
 
 export default function SiteEmailFooter() {
   const pathname = usePathname();
   if (pathname === "/") return null;
+
+  const contact = siteEmails().contact;
+  const brand = activeBrandName();
 
   return (
     <footer
@@ -20,14 +25,14 @@ export default function SiteEmailFooter() {
     >
       <div style={{ marginBottom: 8 }}>
         <a
-          href="mailto:contato@recrutaindustria.com"
+          href={`mailto:${contact}`}
           style={{
             color: "#414141",
             fontSize: "0.84rem",
             textDecoration: "none",
           }}
         >
-          contato@recrutaindustria.com
+          {contact}
         </a>
       </div>
       <p
@@ -37,7 +42,7 @@ export default function SiteEmailFooter() {
           fontSize: "0.72rem",
         }}
       >
-        Recruta Indústria · {CONTROLLER_PUBLIC_LINE}
+        {brand} · {CONTROLLER_PUBLIC_LINE}
       </p>
       <nav
         aria-label={t("legal.termsOfUse")}

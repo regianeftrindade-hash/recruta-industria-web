@@ -35,6 +35,8 @@ export function withPreviewProtectionBypass(url: string): string {
   }
 }
 
+import { resolvePublicSiteOrigin } from "@/lib/site/origin";
+
 /**
  * Base pública do checkout. Em Preview use NEXTAUTH_URL no alias estável
  * (ex.: recruta-industria-preview-stripe.vercel.app) — nunca o host efêmero
@@ -49,7 +51,7 @@ export function resolveCheckoutBaseUrl(): string {
     .trim()
     .replace(/\/$/, "");
   if (explicit) return explicit;
-  return "https://www.recrutaindustria.com";
+  return resolvePublicSiteOrigin();
 }
 
 export function stripeCheckoutReturnUrls(input: {
