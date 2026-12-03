@@ -1,8 +1,9 @@
 /**
  * JobPosting JSON-LD alinhado a Schema.org / Google Job Posting.
- * Não inventa salário. employmentType usa enums válidos.
+ * Não inventa salário nem datas. employmentType só com evidência segura.
  */
 
+import { jobApplicationDeadline } from "@/lib/jobs/public-job-display";
 import { publicJobUrl } from "@/lib/jobs/public-job-link";
 
 /** Valores aceitos por Google para employmentType. */
@@ -16,8 +17,12 @@ export type SchemaEmploymentType =
   | "PER_DIEM"
   | "OTHER";
 
-const CONTRACT_TO_EMPLOYMENT: Record<string, SchemaEmploymentType> = {
-  CLT: "FULL_TIME",
+/**
+ * Mapeamento conservador.
+ * CLT não vira FULL_TIME sem evidência de jornada — omitido (undefined).
+ */
+const CONTRACT_TO_EMPLOYMENT: Record<string, SchemaEmploymentType | undefined> = {
+  CLT: undefined,
   PJ: "CONTRACTOR",
   ESTAGIO: "INTERN",
   TEMPORARIO: "TEMPORARY",
@@ -30,7 +35,8 @@ export function schemaEmploymentType(
   contractType: string | null | undefined,
 ): SchemaEmploymentType | undefined {
   if (!contractType) return undefined;
-  return CONTRACT_TO_EMPLOYMENT[contractType] || undefined;
+  if (!(contractType in CONTRACT_TO_EMPLOYMENT)) return undefined;
+  return CONTRACT_TO_EMPLOYMENT[contractType];
 }
 
 export type JobPostingJsonLdInput = {
@@ -50,6 +56,8 @@ export type JobPostingJsonLdInput = {
   validThroughIso?: string | null;
   workMode?: string | null;
   locale?: string;
+  applicationInstructions?: string | null;
+  observations?: string | null;
 };
 
 function majorSalaryAmount(cents: number): number {
@@ -77,13 +85,69 @@ export function buildBaseSalary(
   };
 }
 
-export function buildJobPostingJsonLd(job: JobPostingJsonLdInput): Record<string, unknown> {
+/** Converte prazo DD/MM/YYYY (UI) em YYYY-MM-DD (Schema.org). Não inventa. */
+export function deadlineToValidThroughIso(
+  deadlineBr: string | null | undefined,
+): string | null {
+  const raw = String(deadlineBr || "").trim();
+  const match = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(raw);
+  if (!match) return null;
+  const day = Number(match[1]);
+  const month = Number(match[2]);
+  const year = Number(match[3]);
+  if (month < 1 || month > 12 || day < 1 || day > 31 || year < 1990 || year > 2100) {
+    return null;
+  }
+  const utc = Date.UTC(year, month - 1, day);
+  const probe = new Date(utc);
+  if (
+    probe.getUTCFullYear() !== year
+    || probe.getUTCMonth() !== month - 1
+    || probe.getUTCDate() !== day
+  ) {
+    return null;
+  }
+  return `${String(year).padStart(4, "0")}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+}
+
+/** True se a data ISO (dia) já passou em UTC. */
+export function isValidThroughExpired(
+  validThroughIso: string | null | undefined,
+  now = new Date(),
+): boolean {
+  if (!validThroughIso) return false;
+  const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(validThroughIso.trim());
+  if (!match) return false;
+  const end = Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3]), 23, 59, 59, 999);
+  return now.getTime() > end;
+}
+
+/** Resolve validThrough a partir do valor explícito ou do prazo exibido na UI. */
+export function resolveJobValidThroughIso(job: {
+  validThroughIso?: string | null;
+  applicationInstructions?: string | null;
+  observations?: string | null;
+}): string | null {
+  const explicit = String(job.validThroughIso || "").trim();
+  if (explicit) {
+    if (/^\d{4}-\d{2}-\d{2}/.test(explicit)) return explicit.slice(0, 10);
+    return null;
+  }
+  return deadlineToValidThroughIso(jobApplicationDeadline(job));
+}
+
+export function buildJobPostingJsonLd(job: JobPostingJsonLdInput): Record<string, unknown> | null {
+  const validThrough = resolveJobValidThroughIso(job);
+  if (validThrough && isValidThroughExpired(validThrough)) {
+    // Prazo vencido: não anunciar como oportunidade ativa.
+    return null;
+  }
+
   const country = (job.countryCode || "BR").toUpperCase();
   const currency = (job.currency || "BRL").toUpperCase();
   const employmentType = schemaEmploymentType(job.contractType);
   const baseSalary = buildBaseSalary(job.salaryCents, job.salaryNegotiable, currency);
   const datePosted = job.publicationDateIso || undefined;
-  const validThrough = job.validThroughIso?.trim() || undefined;
   const remote = job.workMode === "HOME_OFFICE";
 
   const data: Record<string, unknown> = {
@@ -116,6 +180,8 @@ export function buildJobPostingJsonLd(job: JobPostingJsonLdInput): Record<string
   return data;
 }
 
-export function jobPostingJsonLdString(job: JobPostingJsonLdInput): string {
-  return JSON.stringify(buildJobPostingJsonLd(job)).replace(/</g, "\\u003c");
+export function jobPostingJsonLdString(job: JobPostingJsonLdInput): string | null {
+  const data = buildJobPostingJsonLd(job);
+  if (!data) return null;
+  return JSON.stringify(data).replace(/</g, "\\u003c");
 }

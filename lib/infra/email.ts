@@ -174,20 +174,46 @@ export interface SendEmailOptions {
   }>;
 }
 
+/** Extrai endereço de um From/"Nome <email>". */
+export function extractEmailAddress(value: string): string {
+  const raw = unquoteEnv(value);
+  return (
+    raw.match(/<([^>]+)>/)?.[1]?.trim()
+    || (raw.includes("@") ? raw.trim() : "")
+  );
+}
+
 /** From alinhado ao SMTP_USER (Hostinger rejeita remetente diferente). */
 export function resolveSmtpFromHeader(env: NodeJS.ProcessEnv = process.env): string {
   const user = unquoteEnv(env.SMTP_USER);
-  const configured = unquoteEnv(env.SMTP_FROM || env.EMAIL_FROM);
-  const extracted =
-    configured.match(/<([^>]+)>/)?.[1]?.trim() ||
-    (configured.includes("@") ? configured : "");
+  const emails = siteEmails(env);
+  const configured = unquoteEnv(env.SMTP_FROM || env.EMAIL_FROM || emails.from);
+  const extracted = extractEmailAddress(configured);
   if (user && extracted && extracted.toLowerCase() !== user.toLowerCase()) {
     return brandFromHeader(user, env);
   }
-  if (configured && extracted.toLowerCase() === user.toLowerCase()) {
-    return configured;
+  if (configured && extracted && user && extracted.toLowerCase() === user.toLowerCase()) {
+    return configured.includes("<") ? configured : brandFromHeader(user, env);
+  }
+  if (configured && extracted && !user) {
+    return configured.includes("<") ? configured : brandFromHeader(extracted, env);
   }
   return user ? brandFromHeader(user, env) : configured;
+}
+
+/**
+ * Reply-To efetivo: sobrescrita explícita do caller → EMAIL_REPLY_TO / siteEmails.
+ * Não inventa @recruitind.com.
+ */
+export function resolveSmtpReplyTo(
+  optionsReplyTo: string | undefined,
+  env: NodeJS.ProcessEnv = process.env,
+): string | undefined {
+  const explicit = unquoteEnv(optionsReplyTo);
+  if (explicit.includes("@")) return extractEmailAddress(explicit) || explicit;
+  const configured = unquoteEnv(siteEmails(env).replyTo);
+  if (configured.includes("@")) return extractEmailAddress(configured) || configured;
+  return undefined;
 }
 
 export function smtpFailureHint(error: unknown): string {
@@ -249,6 +275,7 @@ async function sendWithTransport(
   from: string,
   user: string,
 ): Promise<void> {
+  const replyTo = resolveSmtpReplyTo(options.replyTo);
   await transport.sendMail({
     from,
     envelope: user ? { from: user, to: options.to } : undefined,
@@ -256,7 +283,7 @@ async function sendWithTransport(
     subject: options.subject,
     html: options.html,
     text: options.text,
-    ...(options.replyTo ? { replyTo: options.replyTo } : {}),
+    ...(replyTo ? { replyTo } : {}),
     ...(options.inReplyTo ? { inReplyTo: options.inReplyTo } : {}),
     ...(options.references ? { references: options.references } : {}),
     ...(options.headers ? { headers: options.headers } : {}),
@@ -266,13 +293,14 @@ async function sendWithTransport(
 
 /** A mesma mensagem que o SMTP envia, para guardar uma cópia na pasta Enviados. */
 export async function compileRawEmail(options: SendEmailOptions, from: string): Promise<Buffer> {
+  const replyTo = resolveSmtpReplyTo(options.replyTo);
   const composer = new MailComposer({
     from,
     to: options.to,
     subject: options.subject,
     html: options.html,
     text: options.text,
-    ...(options.replyTo ? { replyTo: options.replyTo } : {}),
+    ...(replyTo ? { replyTo } : {}),
     ...(options.inReplyTo ? { inReplyTo: options.inReplyTo } : {}),
     ...(options.references ? { references: options.references } : {}),
     ...(options.headers ? { headers: options.headers } : {}),

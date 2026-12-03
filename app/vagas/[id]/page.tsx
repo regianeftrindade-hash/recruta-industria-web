@@ -108,6 +108,27 @@ export default async function VagaPage({ params, searchParams }: Props) {
 
   if (!view) notFound();
 
+  const jobPostingLd =
+    view.availability === "open"
+      ? jobPostingJsonLdString({
+          id: view.job.id,
+          title: view.job.title,
+          description: view.job.description,
+          companyLabel: view.job.companyLabel,
+          publicationDateIso: view.job.publicationDateIso,
+          workplace: view.job.workplace,
+          countryCode: view.job.countryCode,
+          currency: view.job.currency,
+          salaryCents: view.job.salaryCents,
+          salaryNegotiable: view.job.salaryNegotiable,
+          contractType: view.job.contractType,
+          workMode: view.job.workMode,
+          applicationInstructions: view.job.applicationInstructions,
+          observations: view.job.observations,
+          locale: view.job.locale,
+        })
+      : null;
+
   return (
     <main className={styles.page}>
       <div className={styles.top}>
@@ -130,28 +151,12 @@ export default async function VagaPage({ params, searchParams }: Props) {
         </article>
       ) : (
         <article className={styles.article}>
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{
-              __html: jobPostingJsonLdString({
-                id: view.job.id,
-                title: view.job.title,
-                description: view.job.description,
-                companyLabel: view.job.companyLabel,
-                publicationDateIso: view.job.publicationDateIso,
-                workplace: view.job.workplace,
-                countryCode: view.job.countryCode,
-                currency: view.job.currency,
-                salaryCents: view.job.salaryCents,
-                salaryNegotiable: view.job.salaryNegotiable,
-                contractType: view.job.contractType,
-                workMode: view.job.workMode,
-                // Vagas abertas não têm expiresAt estruturado; closedAt só após encerrar.
-                validThroughIso: null,
-                locale: view.job.locale,
-              }),
-            }}
-          />
+          {jobPostingLd ? (
+            <script
+              type="application/ld+json"
+              dangerouslySetInnerHTML={{ __html: jobPostingLd }}
+            />
+          ) : null}
           <script
             type="application/ld+json"
             dangerouslySetInnerHTML={{

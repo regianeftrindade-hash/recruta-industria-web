@@ -2,12 +2,15 @@ import { describe, expect, it } from "vitest";
 import {
   buildBaseSalary,
   buildJobPostingJsonLd,
+  deadlineToValidThroughIso,
+  isValidThroughExpired,
+  resolveJobValidThroughIso,
   schemaEmploymentType,
 } from "@/lib/seo/job-posting-jsonld";
 
 describe("JobPosting JSON-LD", () => {
-  it("mapeia tipos de contratação para enums Schema.org", () => {
-    expect(schemaEmploymentType("CLT")).toBe("FULL_TIME");
+  it("não mapeia CLT para FULL_TIME sem evidência de jornada", () => {
+    expect(schemaEmploymentType("CLT")).toBeUndefined();
     expect(schemaEmploymentType("PJ")).toBe("CONTRACTOR");
     expect(schemaEmploymentType("ESTAGIO")).toBe("INTERN");
     expect(schemaEmploymentType("TEMPORARIO")).toBe("TEMPORARY");
@@ -31,7 +34,30 @@ describe("JobPosting JSON-LD", () => {
     });
   });
 
-  it("não inventa salário a partir de label e usa employmentType válido", () => {
+  it("alinha validThrough ao prazo DD/MM/YYYY da UI", () => {
+    expect(deadlineToValidThroughIso("30/10/2026")).toBe("2026-10-30");
+    expect(
+      resolveJobValidThroughIso({
+        applicationInstructions: "Prazo: até 30/10/2026.",
+      }),
+    ).toBe("2026-10-30");
+  });
+
+  it("omite JobPosting quando o prazo já venceu", () => {
+    const json = buildJobPostingJsonLd({
+      id: "cmvig4kmr0000jm01gv6sr929",
+      title: "Soldador",
+      description: "Vaga industrial",
+      companyLabel: "Empresa Exemplo",
+      publicationDateIso: "2026-01-01",
+      contractType: "CLT",
+      applicationInstructions: "até 01/01/2020",
+    });
+    expect(json).toBeNull();
+    expect(isValidThroughExpired("2020-01-01", new Date("2026-12-03T00:00:00Z"))).toBe(true);
+  });
+
+  it("inclui validThrough futuro e omite employmentType para CLT", () => {
     const json = buildJobPostingJsonLd({
       id: "cmvig4kmr0000jm01gv6sr929",
       title: "Soldador",
@@ -44,31 +70,28 @@ describe("JobPosting JSON-LD", () => {
       currency: "BRL",
       countryCode: "BR",
       workplace: "Campinas/SP",
+      observations: "Candidaturas abertas até 31/12/2099, conforme o anúncio.",
     });
-    expect(json.employmentType).toBe("FULL_TIME");
-    expect(json.baseSalary).toBeUndefined();
-    expect(json.validThrough).toBeUndefined();
-    expect(json.url).toContain("/vagas/cmvig4kmr0000jm01gv6sr929");
+    expect(json).not.toBeNull();
+    expect(json?.employmentType).toBeUndefined();
+    expect(json?.baseSalary).toBeUndefined();
+    expect(json?.validThrough).toBe("2099-12-31");
   });
 
-  it("inclui validThrough e TELECOMMUTE quando disponíveis", () => {
+  it("sem prazo confiável omite validThrough e ainda emite o JobPosting", () => {
     const json = buildJobPostingJsonLd({
       id: "cmvig4kmr0000jm01gv6sr929",
       title: "Analista",
-      description: "Remoto",
+      description: "Sem prazo",
       companyLabel: "Empresa",
+      contractType: "PJ",
       salaryCents: 500000,
       salaryNegotiable: false,
-      contractType: "PJ",
-      workMode: "HOME_OFFICE",
-      validThroughIso: "2027-01-31",
       currency: "USD",
-      countryCode: "US",
     });
-    expect(json.validThrough).toBe("2027-01-31");
-    expect(json.jobLocationType).toBe("TELECOMMUTE");
-    expect(json.employmentType).toBe("CONTRACTOR");
-    expect(json.baseSalary).toMatchObject({
+    expect(json?.validThrough).toBeUndefined();
+    expect(json?.employmentType).toBe("CONTRACTOR");
+    expect(json?.baseSalary).toMatchObject({
       currency: "USD",
       value: { value: 5000 },
     });

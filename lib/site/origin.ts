@@ -32,9 +32,13 @@ function cleanOrigin(raw: string | undefined | null): string | null {
   }
 }
 
+function isLocalhostOrigin(origin: string): boolean {
+  return /localhost|127\.0\.0\.1/i.test(origin);
+}
+
 /**
- * Origem canônica configurada (ignora NEXTAUTH_URL).
- * Usada para fixar auth/canônicos em Production sem ecoar um NEXTAUTH_URL errado.
+ * Origem canônica de marca (SEO, sitemap, robots, JSON-LD, vagas públicas, PWA).
+ * Ignora NEXTAUTH_URL — preview aliases NÃO entram em canônicos.
  */
 export function resolveConfiguredSiteOrigin(env: NodeJS.ProcessEnv = process.env): string {
   const candidates = [
@@ -49,60 +53,84 @@ export function resolveConfiguredSiteOrigin(env: NodeJS.ProcessEnv = process.env
   return DEFAULT_PUBLIC_SITE_ORIGIN;
 }
 
+/** Alias SEO — sempre a origem canônica configurada (nunca preview via NEXTAUTH). */
+export function getSeoSiteOrigin(env: NodeJS.ProcessEnv = process.env): string {
+  return resolveConfiguredSiteOrigin(env);
+}
+
 /**
- * Resolve a origem pública por ambiente.
- * Ordem: NEXT_PUBLIC_SITE_ORIGIN → SITE_ORIGIN → APP_URL → NEXTAUTH_URL (não-localhost) → default.
+ * Origem pública de marca. Mesma regra do canônico — NEXTAUTH_URL não desvia SEO/vagas.
+ * Preferir este helper (ou getSeoSiteOrigin) em links absolutos públicos.
  */
 export function resolvePublicSiteOrigin(env: NodeJS.ProcessEnv = process.env): string {
-  const configured = resolveConfiguredSiteOrigin(env);
-  if (configured !== DEFAULT_PUBLIC_SITE_ORIGIN) return configured;
+  return resolveConfiguredSiteOrigin(env);
+}
 
-  // Sem SITE_ORIGIN explícito: tenta NEXTAUTH_URL estável (preview/alias).
-  if (
-    !env.NEXT_PUBLIC_SITE_ORIGIN
-    && !env.SITE_ORIGIN
-    && !env.APP_URL
-  ) {
+/**
+ * Origem operacional para links de e-mail / reset / callbacks.
+ * Production → canônico. Preview → NEXTAUTH_URL estável se houver. Local → NEXTAUTH ou host.
+ */
+export function resolveOperationalSiteOrigin(
+  env: NodeJS.ProcessEnv = process.env,
+  requestHost?: { host?: string | null; proto?: string | null } | null,
+): string {
+  const configured = resolveConfiguredSiteOrigin(env);
+  const vercelEnv = String(env.VERCEL_ENV || "").trim();
+
+  if (vercelEnv === "production") return configured;
+
+  if (vercelEnv === "preview") {
     const auth = cleanOrigin(env.NEXTAUTH_URL);
-    if (auth && !/localhost|127\.0\.0\.1/i.test(auth)) return auth;
+    if (auth && !isLocalhostOrigin(auth)) return auth;
+    return configured;
+  }
+
+  const auth = cleanOrigin(env.NEXTAUTH_URL);
+  if (auth) return auth;
+
+  const host = String(requestHost?.host || "").split(":")[0].trim();
+  if (host) {
+    const proto = String(requestHost?.proto || "http").trim() || "http";
+    const fromRequest = cleanOrigin(`${proto}://${host}`);
+    if (fromRequest) return fromRequest;
+  }
+
+  // Dev local sem NEXTAUTH: não força o domínio canônico de produção.
+  if (String(env.NODE_ENV || "").trim() !== "production" && env.VERCEL !== "1") {
+    return "http://localhost:3000";
   }
 
   return configured;
 }
 
-/** Alias SEO — mesma origem pública. */
-export function getSeoSiteOrigin(env: NodeJS.ProcessEnv = process.env): string {
-  return resolvePublicSiteOrigin(env);
-}
-
 export function siteHostname(env: NodeJS.ProcessEnv = process.env): string {
   try {
-    return new URL(resolvePublicSiteOrigin(env)).hostname;
+    return new URL(resolveConfiguredSiteOrigin(env)).hostname;
   } catch {
     return "www.recrutaindustria.com";
   }
 }
 
-/** Apex correspondente à origem ativa (remove www.). */
+/** Apex correspondente à origem canônica (remove www.). */
 export function siteApexHostname(env: NodeJS.ProcessEnv = process.env): string {
   return siteHostname(env).replace(/^www\./i, "");
 }
 
 /** Origens aceitas para validar links internos (default + ativo). */
 export function allowedPublicOrigins(env: NodeJS.ProcessEnv = process.env): string[] {
-  const active = resolvePublicSiteOrigin(env);
+  const active = resolveConfiguredSiteOrigin(env);
   const set = new Set<string>([DEFAULT_PUBLIC_SITE_ORIGIN, active]);
   return [...set];
 }
 
 /** True se a origem ativa ainda é o domínio brasileiro atual. */
 export function isLegacyPublicOriginActive(env: NodeJS.ProcessEnv = process.env): boolean {
-  return resolvePublicSiteOrigin(env) === DEFAULT_PUBLIC_SITE_ORIGIN;
+  return resolveConfiguredSiteOrigin(env) === DEFAULT_PUBLIC_SITE_ORIGIN;
 }
 
 /** True se recruitind.com foi ativado explicitamente via env. */
 export function isPreparedInternationalOriginActive(env: NodeJS.ProcessEnv = process.env): boolean {
-  const active = resolvePublicSiteOrigin(env).toLowerCase();
+  const active = resolveConfiguredSiteOrigin(env).toLowerCase();
   return (
     active === PREPARED_INTERNATIONAL_SITE_ORIGIN.toLowerCase()
     || active === `https://${PREPARED_INTERNATIONAL_SITE_APEX}`.toLowerCase()

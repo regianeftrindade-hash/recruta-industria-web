@@ -7,6 +7,7 @@ import {
 /**
  * Estratégia SEO: uma URL por recurso; idioma via cookie / Accept-Language.
  * Gera mapa hreflang (12 locales + x-default) apontando para a mesma URL.
+ * Origem = canônica configurada (nunca NEXTAUTH_URL de preview).
  */
 export function absoluteSiteUrl(path: string): string {
   const site = getSeoSiteOrigin();

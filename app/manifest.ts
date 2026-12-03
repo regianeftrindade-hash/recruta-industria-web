@@ -7,8 +7,8 @@ import {
 import { resolvePublicSiteOrigin } from "@/lib/site/origin";
 
 /**
- * Manifest PWA dinâmico — origem e marca por ambiente.
- * Fallback estático permanece em public/manifest.webmanifest com o domínio atual.
+ * Manifest PWA dinâmico — origem canônica e marca por ambiente.
+ * Fonte única de `/manifest.webmanifest` (e alias `/manifest.json` via rewrite).
  */
 export default function manifest(): MetadataRoute.Manifest {
   const origin = resolvePublicSiteOrigin();

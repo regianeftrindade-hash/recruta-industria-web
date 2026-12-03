@@ -26,10 +26,22 @@ Ver `.env.example`. Principais:
 ## O que este PR mudou no código
 
 1. Origem/marca/e-mails/sociais centralizados em `lib/site/`
-2. SEO (metadata, hreflang, robots, sitemap, OG, JSON-LD Organization/WebSite) usa a origem resolvida
-3. JobPosting JSON-LD: `employmentType` Schema.org; `baseSalary` só com centavos reais; sem inventar salário
-4. Manifest dinâmico (`app/manifest.ts`)
-5. Meta description pt-BR encurtada (< 146 caracteres)
+2. SEO canônico = `resolveConfiguredSiteOrigin()` / `getSeoSiteOrigin()` (nunca `NEXTAUTH_URL` de preview)
+3. Links operacionais (reset, e-mail, checkout Preview) = `resolveOperationalSiteOrigin()`
+4. `EMAIL_FROM` / `EMAIL_REPLY_TO` aplicados em `lib/infra/email.ts` com fallback Hostinger
+5. JobPosting: `validThrough` alinhado ao prazo da UI; CLT sem `FULL_TIME` automático; sem salário inventado
+6. Manifest: `app/manifest.ts` é a fonte de `/manifest.webmanifest`; `/manifest.json` reescreve para ele
+7. Meta description pt-BR encurtada (< 146 caracteres)
+
+## Hardcodes restantes (classificação)
+
+| Tipo | Exemplos | Ação |
+|---|---|---|
+| Runtime público atual | `public/llms.txt`, fallbacks `DEFAULT_*` | Mantidos no domínio atual até cutover |
+| Legal | `lib/legal/**`, `cadastro-termos.ts` | **Não alterar** sem autorização |
+| Admin/help | hints IMAP em `app/admin/**` | Cosmético; fora do cutover |
+| Comentários | webhooks Stripe/Asaas | Documentação |
+| Testes | fixtures com www.recrutaindustria.com | OK |
 
 ## Ações externas ainda pendentes (proprietária / ops)
 
