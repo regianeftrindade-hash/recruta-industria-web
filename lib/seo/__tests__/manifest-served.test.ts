@@ -28,8 +28,9 @@ describe("manifest PWA servido", () => {
     expect(data.icons?.length).toBeGreaterThan(0);
   });
 
-  it("não há public/manifest.webmanifest competindo com a rota dinâmica", () => {
+  it("não há manifestos estáticos em public/ competindo com a rota dinâmica", () => {
     expect(existsSync(resolve(process.cwd(), "public/manifest.webmanifest"))).toBe(false);
+    expect(existsSync(resolve(process.cwd(), "public/manifest.json"))).toBe(false);
   });
 
   it("next.config reescreve manifest.json → webmanifest (não o contrário)", () => {

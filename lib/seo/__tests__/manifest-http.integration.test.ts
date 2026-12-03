@@ -64,7 +64,11 @@ describe.runIf(HAS_BUILD)("manifest HTTP integration", () => {
   it("GET /manifest.json alias aponta para o mesmo manifesto dinâmico", async () => {
     const res = await fetch(`http://127.0.0.1:${PORT}/manifest.json`);
     expect(res.status).toBe(200);
-    const body = (await res.json()) as { id?: string };
+    const contentType = res.headers.get("content-type") || "";
+    expect(contentType).toMatch(/application\/(manifest\+json|json)/i);
+    const body = (await res.json()) as { id?: string; start_url?: string; display?: string };
     expect(body.id).toBe(`${DEFAULT_PUBLIC_SITE_ORIGIN}/`);
+    expect(body.start_url).toBe("/?source=pwa");
+    expect(body.display).toBe("standalone");
   });
 });
