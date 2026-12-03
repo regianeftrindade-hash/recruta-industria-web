@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
-import { SEO_SITE_ORIGIN } from "@/lib/seo/language-alternates";
+import { getSeoSiteOrigin } from "@/lib/site/origin";
 
-const SITE = SEO_SITE_ORIGIN;
+const SITE = getSeoSiteOrigin();
 
 export default function robots(): MetadataRoute.Robots {
   return {

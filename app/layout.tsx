@@ -17,6 +17,16 @@ import CookieConsentBanner from "@/components/privacy/CookieConsentBanner";
 import Providers from "./providers";
 import SiteEmailFooter from "@/components/shared/SiteEmailFooter";
 import SiteLocaleBar from "@/components/i18n/SiteLocaleBar";
+import { languageAlternatesRelative, absoluteSiteUrl } from "@/lib/seo/language-alternates";
+import {
+  BRAND_INTERNATIONAL_NAME,
+  BRAND_LOCAL_NAME,
+  activeBrandName,
+  activeBrandShortName,
+} from "@/lib/site/brand";
+import { siteEmails } from "@/lib/site/emails";
+import { getSeoSiteOrigin } from "@/lib/site/origin";
+import { organizationSameAs } from "@/lib/site/social";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -50,15 +60,17 @@ export async function generateMetadata(): Promise<Metadata> {
   const ogDescription = t("seo.site.ogDescription", locale);
   const twitterDescription = t("seo.site.twitterDescription", locale);
   const ogLocale = locale === "pt-BR" ? "pt_BR" : locale.replace("-", "_");
+  const brand = activeBrandName();
+  const siteOrigin = getSeoSiteOrigin();
 
   return {
-    metadataBase: new URL("https://www.recrutaindustria.com"),
+    metadataBase: new URL(siteOrigin),
     title: {
       default: titleDefault,
       template: t("seo.site.titleTemplate", locale),
     },
     description,
-    applicationName: "Recruta Indústria",
+    applicationName: brand,
     keywords: [
       "recrutamento industrial",
       "vagas indústria",
@@ -66,35 +78,22 @@ export async function generateMetadata(): Promise<Metadata> {
       "soldador",
       "CNC",
       "chão de fábrica",
-      "Recruta Indústria",
+      BRAND_LOCAL_NAME,
+      BRAND_INTERNATIONAL_NAME,
     ],
-    authors: [{ name: "Recruta Indústria" }],
-    creator: "Recruta Indústria",
-    publisher: "Recruta Indústria",
+    authors: [{ name: brand }],
+    creator: brand,
+    publisher: brand,
     alternates: {
       canonical: "/",
-      // Mesma URL para todos os idiomas (preferência em cookie / Accept-Language; sem prefixo de rota).
-      languages: {
-        "pt-BR": "/",
-        en: "/",
-        es: "/",
-        fr: "/",
-        de: "/",
-        it: "/",
-        "pt-PT": "/",
-        "zh-CN": "/",
-        ja: "/",
-        ko: "/",
-        ar: "/",
-        hi: "/",
-        "x-default": "/",
-      },
+      // Mesma URL para todos os idiomas (cookie / Accept-Language; sem prefixo de rota).
+      languages: languageAlternatesRelative("/"),
     },
     openGraph: {
       type: "website",
       locale: ogLocale,
-      url: "https://www.recrutaindustria.com/",
-      siteName: "Recruta Indústria",
+      url: absoluteSiteUrl("/"),
+      siteName: brand,
       title: titleDefault,
       description: ogDescription,
       images: [
@@ -102,7 +101,7 @@ export async function generateMetadata(): Promise<Metadata> {
           url: "/logo-recruta.png?v=20261201b",
           width: 1225,
           height: 499,
-          alt: "RecruitInd",
+          alt: BRAND_INTERNATIONAL_NAME,
         },
       ],
     },
@@ -138,7 +137,7 @@ export async function generateMetadata(): Promise<Metadata> {
     appleWebApp: {
       capable: true,
       statusBarStyle: "black-translucent",
-      title: "Recruta Indústria",
+      title: activeBrandShortName(),
     },
     formatDetection: {
       telephone: false,
@@ -147,7 +146,7 @@ export async function generateMetadata(): Promise<Metadata> {
       "format-detection": "telephone=no, date=no, email=no, address=no",
       "apple-mobile-web-app-capable": "yes",
       "apple-mobile-web-app-status-bar-style": "black-translucent",
-      "apple-mobile-web-app-title": "Recruta Indústria",
+      "apple-mobile-web-app-title": activeBrandShortName(),
     },
   };
 }
@@ -173,22 +172,32 @@ export default async function RootLayout({
   bindLocale(locale);
   // Um idioma só — hidrata o cliente sem Suspense/tela vazia; JS inicial continua sem os 11 JSON.
   const foreignCatalog = await loadForeignCatalog(locale);
+  const siteOrigin = getSeoSiteOrigin();
+  const brand = activeBrandName();
+  const emails = siteEmails();
+  const sameAs = organizationSameAs();
+  const organizationId = `${siteOrigin}/#organization`;
+  const websiteId = `${siteOrigin}/#website`;
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "Organization",
-        "@id": "https://www.recrutaindustria.com/#organization",
-        name: "Recruta Indústria",
-        url: "https://www.recrutaindustria.com/",
-        logo: "https://www.recrutaindustria.com/logo-recruta.png?v=20261201b",
-        email: "contato@recrutaindustria.com",
+        "@id": organizationId,
+        name: brand,
+        alternateName: [BRAND_LOCAL_NAME, BRAND_INTERNATIONAL_NAME].filter(
+          (name, index, all) => name !== brand && all.indexOf(name) === index,
+        ),
+        url: absoluteSiteUrl("/"),
+        logo: absoluteSiteUrl("/logo-recruta.png?v=20261201b"),
+        email: emails.contact,
         description: t("seo.site.description", locale),
+        ...(sameAs.length > 0 ? { sameAs } : {}),
         contactPoint: [
           {
             "@type": "ContactPoint",
             contactType: "customer support",
-            email: "contato@recrutaindustria.com",
+            email: emails.support || emails.contact,
             availableLanguage: [
               "pt-BR",
               "en",
@@ -212,17 +221,17 @@ export default async function RootLayout({
       },
       {
         "@type": "WebSite",
-        "@id": "https://www.recrutaindustria.com/#website",
-        url: "https://www.recrutaindustria.com/",
-        name: "Recruta Indústria",
+        "@id": websiteId,
+        url: absoluteSiteUrl("/"),
+        name: brand,
         description: t("seo.site.description", locale),
-        publisher: { "@id": "https://www.recrutaindustria.com/#organization" },
+        publisher: { "@id": organizationId },
         inLanguage: locale,
         potentialAction: {
           "@type": "SearchAction",
           target: {
             "@type": "EntryPoint",
-            urlTemplate: "https://www.recrutaindustria.com/vagas?q={search_term_string}",
+            urlTemplate: `${siteOrigin}/vagas?q={search_term_string}`,
           },
           "query-input": "required name=search_term_string",
         },

@@ -16,8 +16,14 @@ describe("security headers (next.config.js)", () => {
     expect(source).toContain("Cross-Origin-Opener-Policy");
   });
 
-  it("expõe alias PWA manifest.webmanifest", () => {
+  it("expõe headers PWA e alias legado manifest.json → webmanifest", () => {
     expect(source).toContain("/manifest.webmanifest");
     expect(source).toContain("/manifest.json");
+    expect(source).toMatch(
+      /source:\s*"\/manifest\.json"[\s\S]*?destination:\s*"\/manifest\.webmanifest"/,
+    );
+    expect(source).not.toMatch(
+      /source:\s*"\/manifest\.webmanifest"[\s\S]*?destination:\s*"\/manifest\.json"/,
+    );
   });
 });

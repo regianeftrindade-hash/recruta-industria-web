@@ -12,13 +12,14 @@ import { enforceApiRateLimit, getClientIp, maskEmail } from '@/lib/security/api-
 import { negotiateAcceptLanguage } from '@/lib/i18n/accept-language'
 import { resolveLocale, type SupportedLocale } from '@/lib/i18n/locales'
 import { t } from '@/lib/i18n/translate'
+import { resolveOperationalSiteOrigin } from '@/lib/site/origin'
 
-function appBaseUrl(request: NextRequest): string {
-  const fromEnv = process.env.NEXTAUTH_URL?.trim() || process.env.APP_URL?.trim()
-  if (fromEnv) return fromEnv.replace(/\/$/, '')
-  const host = request.headers.get('x-forwarded-host') || request.headers.get('host')
-  const proto = request.headers.get('x-forwarded-proto') || 'http'
-  return host ? `${proto}://${host}` : 'http://localhost:3000'
+/** Origem central para o link do e-mail (canônico em Production; NEXTAUTH estável em Preview). */
+export function appBaseUrl(request: NextRequest): string {
+  return resolveOperationalSiteOrigin(process.env, {
+    host: request.headers.get('x-forwarded-host') || request.headers.get('host'),
+    proto: request.headers.get('x-forwarded-proto') || 'http',
+  })
 }
 
 function localeForReset(

@@ -1,4 +1,5 @@
 import { publicJobUrl } from "@/lib/jobs/public-job-link";
+import { absoluteSiteUrl } from "@/lib/seo/language-alternates";
 
 /** BreadcrumbList JSON-LD da página pública de vaga (`/vagas/[id]`). */
 export function breadcrumbJsonLd(
@@ -14,13 +15,13 @@ export function breadcrumbJsonLd(
         "@type": "ListItem",
         position: 1,
         name: homeLabel,
-        item: "https://www.recrutaindustria.com/",
+        item: absoluteSiteUrl("/"),
       },
       {
         "@type": "ListItem",
         position: 2,
         name: jobsLabel,
-        item: "https://www.recrutaindustria.com/vagas",
+        item: absoluteSiteUrl("/vagas"),
       },
       {
         "@type": "ListItem",

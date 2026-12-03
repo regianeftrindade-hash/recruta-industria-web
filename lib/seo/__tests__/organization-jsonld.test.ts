@@ -12,7 +12,7 @@ describe("Organization / WebSite JSON-LD", () => {
     );
     expect(layout).toMatch(/mercados internacionais|International|seo\.site\.description/);
     expect(layout).toMatch(/areaServed/);
-    expect(layout).toMatch(/contato@recrutaindustria\.com/);
+    expect(layout).toMatch(/siteEmails\(\)|emails\.contact/);
   });
 
   it("expõe Organization contactPoint e WebSite SearchAction", () => {
@@ -20,10 +20,11 @@ describe("Organization / WebSite JSON-LD", () => {
     expect(layout).toMatch(/customer support/);
     expect(layout).toMatch(/SearchAction/);
     expect(layout).toMatch(/\/vagas\?q=\{search_term_string\}/);
+    expect(layout).toMatch(/organizationSameAs|sameAs/);
   });
 
   it("página de vaga mantém JobPosting e BreadcrumbList", () => {
-    expect(vagaPage).toMatch(/JobPosting/);
+    expect(vagaPage).toMatch(/jobPostingJsonLdString|JobPosting/);
     expect(vagaPage).toMatch(/breadcrumbJsonLd/);
     expect(vagaPage).toMatch(/surface\.jobs\.breadcrumb/);
   });

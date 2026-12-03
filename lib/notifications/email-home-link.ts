@@ -1,7 +1,11 @@
+import { resolveOperationalSiteOrigin } from "@/lib/site/origin";
+
 /** Link dos e-mails de profissional e de empresa: a home, onde a pessoa entra na conta. */
 export function emailHomeUrl(baseUrl?: string | null): string {
-  const base = String(baseUrl || process.env.NEXTAUTH_URL || "http://localhost:3000").replace(/\/$/, "");
-  return `${base}/`;
+  if (baseUrl != null && String(baseUrl).trim()) {
+    return `${String(baseUrl).trim().replace(/\/$/, "")}/`;
+  }
+  return `${resolveOperationalSiteOrigin()}/`;
 }
 
 /**

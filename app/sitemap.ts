@@ -1,11 +1,9 @@
 import type { MetadataRoute } from "next";
 import { listPublicJobs } from "@/lib/jobs/job-posting-db";
-import {
-  languageAlternates,
-  SEO_SITE_ORIGIN,
-} from "@/lib/seo/language-alternates";
+import { languageAlternates } from "@/lib/seo/language-alternates";
+import { getSeoSiteOrigin } from "@/lib/site/origin";
 
-const SITE = SEO_SITE_ORIGIN;
+const SITE = getSeoSiteOrigin();
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();

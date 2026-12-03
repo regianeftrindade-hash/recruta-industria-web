@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { activeBrandShortName } from "@/lib/site/brand";
 
 export default function ManifestInjector() {
   useEffect(() => {
@@ -8,7 +9,7 @@ export default function ManifestInjector() {
     if (!existingLink) {
       const link = document.createElement("link");
       link.rel = "manifest";
-      // .webmanifest é o tipo preferido; /manifest.json permanece como fallback estático.
+      // Rota dinâmica em app/manifest.ts; estáticos em public/ são fallback.
       link.href = "/manifest.webmanifest";
       document.head.appendChild(link);
     }
@@ -29,7 +30,7 @@ export default function ManifestInjector() {
       { name: "mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-status-bar-style", content: "black-translucent" },
-      { name: "apple-mobile-web-app-title", content: "Recruta Indústria" },
+      { name: "apple-mobile-web-app-title", content: activeBrandShortName() },
     ];
 
     metaTags.forEach((tag) => {

@@ -66,10 +66,11 @@ const nextConfig = {
   poweredByHeader: false,
   async rewrites() {
     return [
-      // Alias PWA: alguns clientes pedem .webmanifest (antes 404).
+      // Alias legado: /manifest.json → manifesto dinâmico (app/manifest.ts).
+      // /manifest.webmanifest é servido por app/manifest.ts (sem rewrite inverso).
       {
-        source: "/manifest.webmanifest",
-        destination: "/manifest.json",
+        source: "/manifest.json",
+        destination: "/manifest.webmanifest",
       },
     ];
   },

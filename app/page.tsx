@@ -9,6 +9,8 @@ import LanguageSwitch from "@/components/i18n/LanguageSwitch";
 import { resolveInterfaceLocale } from "@/lib/i18n/resolve-interface-locale";
 import { t } from "@/lib/i18n/translate";
 import type { MessageKey } from "@/lib/i18n/messages/pt-BR";
+import { activeBrandName } from "@/lib/site/brand";
+import { siteEmails } from "@/lib/site/emails";
 import { FONT_STACK } from "@/lib/theme";
 import styles from "./home.module.css";
 import commercial from "./home-commercial.module.css";
@@ -257,14 +259,14 @@ export default async function Home() {
           <div className={styles.homeBottom}>
             <div className={styles.homeContactsWrap}>
               <address className={styles.homeContacts}>
-                <a href="mailto:contato@recrutaindustria.com" className={styles.homeContactLink}>
-                  contato@recrutaindustria.com
+                <a href={`mailto:${siteEmails().contact}`} className={styles.homeContactLink}>
+                  {siteEmails().contact}
                 </a>
                 <span className={styles.homeContactSep} aria-hidden>
                   /
                 </span>
-                <a href="mailto:suporte@recrutaindustria.com" className={styles.homeContactLink}>
-                  suporte@recrutaindustria.com
+                <a href={`mailto:${siteEmails().support}`} className={styles.homeContactLink}>
+                  {siteEmails().support}
                 </a>
               </address>
               <div className={styles.homeContactLine} aria-hidden />
@@ -273,7 +275,7 @@ export default async function Home() {
             <footer className={styles.footer} suppressHydrationWarning>
               <p className={styles.footerTrust}>{text("surface.home.trust")}</p>
               <p className={styles.footerCopy} suppressHydrationWarning>
-                © {new Date().getFullYear()} Recruta Indústria · {CONTROLLER_PUBLIC_LINE} ·{" "}
+                © {new Date().getFullYear()} {activeBrandName()} · {CONTROLLER_PUBLIC_LINE} ·{" "}
                 {text("surface.home.rights")}
               </p>
               <nav className={styles.footerPrivacy} aria-label={text("surface.home.privacy")}>

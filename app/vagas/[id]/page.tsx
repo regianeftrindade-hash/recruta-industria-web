@@ -7,7 +7,9 @@ import { getPublicJobView } from "@/lib/jobs/job-posting-db";
 import { jobShareMessage, jobSocialMetadata, publicJobUrl } from "@/lib/jobs/public-job-link";
 import { jobApplicationDeadline, textWithoutJobSource } from "@/lib/jobs/public-job-display";
 import { breadcrumbJsonLd } from "@/lib/seo/job-breadcrumb-jsonld";
+import { jobPostingJsonLdString } from "@/lib/seo/job-posting-jsonld";
 import { languageAlternatesRelative } from "@/lib/seo/language-alternates";
+import { activeBrandName } from "@/lib/site/brand";
 import JobApplyButton from "../JobApplyButton";
 import JobBackButton from "../JobBackButton";
 import JobFavoriteButton from "@/components/jobs/JobFavoriteButton";
@@ -62,7 +64,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         url: absolute,
         title: social.title,
         description: social.description,
-        siteName: "Recruta Indústria",
+        siteName: activeBrandName(),
         locale: jobLocale,
       },
       twitter: {
@@ -87,62 +89,6 @@ function Fact({ label, value }: { label: string; value: string | null }) {
   );
 }
 
-function jobPostingJsonLd(job: {
-  id: string;
-  title: string;
-  description: string;
-  companyLabel: string;
-  publicationDate: string | null;
-  publicationDateIso?: string | null;
-  workplace: string | null;
-  contractLabel: string | null;
-  countryCode?: string;
-  currency?: string;
-  salaryLabel?: string | null;
-  timeZone?: string;
-  locale?: string;
-}) {
-  const country = (job.countryCode || "BR").toUpperCase();
-  const currency = (job.currency || "BRL").toUpperCase();
-  const datePosted = job.publicationDateIso || undefined;
-  const data = {
-    "@context": "https://schema.org",
-    "@type": "JobPosting",
-    title: job.title,
-    description: job.description,
-    ...(datePosted ? { datePosted } : {}),
-    hiringOrganization: {
-      "@type": "Organization",
-      name: job.companyLabel,
-    },
-    jobLocation: {
-      "@type": "Place",
-      address: {
-        "@type": "PostalAddress",
-        addressCountry: country,
-        ...(job.workplace ? { addressLocality: job.workplace } : {}),
-      },
-    },
-    ...(job.salaryLabel
-      ? {
-          baseSalary: {
-            "@type": "MonetaryAmount",
-            currency,
-            value: {
-              "@type": "QuantitativeValue",
-              unitText: "MONTH",
-            },
-          },
-        }
-      : {}),
-    employmentType: job.contractLabel || undefined,
-    url: publicJobUrl(job.id),
-    directApply: true,
-    inLanguage: job.locale || "pt-BR",
-  };
-  return JSON.stringify(data).replace(/</g, "\\u003c");
-}
-
 export default async function VagaPage({ params, searchParams }: Props) {
   const locale = await resolveInterfaceLocale();
   bindLocale(locale);
@@ -161,6 +107,27 @@ export default async function VagaPage({ params, searchParams }: Props) {
   }
 
   if (!view) notFound();
+
+  const jobPostingLd =
+    view.availability === "open"
+      ? jobPostingJsonLdString({
+          id: view.job.id,
+          title: view.job.title,
+          description: view.job.description,
+          companyLabel: view.job.companyLabel,
+          publicationDateIso: view.job.publicationDateIso,
+          workplace: view.job.workplace,
+          countryCode: view.job.countryCode,
+          currency: view.job.currency,
+          salaryCents: view.job.salaryCents,
+          salaryNegotiable: view.job.salaryNegotiable,
+          contractType: view.job.contractType,
+          workMode: view.job.workMode,
+          applicationInstructions: view.job.applicationInstructions,
+          observations: view.job.observations,
+          locale: view.job.locale,
+        })
+      : null;
 
   return (
     <main className={styles.page}>
@@ -184,10 +151,12 @@ export default async function VagaPage({ params, searchParams }: Props) {
         </article>
       ) : (
         <article className={styles.article}>
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: jobPostingJsonLd(view.job) }}
-          />
+          {jobPostingLd ? (
+            <script
+              type="application/ld+json"
+              dangerouslySetInnerHTML={{ __html: jobPostingLd }}
+            />
+          ) : null}
           <script
             type="application/ld+json"
             dangerouslySetInnerHTML={{

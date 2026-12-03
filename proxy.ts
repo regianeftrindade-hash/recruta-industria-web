@@ -14,6 +14,7 @@ import {
   protectedAreaForPath,
 } from '@/lib/auth/route-role-guard';
 import { applyRelativeRedirect } from '@/lib/auth/apply-relative-redirect';
+import { siteApexHostname, siteHostname } from '@/lib/site/origin';
 
 export async function proxy(request: NextRequest) {
   const ip = getClientIp(request);
@@ -172,10 +173,13 @@ export async function proxy(request: NextRequest) {
   }
 
   const hostname = host.split(':')[0].toLowerCase();
-  if (hostname === 'recrutaindustria.com') {
+  const canonicalHost = siteHostname().toLowerCase();
+  const apexHost = siteApexHostname().toLowerCase();
+  // Apex → www da origem ativa (hoje recrutaindustria.com; recruitind só se SITE_ORIGIN ativar).
+  if (hostname === apexHost && canonicalHost.startsWith('www.') && hostname !== canonicalHost) {
     const url = request.nextUrl.clone();
     url.protocol = 'https:';
-    url.hostname = 'www.recrutaindustria.com';
+    url.hostname = canonicalHost;
     return NextResponse.redirect(url, { status: 308 });
   }
 

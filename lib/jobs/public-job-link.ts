@@ -1,11 +1,18 @@
 import type { PublicJob } from "@/lib/jobs/job-posting";
+import { BRAND_LOCAL_NAME } from "@/lib/site/brand";
+import {
+  DEFAULT_PUBLIC_SITE_ORIGIN,
+  allowedPublicOrigins,
+  resolvePublicSiteOrigin,
+} from "@/lib/site/origin";
 
-export const PUBLIC_SITE_ORIGIN = "https://www.recrutaindustria.com";
+/** Fallback estático do domínio atual. Preferir `resolvePublicSiteOrigin()`. */
+export const PUBLIC_SITE_ORIGIN = DEFAULT_PUBLIC_SITE_ORIGIN;
 
 const JOB_ID = /^[a-z0-9]{8,40}$/i;
 
 export function publicJobUrl(jobId: string): string {
-  return `${PUBLIC_SITE_ORIGIN}/vagas/${jobId}`;
+  return `${resolvePublicSiteOrigin()}/vagas/${jobId}`;
 }
 
 export type JobShareSource = {
@@ -90,7 +97,7 @@ export function jobPreviewDescription(
     if (next.length > 110) break;
     line = next;
   }
-  return line || "Confira esta oportunidade no Recruta Indústria.";
+  return line || `Confira esta oportunidade no ${BRAND_LOCAL_NAME}.`;
 }
 
 export function jobShareMessage(job: JobShareSource): string {
@@ -123,13 +130,14 @@ export function safeJobReturnPath(value: string | null | undefined): string | nu
   if (/%2f|%5c/i.test(raw)) return null;
 
   let url: URL;
+  const origins = allowedPublicOrigins();
   try {
-    url = new URL(raw, PUBLIC_SITE_ORIGIN);
+    url = new URL(raw, origins[0]);
   } catch {
     return null;
   }
 
-  if (url.origin !== PUBLIC_SITE_ORIGIN || url.username || url.password) return null;
+  if (!origins.includes(url.origin) || url.username || url.password) return null;
   const match = url.pathname.match(/^\/vagas\/([a-z0-9]{8,40})$/i);
   if (!match || !JOB_ID.test(match[1])) return null;
 
