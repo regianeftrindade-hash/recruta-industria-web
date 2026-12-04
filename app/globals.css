@@ -26,7 +26,7 @@
   --ri-btn-3d-outline-shadow: var(--ri-btn-3d-gold-shadow);
   --ri-btn-3d-dark-shadow: var(--ri-btn-3d-gold-shadow);
   /* Sombra discreta no contorno do logo (arte sem fundo) */
-  --ri-logo-shadow: drop-shadow(0 1px 0 rgba(20, 24, 28, 0.18)) drop-shadow(1px 1px 0 rgba(20, 24, 28, 0.1)) drop-shadow(0 2px 3px rgba(20, 24, 28, 0.1));
+  --ri-logo-shadow: drop-shadow(0 1px 0 rgba(20, 24, 28, 0.14)) drop-shadow(1px 1px 0 rgba(20, 24, 28, 0.08)) drop-shadow(0 2px 2px rgba(20, 24, 28, 0.08));
 }
 
 .ri-locale-bar {

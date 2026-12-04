@@ -18,7 +18,7 @@ interface LogoRecrutaProps {
 
 /** Sombra discreta no contorno do alfa (segue as letras) */
 const LOGO_DROP_SHADOW =
-  "drop-shadow(0 1px 0 rgba(20, 24, 28, 0.18)) drop-shadow(1px 1px 0 rgba(20, 24, 28, 0.1)) drop-shadow(0 2px 3px rgba(20, 24, 28, 0.1))";
+  "drop-shadow(0 1px 0 rgba(20, 24, 28, 0.14)) drop-shadow(1px 1px 0 rgba(20, 24, 28, 0.08)) drop-shadow(0 2px 2px rgba(20, 24, 28, 0.08))";
 
 /**
  * Logotipo oficial Recruta Indústria (imagem enviada pelo usuário).
