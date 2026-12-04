@@ -6,30 +6,33 @@ export const COLORS = {
   preto: "#E8EAED",
   /** Fundo de cards / painéis (um pouco mais escuro que o fundo) */
   cardBg: "#D5D8DD",
-  /** Texto em botões de aço (prata azulada) — não usar como fundo */
+  /** Texto escuro de UI (não é cor de botão) */
   tinta: "#1A1F24",
   /** @deprecated nome legado — cinza médio de UI */
-  dourado: "#8B929A",
+  dourado: "#6E7884",
   /** @deprecated nome legado — cinza escuro (bordas / selecionado) */
-  douradoEscuro: "#4A5560",
-  prata: "#C8CDD4",
-  prataEscuro: "#8B929A",
+  douradoEscuro: "#2F363C",
+  prata: "#A8B0BA",
+  prataEscuro: "#6E7884",
   branco: "#414141",
   textoSuave: "#414141",
 } as const;
 
 /**
- * Aço azulado polido (referência aprovada) —
- * liso, brilho no topo, SEM faixas/listas.
+ * Aço escuro polido — contraste no fundo cinza claro do site.
+ * Brilho no topo + base mais escura; SEM faixas/listas.
  */
 export const STEEL_GRADIENT =
-  "radial-gradient(ellipse 120% 55% at 50% 0%, rgba(255,255,255,0.65) 0%, transparent 50%), linear-gradient(180deg, #F5F6F8 0%, #D8DCE2 52%, #B8C0C9 100%)";
+  "radial-gradient(ellipse 120% 55% at 50% 0%, rgba(255,255,255,0.32) 0%, transparent 48%), linear-gradient(180deg, #7A848E 0%, #555E68 48%, #3A424A 100%)";
 
 export const STEEL_GRADIENT_MUTED =
-  "linear-gradient(180deg, #EEF0F3 0%, #C8CDD4 100%)";
+  "linear-gradient(180deg, #6E7884 0%, #4A5560 100%)";
 
 export const STEEL_GRADIENT_DISABLED =
-  "linear-gradient(180deg, #F0F2F4 0%, #D0D4DA 100%)";
+  "linear-gradient(180deg, #8A939E 0%, #6E7884 100%)";
+
+/** Texto em botões de aço escuro */
+export const STEEL_BUTTON_TEXT = "#F2F4F6";
 
 /** Display (títulos de marca / home) — não usar em corpo de painéis */
 export const DISPLAY_FONT_STACK =
@@ -72,12 +75,12 @@ export const GOLD_GRADIENT_DISABLED = STEEL_GRADIENT_DISABLED;
 
 export const goldButtonStyle: CSSProperties = {
   background: STEEL_GRADIENT,
-  color: COLORS.tinta,
-  border: "2px solid #4A5560",
+  color: STEEL_BUTTON_TEXT,
+  border: "2px solid #2A3238",
   fontWeight: 600,
   cursor: "pointer",
   boxShadow:
-    "inset 0 1px 0 rgba(255,255,255,0.85), inset 0 5px 8px rgba(255,255,255,0.35), inset 0 -1px 1px rgba(90,100,110,0.18), 0 3px 0 #8B929A, 0 8px 14px rgba(40,50,60,0.16)",
+    "inset 0 1px 0 rgba(255,255,255,0.35), inset 0 4px 6px rgba(255,255,255,0.12), inset 0 -2px 3px rgba(0,0,0,0.28), 0 4px 0 #2A3238, 0 8px 16px rgba(20,24,28,0.35)",
 };
 
 export const inputStyle: CSSProperties = {
