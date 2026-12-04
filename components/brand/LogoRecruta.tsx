@@ -16,14 +16,14 @@ interface LogoRecrutaProps {
   className?: string;
 }
 
+/** Sombra discreta no contorno do alfa (segue as letras) */
+const LOGO_DROP_SHADOW =
+  "drop-shadow(0 1px 0 rgba(20, 24, 28, 0.18)) drop-shadow(1px 1px 0 rgba(20, 24, 28, 0.1)) drop-shadow(0 2px 3px rgba(20, 24, 28, 0.1))";
+
 /**
  * Logotipo oficial Recruta Indústria (imagem enviada pelo usuário).
  * Use em páginas, login, dashboards e cabeçalhos.
  */
-/** Contorno leve que segue o alfa das letras — sem mancha escura */
-const LOGO_DROP_SHADOW =
-  "drop-shadow(0 1px 0 rgba(20, 24, 28, 0.22)) drop-shadow(1px 1px 0 rgba(20, 24, 28, 0.14)) drop-shadow(0 2px 3px rgba(20, 24, 28, 0.12))";
-
 export default function LogoRecruta({
   size = LOGO_PADRAO.defaultSize,
   as: Tag = "div",
@@ -47,8 +47,8 @@ export default function LogoRecruta({
         <img
           src={LOGO_ASSETS.wordmark}
           alt={LOGO_PADRAO.ariaLabel}
-          width={991}
-          height={428}
+          width={1232}
+          height={546}
           decoding="async"
           loading={size === "hero" ? "eager" : "lazy"}
           fetchPriority={size === "hero" ? "high" : "auto"}
