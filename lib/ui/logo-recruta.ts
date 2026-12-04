@@ -11,7 +11,7 @@ import type { CSSProperties } from "react";
  * Versão de cache-bust dos assets de marca.
  * PNG/WebP públicos ficam 30 dias no CDN — ao trocar a arte, suba este número.
  */
-export const LOGO_ASSET_VERSION = "20261204l";
+export const LOGO_ASSET_VERSION = "20261204m";
 
 /** Arquivos oficiais RecruitInd (cobre + aço) */
 export const LOGO_ASSETS = {
@@ -58,8 +58,8 @@ export const LOGO_PADRAO = {
   symbolSizes: SYMBOL_SIZES,
   defaultSize: "md" as LogoSize,
   defaultSymbolSize: "md" as SymbolSize,
-  /** Mantido por compatibilidade — a arte já traz o relevo 3D */
-  depth: true,
+  /** Mantido por compatibilidade — sem sombra CSS extra */
+  depth: false,
   wrapperStyle: LOGO_WRAPPER_STYLE,
   ariaLabel: "RecruitInd",
   componentPath: "@/app/components/LogoRecruta",
