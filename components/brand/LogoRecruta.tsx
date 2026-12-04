@@ -20,6 +20,9 @@ interface LogoRecrutaProps {
  * Logotipo oficial Recruta Indústria (imagem enviada pelo usuário).
  * Use em páginas, login, dashboards e cabeçalhos.
  */
+const LOGO_DROP_SHADOW =
+  "drop-shadow(0 2px 2px rgba(20, 24, 28, 0.28)) drop-shadow(0 8px 16px rgba(20, 24, 28, 0.22)) drop-shadow(0 1px 0 rgba(255, 255, 255, 0.35))";
+
 export default function LogoRecruta({
   size = LOGO_PADRAO.defaultSize,
   as: Tag = "div",
@@ -43,8 +46,8 @@ export default function LogoRecruta({
         <img
           src={LOGO_ASSETS.wordmark}
           alt={LOGO_PADRAO.ariaLabel}
-          width={986}
-          height={424}
+          width={989}
+          height={425}
           decoding="async"
           loading={size === "hero" ? "eager" : "lazy"}
           fetchPriority={size === "hero" ? "high" : "auto"}
@@ -53,6 +56,7 @@ export default function LogoRecruta({
             width: config.width,
             height: "auto",
             maxWidth: "100%",
+            filter: LOGO_DROP_SHADOW,
           }}
         />
       </picture>

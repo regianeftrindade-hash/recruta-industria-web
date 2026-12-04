@@ -222,13 +222,13 @@
   flex: 0 0 auto;
   padding: 6px 14px;
   border-radius: 999px;
-  border: 2px solid #2A3238;
+  border: 2px solid #6E7884;
   background: var(--ri-steel-gradient);
   color: var(--ri-btn-text);
   font-size: 0.68rem;
   text-decoration: none;
   box-shadow: var(--ri-btn-3d-gold-shadow);
-  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
   white-space: nowrap;
   transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
 }
@@ -595,7 +595,7 @@
   box-sizing: border-box;
   padding: 8px 16px;
   border-radius: 999px;
-  border: 2px solid #2A3238;
+  border: 2px solid #6E7884;
   background: var(--ri-steel-gradient);
   color: var(--ri-btn-text);
   font-family: var(--font-oswald), "Oswald", "Bebas Neue", "Teko", Impact, sans-serif;
@@ -607,7 +607,7 @@
   cursor: pointer;
   line-height: 1.2;
   box-shadow: var(--ri-btn-3d-gold-shadow);
-  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
   white-space: nowrap;
   transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease, background 0.15s ease;
 }
@@ -779,9 +779,9 @@
   font-weight: 700;
   font-size: clamp(0.7rem, 0.95vw, 0.82rem);
   text-transform: uppercase;
-  border: 2px solid #2A3238;
+  border: 2px solid #6E7884;
   box-shadow: var(--ri-btn-3d-gold-shadow);
-  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
   transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease, background 0.15s ease;
 }
 

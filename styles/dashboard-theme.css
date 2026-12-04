@@ -214,14 +214,14 @@
 .ri-company-dash .ri-dash-btn-secondary {
   background: var(--ri-steel-gradient) !important;
   color: var(--ri-btn-text) !important;
-  border: 2px solid #2A3238 !important;
+  border: 2px solid #6E7884 !important;
   box-shadow: var(--ri-btn-3d-gold-shadow) !important;
   font-weight: 600;
   font-family: inherit;
 }
 
 .ri-company-dash .ri-dash-btn-secondary:hover {
-  border-color: #2A3238 !important;
+  border-color: #6E7884 !important;
   color: var(--ri-btn-text) !important;
   background: var(--ri-steel-gradient-hover) !important;
 }
@@ -287,14 +287,14 @@
 .ri-dash-prof .ri-dash-btn-secondary {
   background: var(--ri-steel-gradient) !important;
   color: var(--ri-btn-text) !important;
-  border: 2px solid #2A3238 !important;
+  border: 2px solid #6E7884 !important;
   box-shadow: var(--ri-btn-3d-gold-shadow) !important;
   font-weight: 600;
   font-family: inherit;
 }
 
 .ri-dash-prof .ri-dash-btn-secondary:hover {
-  border-color: #2A3238 !important;
+  border-color: #6E7884 !important;
   color: var(--ri-btn-text) !important;
   background: var(--ri-steel-gradient-hover) !important;
 }
