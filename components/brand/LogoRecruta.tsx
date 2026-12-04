@@ -21,7 +21,7 @@ interface LogoRecrutaProps {
  * Use em páginas, login, dashboards e cabeçalhos.
  */
 const LOGO_DROP_SHADOW =
-  "drop-shadow(0 2px 2px rgba(20, 24, 28, 0.28)) drop-shadow(0 8px 16px rgba(20, 24, 28, 0.22)) drop-shadow(0 1px 0 rgba(255, 255, 255, 0.35))";
+  "drop-shadow(0 1px 1px rgba(20, 24, 28, 0.35)) drop-shadow(0 4px 8px rgba(20, 24, 28, 0.32)) drop-shadow(0 12px 22px rgba(20, 24, 28, 0.28))";
 
 export default function LogoRecruta({
   size = LOGO_PADRAO.defaultSize,
@@ -46,8 +46,8 @@ export default function LogoRecruta({
         <img
           src={LOGO_ASSETS.wordmark}
           alt={LOGO_PADRAO.ariaLabel}
-          width={989}
-          height={425}
+          width={1001}
+          height={438}
           decoding="async"
           loading={size === "hero" ? "eager" : "lazy"}
           fetchPriority={size === "hero" ? "high" : "auto"}

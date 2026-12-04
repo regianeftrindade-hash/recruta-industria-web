@@ -98,7 +98,7 @@ export async function generateMetadata(): Promise<Metadata> {
       description: ogDescription,
       images: [
         {
-          url: "/logo-recruta.png?v=20261204c",
+          url: "/logo-recruta.png?v=20261204d",
           width: 1225,
           height: 499,
           alt: BRAND_INTERNATIONAL_NAME,
@@ -110,7 +110,7 @@ export async function generateMetadata(): Promise<Metadata> {
       card: "summary",
       title: titleDefault,
       description: twitterDescription,
-      images: ["/logo-recruta.png?v=20261204c"],
+      images: ["/logo-recruta.png?v=20261204d"],
     },
     robots: {
       index: true,
@@ -189,7 +189,7 @@ export default async function RootLayout({
           (name, index, all) => name !== brand && all.indexOf(name) === index,
         ),
         url: absoluteSiteUrl("/"),
-        logo: absoluteSiteUrl("/logo-recruta.png?v=20261204c"),
+        logo: absoluteSiteUrl("/logo-recruta.png?v=20261204d"),
         email: emails.contact,
         description: t("seo.site.description", locale),
         ...(sameAs.length > 0 ? { sameAs } : {}),
