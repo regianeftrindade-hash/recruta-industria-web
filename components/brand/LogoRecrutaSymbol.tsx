@@ -48,7 +48,7 @@ export default function LogoRecrutaSymbol({
           height: width,
           objectFit: "contain",
           filter:
-            "drop-shadow(0 2px 2px rgba(20, 24, 28, 0.28)) drop-shadow(0 6px 12px rgba(20, 24, 28, 0.2))",
+            "drop-shadow(0 1px 0 rgba(20, 24, 28, 0.2)) drop-shadow(1px 1px 0 rgba(20, 24, 28, 0.12)) drop-shadow(0 2px 3px rgba(20, 24, 28, 0.1))",
         }}
       />
     </span>
