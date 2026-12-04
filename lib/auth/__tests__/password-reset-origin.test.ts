@@ -1,7 +1,10 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { NextRequest } from "next/server";
 import { appBaseUrl } from "@/app/api/auth/password-reset/route";
-import { DEFAULT_PUBLIC_SITE_ORIGIN } from "@/lib/site/origin";
+import {
+  DEFAULT_PUBLIC_SITE_ORIGIN,
+  LEGACY_PUBLIC_SITE_ORIGIN,
+} from "@/lib/site/origin";
 
 const ORIGINAL = { ...process.env };
 
@@ -31,6 +34,7 @@ describe("password-reset appBaseUrl", () => {
     process.env.VERCEL_ENV = "production";
     process.env.NEXTAUTH_URL = "https://something-else.vercel.app";
     expect(appBaseUrl(requestWithHost("evil.example"))).toBe(DEFAULT_PUBLIC_SITE_ORIGIN);
+    expect(DEFAULT_PUBLIC_SITE_ORIGIN).toContain("recruitind.com");
   });
 
   it("em Preview preserva alias NEXTAUTH estável", () => {
@@ -44,12 +48,11 @@ describe("password-reset appBaseUrl", () => {
     );
   });
 
-  it("não ativa recruitind.com sem SITE_ORIGIN", () => {
-    delete process.env.NEXT_PUBLIC_SITE_ORIGIN;
-    delete process.env.SITE_ORIGIN;
+  it("respeita pin do domínio legado via SITE_ORIGIN", () => {
+    process.env.SITE_ORIGIN = LEGACY_PUBLIC_SITE_ORIGIN;
     process.env.VERCEL_ENV = "production";
-    expect(appBaseUrl(requestWithHost("www.recrutaindustria.com"))).not.toContain(
-      "recruitind",
+    expect(appBaseUrl(requestWithHost("www.recruitind.com"))).toBe(
+      LEGACY_PUBLIC_SITE_ORIGIN,
     );
   });
 });

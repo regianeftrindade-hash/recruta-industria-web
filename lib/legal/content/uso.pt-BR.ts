@@ -21,7 +21,7 @@ export const usoPtBR: PublicTermDocument = {
       "Operação internacional. Usuários fora do Brasil podem utilizar a plataforma conforme o suporte a país, idioma, documentos e meios de pagamento disponíveis. Requisitos documentais e de verificação podem variar por jurisdição.",
       "Propriedade intelectual. Marcas, layout, software e materiais da plataforma pertencem ao Recruta Indústria ou a licenciadores. É vedada a reprodução ou exploração comercial não autorizada.",
       "Suspensão e encerramento. A plataforma pode suspender ou encerrar contas em caso de violação destes termos, risco à segurança, fraude ou obrigação legal. O usuário pode solicitar o encerramento da conta pelos canais de contato informados na plataforma, observadas retenções legais eventualmente necessárias.",
-      "Contato. Dúvidas sobre estes Termos de Uso podem ser enviadas para contato@recrutaindustria.com.",
+      "Contato. Dúvidas sobre estes Termos de Uso podem ser enviadas para contact@recruitind.com.",
       "Este documento é informativo e está sujeito a revisão. Em caso de conflito entre versões traduzidas, a versão em português brasileiro prevalece até que haja validação jurídica formal de textos localizados.",
     ],
   },

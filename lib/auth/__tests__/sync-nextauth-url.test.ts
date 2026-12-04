@@ -36,6 +36,6 @@ describe("ensureProductionNextAuthUrl", () => {
     process.env.VERCEL = "1";
     process.env.NEXTAUTH_URL = "https://something-else.vercel.app";
     ensureProductionNextAuthUrl();
-    expect(process.env.NEXTAUTH_URL).toBe("https://www.recrutaindustria.com");
+    expect(process.env.NEXTAUTH_URL).toBe("https://www.recruitind.com");
   });
 });

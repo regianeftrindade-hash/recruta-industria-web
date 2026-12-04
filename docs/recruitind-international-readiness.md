@@ -1,60 +1,54 @@
-# RecruitInd — preparação internacional (código)
+# RecruitInd — migração de domínio (Fase 1)
 
-Documento de **preparação técnica**. Não altera DNS, produção, caixas postais nem o domínio público ativo.
+Documento da **Fase 1** (código + testes + instruções DNS).  
+Não altera DNS, Production env, caixas postais nem faz deploy.
 
-## Estado atual (fallback seguro)
+## Estado dos defaults no código (esta branch)
 
-| Item | Valor ativo sem env |
+| Item | Valor padrão sem env |
 |---|---|
-| Origem pública | `https://www.recrutaindustria.com` |
-| Marca UI | Recruta Indústria |
-| Marca internacional (preparada) | RecruitInd |
+| Origem pública | `https://www.recruitind.com` |
+| Marca UI | RecruitInd |
 | Controladora legal | Imperium Corporate (inalterada) |
-| Contato / suporte / admin | `contato@` / `suporte@` / `recrutamento@` no domínio atual |
+| Contato | `contact@recruitind.com` |
+| Suporte | `support@recruitind.com` |
+| Billing | `billing@recruitind.com` |
+| Privacidade / LGPD | `privacy@recruitind.com` |
+| Alias inbox admin | `admin@recruitind.com` |
+| Allowlist admin | `admin@recruitind.com` **+** `admin@recrutaindustria.com` **+** Gmail legado |
 
-## Variáveis propostas (não obrigatórias)
+Legado BR permanece em `LEGACY_*` (`lib/site/origin.ts`, `lib/site/emails.ts`) e em `allowedPublicOrigins`.
 
-Ver `.env.example`. Principais:
+## Segurança de cutover
 
-- `NEXT_PUBLIC_SITE_ORIGIN` / `SITE_ORIGIN` — domínio canônico
-- `NEXT_PUBLIC_BRAND_NAME` / `NEXT_PUBLIC_BRAND_SHORT_NAME`
-- `EMAIL_FROM`, `EMAIL_REPLY_TO`, `EMAIL_CONTACT`, `EMAIL_SUPPORT`, `EMAIL_BILLING`, `EMAIL_PRIVACY`
-- `NEXT_PUBLIC_SOCIAL_*` — só preencher com URLs oficiais reais
+Até DNS/TLS/caixas do domínio novo estarem prontos, **não** faça merge+deploy sem pin no env de Production:
 
-`@recruitind.com` e `www.recruitind.com` estão **documentados**, não são fallback.
+```
+NEXT_PUBLIC_SITE_ORIGIN=https://www.recrutaindustria.com
+SITE_ORIGIN=https://www.recrutaindustria.com
+NEXTAUTH_URL=https://www.recrutaindustria.com
+EMAIL_CONTACT=contato@recrutaindustria.com
+EMAIL_SUPPORT=suporte@recrutaindustria.com
+# …demais EMAIL_* / SMTP_* nas caixas atuais
+```
 
-## O que este PR mudou no código
+## Fase 2 (ainda não executada)
 
-1. Origem/marca/e-mails/sociais centralizados em `lib/site/`
-2. SEO canônico = `resolveConfiguredSiteOrigin()` / `getSeoSiteOrigin()` (nunca `NEXTAUTH_URL` de preview)
-3. Links operacionais (reset, e-mail, checkout Preview) = `resolveOperationalSiteOrigin()`
-4. `EMAIL_FROM` / `EMAIL_REPLY_TO` aplicados em `lib/infra/email.ts` com fallback Hostinger
-5. JobPosting: `validThrough` alinhado ao prazo da UI; CLT sem `FULL_TIME` automático; sem salário inventado
-6. Manifest: `app/manifest.ts` é a fonte de `/manifest.webmanifest`; `/manifest.json` reescreve para ele
-7. Meta description pt-BR encurtada (< 146 caracteres)
+Identidade admin `admin@recruitind.com`:
 
-## Hardcodes restantes (classificação)
+1. Criar User com esse e-mail (sem excluir o admin antigo)
+2. Senha: **reset por e-mail** após a caixa `admin@recruitind.com` enviar/receber
+3. Validar login → 2FA → `/admin`
+4. Só então remover allowlist antiga
 
-| Tipo | Exemplos | Ação |
-|---|---|---|
-| Runtime público atual | `public/llms.txt`, fallbacks `DEFAULT_*` | Mantidos no domínio atual até cutover |
-| Legal | `lib/legal/**`, `cadastro-termos.ts` | **Não alterar** sem autorização |
-| Admin/help | hints IMAP em `app/admin/**` | Cosmético; fora do cutover |
-| Comentários | webhooks Stripe/Asaas | Documentação |
-| Testes | fixtures com www.recrutaindustria.com | OK |
+## DNS
 
-## Ações externas ainda pendentes (proprietária / ops)
+Ver `docs/dns-recruitind-hostinger.md`.
 
-1. Registrar/apontar `recruitind.com` (quando autorizado)
-2. Criar caixas/aliases e SPF/DKIM/DMARC no domínio novo
-3. Atualizar OAuth Google, Asaas/Stripe webhooks, Search Console, Analytics
-4. Fornecer URLs oficiais de redes sociais
-5. Decidir quando trocar `NEXT_PUBLIC_SITE_ORIGIN` e remetentes
+## O que esta Fase 1 NÃO faz
 
-## Ativação futura (checklist resumido)
-
-- [ ] DNS + TLS do domínio novo
-- [ ] Env de staging com `SITE_ORIGIN` apontando para recruitind
-- [ ] Testar login, reset de senha, webhooks e e-mails
-- [ ] 301 apex/www e Search Console
-- [ ] Só então apontar Production
+- Merge em `main`, deploy, alteração de DNS/Hostinger
+- Env de Production
+- Criação do User admin / definição de senha
+- Mudança de webhooks ativos, preços ou credenciais de pagamento
+- Remoção dos administradores atuais

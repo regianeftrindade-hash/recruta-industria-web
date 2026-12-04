@@ -26,7 +26,7 @@ describe("robots.txt disallow de superfícies privadas", () => {
 
   it("aponta sitemap e host canônicos www", () => {
     const conf = robots();
-    expect(conf.sitemap).toBe("https://www.recrutaindustria.com/sitemap.xml");
-    expect(conf.host).toBe("https://www.recrutaindustria.com");
+    expect(conf.sitemap).toBe("https://www.recruitind.com/sitemap.xml");
+    expect(conf.host).toBe("https://www.recruitind.com");
   });
 });

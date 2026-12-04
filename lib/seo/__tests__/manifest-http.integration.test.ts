@@ -26,16 +26,17 @@ describe.runIf(HAS_BUILD)("manifest HTTP integration", () => {
   let child: ChildProcessWithoutNullStreams | null = null;
 
   beforeAll(async () => {
+    const env = { ...process.env, PORT: String(PORT), NODE_ENV: "production" };
+    // Força o default do código (ignora pin legado do ambiente da VM).
+    delete env.NEXT_PUBLIC_SITE_ORIGIN;
+    delete env.SITE_ORIGIN;
+    delete env.APP_URL;
     child = spawn(
       process.execPath,
       [resolve(ROOT, "node_modules/next/dist/bin/next"), "start", "-p", String(PORT)],
       {
         cwd: ROOT,
-        env: {
-          ...process.env,
-          PORT: String(PORT),
-          NODE_ENV: "production",
-        },
+        env,
         stdio: ["ignore", "pipe", "pipe"],
       },
     );
@@ -56,7 +57,7 @@ describe.runIf(HAS_BUILD)("manifest HTTP integration", () => {
     expect(contentType).toMatch(/application\/(manifest\+json|json)/i);
     const body = (await res.json()) as { id?: string; name?: string; start_url?: string };
     expect(body.id).toBe(`${DEFAULT_PUBLIC_SITE_ORIGIN}/`);
-    expect(body.id).not.toContain("recruitind");
+    expect(body.id).toContain("recruitind.com");
     expect(body.start_url).toBe("/?source=pwa");
     expect(body.name).toBeTruthy();
   });
@@ -68,6 +69,7 @@ describe.runIf(HAS_BUILD)("manifest HTTP integration", () => {
     expect(contentType).toMatch(/application\/(manifest\+json|json)/i);
     const body = (await res.json()) as { id?: string; start_url?: string; display?: string };
     expect(body.id).toBe(`${DEFAULT_PUBLIC_SITE_ORIGIN}/`);
+    expect(body.id).toContain("recruitind.com");
     expect(body.start_url).toBe("/?source=pwa");
     expect(body.display).toBe("standalone");
   });

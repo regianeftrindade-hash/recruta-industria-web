@@ -20,17 +20,17 @@ describe("BreadcrumbList JSON-LD", () => {
     expect(data.itemListElement[0]).toMatchObject({
       position: 1,
       name: "Página inicial",
-      item: "https://www.recrutaindustria.com/",
+      item: "https://www.recruitind.com/",
     });
     expect(data.itemListElement[1]).toMatchObject({
       position: 2,
       name: "Todas as vagas",
-      item: "https://www.recrutaindustria.com/vagas",
+      item: "https://www.recruitind.com/vagas",
     });
     expect(data.itemListElement[2]).toMatchObject({
       position: 3,
       name: "Soldador MIG <especial>",
-      item: "https://www.recrutaindustria.com/vagas/job-123",
+      item: "https://www.recruitind.com/vagas/job-123",
     });
   });
 });

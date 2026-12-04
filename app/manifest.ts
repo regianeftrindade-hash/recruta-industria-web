@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import {
-  BRAND_LOCAL_NAME,
+  BRAND_INTERNATIONAL_NAME,
   activeBrandName,
   activeBrandShortName,
 } from "@/lib/site/brand";
@@ -17,7 +17,7 @@ export default function manifest(): MetadataRoute.Manifest {
     id: `${origin}/`,
     name: brand,
     short_name: activeBrandShortName(),
-    description: "Plataforma de recrutamento para o setor industrial",
+    description: "Global industrial recruitment platform",
     start_url: "/?source=pwa",
     scope: "/",
     display: "standalone",
@@ -71,5 +71,5 @@ export default function manifest(): MetadataRoute.Manifest {
   };
 }
 
-/** Garante que o fallback estático documentado permanece alinhado à marca local. */
-export const MANIFEST_FALLBACK_BRAND = BRAND_LOCAL_NAME;
+/** Fallback documentado alinhado à marca comercial padrão. */
+export const MANIFEST_FALLBACK_BRAND = BRAND_INTERNATIONAL_NAME;

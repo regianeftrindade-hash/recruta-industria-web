@@ -43,7 +43,7 @@ describe("robots.txt — rotas privadas", () => {
       expect(disallow.has(path), path).toBe(true);
     }
 
-    expect(doc.sitemap).toBe("https://www.recrutaindustria.com/sitemap.xml");
-    expect(doc.host).toBe("https://www.recrutaindustria.com");
+    expect(doc.sitemap).toBe("https://www.recruitind.com/sitemap.xml");
+    expect(doc.host).toBe("https://www.recruitind.com");
   });
 });

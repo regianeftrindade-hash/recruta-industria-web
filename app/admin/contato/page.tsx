@@ -310,7 +310,7 @@ function CaixaEmailPage() {
 {`IMAP_HOST=imap.hostinger.com
 IMAP_PORT=993
 IMAP_SECURE=true
-IMAP_USER=contato@recrutaindustria.com
+IMAP_USER=contact@recruitind.com
 IMAP_PASS=sua-senha`}
             </pre>
           )}

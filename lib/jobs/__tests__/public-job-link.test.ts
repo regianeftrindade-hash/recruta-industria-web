@@ -14,13 +14,13 @@ const JOB_ID = "cmvig4kmr0000jm01gv6sr929";
 
 describe("link público da vaga", () => {
   it("usa o domínio oficial e não leva dados de painel", () => {
-    expect(publicJobUrl(JOB_ID)).toBe(`https://www.recrutaindustria.com/vagas/${JOB_ID}`);
+    expect(publicJobUrl(JOB_ID)).toBe(`https://www.recruitind.com/vagas/${JOB_ID}`);
   });
 
   it("monta o Facebook só com a URL pública", () => {
     const url = facebookShareUrl(JOB_ID);
     expect(url.startsWith("https://www.facebook.com/sharer/sharer.php?u=")).toBe(true);
-    expect(decodeURIComponent(url)).toContain(`https://www.recrutaindustria.com/vagas/${JOB_ID}`);
+    expect(decodeURIComponent(url)).toContain(`https://www.recruitind.com/vagas/${JOB_ID}`);
     expect(url).not.toContain("admin");
     expect(url).not.toContain("@");
   });
@@ -41,7 +41,7 @@ describe("link público da vaga", () => {
     expect(text).toContain("Auxiliar Administrativo");
     expect(text).toContain("Empresa confidencial · Campinas/SP · Presencial · CLT · A combinar");
     expect(text).toContain("Atuação no chão de fábrica");
-    expect(text).toContain(`https://www.recrutaindustria.com/vagas/${JOB_ID}`);
+    expect(text).toContain(`https://www.recruitind.com/vagas/${JOB_ID}`);
     expect(text).not.toContain("MetalurgicaSigilosaXYZ");
     expect(text).not.toContain("rh@secreta.com");
     expect(text).not.toContain("11988887777");

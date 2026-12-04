@@ -1,23 +1,32 @@
 /**
  * Origem pública do site — única fonte para canônicos, hreflang, OG, PWA e links.
  *
- * Domínio atual permanece o padrão. recruitind.com fica preparado, mas só entra
- * em vigor se SITE_ORIGIN / NEXT_PUBLIC_SITE_ORIGIN for definido explicitamente.
+ * Padrão canônico: https://www.recruitind.com
+ * Domínio legado brasileiro permanece em LEGACY_* para transição/rollback e
+ * allowedPublicOrigins (links internos ainda válidos durante o cutover).
+ *
+ * Em Production, até DNS/TLS do domínio novo estarem prontos, pinne
+ * SITE_ORIGIN / NEXT_PUBLIC_SITE_ORIGIN no domínio legado.
  */
 
-/** Domínio público em produção hoje (fallback seguro). */
-export const DEFAULT_PUBLIC_SITE_ORIGIN = "https://www.recrutaindustria.com";
+/** Domínio público canônico (RecruitInd). */
+export const DEFAULT_PUBLIC_SITE_ORIGIN = "https://www.recruitind.com";
 
-/** Apex do domínio atual (redirect www). */
-export const DEFAULT_PUBLIC_SITE_APEX = "recrutaindustria.com";
+/** Apex do domínio canônico (redirect www). */
+export const DEFAULT_PUBLIC_SITE_APEX = "recruitind.com";
 
 /**
- * Domínio internacional preparado para a migração futura.
- * NÃO usar como fallback — ativação só via variável de ambiente.
+ * Domínio legado brasileiro (transição ~30 dias / rollback).
+ * Não é o fallback de SEO — só entra via env explícita.
  */
-export const PREPARED_INTERNATIONAL_SITE_ORIGIN = "https://www.recruitind.com";
+export const LEGACY_PUBLIC_SITE_ORIGIN = "https://www.recrutaindustria.com";
 
-export const PREPARED_INTERNATIONAL_SITE_APEX = "recruitind.com";
+export const LEGACY_PUBLIC_SITE_APEX = "recrutaindustria.com";
+
+/** Alias histórico do alvo internacional (agora igual ao default). */
+export const PREPARED_INTERNATIONAL_SITE_ORIGIN = DEFAULT_PUBLIC_SITE_ORIGIN;
+
+export const PREPARED_INTERNATIONAL_SITE_APEX = DEFAULT_PUBLIC_SITE_APEX;
 
 function cleanOrigin(raw: string | undefined | null): string | null {
   const value = String(raw || "").trim().replace(/\/$/, "");
@@ -107,7 +116,7 @@ export function siteHostname(env: NodeJS.ProcessEnv = process.env): string {
   try {
     return new URL(resolveConfiguredSiteOrigin(env)).hostname;
   } catch {
-    return "www.recrutaindustria.com";
+    return "www.recruitind.com";
   }
 }
 
@@ -116,23 +125,31 @@ export function siteApexHostname(env: NodeJS.ProcessEnv = process.env): string {
   return siteHostname(env).replace(/^www\./i, "");
 }
 
-/** Origens aceitas para validar links internos (default + ativo). */
+/** Origens aceitas para validar links internos (canônico + legado + ativo). */
 export function allowedPublicOrigins(env: NodeJS.ProcessEnv = process.env): string[] {
   const active = resolveConfiguredSiteOrigin(env);
-  const set = new Set<string>([DEFAULT_PUBLIC_SITE_ORIGIN, active]);
+  const set = new Set<string>([
+    DEFAULT_PUBLIC_SITE_ORIGIN,
+    LEGACY_PUBLIC_SITE_ORIGIN,
+    active,
+  ]);
   return [...set];
 }
 
-/** True se a origem ativa ainda é o domínio brasileiro atual. */
+/** True se a origem ativa ainda é o domínio brasileiro legado. */
 export function isLegacyPublicOriginActive(env: NodeJS.ProcessEnv = process.env): boolean {
-  return resolveConfiguredSiteOrigin(env) === DEFAULT_PUBLIC_SITE_ORIGIN;
+  const active = resolveConfiguredSiteOrigin(env).toLowerCase();
+  return (
+    active === LEGACY_PUBLIC_SITE_ORIGIN.toLowerCase()
+    || active === `https://${LEGACY_PUBLIC_SITE_APEX}`.toLowerCase()
+  );
 }
 
-/** True se recruitind.com foi ativado explicitamente via env. */
+/** True se recruitind.com está ativo (default ou via env). */
 export function isPreparedInternationalOriginActive(env: NodeJS.ProcessEnv = process.env): boolean {
   const active = resolveConfiguredSiteOrigin(env).toLowerCase();
   return (
-    active === PREPARED_INTERNATIONAL_SITE_ORIGIN.toLowerCase()
-    || active === `https://${PREPARED_INTERNATIONAL_SITE_APEX}`.toLowerCase()
+    active === DEFAULT_PUBLIC_SITE_ORIGIN.toLowerCase()
+    || active === `https://${DEFAULT_PUBLIC_SITE_APEX}`.toLowerCase()
   );
 }

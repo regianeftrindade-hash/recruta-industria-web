@@ -1,5 +1,5 @@
 import type { PublicJob } from "@/lib/jobs/job-posting";
-import { BRAND_LOCAL_NAME } from "@/lib/site/brand";
+import { activeBrandName } from "@/lib/site/brand";
 import {
   DEFAULT_PUBLIC_SITE_ORIGIN,
   allowedPublicOrigins,
@@ -97,7 +97,7 @@ export function jobPreviewDescription(
     if (next.length > 110) break;
     line = next;
   }
-  return line || `Confira esta oportunidade no ${BRAND_LOCAL_NAME}.`;
+  return line || `Confira esta oportunidade no ${activeBrandName()}.`;
 }
 
 export function jobShareMessage(job: JobShareSource): string {

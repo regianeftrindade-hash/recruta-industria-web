@@ -14,14 +14,14 @@ afterEach(() => {
 });
 
 describe("manifest PWA servido", () => {
-  it("app/manifest.ts usa origem canônica e não ativa recruitind sem env", () => {
+  it("app/manifest.ts usa origem canônica RecruitInd sem env", () => {
     delete process.env.NEXT_PUBLIC_SITE_ORIGIN;
     delete process.env.SITE_ORIGIN;
     delete process.env.APP_URL;
     delete process.env.NEXTAUTH_URL;
     const data = manifest();
     expect(data.id).toBe(`${DEFAULT_PUBLIC_SITE_ORIGIN}/`);
-    expect(data.id).not.toContain("recruitind");
+    expect(data.id).toContain("recruitind.com");
     expect(data.name).toBeTruthy();
     expect(data.start_url).toBe("/?source=pwa");
     expect(data.display).toBe("standalone");

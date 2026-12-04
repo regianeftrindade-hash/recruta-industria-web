@@ -50,7 +50,7 @@ describe("public-terms", () => {
   it("política de privacidade indica canal oficial LGPD e direitos básicos do titular", () => {
     const doc = getPublicTerm("privacidade")!;
     const body = doc.paragraphsByLocale["pt-BR"].join("\n");
-    expect(body).toContain("contato@recrutaindustria.com");
+    expect(body).toContain("privacy@recruitind.com");
     expect(body).toMatch(/canal oficial/i);
     expect(body).toMatch(/acesso aos seus dados pessoais/i);
     expect(body).toMatch(/correção de dados/i);

@@ -7,10 +7,12 @@ const DEV_FALLBACK_KEY = "dev-key-12345";
 
 /**
  * Sempre admin, mesmo se ADMIN_EMAILS não estiver na Vercel.
- * Conta operacional oficial: admin@recrutaindustria.com.
- * Mantém o e-mail legado até a lista ser consolidada só via ADMIN_EMAILS.
+ * Conta operacional oficial (nova): admin@recruitind.com.
+ * Mantém os e-mails atuais até a Fase 2/validação — NÃO remover daqui
+ * antes de confirmar login+2FA do novo endereço.
  */
 const DEFAULT_ADMIN_EMAILS = [
+  "admin@recruitind.com",
   "admin@recrutaindustria.com",
   "recrutaindustria26@gmail.com",
 ];

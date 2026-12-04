@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import {
   DEFAULT_PUBLIC_SITE_ORIGIN,
+  LEGACY_PUBLIC_SITE_ORIGIN,
   PREPARED_INTERNATIONAL_SITE_ORIGIN,
   getSeoSiteOrigin,
   isLegacyPublicOriginActive,
@@ -21,7 +22,7 @@ afterEach(() => {
 });
 
 describe("origem canônica / SEO", () => {
-  it("usa o domínio atual como fallback seguro", () => {
+  it("usa www.recruitind.com como fallback canônico", () => {
     delete process.env.NEXT_PUBLIC_SITE_ORIGIN;
     delete process.env.SITE_ORIGIN;
     delete process.env.APP_URL;
@@ -29,15 +30,17 @@ describe("origem canônica / SEO", () => {
     expect(resolvePublicSiteOrigin()).toBe(DEFAULT_PUBLIC_SITE_ORIGIN);
     expect(getSeoSiteOrigin()).toBe(DEFAULT_PUBLIC_SITE_ORIGIN);
     expect(resolveConfiguredSiteOrigin()).toBe(DEFAULT_PUBLIC_SITE_ORIGIN);
-    expect(isLegacyPublicOriginActive()).toBe(true);
-    expect(isPreparedInternationalOriginActive()).toBe(false);
+    expect(DEFAULT_PUBLIC_SITE_ORIGIN).toBe("https://www.recruitind.com");
+    expect(isLegacyPublicOriginActive()).toBe(false);
+    expect(isPreparedInternationalOriginActive()).toBe(true);
   });
 
-  it("não ativa recruitind.com sem env explícita", () => {
-    delete process.env.NEXT_PUBLIC_SITE_ORIGIN;
-    delete process.env.SITE_ORIGIN;
-    expect(resolvePublicSiteOrigin()).not.toContain("recruitind");
-    expect(getSeoSiteOrigin()).not.toContain("recruitind");
+  it("permite pin do domínio legado via env (transição/rollback)", () => {
+    process.env.NEXT_PUBLIC_SITE_ORIGIN = LEGACY_PUBLIC_SITE_ORIGIN;
+    expect(resolvePublicSiteOrigin()).toBe(LEGACY_PUBLIC_SITE_ORIGIN);
+    expect(getSeoSiteOrigin()).toBe(LEGACY_PUBLIC_SITE_ORIGIN);
+    expect(isLegacyPublicOriginActive()).toBe(true);
+    expect(isPreparedInternationalOriginActive()).toBe(false);
     expect(PREPARED_INTERNATIONAL_SITE_ORIGIN).toContain("recruitind.com");
   });
 
