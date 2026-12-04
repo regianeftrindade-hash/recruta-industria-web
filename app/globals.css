@@ -25,8 +25,8 @@
   --ri-btn-3d-gold-active: inset 0 2px 4px rgba(50, 58, 68, 0.32), 0 1px 0 #5C6570;
   --ri-btn-3d-outline-shadow: var(--ri-btn-3d-gold-shadow);
   --ri-btn-3d-dark-shadow: var(--ri-btn-3d-gold-shadow);
-  /* Logo: sem drop-shadow CSS — a arte já traz o relevo 3D */
-  --ri-logo-shadow: none;
+  /* Sombra discreta no contorno do logo (arte sem fundo) */
+  --ri-logo-shadow: drop-shadow(0 1px 0 rgba(20, 24, 28, 0.18)) drop-shadow(1px 1px 0 rgba(20, 24, 28, 0.1)) drop-shadow(0 2px 3px rgba(20, 24, 28, 0.1));
 }
 
 .ri-locale-bar {

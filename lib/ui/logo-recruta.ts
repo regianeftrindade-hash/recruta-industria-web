@@ -11,7 +11,7 @@ import type { CSSProperties } from "react";
  * Versão de cache-bust dos assets de marca.
  * PNG/WebP públicos ficam 30 dias no CDN — ao trocar a arte, suba este número.
  */
-export const LOGO_ASSET_VERSION = "20261204f";
+export const LOGO_ASSET_VERSION = "20261204g";
 
 /** Arquivos oficiais RecruitInd (cobre + aço) */
 export const LOGO_ASSETS = {
