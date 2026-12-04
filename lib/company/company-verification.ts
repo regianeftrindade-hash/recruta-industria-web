@@ -66,7 +66,7 @@ export function companyVerificationTagStyle(tag: CompanyVerificationTag): {
   if (tag === 'Negado') return { background: '#3d1a1a', color: '#f87171' };
   return {
     background:
-      'radial-gradient(ellipse 120% 55% at 50% 0%, rgba(255,255,255,0.55) 0%, transparent 50%), linear-gradient(180deg, #DEE2E7 0%, #C5CAD1 50%, #AEB4BC 100%)',
+      'radial-gradient(ellipse 120% 55% at 50% 0%, rgba(255,255,255,0.42) 0%, transparent 50%), linear-gradient(180deg, #C0C5CC 0%, #9AA3AD 50%, #7A848E 100%)',
     color: '#1A1F24',
   };
 }

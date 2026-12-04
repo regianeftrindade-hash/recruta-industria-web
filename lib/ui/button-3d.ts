@@ -6,13 +6,13 @@ import {
   STEEL_GRADIENT_MUTED,
 } from "@/lib/theme";
 
-/** Sombras 3D — cinza médio-claro com relevo */
+/** Sombras 3D — cinza médio com relevo */
 export const BUTTON_3D_GOLD_SHADOW =
-  "inset 0 1px 0 rgba(255,255,255,0.75), inset 0 4px 6px rgba(255,255,255,0.28), inset 0 -1px 2px rgba(70,80,90,0.18), 0 3px 0 #8B929A, 0 7px 14px rgba(40,50,60,0.18)";
+  "inset 0 1px 0 rgba(255,255,255,0.55), inset 0 4px 6px rgba(255,255,255,0.2), inset 0 -1px 2px rgba(50,58,68,0.22), 0 3px 0 #5C6570, 0 7px 14px rgba(40,50,60,0.22)";
 
 /** Estado afundado (clique) */
 export const BUTTON_3D_GOLD_SHADOW_ACTIVE =
-  "inset 0 2px 4px rgba(70,80,90,0.28), 0 1px 0 #6E7884";
+  "inset 0 2px 4px rgba(50,58,68,0.32), 0 1px 0 #5C6570";
 
 /** @deprecated Preferir goldButton3DStyle */
 export const BUTTON_3D_OUTLINE_SHADOW = BUTTON_3D_GOLD_SHADOW;
@@ -24,7 +24,7 @@ export const BUTTON_3D_DARK_SHADOW = BUTTON_3D_GOLD_SHADOW;
 export const goldButton3DStyle: CSSProperties = {
   background: STEEL_GRADIENT,
   color: STEEL_BUTTON_TEXT,
-  border: "2px solid #6E7884",
+  border: "2px solid #5C6570",
   fontWeight: 600,
   cursor: "pointer",
   boxShadow: BUTTON_3D_GOLD_SHADOW,
@@ -40,8 +40,8 @@ export const btnGoldStyle: CSSProperties = {
 export const goldButton3DDisabledStyle: CSSProperties = {
   background: STEEL_GRADIENT_DISABLED,
   color: "#414141",
-  border: "2px solid #9AA3AD",
-  boxShadow: "inset 0 1px 0 rgba(255,255,255,0.45), 0 1px 0 #8B929A",
+  border: "2px solid #8B929A",
+  boxShadow: "inset 0 1px 0 rgba(255,255,255,0.4), 0 1px 0 #6E7884",
   cursor: "not-allowed",
   opacity: 0.75,
 };
@@ -50,7 +50,7 @@ export const goldButton3DDisabledStyle: CSSProperties = {
 export const goldButton3DMutedStyle: CSSProperties = {
   background: STEEL_GRADIENT_MUTED,
   color: STEEL_BUTTON_TEXT,
-  border: "2px solid #6E7884",
+  border: "2px solid #5C6570",
   fontWeight: 600,
   cursor: "pointer",
   boxShadow: BUTTON_3D_GOLD_SHADOW,
