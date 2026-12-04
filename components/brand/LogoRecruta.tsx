@@ -43,8 +43,8 @@ export default function LogoRecruta({
         <img
           src={LOGO_ASSETS.wordmark}
           alt={LOGO_PADRAO.ariaLabel}
-          width={1225}
-          height={499}
+          width={986}
+          height={424}
           decoding="async"
           loading={size === "hero" ? "eager" : "lazy"}
           fetchPriority={size === "hero" ? "high" : "auto"}

@@ -1,17 +1,19 @@
 import type { CSSProperties } from "react";
 import {
   COLORS,
+  STEEL_BUTTON_TEXT,
   STEEL_GRADIENT,
   STEEL_GRADIENT_DISABLED,
   STEEL_GRADIENT_MUTED,
 } from "@/lib/theme";
 
-/** Sombras 3D — aço claro (sem fundo quase preto) */
+/** Sombras 3D — aço escuro com relevo e “borda” inferior */
 export const BUTTON_3D_GOLD_SHADOW =
-  "inset 0 1px 0 rgba(255,255,255,0.85), inset 0 5px 8px rgba(255,255,255,0.35), inset 0 -1px 1px rgba(90,100,110,0.18), 0 3px 0 #8B929A, 0 8px 14px rgba(40,50,60,0.16)";
+  "inset 0 1px 0 rgba(255,255,255,0.35), inset 0 4px 6px rgba(255,255,255,0.12), inset 0 -2px 3px rgba(0,0,0,0.28), 0 4px 0 #2A3238, 0 8px 16px rgba(20,24,28,0.35)";
 
+/** Estado afundado (clique) */
 export const BUTTON_3D_GOLD_SHADOW_ACTIVE =
-  "inset 0 2px 3px rgba(90,100,110,0.22), 0 1px 0 #8B929A";
+  "inset 0 3px 6px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.08), 0 1px 0 #1A1F24";
 
 /** @deprecated Preferir goldButton3DStyle */
 export const BUTTON_3D_OUTLINE_SHADOW = BUTTON_3D_GOLD_SHADOW;
@@ -19,11 +21,11 @@ export const BUTTON_3D_OUTLINE_SHADOW = BUTTON_3D_GOLD_SHADOW;
 /** @deprecated Preferir goldButton3DStyle */
 export const BUTTON_3D_DARK_SHADOW = BUTTON_3D_GOLD_SHADOW;
 
-/** Botão aço claro com relevo 3D — padrão único do site */
+/** Botão aço escuro com relevo 3D — padrão único do site */
 export const goldButton3DStyle: CSSProperties = {
   background: STEEL_GRADIENT,
-  color: COLORS.tinta,
-  border: "2px solid #4A5560",
+  color: STEEL_BUTTON_TEXT,
+  border: "2px solid #2A3238",
   fontWeight: 600,
   cursor: "pointer",
   boxShadow: BUTTON_3D_GOLD_SHADOW,
@@ -38,18 +40,18 @@ export const btnGoldStyle: CSSProperties = {
 
 export const goldButton3DDisabledStyle: CSSProperties = {
   background: STEEL_GRADIENT_DISABLED,
-  color: COLORS.branco,
-  border: "2px solid #8A939E",
-  boxShadow: "inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 1px 0 #8B929A",
+  color: "#E8EAED",
+  border: "2px solid #4A5560",
+  boxShadow: "inset 0 1px 0 rgba(255,255,255,0.2), 0 1px 0 #3A424A",
   cursor: "not-allowed",
-  opacity: 0.75,
+  opacity: 0.7,
 };
 
 /** Estado inativo de toggle */
 export const goldButton3DMutedStyle: CSSProperties = {
   background: STEEL_GRADIENT_MUTED,
-  color: COLORS.tinta,
-  border: "2px solid #4A5560",
+  color: STEEL_BUTTON_TEXT,
+  border: "2px solid #2A3238",
   fontWeight: 600,
   cursor: "pointer",
   boxShadow: BUTTON_3D_GOLD_SHADOW,

@@ -216,28 +216,28 @@
 .homeAccessEmpresa .homeAccessRegister {
   align-self: flex-start;
   height: 28px;
-  color: #414141;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex: 0 0 auto;
   padding: 6px 14px;
   border-radius: 999px;
-  border: 2px solid #4A5560;
+  border: 2px solid #2A3238;
   background: var(--ri-steel-gradient);
-  color: #414141;
+  color: var(--ri-btn-text);
   font-size: 0.68rem;
   text-decoration: none;
   box-shadow: var(--ri-btn-3d-gold-shadow);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
   white-space: nowrap;
-  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
 }
 
 .homeAccessEmpresa .homeAccessRegister:hover {
-  background: #D5D8DD;
-  color: #414141;
+  background: var(--ri-steel-gradient-hover);
+  color: var(--ri-btn-text);
   text-decoration: none;
-  filter: none;
+  filter: brightness(1.04);
 }
 
 .empresaAccessLine {
@@ -595,9 +595,9 @@
   box-sizing: border-box;
   padding: 8px 16px;
   border-radius: 999px;
-  border: 2px solid #4A5560;
+  border: 2px solid #2A3238;
   background: var(--ri-steel-gradient);
-  color: #414141;
+  color: var(--ri-btn-text);
   font-family: var(--font-oswald), "Oswald", "Bebas Neue", "Teko", Impact, sans-serif;
   font-weight: 700;
   font-size: 0.7rem;
@@ -607,8 +607,9 @@
   cursor: pointer;
   line-height: 1.2;
   box-shadow: var(--ri-btn-3d-gold-shadow);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
   white-space: nowrap;
-  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease, background 0.15s ease;
 }
 
 .proLoginAcessarTag {
@@ -774,13 +775,14 @@
   padding: 8px 18px;
   border-radius: 7px;
   background: var(--ri-steel-gradient);
-  color: #1A1F24;
+  color: var(--ri-btn-text);
   font-weight: 700;
   font-size: clamp(0.7rem, 0.95vw, 0.82rem);
   text-transform: uppercase;
-  border: 2px solid #5A6570;
+  border: 2px solid #2A3238;
   box-shadow: var(--ri-btn-3d-gold-shadow);
-  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease, background 0.15s ease;
 }
 
 .cardCta:hover,
@@ -788,9 +790,9 @@
 .proLoginRegisterTag:hover,
 .homeAccessEmpresa .homeAccessRegister:hover,
 .homeForgotLink:hover {
-  background: radial-gradient(ellipse 120% 55% at 50% 0%, rgba(255,255,255,0.65) 0%, transparent 50%), linear-gradient(180deg, #EEF1F4 0%, #B8C0C8 48%, #8A939E 100%);
-  color: #1A1F24;
-  filter: brightness(1.05);
+  background: var(--ri-steel-gradient-hover);
+  color: var(--ri-btn-text);
+  filter: brightness(1.04);
 }
 
 .homeAccessGoogle:hover:not(:disabled),

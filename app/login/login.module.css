@@ -454,9 +454,9 @@
   width: 100%;
   padding: 13px 16px;
   background: var(--ri-steel-gradient);
-  color: #1A1F24;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
-  border: 2px solid #4A5560;
+  color: var(--ri-btn-text);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
+  border: 2px solid #2A3238;
   border-radius: 8px;
   cursor: pointer;
   font-family: inherit;
@@ -464,16 +464,16 @@
   font-weight: 700;
   letter-spacing: normal;
   box-shadow: var(--ri-btn-3d-gold-shadow);
-  transition: background-color 0.15s ease, transform 0.12s ease, box-shadow 0.12s ease;
+  transition: background 0.15s ease, transform 0.12s ease, box-shadow 0.12s ease;
 }
 
 .btnPrimary:active:not(:disabled) {
-  transform: translateY(2px);
+  transform: translateY(3px);
   box-shadow: var(--ri-btn-3d-gold-active);
 }
 
 .btnPrimary:hover:not(:disabled) {
-  background: radial-gradient(ellipse 120% 55% at 50% 0%, rgba(255,255,255,0.65) 0%, transparent 50%), linear-gradient(180deg, #EEF1F4 0%, #B8C0C8 48%, #8A939E 100%);
+  background: var(--ri-steel-gradient-hover);
 }
 
 .btnPrimary:disabled {
@@ -489,9 +489,9 @@
   margin-top: 10px;
   cursor: pointer;
   background: var(--ri-steel-gradient);
-  color: #1A1F24;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
-  border: 2px solid #4A5560;
+  color: var(--ri-btn-text);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
+  border: 2px solid #2A3238;
   border-radius: 8px;
   font-family: inherit;
   font-size: 15px;
@@ -502,16 +502,16 @@
   justify-content: center;
   gap: 10px;
   box-shadow: var(--ri-btn-3d-gold-shadow);
-  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.12s ease, box-shadow 0.12s ease;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease, box-shadow 0.12s ease;
 }
 
 .btnGoogle:active:not(:disabled) {
-  transform: translateY(2px);
+  transform: translateY(3px);
   box-shadow: var(--ri-btn-3d-gold-active);
 }
 
 .btnGoogle:hover:not(:disabled) {
-  background: radial-gradient(ellipse 120% 55% at 50% 0%, rgba(255,255,255,0.65) 0%, transparent 50%), linear-gradient(180deg, #EEF1F4 0%, #B8C0C8 48%, #8A939E 100%);
+  background: var(--ri-steel-gradient-hover);
 }
 
 .btnGoogle:disabled {
@@ -531,9 +531,9 @@
   padding: 13px 16px;
   margin-top: 10px;
   background: var(--ri-steel-gradient);
-  color: #1A1F24;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
-  border: 2px solid #4A5560;
+  color: var(--ri-btn-text);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
+  border: 2px solid #2A3238;
   border-radius: 8px;
   cursor: pointer;
   font-family: inherit;
@@ -541,17 +541,17 @@
   font-weight: 700;
   letter-spacing: normal;
   box-shadow: var(--ri-btn-3d-gold-shadow);
-  transition: background-color 0.15s ease, color 0.15s ease, transform 0.12s ease, box-shadow 0.12s ease;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.12s ease, box-shadow 0.12s ease;
 }
 
 .btnSecondary:active {
-  transform: translateY(2px);
+  transform: translateY(3px);
   box-shadow: var(--ri-btn-3d-gold-active);
 }
 
 .btnSecondary:hover {
-  background: radial-gradient(ellipse 120% 55% at 50% 0%, rgba(255,255,255,0.65) 0%, transparent 50%), linear-gradient(180deg, #EEF1F4 0%, #B8C0C8 48%, #8A939E 100%);
-  color: #1A1F24;
+  background: var(--ri-steel-gradient-hover);
+  color: var(--ri-btn-text);
 }
 
 .footer {
