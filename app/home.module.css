@@ -216,28 +216,28 @@
 .homeAccessEmpresa .homeAccessRegister {
   align-self: flex-start;
   height: 28px;
-  color: #414141;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex: 0 0 auto;
   padding: 6px 14px;
   border-radius: 999px;
-  border: 2px solid #4A5560;
+  border: 2px solid #2A3238;
   background: var(--ri-steel-gradient);
-  color: #414141;
+  color: var(--ri-btn-text);
   font-size: 0.68rem;
   text-decoration: none;
   box-shadow: var(--ri-btn-3d-gold-shadow);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
   white-space: nowrap;
-  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
 }
 
 .homeAccessEmpresa .homeAccessRegister:hover {
-  background: #D5D8DD;
-  color: #414141;
+  background: var(--ri-steel-gradient-hover);
+  color: var(--ri-btn-text);
   text-decoration: none;
-  filter: none;
+  filter: brightness(1.04);
 }
 
 .empresaAccessLine {
