@@ -1,23 +1,22 @@
 # DNS e e-mail — recruitind.com (Hostinger)
 
-Medido em 4 de dezembro de 2026, 21h20 (horário de Brasília). O cutover **não foi aplicado**: `recruitind.com` ainda é um domínio estacionado da Hostinger. O site em produção continua em `https://www.recrutaindustria.com`.
+Medido em 4 de dezembro de 2026, 21h46 (horário de Brasília). O domínio novo já serve o aplicativo na Vercel.
 
-## Estado medido (não presumir)
+## Estado medido
 
 | Item | Valor observado |
 |------|-----------------|
-| NS | `nova.dns-parking.com`, `cosmos.dns-parking.com` |
-| A `@` e `www` | `2.57.91.91` |
-| HTTPS | título `Parked Domain name on Hostinger DNS system` (servidor `hcdn`, não Vercel) |
+| Apex `recruitind.com` | A `216.198.79.1` (resolvers 1.1.1.1 e 8.8.8.8) |
+| `www` | CNAME `22f8a0b44cfc3491.vercel-dns-017.com` |
+| HTTPS apex | 308 da Vercel para `https://www.recruitind.com/` |
+| HTTPS www | 200, app de produção, certificado Let's Encrypt (`CN=www.recruitind.com`, válido até 4 mar 2027) |
 | MX | `5 mx1.hostinger.com`, `10 mx2.hostinger.com` |
 | SPF | `v=spf1 include:_spf.mail.hostinger.com ~all` |
 | DKIM | `hostingermail-a._domainkey` e `hostingermail-b._domainkey` publicados |
 | DMARC | `v=DMARC1; p=none` (sem `rua`) |
-| Domínio que já serve o app | `www` → CNAME `cname.vercel-dns.com`; apex → A `76.76.21.21` e `76.76.21.61` |
+| Domínio antigo | `https://www.recrutaindustria.com` continua no ar |
 
-O token disponível neste ambiente **não** acessa o time Vercel `regianes-projects-5e408732`. Não foi possível adicionar o domínio no projeto nem ler as variáveis de Production. Não altere o DNS do site até o painel da Vercel mostrar o registro ao adicionar `recruitind.com` e `www.recruitind.com`.
-
-Instruções manuais. Só publicar o site no domínio novo depois que a Vercel emitir o certificado e as cinco caixas existirem.
+O SMTP não foi trocado: o envio continua na caixa autenticada em `SMTP_USER`. As cinco caixas `@recruitind.com` ainda não foram testadas daqui. Webhooks de pagamento continuam no domínio antigo, que segue ativo.
 
 Painel: **Hostinger → Domínios → recruitind.com → DNS / Zona DNS**
 (ou **E-mails → Domínio → Domain settings**).
