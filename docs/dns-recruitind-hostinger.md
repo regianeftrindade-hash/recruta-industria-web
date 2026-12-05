@@ -1,6 +1,23 @@
 # DNS e e-mail — recruitind.com (Hostinger)
 
-Instruções manuais. **Não aplicar automaticamente.** Só publicar após a proprietária autorizar o cutover e as caixas existirem.
+Medido em 4 de dezembro de 2026, 21h20 (horário de Brasília). O cutover **não foi aplicado**: `recruitind.com` ainda é um domínio estacionado da Hostinger. O site em produção continua em `https://www.recrutaindustria.com`.
+
+## Estado medido (não presumir)
+
+| Item | Valor observado |
+|------|-----------------|
+| NS | `nova.dns-parking.com`, `cosmos.dns-parking.com` |
+| A `@` e `www` | `2.57.91.91` |
+| HTTPS | título `Parked Domain name on Hostinger DNS system` (servidor `hcdn`, não Vercel) |
+| MX | `5 mx1.hostinger.com`, `10 mx2.hostinger.com` |
+| SPF | `v=spf1 include:_spf.mail.hostinger.com ~all` |
+| DKIM | `hostingermail-a._domainkey` e `hostingermail-b._domainkey` publicados |
+| DMARC | `v=DMARC1; p=none` (sem `rua`) |
+| Domínio que já serve o app | `www` → CNAME `cname.vercel-dns.com`; apex → A `76.76.21.21` e `76.76.21.61` |
+
+O token disponível neste ambiente **não** acessa o time Vercel `regianes-projects-5e408732`. Não foi possível adicionar o domínio no projeto nem ler as variáveis de Production. Não altere o DNS do site até o painel da Vercel mostrar o registro ao adicionar `recruitind.com` e `www.recruitind.com`.
+
+Instruções manuais. Só publicar o site no domínio novo depois que a Vercel emitir o certificado e as cinco caixas existirem.
 
 Painel: **Hostinger → Domínios → recruitind.com → DNS / Zona DNS**
 (ou **E-mails → Domínio → Domain settings**).
@@ -9,12 +26,14 @@ Só pode existir **um** SPF e **um** DMARC no apex.
 
 ## 1. Site (Vercel)
 
-Após adicionar o domínio no projeto Vercel, use os valores que o painel Vercel mostrar. Em geral:
+1. Vercel → projeto `recruta-industria-web` → Settings → Domains → adicionar `recruitind.com` e `www.recruitind.com`.
+2. Copiar **exatamente** o A e o CNAME que esse painel mostrar. Não usar o IP `2.57.91.91` (é o estacionamento).
+3. Referência do domínio que já funciona neste projeto (confirmar no painel; a Vercel é a autoridade): `www` CNAME `cname.vercel-dns.com`; apex A `76.76.21.21` e `76.76.21.61`.
 
-| Tipo | Nome | Conteúdo (típico) | Finalidade |
-|------|------|-------------------|------------|
-| A | `@` | IP indicado pela Vercel (ex.: `76.76.21.21`) | Apex → Vercel |
-| CNAME | `www` | `cname.vercel-dns.com` | `www.recruitind.com` |
+| Tipo | Nome | Conteúdo | Finalidade |
+|------|------|----------|------------|
+| A | `@` | o IP que a Vercel mostrar ao adicionar o domínio | Apex → Vercel |
+| CNAME | `www` | o host que a Vercel mostrar (hoje o site ativo usa `cname.vercel-dns.com`) | `www.recruitind.com` |
 
 Canônico da aplicação: `https://www.recruitind.com`. O código em `proxy.ts` redireciona apex → www quando a origem ativa for o domínio canônico.
 
