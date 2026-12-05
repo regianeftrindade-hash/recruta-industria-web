@@ -213,17 +213,22 @@
 
 .ri-company-dash .ri-dash-btn-secondary {
   background: var(--ri-steel-gradient) !important;
-  color: #414141 !important;
-  border: 2px solid #4A5560 !important;
+  color: var(--ri-btn-text) !important;
+  border: 2px solid #6E7884 !important;
   box-shadow: var(--ri-btn-3d-gold-shadow) !important;
   font-weight: 600;
   font-family: inherit;
 }
 
 .ri-company-dash .ri-dash-btn-secondary:hover {
-  border-color: var(--dash-text-muted) !important;
-  color: var(--dash-text) !important;
-  background: rgba(255, 255, 255, 0.04) !important;
+  border-color: #6E7884 !important;
+  color: var(--ri-btn-text) !important;
+  background: var(--ri-steel-gradient-hover) !important;
+}
+
+.ri-company-dash .ri-dash-btn-secondary:active:not(:disabled) {
+  transform: translateY(3px) !important;
+  box-shadow: var(--ri-btn-3d-gold-active) !important;
 }
 
 /* Profissional: densidade + hierarquia (ouro só em h1/métricas/CTAs) */
@@ -281,17 +286,17 @@
 
 .ri-dash-prof .ri-dash-btn-secondary {
   background: var(--ri-steel-gradient) !important;
-  color: #414141 !important;
-  border: 2px solid #4A5560 !important;
+  color: var(--ri-btn-text) !important;
+  border: 2px solid #6E7884 !important;
   box-shadow: var(--ri-btn-3d-gold-shadow) !important;
   font-weight: 600;
   font-family: inherit;
 }
 
 .ri-dash-prof .ri-dash-btn-secondary:hover {
-  border-color: #4A5560 !important;
-  color: #000 !important;
-  background: var(--ri-steel-gradient) !important;
+  border-color: #6E7884 !important;
+  color: var(--ri-btn-text) !important;
+  background: var(--ri-steel-gradient-hover) !important;
 }
 
 /* Botões da página profissional: sombra, relevo 3D e aperto */

@@ -10,7 +10,7 @@ import {
 interface LogoRecrutaProps {
   size?: LogoSize;
   as?: "h1" | "h2" | "div" | "span";
-  /** Mantido por compatibilidade — a arte oficial já inclui o relevo 3D */
+  /** Mantido por compatibilidade — sem sombra CSS; a arte já tem o relevo 3D */
   depth?: boolean;
   style?: CSSProperties;
   className?: string;
@@ -43,8 +43,8 @@ export default function LogoRecruta({
         <img
           src={LOGO_ASSETS.wordmark}
           alt={LOGO_PADRAO.ariaLabel}
-          width={1225}
-          height={499}
+          width={1045}
+          height={458}
           decoding="async"
           loading={size === "hero" ? "eager" : "lazy"}
           fetchPriority={size === "hero" ? "high" : "auto"}

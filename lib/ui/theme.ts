@@ -6,30 +6,33 @@ export const COLORS = {
   preto: "#E8EAED",
   /** Fundo de cards / painéis (um pouco mais escuro que o fundo) */
   cardBg: "#D5D8DD",
-  /** Texto em botões de aço (prata azulada) — não usar como fundo */
+  /** Texto escuro de UI (não é cor de botão) */
   tinta: "#1A1F24",
   /** @deprecated nome legado — cinza médio de UI */
-  dourado: "#8B929A",
-  /** @deprecated nome legado — cinza escuro (bordas / selecionado) */
-  douradoEscuro: "#4A5560",
+  dourado: "#9AA3AD",
+  /** @deprecated nome legado — cinza de borda */
+  douradoEscuro: "#6E7884",
   prata: "#C8CDD4",
-  prataEscuro: "#8B929A",
+  prataEscuro: "#9AA3AD",
   branco: "#414141",
   textoSuave: "#414141",
 } as const;
 
 /**
- * Aço azulado polido (referência aprovada) —
- * liso, brilho no topo, SEM faixas/listas.
+ * Aço cinza médio — contraste claro no fundo, sem o quase-preto anterior.
+ * Brilho no topo; SEM faixas/listas.
  */
 export const STEEL_GRADIENT =
-  "radial-gradient(ellipse 120% 55% at 50% 0%, rgba(255,255,255,0.65) 0%, transparent 50%), linear-gradient(180deg, #F5F6F8 0%, #D8DCE2 52%, #B8C0C9 100%)";
+  "radial-gradient(ellipse 120% 55% at 50% 0%, rgba(255,255,255,0.42) 0%, transparent 50%), linear-gradient(180deg, #C0C5CC 0%, #9AA3AD 50%, #7A848E 100%)";
 
 export const STEEL_GRADIENT_MUTED =
-  "linear-gradient(180deg, #EEF0F3 0%, #C8CDD4 100%)";
+  "linear-gradient(180deg, #B0B6BE 0%, #8B929A 100%)";
 
 export const STEEL_GRADIENT_DISABLED =
-  "linear-gradient(180deg, #F0F2F4 0%, #D0D4DA 100%)";
+  "linear-gradient(180deg, #D5D8DD 0%, #B0B6BE 100%)";
+
+/** Texto em botões de aço médio */
+export const STEEL_BUTTON_TEXT = "#1A1F24";
 
 /** Display (títulos de marca / home) — não usar em corpo de painéis */
 export const DISPLAY_FONT_STACK =
@@ -72,18 +75,18 @@ export const GOLD_GRADIENT_DISABLED = STEEL_GRADIENT_DISABLED;
 
 export const goldButtonStyle: CSSProperties = {
   background: STEEL_GRADIENT,
-  color: COLORS.tinta,
-  border: "2px solid #4A5560",
+  color: STEEL_BUTTON_TEXT,
+  border: "2px solid #6E7884",
   fontWeight: 600,
   cursor: "pointer",
   boxShadow:
-    "inset 0 1px 0 rgba(255,255,255,0.85), inset 0 5px 8px rgba(255,255,255,0.35), inset 0 -1px 1px rgba(90,100,110,0.18), 0 3px 0 #8B929A, 0 8px 14px rgba(40,50,60,0.16)",
+    "inset 0 1px 0 rgba(255,255,255,0.55), inset 0 4px 6px rgba(255,255,255,0.2), inset 0 -1px 2px rgba(50,58,68,0.22), 0 3px 0 #5C6570, 0 7px 14px rgba(40,50,60,0.22)",
 };
 
 export const inputStyle: CSSProperties = {
   padding: "12px",
   borderRadius: 10,
-  border: "2px solid #4A5560",
+  border: "2px solid #6E7884",
   background: "#FFFEFB",
   color: COLORS.branco,
   fontFamily: READABLE_FONT_STACK,
@@ -95,7 +98,7 @@ export const inputStyle: CSSProperties = {
 
 export const cardStyle: CSSProperties = {
   background: COLORS.cardBg,
-  border: "2px solid #4A5560",
+  border: "2px solid #6E7884",
   borderRadius: "14px",
   color: COLORS.branco,
 };
