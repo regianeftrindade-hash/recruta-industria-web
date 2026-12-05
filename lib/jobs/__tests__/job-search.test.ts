@@ -123,4 +123,41 @@ describe("busca pública de vagas", () => {
       '"currency":"USD"',
     );
   });
+
+  it("filtra por cargo no título da vaga", () => {
+    const filters = parseJobSearch({ cargo: "Operador CNC" });
+    expect(filters.role).toBe("Operador CNC");
+    const text = JSON.stringify(publicJobWhere(filters));
+    expect(text).toContain('"title":{"contains":"Operador CNC"');
+  });
+
+  it("filtra por segmento industrial com sinônimos em título/descrição", () => {
+    const filters = parseJobSearch({ segmento: "Automotiva" });
+    expect(filters.segment).toBe("Automotiva");
+    const text = JSON.stringify(publicJobWhere(filters));
+    expect(text).toContain("Automotiva");
+    expect(text).toContain("Automotivo");
+    expect(text).toContain('"description"');
+    expect(text).toContain('"observations"');
+  });
+
+  it("combina cargo, segmento e localização", () => {
+    const filters = parseJobSearch({
+      cargo: "Soldador",
+      segmento: "Metalúrgica",
+      pais: "BR",
+      estado: "SP",
+      cidade: "Campinas",
+    });
+    expect(filters.role).toBe("Soldador");
+    expect(filters.segment).toBe("Metalúrgica");
+    expect(filters.countryCode).toBe("BR");
+    const text = JSON.stringify(publicJobWhere(filters));
+    expect(text).toContain("Soldador");
+    expect(text).toContain("Metalúrgica");
+    expect(text).toContain("Metalúrgico");
+    expect(text).toContain('"countryCode":"BR"');
+    expect(text).toContain("Campinas");
+    expect(text).toContain("/SP");
+  });
 });

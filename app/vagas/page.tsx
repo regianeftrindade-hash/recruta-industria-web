@@ -1,9 +1,10 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import LogoRecruta from "@/app/components/LogoRecruta";
-import { countPublicJobs, searchPublicJobs } from "@/lib/jobs/job-posting-db";
+import { countPublicJobs, listPublishedJobTitles, searchPublicJobs } from "@/lib/jobs/job-posting-db";
 import { CONTRACT_TYPES, WORK_MODES } from "@/lib/jobs/job-posting";
 import { parseJobSearch } from "@/lib/jobs/job-search";
+import { SEGMENTOS_INDUSTRIA } from "@/lib/jobs/job-segment-match";
 import { paginasDaBarra } from "@/lib/jobs/paginate-list";
 import { jobApplicationDeadline } from "@/lib/jobs/public-job-display";
 import {
@@ -18,6 +19,7 @@ import {
 import { caminhoDeVolta, hrefComVolta } from "@/lib/jobs/job-return-path";
 import "@/lib/i18n/active-locale.server";
 import { bindLocale } from "@/lib/i18n/active-locale";
+import { rotuloOpcao } from "@/lib/i18n/option-label";
 import { resolveInterfaceLocale } from "@/lib/i18n/resolve-interface-locale";
 import { t } from "@/lib/i18n/translate";
 import type { MessageKey } from "@/lib/i18n/messages/pt-BR";
@@ -80,7 +82,15 @@ export default async function VagasPage({
   const filters = parseJobSearch(aplicarFaixaSalarial(params));
   let total = 0;
   let jobs: Awaited<ReturnType<typeof searchPublicJobs>> = [];
+  let titles: string[] = [];
   let error = "";
+
+  try {
+    titles = await listPublishedJobTitles();
+  } catch (titlesError) {
+    console.error("Erro ao carregar títulos para filtro de cargo:", titlesError);
+    titles = [];
+  }
 
   try {
     total = await countPublicJobs(filters);
@@ -124,6 +134,32 @@ export default async function VagasPage({
         <label className={styles.fieldWide}>
           {text("surface.jobs.keyword")}
           <input className={styles.control} name="q" defaultValue={valor(params, "q")} maxLength={80} placeholder={text("surface.jobs.keyword")} />
+        </label>
+        <label>
+          {text("surface.jobs.role")}
+          <input
+            className={styles.control}
+            name="cargo"
+            list="vagas-cargos"
+            defaultValue={valor(params, "cargo")}
+            maxLength={160}
+            placeholder={text("surface.jobs.rolePlaceholder")}
+            autoComplete="off"
+          />
+          <datalist id="vagas-cargos">
+            {titles.map((title) => (
+              <option key={title} value={title} />
+            ))}
+          </datalist>
+        </label>
+        <label>
+          {text("surface.jobs.segment")}
+          <select className={styles.control} name="segmento" defaultValue={valor(params, "segmento")}>
+            <option value="">{text("surface.jobs.allSegments")}</option>
+            {SEGMENTOS_INDUSTRIA.map((segmento) => (
+              <option key={segmento} value={segmento}>{rotuloOpcao(segmento)}</option>
+            ))}
+          </select>
         </label>
         <VagasLocationFilters
           initialCountry={paisFiltro}

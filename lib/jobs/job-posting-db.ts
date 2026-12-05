@@ -520,6 +520,31 @@ export async function listPublicJobs(): Promise<PublicJob[]> {
   return searchPublicJobs(parseJobSearch({}));
 }
 
+/** Títulos distintos de vagas publicadas — opções do filtro de cargo. */
+export async function listPublishedJobTitles(limit = 200): Promise<string[]> {
+  await ensureInternationalDefaultsColumns();
+  await ensureJobApplicationWhatsappColumn();
+  const take = Number.isFinite(limit) ? Math.max(1, Math.min(Math.floor(limit), 500)) : 200;
+  const rows = await prisma.jobPosting.findMany({
+    where: { status: "PUBLISHED", title: { not: "" } },
+    select: { title: true },
+    distinct: ["title"],
+    orderBy: { title: "asc" },
+    take,
+  });
+  const seen = new Set<string>();
+  const titles: string[] = [];
+  for (const row of rows) {
+    const title = row.title.trim();
+    if (!title) continue;
+    const key = title.toLocaleLowerCase("pt-BR");
+    if (seen.has(key)) continue;
+    seen.add(key);
+    titles.push(title);
+  }
+  return titles;
+}
+
 export async function getPublicJob(id: string): Promise<PublicJob | null> {
   await ensureJobApplicationWhatsappColumn();
   const jobId = assertJobId(id);
