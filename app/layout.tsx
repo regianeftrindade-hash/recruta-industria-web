@@ -26,7 +26,7 @@ import {
   SYMBOL_ASSET_VERSION,
 } from "@/lib/site/brand";
 import { siteEmails } from "@/lib/site/emails";
-import { getSeoSiteOrigin } from "@/lib/site/origin";
+import { indexableSiteOrigin } from "@/lib/site/origin";
 import { organizationSameAs } from "@/lib/site/social";
 
 const geistSans = Geist({
@@ -62,7 +62,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const twitterDescription = t("seo.site.twitterDescription", locale);
   const ogLocale = locale === "pt-BR" ? "pt_BR" : locale.replace("-", "_");
   const brand = activeBrandName();
-  const siteOrigin = getSeoSiteOrigin();
+  const siteOrigin = indexableSiteOrigin();
 
   return {
     metadataBase: new URL(siteOrigin),
@@ -173,7 +173,7 @@ export default async function RootLayout({
   bindLocale(locale);
   // Um idioma só — hidrata o cliente sem Suspense/tela vazia; JS inicial continua sem os 11 JSON.
   const foreignCatalog = await loadForeignCatalog(locale);
-  const siteOrigin = getSeoSiteOrigin();
+  const siteOrigin = indexableSiteOrigin();
   const brand = activeBrandName();
   const emails = siteEmails();
   const sameAs = organizationSameAs();

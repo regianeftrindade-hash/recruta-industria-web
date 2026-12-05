@@ -4,6 +4,7 @@ import {
   LEGACY_PUBLIC_SITE_ORIGIN,
   PREPARED_INTERNATIONAL_SITE_ORIGIN,
   getSeoSiteOrigin,
+  indexableSiteOrigin,
   isLegacyPublicOriginActive,
   isPreparedInternationalOriginActive,
   resolveConfiguredSiteOrigin,
@@ -42,6 +43,7 @@ describe("origem canônica / SEO", () => {
     expect(isLegacyPublicOriginActive()).toBe(true);
     expect(isPreparedInternationalOriginActive()).toBe(false);
     expect(PREPARED_INTERNATIONAL_SITE_ORIGIN).toContain("recruitind.com");
+    expect(indexableSiteOrigin()).toBe(DEFAULT_PUBLIC_SITE_ORIGIN);
   });
 
   it("respeita NEXT_PUBLIC_SITE_ORIGIN quando configurada", () => {

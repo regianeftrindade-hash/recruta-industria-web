@@ -17,6 +17,17 @@ describe("link público da vaga", () => {
     expect(publicJobUrl(JOB_ID)).toBe(`https://www.recruitind.com/vagas/${JOB_ID}`);
   });
 
+  it("não aponta a vaga para o domínio antigo mesmo com a env legada", () => {
+    const previous = process.env.NEXT_PUBLIC_SITE_ORIGIN;
+    process.env.NEXT_PUBLIC_SITE_ORIGIN = "https://www.recrutaindustria.com";
+    try {
+      expect(publicJobUrl(JOB_ID)).toBe(`https://www.recruitind.com/vagas/${JOB_ID}`);
+    } finally {
+      if (previous == null) delete process.env.NEXT_PUBLIC_SITE_ORIGIN;
+      else process.env.NEXT_PUBLIC_SITE_ORIGIN = previous;
+    }
+  });
+
   it("monta o Facebook só com a URL pública", () => {
     const url = facebookShareUrl(JOB_ID);
     expect(url.startsWith("https://www.facebook.com/sharer/sharer.php?u=")).toBe(true);

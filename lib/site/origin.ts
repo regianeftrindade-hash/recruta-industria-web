@@ -68,6 +68,23 @@ export function getSeoSiteOrigin(env: NodeJS.ProcessEnv = process.env): string {
 }
 
 /**
+ * Origem que pode ir para o Google (canonical, sitemap, hreflang, vaga pública).
+ * Um pin de rollback no domínio antigo não pode virar URL canônica.
+ */
+export function indexableSiteOrigin(env: NodeJS.ProcessEnv = process.env): string {
+  const origin = getSeoSiteOrigin(env);
+  try {
+    const host = new URL(origin).hostname.toLowerCase();
+    if (host === LEGACY_PUBLIC_SITE_APEX || host.endsWith(`.${LEGACY_PUBLIC_SITE_APEX}`)) {
+      return DEFAULT_PUBLIC_SITE_ORIGIN;
+    }
+  } catch {
+    return DEFAULT_PUBLIC_SITE_ORIGIN;
+  }
+  return origin;
+}
+
+/**
  * Origem pública de marca. Mesma regra do canônico — NEXTAUTH_URL não desvia SEO/vagas.
  * Preferir este helper (ou getSeoSiteOrigin) em links absolutos públicos.
  */

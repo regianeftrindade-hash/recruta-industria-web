@@ -25,7 +25,8 @@ describe("completion + SEO i18n keys", () => {
     expect(t("rest.completion.percent").includes("{percent}")).toBe(true);
     bindLocale("en");
     expect(t("rest.completion.title", "en")).toMatch(/Full profile|profile/i);
-    expect(t("seo.site.titleDefault", "en")).toContain("Recruta Indústria");
+    expect(t("seo.site.titleDefault", "en")).toContain("RecruitInd");
+    expect(t("seo.site.titleDefault", "en")).not.toContain("Recruta Indústria");
     bindLocale("pt-BR");
   });
 
