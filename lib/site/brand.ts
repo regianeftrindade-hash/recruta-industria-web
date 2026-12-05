@@ -20,6 +20,9 @@ export const BRAND_SHORT_NAME = "RecruitInd";
 /** Nome curto legado. */
 export const BRAND_LOCAL_SHORT_NAME = "Recruta";
 
+/** Cache do símbolo oficial no favicon e nos ícones PWA. Não altera o logotipo. */
+export const SYMBOL_ASSET_VERSION = "20261205a";
+
 /**
  * Marca ativa na UI/metadados.
  * Padrão = RecruitInd. Override via NEXT_PUBLIC_BRAND_NAME.

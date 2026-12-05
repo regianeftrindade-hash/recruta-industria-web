@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { activeBrandShortName } from "@/lib/site/brand";
+import { SYMBOL_ASSET_VERSION, activeBrandShortName } from "@/lib/site/brand";
 
 export default function ManifestInjector() {
   useEffect(() => {
@@ -18,11 +18,11 @@ export default function ManifestInjector() {
     if (!appleTouch) {
       const link = document.createElement("link");
       link.rel = "apple-touch-icon";
-      link.href = "/icons/ri-apple-touch.png";
+      link.href = `/icons/ri-apple-touch.png?v=${SYMBOL_ASSET_VERSION}`;
       link.setAttribute("sizes", "180x180");
       document.head.appendChild(link);
     } else {
-      (appleTouch as HTMLLinkElement).href = "/icons/ri-apple-touch.png";
+      (appleTouch as HTMLLinkElement).href = `/icons/ri-apple-touch.png?v=${SYMBOL_ASSET_VERSION}`;
     }
 
     const metaTags = [

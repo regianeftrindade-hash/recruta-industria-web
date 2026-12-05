@@ -23,6 +23,7 @@ import {
   BRAND_LOCAL_NAME,
   activeBrandName,
   activeBrandShortName,
+  SYMBOL_ASSET_VERSION,
 } from "@/lib/site/brand";
 import { siteEmails } from "@/lib/site/emails";
 import { getSeoSiteOrigin } from "@/lib/site/origin";
@@ -125,14 +126,14 @@ export async function generateMetadata(): Promise<Metadata> {
     manifest: "/manifest.webmanifest",
     icons: {
       icon: [
-        { url: "/favicon-ri.ico", sizes: "48x48" },
-        { url: "/icons/ri-16.png", sizes: "16x16", type: "image/png" },
-        { url: "/icons/ri-32.png", sizes: "32x32", type: "image/png" },
-        { url: "/icons/ri-192.png", sizes: "192x192", type: "image/png" },
-        { url: "/icons/ri-512.png", sizes: "512x512", type: "image/png" },
+        { url: `/favicon-ri.ico?v=${SYMBOL_ASSET_VERSION}`, sizes: "48x48" },
+        { url: `/icons/ri-16.png?v=${SYMBOL_ASSET_VERSION}`, sizes: "16x16", type: "image/png" },
+        { url: `/icons/ri-32.png?v=${SYMBOL_ASSET_VERSION}`, sizes: "32x32", type: "image/png" },
+        { url: `/icons/ri-192.png?v=${SYMBOL_ASSET_VERSION}`, sizes: "192x192", type: "image/png" },
+        { url: `/icons/ri-512.png?v=${SYMBOL_ASSET_VERSION}`, sizes: "512x512", type: "image/png" },
       ],
-      apple: [{ url: "/icons/ri-apple-touch.png", sizes: "180x180", type: "image/png" }],
-      shortcut: ["/icons/ri-192.png"],
+      apple: [{ url: `/icons/ri-apple-touch.png?v=${SYMBOL_ASSET_VERSION}`, sizes: "180x180", type: "image/png" }],
+      shortcut: [`/icons/ri-192.png?v=${SYMBOL_ASSET_VERSION}`],
     },
     appleWebApp: {
       capable: true,

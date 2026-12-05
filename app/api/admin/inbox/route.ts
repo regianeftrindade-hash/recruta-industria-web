@@ -6,7 +6,7 @@ import {
   fetchInboxMessages,
   markInboxMessageSeen,
 } from '@/lib/admin/inbox';
-import { isEmailConfigured, sendEmail } from '@/lib/email';
+import { getRecrutaSupportEmail, isEmailConfigured, sendEmail } from '@/lib/email';
 
 function escapeHtml(value: string): string {
   return value
@@ -127,6 +127,7 @@ export async function POST(request: NextRequest) {
       subject,
       text: fullText,
       html,
+      replyTo: getRecrutaSupportEmail(),
       inReplyTo: detail.message.messageId || undefined,
       references: detail.message.messageId || undefined,
     });

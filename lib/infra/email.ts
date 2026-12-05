@@ -4,7 +4,7 @@ import type { Transporter } from "nodemailer";
 import type SMTPTransport from "nodemailer/lib/smtp-transport";
 import MailComposer from "nodemailer/lib/mail-composer";
 import { brandFromHeader } from "@/lib/site/brand";
-import { DEFAULT_EMAIL_ADMIN_ALIAS, siteEmails } from "@/lib/site/emails";
+import { DEFAULT_EMAIL_ADMIN_ALIAS, DEFAULT_EMAIL_CONTACT, siteEmails } from "@/lib/site/emails";
 
 // Vercel/Node às vezes tenta IPv6 primeiro; Hostinger responde melhor em IPv4.
 try {
@@ -212,7 +212,15 @@ export function resolveSmtpReplyTo(
   const explicit = unquoteEnv(optionsReplyTo);
   if (explicit.includes("@")) return extractEmailAddress(explicit) || explicit;
   const configured = unquoteEnv(siteEmails(env).replyTo);
-  if (configured.includes("@")) return extractEmailAddress(configured) || configured;
+  if (configured.includes("@")) {
+    const addr = extractEmailAddress(configured) || configured;
+    // Caixa antiga no Reply-To padrão desvia a resposta do usuário.
+    // O Reply-To explícito do caller (e-mail da empresa/profissional) permanece.
+    if (addr.toLowerCase().endsWith("@recrutaindustria.com")) {
+      return DEFAULT_EMAIL_CONTACT;
+    }
+    return addr;
+  }
   return undefined;
 }
 
@@ -417,13 +425,15 @@ export async function sendEmailKeepingRaw(
   return { ok: true, raw };
 }
 
-/** Caixa de contato Recruta Indústria (mensagens de empresas pagas). */
-export function getRecrutaSupportEmail(): string {
-  const emails = siteEmails();
-  return (
-    unquoteEnv(process.env.SUPPORT_EMAIL)
-    || unquoteEnv(process.env.CONTACT_EMAIL)
-    || unquoteEnv(process.env.SMTP_USER)
-    || emails.contact
-  );
+/**
+ * Destino das mensagens administrativas (formulário da empresa).
+ * Não usa SMTP_USER, CONTACT_EMAIL nem SUPPORT_EMAIL: em produção esses
+ * valores ainda podem ser a caixa antiga, e o envelope SMTP continua nela.
+ * Só aceita um alias explícito em @recruitind.com; caso contrário, admin@.
+ */
+export function getRecrutaSupportEmail(env: NodeJS.ProcessEnv = process.env): string {
+  const configured = siteEmails(env).adminAlias.trim();
+  const addr = extractEmailAddress(configured) || configured;
+  if (addr.toLowerCase().endsWith("@recruitind.com")) return addr;
+  return DEFAULT_EMAIL_ADMIN_ALIAS;
 }

@@ -1,9 +1,10 @@
 import { afterEach, describe, expect, it } from "vitest";
 import {
+  getRecrutaSupportEmail,
   resolveSmtpFromHeader,
   resolveSmtpReplyTo,
 } from "@/lib/infra/email";
-import { DEFAULT_EMAIL_CONTACT } from "@/lib/site/emails";
+import { DEFAULT_EMAIL_ADMIN_ALIAS, DEFAULT_EMAIL_CONTACT } from "@/lib/site/emails";
 
 const ORIGINAL = { ...process.env };
 
@@ -49,5 +50,26 @@ describe("From / Reply-To centralizados", () => {
     delete process.env.CONTACT_EMAIL;
     expect(resolveSmtpReplyTo(undefined)).toBe(DEFAULT_EMAIL_CONTACT);
     expect(resolveSmtpReplyTo(undefined)).toBe("contact@recruitind.com");
+  });
+
+  it("Reply-To padrão não devolve a caixa antiga", () => {
+    process.env.EMAIL_REPLY_TO = "contato@recrutaindustria.com";
+    expect(resolveSmtpReplyTo(undefined)).toBe("contact@recruitind.com");
+    expect(resolveSmtpReplyTo("empresa@cliente.com")).toBe("empresa@cliente.com");
+  });
+
+  it("contato da empresa vai para admin@ mesmo com SMTP e contato antigos", () => {
+    process.env.SMTP_USER = "contato@recrutaindustria.com";
+    process.env.CONTACT_EMAIL = "contato@recrutaindustria.com";
+    process.env.SUPPORT_EMAIL = "suporte@recrutaindustria.com";
+    process.env.EMAIL_CONTACT = "contato@recrutaindustria.com";
+    process.env.EMAIL_ADMIN_ALIAS = "recrutamento@recrutaindustria.com";
+    expect(getRecrutaSupportEmail()).toBe(DEFAULT_EMAIL_ADMIN_ALIAS);
+    expect(getRecrutaSupportEmail()).toBe("admin@recruitind.com");
+  });
+
+  it("alias admin no domínio novo é respeitado", () => {
+    process.env.EMAIL_ADMIN_ALIAS = "admin@recruitind.com";
+    expect(getRecrutaSupportEmail()).toBe("admin@recruitind.com");
   });
 });
