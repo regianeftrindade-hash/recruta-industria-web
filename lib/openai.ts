@@ -81,9 +81,17 @@ export function getAiReadiness(): AiReadiness {
   return { featureEnabled, apiKeyConfigured, ready, message };
 }
 
+/** Mensagem amigável (nunca lança) quando a IA não está pronta. */
+export function getAiUnavailableMessage(): string {
+  return getAiReadiness().message || AI_UNAVAILABLE_MESSAGES.notReady;
+}
+
 let clientSingleton: OpenAI | null = null;
 
-/** Cliente OpenAI singleton (servidor). Null se não houver chave. */
+/**
+ * Instância do SDK oficial. Retorna null se a chave não existir
+ * (não lança — chamador decide mensagem amigável).
+ */
 export function getOpenAiClient(): OpenAI | null {
   const apiKey = getOpenAiApiKey();
   if (!apiKey) return null;
