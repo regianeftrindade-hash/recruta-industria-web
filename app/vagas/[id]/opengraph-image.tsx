@@ -2,14 +2,14 @@ import { ImageResponse } from "next/og";
 import { getPublicJobView } from "@/lib/jobs/job-posting-db";
 import { usefulShareFacts } from "@/lib/jobs/public-job-link";
 
-export const alt = "Oportunidade no Recruta Indústria";
+export const alt = "Oportunidade no RecruitInd";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default async function OpenGraphImage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   let title = "Oportunidade";
-  let detail = "Recruta Indústria";
+  let detail = "RecruitInd";
   let facts = "";
 
   try {
@@ -55,7 +55,7 @@ export default async function OpenGraphImage({ params }: { params: Promise<{ id:
           }}
         >
           <div style={{ display: "flex", fontSize: 22, color: "#4A5560", fontWeight: 700 }}>
-            RECRUTA INDÚSTRIA
+            RECRUITIND
           </div>
           <div
             style={{
