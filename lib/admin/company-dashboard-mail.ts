@@ -3,7 +3,7 @@
 export const COMPANY_DASHBOARD_SUBJECT_RE = /^(?:\s*Re:\s*)*\[Empresa\b/i;
 
 export const COMPANY_DASHBOARD_BODY_MARKER =
-  'Nova mensagem da empresa via painel Recruta Indústria';
+  'Nova mensagem da empresa via painel RecruitInd';
 
 export const COMPANY_DASHBOARD_HEADER = 'X-Recruta-Source';
 export const COMPANY_DASHBOARD_HEADER_VALUE = 'company-dashboard-contact';
