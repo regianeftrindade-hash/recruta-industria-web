@@ -49,6 +49,8 @@ export const FAIXAS_SALARIO_VAGA: Array<{
 
 const CHAVES_FILTRO = [
   "q",
+  "cargo",
+  "segmento",
   "cidade",
   "estado",
   "pais",
