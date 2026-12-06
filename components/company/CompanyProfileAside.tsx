@@ -265,7 +265,7 @@ export default function CompanyProfileAside({ compact = false }: { compact?: boo
             }}
           >
             <p style={{ margin: "0 0 8px", fontSize: 13, fontWeight: 800, color: "#000", lineHeight: 1.35 }}>{exactUi("Verificação de empresas: proteção para todos")}</p>
-            <p style={{ margin: 0, fontSize: 12, color: "#414141", lineHeight: 1.5 }}>{exactUi("Golpistas podem utilizar nomes de empresas reais sem autorização para publicar falsas vagas e aplicar golpes. A verificação documental ajuda a proteger os candidatos contra fraudes e as empresas contra o uso indevido de seus nomes e identidades, tornando o Recruta Indústria um ambiente mais seguro e confiável.")}</p>
+            <p style={{ margin: 0, fontSize: 12, color: "#414141", lineHeight: 1.5 }}>{exactUi("Golpistas podem utilizar nomes de empresas reais sem autorização para publicar falsas vagas e aplicar golpes. A verificação documental ajuda a proteger os candidatos contra fraudes e as empresas contra o uso indevido de seus nomes e identidades, tornando o RecruitInd um ambiente mais seguro e confiável.")}</p>
           </div>
 
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(140px, 1fr))", gap: 6 }}>

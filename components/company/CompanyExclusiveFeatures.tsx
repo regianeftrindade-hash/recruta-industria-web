@@ -113,7 +113,7 @@ export default function CompanyExclusiveFeatures({
           fontWeight: 800,
         }}
       >
-        {exactUi("Recursos do Recruta Indústria")}
+        {exactUi("Recursos do RecruitInd")}
       </h3>
       <p style={{ color: DASH.text, margin: "0 0 0.5cm", fontSize: horizontal ? 11 : 10, lineHeight: 1.3 }}>
         {exactUi(
@@ -247,8 +247,8 @@ export default function CompanyExclusiveFeatures({
 
         <FeatureSection
           emoji="📬"
-          title={exactUi("Contato Recruta Indústria")}
-          description="Caixa de mensagem aberta no painel: a empresa escreve e a mensagem chega direto no e-mail da Recruta Indústria."
+          title={exactUi("Contato RecruitInd")}
+          description="Caixa de mensagem aberta no painel: a empresa escreve e a mensagem chega direto no e-mail da RecruitInd."
           items={[
             "Disponível em Basic, Premium e Empresarial",
             "Não incluso no plano Free",

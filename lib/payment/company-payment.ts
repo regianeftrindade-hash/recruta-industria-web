@@ -149,7 +149,7 @@ export function buildCompanyPaymentDescription(
   const days = getSubscriptionDays(billingPeriod);
   const modeLabel = billingMode === 'recurring' ? 'assinatura recorrente' : 'pagamento único';
   const periodLabel = billingPeriod === 'annual' ? 'anual' : 'mensal';
-  return `Plano ${plan.nome} Empresa (${periodLabel}, ${modeLabel}) - Recruta Indústria (${days} dias)`;
+  return `Plano ${plan.nome} Empresa (${periodLabel}, ${modeLabel}) - RecruitInd (${days} dias)`;
 }
 
 export async function activateCompanyExtraSeatsFromPayment(
@@ -201,6 +201,6 @@ export async function activateCompanyExtraSeatsFromPayment(
 
 export function buildCompanyExtraSeatDescription(quantity: number): string {
   const q = Math.max(1, Math.floor(quantity));
-  if (q === 1) return '1 usuário RH extra - Recruta Indústria (mensal)';
-  return `${q} usuários RH extras - Recruta Indústria (mensal)`;
+  if (q === 1) return '1 usuário RH extra - RecruitInd (mensal)';
+  return `${q} usuários RH extras - RecruitInd (mensal)`;
 }

@@ -184,7 +184,7 @@ export function resumeBlocks(
 }
 
 /** Rodapé padrão (pt-BR). Prefira `resumeFooter(locale)` em PDFs com idioma da interface. */
-export const RESUME_FOOTER = "Currículo gerado pelo site Recruta Indústria";
+export const RESUME_FOOTER = "Currículo gerado pelo site RecruitInd";
 
 export function resumeFooter(locale?: string | null): string {
   return t("internal.resume.footer", resolveLocale(locale));

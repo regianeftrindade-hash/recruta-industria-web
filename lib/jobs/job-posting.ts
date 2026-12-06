@@ -36,7 +36,7 @@ export const APPLICATION_MODES = [
   { value: "EMAIL", label: "Candidatura por e-mail" },
   { value: "WHATSAPP", label: "Candidatura por WhatsApp" },
   { value: "EXTERNAL", label: "Candidatura pelo site da empresa" },
-  { value: "INTERNAL", label: "Candidatura pelo Recruta Indústria" },
+  { value: "INTERNAL", label: "Candidatura pelo RecruitInd" },
 ] as const;
 
 export type ContractType = (typeof CONTRACT_TYPES)[number]["value"];

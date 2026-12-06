@@ -30,7 +30,7 @@ export function getExternalServices(): ExternalService[] {
       slug: 'supabase',
       label: 'Supabase',
       title: 'Supabase',
-      description: 'Banco, Auth, Storage e logs do projeto Recruta Indústria.',
+      description: 'Banco, Auth, Storage e logs do projeto RecruitInd.',
       url: supabase,
       color: '#3ecf8e',
       links: [

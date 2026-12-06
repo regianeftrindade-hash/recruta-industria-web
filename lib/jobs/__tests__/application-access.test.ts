@@ -58,7 +58,7 @@ describe("candidatura Free e Premium", () => {
     });
     expect(interna.contact).toBeNull();
     expect(interna.automatic).toBe(false);
-    expect(interna.detail).toMatch(/Recruta Indústria/);
+    expect(interna.detail).toMatch(/RecruitInd/);
   });
 
   it("libera envio automático só no e-mail Premium com currículo", () => {

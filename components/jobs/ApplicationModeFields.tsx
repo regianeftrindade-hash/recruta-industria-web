@@ -41,7 +41,7 @@ export default function ApplicationModeFields({
           ))}
         </div>
         {mode === "INTERNAL" ? (
-          <span className={styles.help}>{exactUi("A candidatura fica registrada no Recruta Indústria. Os outros contatos desta vaga não são exibidos.")}</span>
+          <span className={styles.help}>{exactUi("A candidatura fica registrada no RecruitInd. Os outros contatos desta vaga não são exibidos.")}</span>
         ) : null}
       </fieldset>
 
@@ -56,7 +56,7 @@ export default function ApplicationModeFields({
             maxLength={500}
             placeholder="https://empresa.com.br/vaga"
           />
-          <span className={styles.help}>{exactUi("Obrigatório para publicar. O profissional acessa este endereço para concluir a candidatura. O Recruta Indústria não preenche o site da empresa.")}</span>
+          <span className={styles.help}>{exactUi("Obrigatório para publicar. O profissional acessa este endereço para concluir a candidatura. O RecruitInd não preenche o site da empresa.")}</span>
         </label>
       ) : null}
 

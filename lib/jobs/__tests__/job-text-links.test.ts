@@ -73,10 +73,10 @@ describe("linkifyJobText", () => {
 describe("hrefForShownContact", () => {
   it("gera mailto, WhatsApp e site sem alterar o painel da candidatura", () => {
     expect(hrefForShownContact("email", "rh@empresa.example")).toBe(
-      "mailto:rh@empresa.example?subject=Candidatura%20via%20Recruta%20Ind%C3%BAstria",
+      "mailto:rh@empresa.example?subject=Candidatura%20via%20RecruitInd",
     );
     expect(hrefForShownContact("whatsapp", "+55 (47) 98888-7777")).toBe(
-      "https://wa.me/5547988887777?text=Ol%C3%A1!%20Vi%20a%20vaga%20no%20Recruta%20Ind%C3%BAstria%20e%20quero%20me%20candidatar.",
+      "https://wa.me/5547988887777?text=Ol%C3%A1!%20Vi%20a%20vaga%20no%20RecruitInd%20e%20quero%20me%20candidatar.",
     );
     expect(hrefForShownContact("url", "https://empresa.example/vaga")).toBe("https://empresa.example/vaga");
 

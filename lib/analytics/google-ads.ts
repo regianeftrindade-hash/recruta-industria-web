@@ -1,5 +1,5 @@
 /**
- * Google Ads (gtag) — IDs e conversões do Recruta Indústria.
+ * Google Ads (gtag) — IDs e conversões do RecruitInd.
  * Scripts só carregam com opt-in de marketing (GoogleAdsLoader).
  * Eventos de conversão também exigem o mesmo consentimento.
  */

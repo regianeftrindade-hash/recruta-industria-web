@@ -1,5 +1,5 @@
 /**
- * Índice de Perfil Pessoal (IPP) — Recruta Indústria.
+ * Índice de Perfil Pessoal (IPP) — RecruitInd.
  *
  * Teste próprio para mapear como a pessoa age no dia a dia: reflexão, iniciativa,
  * estabilidade, relações e adaptação. Não é cópia de DISC, PDA ou outra ferramenta

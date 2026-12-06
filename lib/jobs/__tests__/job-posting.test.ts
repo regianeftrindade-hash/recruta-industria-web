@@ -36,7 +36,7 @@ function baseInput(overrides: Record<string, unknown> = {}) {
     workMode: "PRESENCIAL",
     description: "Operar tornos e acompanhar a produção do turno.",
     observations: "Enviar currículo para recrutamento@empresa.com.br",
-    applicationInstructions: "Candidate-se pelo Recruta Indústria.",
+    applicationInstructions: "Candidate-se pelo RecruitInd.",
     status: "PUBLISHED",
     ...overrides,
   };

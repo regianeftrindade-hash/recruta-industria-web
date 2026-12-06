@@ -208,5 +208,5 @@ export function buildProfessionalPaymentDescription(
   const days = getSubscriptionDays(billingPeriod);
   const modeLabel = billingMode === 'recurring' ? 'assinatura recorrente' : 'pagamento único';
   const periodLabel = billingPeriod === 'annual' ? 'anual' : 'mensal';
-  return `Plano ${plan.nome} Profissional (${periodLabel}, ${modeLabel}) - Recruta Indústria (${days} dias)`;
+  return `Plano ${plan.nome} Profissional (${periodLabel}, ${modeLabel}) - RecruitInd (${days} dias)`;
 }

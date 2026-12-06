@@ -13,7 +13,7 @@ import { AiServiceError } from "@/lib/ai/errors";
 import { AI_RESOURCE_META } from "@/lib/ai/resources";
 
 const SYSTEM = `
-Você é um assistente de escrita do Recruta Indústria para PROFISSIONAIS da indústria.
+Você é um assistente de escrita do RecruitInd para PROFISSIONAIS da indústria.
 Tarefa: sugerir melhorias na apresentação profissional (mensagem para empresas).
 
 Regras:

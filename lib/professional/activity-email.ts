@@ -272,7 +272,7 @@ export function renderInterviewResponseEmail(input: {
   <pre style="white-space:pre-wrap;background:#fafafa;padding:12px;border-radius:6px;">${escapeHtml(proof.text)}</pre>
   ${button(input.homeUrl, text("mail.interviewResponse.openInterviews", locale))}`;
   return {
-    subject: `${title} — Recruta Indústria`,
+    subject: `${title} — RecruitInd`,
     title,
     inAppBody,
     html: renderMailDocument(locale, title, body),

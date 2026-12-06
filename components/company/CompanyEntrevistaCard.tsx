@@ -421,7 +421,7 @@ export default function CompanyEntrevistaCard({
                 color: DASH.text,
               }}
             >
-              <option value="PLATFORM" disabled={!videoEntrevistaLiberada}>{exactUi("Pela plataforma (vídeo Recruta)")}</option>
+              <option value="PLATFORM" disabled={!videoEntrevistaLiberada}>{exactUi("Pela plataforma (vídeo RecruitInd)")}</option>
               <option value="ONLINE">Online (Meet/Teams)</option>
               <option value="PRESENTIAL">{exactUi("Presencial")}</option>
             </select>

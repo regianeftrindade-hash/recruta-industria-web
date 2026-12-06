@@ -14,7 +14,7 @@ describe("compileRawEmail", () => {
         content: Buffer.from("%PDF-1.4 curriculo"),
         contentType: "application/pdf",
       }],
-    }, "Recruta Indústria <recrutamento@recrutaindustria.com>");
+    }, "RecruitInd <recrutamento@recrutaindustria.com>");
 
     const text = raw.toString("utf8");
     expect(text).toContain("Curriculo da vaga");
@@ -30,7 +30,7 @@ describe("compileRawEmail", () => {
       subject: "Proposta\r\nBcc: invasor@example.com",
       text: "Texto da proposta.",
       html: "<p>Texto da proposta.</p>",
-    }, "Recruta Indústria <recrutamento@recrutaindustria.com>");
+    }, "RecruitInd <recrutamento@recrutaindustria.com>");
 
     const text = raw.toString("utf8");
     expect(text).not.toMatch(/^Bcc:/m);
@@ -40,7 +40,7 @@ describe("compileRawEmail", () => {
   it("monta a mensagem no transporte de teste, sem SMTP", async () => {
     const transport = nodemailer.createTransport({ jsonTransport: true });
     const info = await transport.sendMail({
-      from: "Recruta Indústria <recrutamento@recrutaindustria.com>",
+      from: "RecruitInd <recrutamento@recrutaindustria.com>",
       to: "profissional@example.com",
       subject: "Entrevista confirmada",
       text: "A entrevista foi confirmada.",

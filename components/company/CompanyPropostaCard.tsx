@@ -230,7 +230,7 @@ export default function CompanyPropostaCard({
                 >
                   <option value="ONLINE">{exactUi("Online (Meet / Teams)")}</option>
                   <option value="PRESENTIAL">{exactUi("Presencial")}</option>
-                  <option value="PLATFORM" disabled={!videoEntrevistaLiberada}>{exactUi("Pela plataforma (vídeo Recruta)")}</option>
+                  <option value="PLATFORM" disabled={!videoEntrevistaLiberada}>{exactUi("Pela plataforma (vídeo RecruitInd)")}</option>
                 </select>
                 {!videoEntrevistaLiberada ? (
                   <p style={{ margin: "6px 0 0", fontSize: 12, color: COR_PRETO, lineHeight: 1.4 }}>

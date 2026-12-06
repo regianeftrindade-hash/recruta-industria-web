@@ -3369,7 +3369,7 @@ export default function CadastroProfissional({
                 />
                 <span>
                   {t("privacy.marketingConsentOptional") ||
-                    "Aceito receber comunicações de marketing do Recruta Indústria (opcional). Posso retirar este consentimento depois."}
+                    "Aceito receber comunicações de marketing do RecruitInd (opcional). Posso retirar este consentimento depois."}
                 </span>
               </label>
 
