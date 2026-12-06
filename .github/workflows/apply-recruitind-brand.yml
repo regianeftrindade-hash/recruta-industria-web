@@ -1,0 +1,127 @@
+name: Apply RecruitInd brand (one-shot)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - fix/brand-recruitind-public-identity
+    paths:
+      - ".github/workflows/apply-recruitind-brand.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apply-brand-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: fix/brand-recruitind-public-identity
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Apply brand replacements
+        run: |
+          set -euo pipefail
+          python3 << 'PY'
+          from pathlib import Path
+
+          SKIP_NAMES = {"brand.ts", "origin.ts", "emails.ts", "cadastro-termos.ts"}
+          SKIP_PARTS = {".git", "node_modules", "docs", "legal"}
+
+          REPLACEMENTS = [
+              ("da Recruta Indústria", "da RecruitInd"),
+              ("do Recruta Indústria", "do RecruitInd"),
+              ("no Recruta Indústria", "no RecruitInd"),
+              ("ao Recruta Indústria", "ao RecruitInd"),
+              ("pelo Recruta Indústria", "pelo RecruitInd"),
+              ("via Recruta Indústria", "via RecruitInd"),
+              ("para a Recruta Indústria", "para a RecruitInd"),
+              ("para o Recruta Indústria", "para o RecruitInd"),
+              ("com a Recruta Indústria", "com a RecruitInd"),
+              ("com o Recruta Indústria", "com o RecruitInd"),
+              ("aqui no Recruta Indústria", "aqui no RecruitInd"),
+              ("A Recruta Indústria", "A RecruitInd"),
+              ("O Recruta Indústria", "O RecruitInd"),
+              ("a Recruta Indústria", "a RecruitInd"),
+              ("o Recruta Indústria", "o RecruitInd"),
+              ("Recruta Indústria", "RecruitInd"),
+              ("RECRUTA INDÚSTRIA", "RECRUITIND"),
+              ("vídeo Recruta", "vídeo RecruitInd"),
+              ("Enviar para a Recruta", "Enviar para a RecruitInd"),
+              ("e-mail da Recruta", "e-mail da RecruitInd"),
+              ("email da Recruta", "email da RecruitInd"),
+              ("equipe da Recruta", "equipe da RecruitInd"),
+              ("aba Contato Recruta", "aba Contato RecruitInd"),
+              ("Contato Recruta", "Contato RecruitInd"),
+              ("Contact Recruta", "Contact RecruitInd"),
+              ("Install Recruta", "Install RecruitInd"),
+              ("Download the Recruta", "Download the RecruitInd"),
+              ("Installs Recruta", "Installs RecruitInd"),
+              ("installs Recruta", "installs RecruitInd"),
+              ("the Recruta app", "the RecruitInd app"),
+              ("puts Recruta", "puts RecruitInd"),
+              ("opens Recruta", "opens RecruitInd"),
+              ("Recruta%20Ind%C3%BAstria", "RecruitInd"),
+          ]
+
+          changed = []
+          for root in ["app", "components", "lib", "public"]:
+              base = Path(root)
+              if not base.exists():
+                  continue
+              for path in base.rglob("*"):
+                  if not path.is_file():
+                      continue
+                  if any(p in path.parts for p in SKIP_PARTS):
+                      continue
+                  if path.name in SKIP_NAMES:
+                      continue
+                  if path.name.startswith("LogoRecruta"):
+                      continue
+                  if path.suffix not in {".ts", ".tsx", ".js", ".json", ".html"}:
+                      continue
+                  text = path.read_text(encoding="utf-8")
+                  orig = text
+                  for a, b in REPLACEMENTS:
+                      text = text.replace(a, b)
+                  if path.name == "completion-seo-keys.test.ts":
+                      text = text.replace(
+                          'not.toContain("RecruitInd")',
+                          'not.toContain("Recruta Indústria")',
+                      )
+                  if text != orig:
+                      path.write_text(text, encoding="utf-8")
+                      changed.append(str(path))
+
+          print(f"changed={len(changed)}")
+          for c in sorted(changed):
+              print(c)
+
+          brand = Path("lib/site/brand.ts").read_text(encoding="utf-8")
+          assert 'BRAND_LOCAL_NAME = "Recruta Indústria"' in brand
+          origin = Path("lib/site/origin.ts").read_text(encoding="utf-8")
+          assert "recrutaindustria.com" in origin
+          emails = Path("lib/site/emails.ts").read_text(encoding="utf-8")
+          assert "LEGACY_EMAILS" in emails
+          print("guards_ok")
+          PY
+
+      - name: Commit and push if needed
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet; then
+            echo "No changes to commit"
+            exit 0
+          fi
+          git add -A
+          git commit -m "fix(brand): completa i18n 12 idiomas e UI restante para RecruitInd"
+          git push origin HEAD:fix/brand-recruitind-public-identity
