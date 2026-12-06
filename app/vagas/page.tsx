@@ -21,7 +21,8 @@ import { bindLocale } from "@/lib/i18n/active-locale";
 import { resolveInterfaceLocale } from "@/lib/i18n/resolve-interface-locale";
 import { t } from "@/lib/i18n/translate";
 import type { MessageKey } from "@/lib/i18n/messages/pt-BR";
-import { languageAlternatesRelative } from "@/lib/seo/language-alternates";
+import { absoluteSiteUrl, languageAlternatesRelative } from "@/lib/seo/language-alternates";
+import { activeBrandName } from "@/lib/site/brand";
 import VagasLocationFilters from "./VagasLocationFilters";
 import styles from "./vagas.module.css";
 
@@ -36,6 +37,14 @@ export async function generateMetadata(): Promise<Metadata> {
       canonical: "/vagas",
       languages: languageAlternatesRelative("/vagas"),
     },
+    openGraph: {
+      type: "website",
+      url: absoluteSiteUrl("/vagas"),
+      title: t("surface.jobs.title", locale),
+      description: t("surface.jobs.description", locale),
+      siteName: activeBrandName(),
+    },
+    robots: { index: true, follow: true },
   };
 }
 

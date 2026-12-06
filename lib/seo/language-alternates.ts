@@ -1,7 +1,7 @@
 import { SUPPORTED_LOCALES } from "@/lib/i18n/locales";
 import {
   DEFAULT_PUBLIC_SITE_ORIGIN,
-  getSeoSiteOrigin,
+  indexableSiteOrigin,
 } from "@/lib/site/origin";
 
 /**
@@ -10,7 +10,7 @@ import {
  * Origem = canônica configurada (nunca NEXTAUTH_URL de preview).
  */
 export function absoluteSiteUrl(path: string): string {
-  const site = getSeoSiteOrigin();
+  const site = indexableSiteOrigin();
   if (!path || path === "/") return `${site}/`;
   return path.startsWith("http") ? path : `${site}${path.startsWith("/") ? path : `/${path}`}`;
 }

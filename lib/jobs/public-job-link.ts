@@ -3,7 +3,7 @@ import { activeBrandName } from "@/lib/site/brand";
 import {
   DEFAULT_PUBLIC_SITE_ORIGIN,
   allowedPublicOrigins,
-  resolvePublicSiteOrigin,
+  indexableSiteOrigin,
 } from "@/lib/site/origin";
 
 /** Fallback estático do domínio atual. Preferir `resolvePublicSiteOrigin()`. */
@@ -12,7 +12,7 @@ export const PUBLIC_SITE_ORIGIN = DEFAULT_PUBLIC_SITE_ORIGIN;
 const JOB_ID = /^[a-z0-9]{8,40}$/i;
 
 export function publicJobUrl(jobId: string): string {
-  return `${resolvePublicSiteOrigin()}/vagas/${jobId}`;
+  return `${indexableSiteOrigin()}/vagas/${jobId}`;
 }
 
 export type JobShareSource = {

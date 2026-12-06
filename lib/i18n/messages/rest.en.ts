@@ -103,8 +103,8 @@ export const restEn: Partial<Record<MessageKey, string>> = {
   "rest.completion.percent": "{percent}% Complete",
   "rest.completion.priority": "✅ Your profile is prioritized in company searches!",
   "rest.completion.hint80": "Profiles with more than 80% completion appear first in search results.",
-  "seo.site.titleDefault": "Recruta Indústria | Industrial jobs and talent",
-  "seo.site.titleTemplate": "%s | Recruta Indústria",
+  "seo.site.titleDefault": "RecruitInd | Industrial jobs and talent",
+  "seo.site.titleTemplate": "%s | RecruitInd",
   "seo.site.description":
     "Specialized industrial recruiting connecting factories and skilled talent. Create your profile or find qualified shop-floor professionals.",
   "seo.site.ogDescription":

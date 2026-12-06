@@ -105,8 +105,8 @@ export const restMessages = {
   "rest.completion.priority": "✅ Seu perfil tem prioridade nas buscas das empresas!",
   "rest.completion.hint80": "Perfis com mais de 80% de preenchimento aparecem primeiro nas pesquisas.",
 
-  "seo.site.titleDefault": "Recruta Indústria | Vagas e talentos do setor industrial",
-  "seo.site.titleTemplate": "%s | Recruta Indústria",
+  "seo.site.titleDefault": "RecruitInd | Vagas e talentos do setor industrial",
+  "seo.site.titleTemplate": "%s | RecruitInd",
   "seo.site.description":
     "Recrutamento industrial especializado: conecte empresas e profissionais do chão de fábrica e encontre talentos qualificados.",
   "seo.site.ogDescription":

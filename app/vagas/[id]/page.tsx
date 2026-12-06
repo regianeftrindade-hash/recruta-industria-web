@@ -56,7 +56,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: social.title,
       description: social.description,
       alternates: {
-        canonical: path,
+        canonical: absolute,
         languages: languageAlternatesRelative(path),
       },
       openGraph: {
@@ -75,7 +75,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       robots: { index: true, follow: true },
     };
   } catch {
-    return { title: "Vaga" };
+    return { title: "Vaga", robots: { index: false, follow: false } };
   }
 }
 
