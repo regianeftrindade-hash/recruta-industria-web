@@ -4,7 +4,12 @@ import { describe, expect, it } from "vitest";
 import { PUBLIC_SITEMAP_PAGES } from "@/app/sitemap";
 import robots from "@/app/robots";
 
-const REGISTER_PATHS = ["/professional/register", "/company/cadastro", "/company/register"];
+const REGISTER_PATHS = [
+  "/professional/register",
+  "/professional/cadastro",
+  "/company/cadastro",
+  "/company/register",
+];
 
 describe("sitemap público", () => {
   it("não lista cadastro e mantém home, vagas, app e termos", () => {
@@ -35,6 +40,7 @@ describe("sitemap público", () => {
   it("os layouts de cadastro pedem noindex, follow", () => {
     for (const file of [
       "app/professional/register/layout.tsx",
+      "app/professional/cadastro/layout.tsx",
       "app/company/register/layout.tsx",
       "app/company/cadastro/layout.tsx",
     ]) {
@@ -44,5 +50,6 @@ describe("sitemap público", () => {
     const directive = readFileSync(resolve(process.cwd(), "lib/seo/noindex.ts"), "utf8");
     expect(directive).toContain("index: false");
     expect(directive).toContain("follow: true");
+    expect(directive).toContain("googleBot");
   });
 });
