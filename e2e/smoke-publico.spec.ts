@@ -18,7 +18,7 @@ test.describe("smoke público", () => {
 
   test("home carrega com marca", async ({ page }) => {
     await page.goto("/");
-    await expect(page).toHaveTitle(/recruta/i);
+    await expect(page).toHaveTitle(/recruitind/i);
     await expect(page.locator("body")).toBeVisible();
   });
 
