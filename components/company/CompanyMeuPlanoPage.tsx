@@ -161,10 +161,10 @@ const MANUAL: ManualSection[] = [
   {
     id: "contato",
     emoji: "📞",
-    titulo: "Contato com a Recruta Indústria",
+    titulo: "Contato com a RecruitInd",
     planos: "Basic+",
     passos: [
-      "Na aba Contato Recruta, envie mensagens diretas à equipe da Recruta Indústria.",
+      "Na aba Contato RecruitInd, envie mensagens diretas à equipe da RecruitInd.",
       "Use para dúvidas de plano, verificação de CNPJ, cobrança ou suporte.",
     ],
   },
@@ -402,7 +402,7 @@ export default function CompanyMeuPlanoPage() {
             </div>
             <p style={{ margin: "16px 0 0", fontSize: 11, color: DASH.muted, lineHeight: 1.45 }}>
               Dúvidas sobre cobrança, verificação ou planos? Use a aba{" "}
-              <strong style={dashPlanAccent}>{exactUi("Contato")}</strong>{exactUi("para falar com a Recruta Indústria.")}</p>
+              <strong style={dashPlanAccent}>{exactUi("Contato")}</strong>{exactUi("para falar com a RecruitInd.")}</p>
           </div>
         </details>
       </section>

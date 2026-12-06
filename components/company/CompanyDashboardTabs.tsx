@@ -66,7 +66,7 @@ export const COMPANY_DASH_TABS: Array<{
   { id: "equipe", label: "Equipe", labelKey: "surface.dash.company.team", href: `${BASE}/equipe` },
   { id: "banco", label: "Banco", labelKey: "surface.dash.company.bank", href: `${BASE}/banco` },
   { id: "alertas", label: "Alertas", labelKey: "surface.dash.company.alerts", href: `${BASE}/alertas` },
-  { id: "contato", label: "Contato Recruta", labelKey: "surface.dash.company.contact", href: `${BASE}/contato` },
+  { id: "contato", label: "Contato RecruitInd", labelKey: "surface.dash.company.contact", href: `${BASE}/contato` },
   { id: "perfil", label: "Perfil", labelKey: "surface.dash.company.profile", href: `${BASE}?tab=perfil` },
   { id: "meu-plano", label: "Meu Plano", labelKey: "surface.dash.company.plan", href: `${BASE}/meu-plano` },
 ];

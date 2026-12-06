@@ -111,7 +111,7 @@ function CaixaEmailPage() {
     const saudacao = cuidados ? `Olá, ${cuidados},` : 'Olá,';
     const destino = cuidados ? `, aos cuidados de ${cuidados}` : '';
     setText(nome || cargo || cuidados
-      ? `${saudacao}\n\nSegue o currículo${nome ? ` de ${nome}` : ''}${cargo ? ` para a vaga de ${cargo}` : ''}${destino}.\n\nAtenciosamente,\nRecruta Indústria`
+      ? `${saudacao}\n\nSegue o currículo${nome ? ` de ${nome}` : ''}${cargo ? ` para a vaga de ${cargo}` : ''}${destino}.\n\nAtenciosamente,\nRecruitInd`
       : '');
     setStatus('');
   }, [para, assunto, nome, cargo, cuidados, vaga, candidatura]);

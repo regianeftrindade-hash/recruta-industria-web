@@ -63,7 +63,7 @@ export async function POST(request: NextRequest) {
 
     const sent = await sendEmailDetailed({
       to: email,
-      subject: "Código de acesso admin — Recruta Indústria",
+      subject: "Código de acesso admin — RecruitInd",
       text: `Seu código de verificação do painel admin é: ${code}\nVálido por 5 minutos.`,
       html: `<p>Seu código de verificação do painel admin é: <strong style="font-size:20px">${code}</strong></p><p>Válido por 5 minutos.</p>`,
     });

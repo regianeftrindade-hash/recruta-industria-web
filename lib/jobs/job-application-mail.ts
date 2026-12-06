@@ -19,7 +19,7 @@ export const APPLICATION_EMAIL_SUCCESS =
   "Candidatura enviada com sucesso! Seu currículo foi encaminhado para o processo seletivo desta vaga.";
 
 export const APPLICATION_PROFILE_EMAIL_SUCCESS =
-  "Candidatura enviada com sucesso! Seu perfil do Recruta Indústria foi encaminhado para o processo seletivo desta vaga.";
+  "Candidatura enviada com sucesso! Seu perfil do RecruitInd foi encaminhado para o processo seletivo desta vaga.";
 
 export type ApplicationProfileMail = {
   cargo: string | null;

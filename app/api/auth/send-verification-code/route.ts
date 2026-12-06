@@ -35,7 +35,7 @@ function buildVerificationEmail(code: string, locale: SupportedLocale) {
   const text = t('mail.verification.text', locale).split('{code}').join(code);
   const html = `
     <div style="font-family: Arial, sans-serif; max-width: 480px; margin: 0 auto; color: #111;">
-      <h2 style="color: #4A5560; margin-bottom: 8px;">Recruta Indústria</h2>
+      <h2 style="color: #4A5560; margin-bottom: 8px;">RecruitInd</h2>
       <p style="font-size: 15px; line-height: 1.5;">${t('mail.verification.intro', locale)}</p>
       <p style="font-size: 28px; font-weight: bold; letter-spacing: 6px; margin: 24px 0; color: #000;">${code}</p>
       <p style="font-size: 13px; color: #555; line-height: 1.5;">${t('mail.verification.expiry', locale)}</p>

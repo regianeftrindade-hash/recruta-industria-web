@@ -8,11 +8,11 @@ import { createCorporateEmailConfirmation } from '@/lib/company/corporate-email-
 import { isValidEmail } from '@/lib/security';
 
 function buildConfirmationEmail(confirmUrl: string) {
-  const subject = 'Confirme seu e-mail pessoal — Recruta Indústria';
+  const subject = 'Confirme seu e-mail pessoal — RecruitInd';
   const text = [
     'Olá,',
     '',
-    'Recebemos o cadastro da sua empresa no Recruta Indústria.',
+    'Recebemos o cadastro da sua empresa no RecruitInd.',
     'Para continuar, confirme seu e-mail pessoal acessando o link abaixo:',
     '',
     confirmUrl,
@@ -24,7 +24,7 @@ function buildConfirmationEmail(confirmUrl: string) {
 
   const html = `
     <div style="font-family: Arial, sans-serif; max-width: 520px; margin: 0 auto; color: #111;">
-      <h2 style="color: #4A5560; margin-bottom: 8px;">Recruta Indústria</h2>
+      <h2 style="color: #4A5560; margin-bottom: 8px;">RecruitInd</h2>
       <p style="font-size: 15px; line-height: 1.5;">
         Recebemos o cadastro da sua empresa. Para continuar, confirme seu <strong>e-mail pessoal</strong>:
       </p>

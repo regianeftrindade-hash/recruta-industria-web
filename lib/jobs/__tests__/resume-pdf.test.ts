@@ -43,7 +43,7 @@ describe("currículo PDF da candidatura", () => {
       jobTitle: "Auxiliar Administrativo",
       professionalName: "Ana Souza",
     });
-    expect(mail.subject).toBe("Candidatura — Auxiliar Administrativo — Recruta Indústria");
+    expect(mail.subject).toBe("Candidatura — Auxiliar Administrativo — RecruitInd");
     expect(mail.text).toContain("Profissional: Ana Souza");
     expect(mail.text).toContain("O currículo do candidato está anexado a este e-mail em formato PDF.");
     expect(mail.text).not.toContain("Metalurgica");

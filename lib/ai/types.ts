@@ -1,4 +1,4 @@
-/** Tipos do assistente Recruta Indústria */
+/** Tipos do assistente RecruitInd */
 
 import type { CompanyPlanTier } from "@/lib/company/company-premium-plans";
 

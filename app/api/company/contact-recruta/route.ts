@@ -67,7 +67,7 @@ export async function POST(request: NextRequest) {
     const mailSubject = `[Empresa ${planLabel}] ${subject}`
 
     const text = [
-      'Nova mensagem da empresa via painel Recruta Indústria',
+      'Nova mensagem da empresa via painel RecruitInd',
       '',
       `Empresa: ${company?.name || '—'}`,
       `CNPJ: ${company?.cnpj || '—'}`,

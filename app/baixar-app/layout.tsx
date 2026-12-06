@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Baixar aplicativo",
   description:
-    "Instale o Recruta Indústria no celular: no Android pelo Chrome, no iPhone pelo Safari.",
+    "Instale o RecruitInd no celular: no Android pelo Chrome, no iPhone pelo Safari.",
   robots: { index: true, follow: true },
 };
 

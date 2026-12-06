@@ -16,7 +16,7 @@ const ALLOW_SAME_AS_EN = new Set([
   "Basic+",
   "Free+",
   "WhatsApp",
-  "Recruta Indústria",
+  "RecruitInd",
   "Freelancer",
 ]);
 

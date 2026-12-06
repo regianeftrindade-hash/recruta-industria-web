@@ -285,7 +285,7 @@ export async function createAsaasPayment(
       billingType,
       value,
       dueDate: formatDueDate(input.method === 'pix' ? 1 : 3),
-      description: input.description || 'Assinatura Recruta Indústria',
+      description: input.description || 'Assinatura RecruitInd',
       externalReference: input.itemReference || `recruta-${Date.now()}`,
     }),
   });

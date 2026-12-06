@@ -22,13 +22,13 @@ const WHATSAPP_MANUAL =
   "Este canal não envia a mensagem automaticamente. Copie o WhatsApp e envie o currículo por conta própria.";
 
 const EXTERNAL_MANUAL =
-  "Esta vaga recebe a candidatura no site da empresa. O Recruta Indústria não conclui essa inscrição automaticamente.";
+  "Esta vaga recebe a candidatura no site da empresa. O RecruitInd não conclui essa inscrição automaticamente.";
 
 export function applicationModeLabel(mode: ApplicationMode): string {
   if (mode === "EMAIL") return "Candidatura por e-mail";
   if (mode === "WHATSAPP") return "Candidatura por WhatsApp";
   if (mode === "EXTERNAL") return "Candidatura pelo site da empresa";
-  return "Candidatura pelo Recruta Indústria";
+  return "Candidatura pelo RecruitInd";
 }
 
 export function normalizeApplicationMode(value: string | null | undefined): ApplicationMode {
@@ -110,7 +110,7 @@ export function describeApplyPanel(input: {
   if (input.mode === "INTERNAL") {
     return {
       methodLabel: applicationModeLabel("INTERNAL"),
-      detail: "A candidatura fica registrada aqui no Recruta Indústria.",
+      detail: "A candidatura fica registrada aqui no RecruitInd.",
       contact: null,
       automatic: false,
       needsResume: false,
@@ -136,7 +136,7 @@ export function describeApplyPanel(input: {
   if (input.mode === "EMAIL") {
     return {
       methodLabel: applicationModeLabel("EMAIL"),
-      detail: "Clique no e-mail para abrir a mensagem, anexe seu currículo e envie por conta própria. No plano Free o Recruta Indústria não envia a candidatura.",
+      detail: "Clique no e-mail para abrir a mensagem, anexe seu currículo e envie por conta própria. No plano Free o RecruitInd não envia a candidatura.",
       contact: contact?.kind === "email" ? contact : null,
       automatic: false,
       needsResume: false,
@@ -159,7 +159,7 @@ export function describeApplyPanel(input: {
 
   return {
     methodLabel: applicationModeLabel("EXTERNAL"),
-    detail: "Acesse o site para concluir a candidatura. O Recruta Indústria não preenche login, formulário ou teste desse site e não confirma o envio.",
+    detail: "Acesse o site para concluir a candidatura. O RecruitInd não preenche login, formulário ou teste desse site e não confirma o envio.",
     contact: contact?.kind === "url" ? contact : null,
     automatic: false,
     needsResume: false,

@@ -59,7 +59,7 @@ export function CompanyRecrutaContactBox({ unlocked = false }: Props) {
       setFeedback({
         ok: true,
         text: data.warning
-          || exactUi("Mensagem enviada. A Recruta Indústria recebe na caixa de e-mail e pode responder pelo seu e-mail."),
+          || exactUi("Mensagem enviada. A RecruitInd recebe na caixa de e-mail e pode responder pelo seu e-mail."),
       });
     } catch {
       setFeedback({ ok: false, text: exactUi("Erro de rede ao enviar.") });
@@ -79,12 +79,12 @@ export function CompanyRecrutaContactBox({ unlocked = false }: Props) {
         zIndex: 2,
       }}
     >
-      <h4 style={{ ...dashSectionTitle, margin: "0 0 6px", fontSize: 12 }}>📬 Contato Recruta Indústria</h4>
+      <h4 style={{ ...dashSectionTitle, margin: "0 0 6px", fontSize: 12 }}>📬 Contato RecruitInd</h4>
 
       <p style={{ color: DASH.muted, fontSize: 9, margin: "0 0 8px", lineHeight: 1.45 }}>
         {unlocked
-          ? exactUi("Funcionalidade dos planos pagos (Basic, Premium e Empresarial). Sua mensagem chega no e-mail da Recruta Indústria.")
-          : exactUi("Exclusivo dos planos pagos (Basic, Premium e Empresarial): caixa de e-mail aberta para falar direto com a equipe Recruta Indústria.")}
+          ? exactUi("Funcionalidade dos planos pagos (Basic, Premium e Empresarial). Sua mensagem chega no e-mail da RecruitInd.")
+          : exactUi("Exclusivo dos planos pagos (Basic, Premium e Empresarial): caixa de e-mail aberta para falar direto com a equipe RecruitInd.")}
       </p>
 
       <div
@@ -99,7 +99,7 @@ export function CompanyRecrutaContactBox({ unlocked = false }: Props) {
         {!unlocked ? (
           <>
             <p style={{ margin: "0 0 8px", fontSize: 10, color: DASH.text, lineHeight: 1.45 }}>
-              🔒 No plano Free esta caixa fica bloqueada. Assine um plano pago para enviar mensagens direto para o e-mail da Recruta.
+              🔒 No plano Free esta caixa fica bloqueada. Assine um plano pago para enviar mensagens direto para o e-mail da RecruitInd.
             </p>
             <button
               type="button"
@@ -137,7 +137,7 @@ export function CompanyRecrutaContactBox({ unlocked = false }: Props) {
               }}
               maxLength={4000}
               rows={5}
-              placeholder={exactUi("Escreva sua mensagem para a Recruta Indústria...")}
+              placeholder={exactUi("Escreva sua mensagem para a RecruitInd...")}
               style={{
                 ...dashInput,
                 fontSize: 10,
@@ -169,7 +169,7 @@ export function CompanyRecrutaContactBox({ unlocked = false }: Props) {
                 opacity: sending ? 0.75 : 1,
               }}
             >
-              {sending ? exactUi("Enviando...") : exactUi("Enviar para a Recruta")}
+              {sending ? exactUi("Enviando...") : exactUi("Enviar para a RecruitInd")}
             </button>
           </>
         )}

@@ -16,7 +16,7 @@ if (typeof window !== "undefined") {
 /** Mensagens amigáveis quando a IA ainda não está disponível. */
 export const AI_UNAVAILABLE_MESSAGES = {
   featureOff:
-    "A assistente de IA ainda não está ativa neste ambiente. Em breve ela estará disponível no Recruta Indústria.",
+    "A assistente de IA ainda não está ativa neste ambiente. Em breve ela estará disponível no RecruitInd.",
   missingKey:
     "A assistente de IA ainda não foi configurada. Peça ao administrador para definir a chave OPENAI_API_KEY.",
   notReady:

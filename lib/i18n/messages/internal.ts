@@ -58,7 +58,7 @@ export const internalMessages = {
   "internal.pro.hired": "Contratação",
   "internal.pro.notHiredCount": "Não contratações",
 
-  "internal.pro.searchLead": "Todas as vagas publicadas no Recruta Indústria aparecem aqui, tanto as cadastradas pelo site quanto as das empresas. Use os filtros para ver só o que interessa. O nome de uma empresa confidencial não aparece.",
+  "internal.pro.searchLead": "Todas as vagas publicadas no RecruitInd aparecem aqui, tanto as cadastradas pelo site quanto as das empresas. Use os filtros para ver só o que interessa. O nome de uma empresa confidencial não aparece.",
   "internal.pro.uf": "UF",
   "internal.pro.noState": "Nenhum estado encontrado.",
   "internal.pro.pickState": "Escolha o estado",
@@ -210,7 +210,7 @@ export const internalMessages = {
   "internal.resume.sectionSkills": "Habilidades",
   "internal.resume.sectionLanguages": "Idiomas",
   "internal.resume.sectionCnh": "CNH",
-  "internal.resume.footer": "Currículo gerado pelo site Recruta Indústria",
+  "internal.resume.footer": "Currículo gerado pelo site RecruitInd",
   "internal.resume.graduation": "Conclusão: {year}",
   "internal.resume.cnhCategory": "Categoria {category}",
   "internal.resume.modelClassicLabel": "Profissional clássico",

@@ -30,7 +30,7 @@ const TEMPLATES_PT_BR: MessageTemplate[] = [
     locale: "pt-BR",
     title: "Convite para entrevista",
     body: (p, url) =>
-      `Recruta Indústria: ${p.companyName || "Uma empresa"} convidou você para entrevista${
+      `RecruitInd: ${p.companyName || "Uma empresa"} convidou você para entrevista${
         p.scheduledAtLabel ? ` em ${p.scheduledAtLabel}` : ""
       }. Acesse: ${url}`,
   },
@@ -40,7 +40,7 @@ const TEMPLATES_PT_BR: MessageTemplate[] = [
     locale: "pt-BR",
     title: "Entrevista confirmada",
     body: (p, url) =>
-      `Recruta Indústria: entrevista com ${p.companyName || "a empresa"} confirmada${
+      `RecruitInd: entrevista com ${p.companyName || "a empresa"} confirmada${
         p.scheduledAtLabel ? ` (${p.scheduledAtLabel})` : ""
       }. Detalhes: ${url}`,
   },
@@ -50,7 +50,7 @@ const TEMPLATES_PT_BR: MessageTemplate[] = [
     locale: "pt-BR",
     title: "Entrevista reagendada",
     body: (p, url) =>
-      `Recruta Indústria: nova data/horário com ${p.companyName || "a empresa"}${
+      `RecruitInd: nova data/horário com ${p.companyName || "a empresa"}${
         p.scheduledAtLabel ? `: ${p.scheduledAtLabel}` : ""
       }. Veja: ${url}`,
   },
@@ -60,7 +60,7 @@ const TEMPLATES_PT_BR: MessageTemplate[] = [
     locale: "pt-BR",
     title: "Entrevista cancelada",
     body: (p, url) =>
-      `Recruta Indústria: entrevista com ${p.companyName || "a empresa"} foi cancelada. Acompanhe: ${url}`,
+      `RecruitInd: entrevista com ${p.companyName || "a empresa"} foi cancelada. Acompanhe: ${url}`,
   },
   {
     key: "interview_reminder_pt",
@@ -68,7 +68,7 @@ const TEMPLATES_PT_BR: MessageTemplate[] = [
     locale: "pt-BR",
     title: "Lembrete de entrevista",
     body: (p, url) =>
-      `Recruta Indústria: lembrete — entrevista${
+      `RecruitInd: lembrete — entrevista${
         p.scheduledAtLabel ? ` em ${p.scheduledAtLabel}` : ""
       }${p.companyName ? ` com ${p.companyName}` : ""}. Abrir: ${url}`,
   },
@@ -78,7 +78,7 @@ const TEMPLATES_PT_BR: MessageTemplate[] = [
     locale: "pt-BR",
     title: "Nova mensagem",
     body: (p, url) =>
-      `Recruta Indústria: nova mensagem${p.companyName ? ` de ${p.companyName}` : ""}. Ler no painel: ${url}`,
+      `RecruitInd: nova mensagem${p.companyName ? ` de ${p.companyName}` : ""}. Ler no painel: ${url}`,
   },
   {
     key: "invite_accepted_pt",
@@ -86,7 +86,7 @@ const TEMPLATES_PT_BR: MessageTemplate[] = [
     locale: "pt-BR",
     title: "Convite aceito",
     body: (p, url) =>
-      `Recruta Indústria: ${p.professionalName || "O profissional"} aceitou o convite. Painel: ${url}`,
+      `RecruitInd: ${p.professionalName || "O profissional"} aceitou o convite. Painel: ${url}`,
   },
   {
     key: "invite_declined_pt",
@@ -94,7 +94,7 @@ const TEMPLATES_PT_BR: MessageTemplate[] = [
     locale: "pt-BR",
     title: "Convite recusado",
     body: (p, url) =>
-      `Recruta Indústria: ${p.professionalName || "O profissional"} recusou o convite. Painel: ${url}`,
+      `RecruitInd: ${p.professionalName || "O profissional"} recusou o convite. Painel: ${url}`,
   },
   {
     key: "process_stage_changed_pt",
@@ -102,7 +102,7 @@ const TEMPLATES_PT_BR: MessageTemplate[] = [
     locale: "pt-BR",
     title: "Atualização do processo",
     body: (p, url) =>
-      `Recruta Indústria: etapa atualizada${p.stageLabel ? ` — ${p.stageLabel}` : ""}${
+      `RecruitInd: etapa atualizada${p.stageLabel ? ` — ${p.stageLabel}` : ""}${
         p.companyName ? ` (${p.companyName})` : ""
       }. Ver: ${url}`,
   },
@@ -115,7 +115,7 @@ const TEMPLATES_EN: MessageTemplate[] = [
     locale: "en",
     title: "Interview invitation",
     body: (p, url) =>
-      `Recruta Indústria: ${p.companyName || "A company"} invited you to an interview${
+      `RecruitInd: ${p.companyName || "A company"} invited you to an interview${
         p.scheduledAtLabel ? ` on ${p.scheduledAtLabel}` : ""
       }. Open: ${url}`,
   },
@@ -125,7 +125,7 @@ const TEMPLATES_EN: MessageTemplate[] = [
     locale: "en",
     title: "Interview confirmed",
     body: (p, url) =>
-      `Recruta Indústria: interview with ${p.companyName || "the company"} confirmed${
+      `RecruitInd: interview with ${p.companyName || "the company"} confirmed${
         p.scheduledAtLabel ? ` (${p.scheduledAtLabel})` : ""
       }. Details: ${url}`,
   },
@@ -135,7 +135,7 @@ const TEMPLATES_EN: MessageTemplate[] = [
     locale: "en",
     title: "Interview rescheduled",
     body: (p, url) =>
-      `Recruta Indústria: new date and time with ${p.companyName || "the company"}${
+      `RecruitInd: new date and time with ${p.companyName || "the company"}${
         p.scheduledAtLabel ? `: ${p.scheduledAtLabel}` : ""
       }. See: ${url}`,
   },
@@ -145,7 +145,7 @@ const TEMPLATES_EN: MessageTemplate[] = [
     locale: "en",
     title: "Interview cancelled",
     body: (p, url) =>
-      `Recruta Indústria: the interview with ${p.companyName || "the company"} was cancelled. Follow up: ${url}`,
+      `RecruitInd: the interview with ${p.companyName || "the company"} was cancelled. Follow up: ${url}`,
   },
   {
     key: "interview_reminder_en",
@@ -153,7 +153,7 @@ const TEMPLATES_EN: MessageTemplate[] = [
     locale: "en",
     title: "Interview reminder",
     body: (p, url) =>
-      `Recruta Indústria: reminder — interview${
+      `RecruitInd: reminder — interview${
         p.scheduledAtLabel ? ` on ${p.scheduledAtLabel}` : ""
       }${p.companyName ? ` with ${p.companyName}` : ""}. Open: ${url}`,
   },
@@ -163,7 +163,7 @@ const TEMPLATES_EN: MessageTemplate[] = [
     locale: "en",
     title: "New message",
     body: (p, url) =>
-      `Recruta Indústria: new message${p.companyName ? ` from ${p.companyName}` : ""}. Read it in the dashboard: ${url}`,
+      `RecruitInd: new message${p.companyName ? ` from ${p.companyName}` : ""}. Read it in the dashboard: ${url}`,
   },
   {
     key: "invite_accepted_en",
@@ -171,7 +171,7 @@ const TEMPLATES_EN: MessageTemplate[] = [
     locale: "en",
     title: "Invitation accepted",
     body: (p, url) =>
-      `Recruta Indústria: ${p.professionalName || "The professional"} accepted the invitation. Dashboard: ${url}`,
+      `RecruitInd: ${p.professionalName || "The professional"} accepted the invitation. Dashboard: ${url}`,
   },
   {
     key: "invite_declined_en",
@@ -179,7 +179,7 @@ const TEMPLATES_EN: MessageTemplate[] = [
     locale: "en",
     title: "Invitation declined",
     body: (p, url) =>
-      `Recruta Indústria: ${p.professionalName || "The professional"} declined the invitation. Dashboard: ${url}`,
+      `RecruitInd: ${p.professionalName || "The professional"} declined the invitation. Dashboard: ${url}`,
   },
   {
     key: "process_stage_changed_en",
@@ -187,7 +187,7 @@ const TEMPLATES_EN: MessageTemplate[] = [
     locale: "en",
     title: "Application update",
     body: (p, url) =>
-      `Recruta Indústria: stage updated${p.stageLabel ? ` — ${p.stageLabel}` : ""}${
+      `RecruitInd: stage updated${p.stageLabel ? ` — ${p.stageLabel}` : ""}${
         p.companyName ? ` (${p.companyName})` : ""
       }. View: ${url}`,
   },

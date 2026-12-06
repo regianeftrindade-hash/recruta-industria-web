@@ -1,4 +1,4 @@
-// Service Worker do Recruta Indústria — permanece ativo para o Chrome
+// Service Worker do RecruitInd — permanece ativo para o Chrome
 // instalar o app de verdade (WebAPK na lista de aplicativos).
 // Rede direta: não guarda CSS/JS em cache (evita tela antiga após atualizar).
 

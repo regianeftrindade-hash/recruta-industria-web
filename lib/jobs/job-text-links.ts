@@ -112,7 +112,7 @@ function phoneHref(display: string, before: string, withMessage: boolean): strin
       if (mentioned || /whats/i.test(before)) {
         return whatsAppHref(
           intl,
-          withMessage ? "Olá! Vi a vaga no Recruta Indústria e quero me candidatar." : undefined,
+          withMessage ? "Olá! Vi a vaga no RecruitInd e quero me candidatar." : undefined,
         );
       }
       return `tel:+${intl}`;
@@ -131,7 +131,7 @@ function phoneHref(display: string, before: string, withMessage: boolean): strin
   if (mobile || mentioned) {
     return whatsAppHref(
       `55${national}`,
-      withMessage ? "Olá! Vi a vaga no Recruta Indústria e quero me candidatar." : undefined,
+      withMessage ? "Olá! Vi a vaga no RecruitInd e quero me candidatar." : undefined,
     );
   }
   return `tel:+55${national}`;
@@ -177,14 +177,14 @@ export function hrefForShownContact(
   if (!text) return null;
   if (kind === "email") {
     if (!EMAIL.test(text)) return null;
-    return `mailto:${text}?subject=${encodeURIComponent("Candidatura via Recruta Indústria")}`;
+    return `mailto:${text}?subject=${encodeURIComponent("Candidatura via RecruitInd")}`;
   }
   if (kind === "url") return safeHttpUrl(text);
   const intl = internationalE164Digits(text);
   if (intl) {
-    return whatsAppHref(intl, "Olá! Vi a vaga no Recruta Indústria e quero me candidatar.");
+    return whatsAppHref(intl, "Olá! Vi a vaga no RecruitInd e quero me candidatar.");
   }
   const national = nationalPhone(text);
   if (!national) return null;
-  return whatsAppHref(`55${national}`, "Olá! Vi a vaga no Recruta Indústria e quero me candidatar.");
+  return whatsAppHref(`55${national}`, "Olá! Vi a vaga no RecruitInd e quero me candidatar.");
 }

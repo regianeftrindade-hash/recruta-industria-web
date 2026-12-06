@@ -113,7 +113,7 @@ export function renderProposalResponseEmail(input: {
   ${extra}
   <p><a href="${escapeHtml(input.homeUrl)}" style="display:inline-block;background:#b8860b;color:#fff;padding:10px 20px;text-decoration:none;border-radius:4px;">${escapeHtml(text("mail.proposalResponse.openPanel", locale))}</a></p>`;
   return {
-    subject: `${title} — Recruta Indústria`,
+    subject: `${title} — RecruitInd`,
     html: `<!DOCTYPE html>
 <html lang="${htmlLang(locale)}">
 <head><meta charset="utf-8"></head>
