@@ -84,6 +84,7 @@ import LogoRecruta from '@/app/components/LogoRecruta';
 import { reportProfessionalSignupConversion } from '@/lib/analytics/google-ads';
 import type { ResumeStructuredFields } from '@/lib/curriculum/types';
 import { caminhoFotoPerfil, fotoPerfilSrc } from '@/lib/professional/foto-perfil';
+import HomePasswordEye, { PASSWORD_EYE_INLINE_STYLE } from '@/app/components/HomePasswordEye';
 
 /** Blocos pesados — carregam sob demanda para reduzir o JS inicial do cadastro. */
 const RegisterSobreMimFields = dynamic(() => import('./RegisterSobreMimFields'), { ssr: false });
@@ -3285,43 +3286,54 @@ export default function CadastroProfissional({
                 </div>
                 <div className={fg('password')}>
                   <label className={styles.label} htmlFor="password">{t("registration.ui.senha-2")}</label>
-                  <input
-                    id="password"
-                    type={showPassword ? 'text' : 'password'}
-                    required
-                    minLength={8}
-                    className={styles.input}
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    autoComplete="new-password"
-                  />
+                  <div style={{ position: 'relative' }}>
+                    <input
+                      id="password"
+                      type={showPassword ? 'text' : 'password'}
+                      required
+                      minLength={8}
+                      className={styles.input}
+                      style={{ paddingRight: 46 }}
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      autoComplete="new-password"
+                    />
+                    <HomePasswordEye
+                      visible={showPassword}
+                      onToggle={() => setShowPassword((v) => !v)}
+                      style={PASSWORD_EYE_INLINE_STYLE}
+                      controls="password"
+                      iconSize={20}
+                    />
+                  </div>
                   <PasswordStrengthMeter password={password} />
                 </div>
                 <div className={fg('confirmPassword')}>
                   <label className={styles.label} htmlFor="confirmPassword">{t("registration.ui.confirmacao-de-senha")}</label>
-                  <input
-                    id="confirmPassword"
-                    type={showConfirmPassword ? 'text' : 'password'}
-                    required
-                    minLength={8}
-                    className={styles.input}
-                    value={confirmPassword}
-                    onChange={(e) => setConfirmPassword(e.target.value)}
-                    autoComplete="new-password"
-                  />
+                  <div style={{ position: 'relative' }}>
+                    <input
+                      id="confirmPassword"
+                      type={showConfirmPassword ? 'text' : 'password'}
+                      required
+                      minLength={8}
+                      className={styles.input}
+                      style={{ paddingRight: 46 }}
+                      value={confirmPassword}
+                      onChange={(e) => setConfirmPassword(e.target.value)}
+                      autoComplete="new-password"
+                    />
+                    <HomePasswordEye
+                      visible={showConfirmPassword}
+                      onToggle={() => setShowConfirmPassword((v) => !v)}
+                      style={PASSWORD_EYE_INLINE_STYLE}
+                      controls="confirmPassword"
+                      iconSize={20}
+                      showLabel={t("registration.simple.showConfirm")}
+                      hideLabel={t("registration.simple.hideConfirm")}
+                    />
+                  </div>
                 </div>
               </div>
-              <label className={styles.checkboxLabel}>
-                <input
-                  type="checkbox"
-                  checked={showPassword || showConfirmPassword}
-                  onChange={(e) => {
-                    setShowPassword(e.target.checked);
-                    setShowConfirmPassword(e.target.checked);
-                  }}
-                />
-                Mostrar senhas
-              </label>
               {emailError ? (
                 <p className={styles.anexoCurriculoErro} role="alert">{emailError}</p>
               ) : null}

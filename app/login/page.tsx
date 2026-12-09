@@ -12,6 +12,7 @@ import LogoRecruta from '../components/LogoRecruta';
 import PageLoader from '../components/PageLoader';
 import GoogleSignInButton from '@/app/components/GoogleSignInButton';
 import LoginQuickRegister from '@/app/login/LoginQuickRegister';
+import HomePasswordEye from '@/app/components/HomePasswordEye';
 import styles from './login.module.css';
 import { t } from '@/lib/i18n/translate';
 
@@ -279,25 +280,25 @@ function LoginContent() {
               <label className={styles.fieldLabel} htmlFor="login-senha">
                 {t('surface.auth.password')}
               </label>
-              <input
-                id="login-senha"
-                type={showPassword ? 'text' : 'password'}
-                placeholder={t('surface.auth.passwordPlaceholder')}
-                value={formData.senha}
-                onChange={(e) => setFormData({ ...formData, senha: e.target.value })}
-                className={styles.input}
-                autoComplete="current-password"
-              />
+              <div className={styles.passwordField}>
+                <input
+                  id="login-senha"
+                  type={showPassword ? 'text' : 'password'}
+                  placeholder={t('surface.auth.passwordPlaceholder')}
+                  value={formData.senha}
+                  onChange={(e) => setFormData({ ...formData, senha: e.target.value })}
+                  className={styles.input}
+                  autoComplete="current-password"
+                />
+                <HomePasswordEye
+                  visible={showPassword}
+                  onToggle={() => setShowPassword((v) => !v)}
+                  className={styles.passwordEyeBtn}
+                  controls="login-senha"
+                  iconSize={20}
+                />
+              </div>
             </div>
-
-            <label className={styles.checkboxLabel}>
-              <input
-                type="checkbox"
-                checked={showPassword}
-                onChange={(e) => setShowPassword(e.target.checked)}
-              />
-              {t('surface.auth.showPassword')}
-            </label>
 
             <div className={styles.forgotWrap}>
               <Link

@@ -29,6 +29,8 @@ import {
   marketingConsentFromRegisterBody,
   persistMarketingConsentForUser,
 } from '@/lib/privacy/record-marketing-consent'
+import { sendWelcomeEmail } from '@/lib/auth/welcome-email'
+import { getCompanyVerificationInfo } from '@/lib/company/company-storage'
 
 async function completarPerfilProfissionalExistente(
   userId: string,
@@ -77,7 +79,7 @@ async function completarPerfilProfissionalExistente(
 
 export async function POST(request: NextRequest) {
   try {
-    bindLocale(await resolveInterfaceLocale())
+    const requestLocale = bindLocale(await resolveInterfaceLocale())
     const ip = request.headers.get('x-forwarded-for') || request.headers.get('x-real-ip') || 'unknown'
     const userAgent = request.headers.get('user-agent') || 'unknown'
 
@@ -425,6 +427,7 @@ export async function POST(request: NextRequest) {
       await saveCompanyExtraData(user.id, extraData)
     }
 
+    let professionalProfileCreated = false
     if (userType === 'professional') {
       try {
         const { prismaData: profileFields, formDataJSON } = buildProfileUpsertPayload(
@@ -450,6 +453,7 @@ export async function POST(request: NextRequest) {
           ip,
           userAgent,
         })
+        professionalProfileCreated = true
       } catch (profileError: unknown) {
         const message = profileError instanceof Error ? profileError.message : String(profileError)
         console.error('Erro ao criar Profile para profissional:', profileError)
@@ -476,6 +480,34 @@ export async function POST(request: NextRequest) {
       resetFailedAttempts(normalizedEmail)
     } catch (err) {
       console.warn('Não foi possível resetar tentativas falhadas:', err)
+    }
+
+    // Boas-vindas só na criação real da conta (o caminho "completedExisting" acima retorna antes).
+    // sendWelcomeEmail nunca lança; o await garante a tentativa antes da resposta.
+    if (userType === 'company') {
+      let verificationStatus: string = 'PENDING'
+      try {
+        verificationStatus = (await getCompanyVerificationInfo(user.id)).verificationStatus
+      } catch {
+        verificationStatus = 'PENDING'
+      }
+      await sendWelcomeEmail({
+        kind: 'company',
+        userId: user.id,
+        to: normalizedEmail,
+        locale: requestLocale,
+        recipientName: String(responsavelNome || '').trim(),
+        companyName: String(name || '').trim(),
+        verificationStatus,
+      })
+    } else if (userType === 'professional' && professionalProfileCreated) {
+      await sendWelcomeEmail({
+        kind: 'professional',
+        userId: user.id,
+        to: normalizedEmail,
+        locale: requestLocale,
+        recipientName: user.name || nomeProfissional,
+      })
     }
 
     return NextResponse.json(
