@@ -9,6 +9,7 @@ import { safeJobReturnPath } from "@/lib/jobs/public-job-link";
 import { isValidCNPJ } from "@/lib/security";
 import { t } from "@/lib/i18n/translate";
 import styles from "./login.module.css";
+import HomePasswordEye from "@/app/components/HomePasswordEye";
 
 const SIMPLE_STORAGE_KEY = "dadosCadastroSimples";
 
@@ -44,6 +45,8 @@ export default function LoginQuickRegister({
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const [loading, setLoading] = useState(false);
   const [aceitoPrivacidade, setAceitoPrivacidade] = useState(false);
@@ -320,16 +323,25 @@ export default function LoginQuickRegister({
           <label className={styles.fieldLabel} htmlFor="login-cadastro-senha">
             {t("registration.simple.password")}
           </label>
-          <input
-            id="login-cadastro-senha"
-            className={styles.input}
-            type="password"
-            autoComplete="new-password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-            minLength={8}
-          />
+          <div className={styles.passwordField}>
+            <input
+              id="login-cadastro-senha"
+              className={styles.input}
+              type={showPassword ? "text" : "password"}
+              autoComplete="new-password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+              minLength={8}
+            />
+            <HomePasswordEye
+              visible={showPassword}
+              onToggle={() => setShowPassword((v) => !v)}
+              className={styles.passwordEyeBtn}
+              controls="login-cadastro-senha"
+              iconSize={20}
+            />
+          </div>
         </div>
 
         {!isCompany && (
@@ -337,16 +349,27 @@ export default function LoginQuickRegister({
             <label className={styles.fieldLabel} htmlFor="login-cadastro-confirma">
               {t("registration.simple.confirmPassword")}
             </label>
-            <input
-              id="login-cadastro-confirma"
-              className={styles.input}
-              type="password"
-              autoComplete="new-password"
-              value={confirmPassword}
-              onChange={(e) => setConfirmPassword(e.target.value)}
-              required
-              minLength={8}
-            />
+            <div className={styles.passwordField}>
+              <input
+                id="login-cadastro-confirma"
+                className={styles.input}
+                type={showConfirmPassword ? "text" : "password"}
+                autoComplete="new-password"
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
+                required
+                minLength={8}
+              />
+              <HomePasswordEye
+                visible={showConfirmPassword}
+                onToggle={() => setShowConfirmPassword((v) => !v)}
+                className={styles.passwordEyeBtn}
+                controls="login-cadastro-confirma"
+                iconSize={20}
+                showLabel={t("registration.simple.showConfirm")}
+                hideLabel={t("registration.simple.hideConfirm")}
+              />
+            </div>
           </div>
         )}
 

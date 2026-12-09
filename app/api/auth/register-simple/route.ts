@@ -35,6 +35,8 @@ import {
   mergeMarketingConsentIntoFormJson,
   persistMarketingConsentForUser,
 } from "@/lib/privacy/record-marketing-consent";
+import { sendWelcomeEmail } from "@/lib/auth/welcome-email";
+import { getCompanyVerificationInfo } from "@/lib/company/company-storage";
 
 /**
  * Cadastro simples (primeira etapa):
@@ -44,7 +46,7 @@ import {
  */
 export async function POST(request: NextRequest) {
   try {
-    bindLocale(await resolveInterfaceLocale());
+    const requestLocale = bindLocale(await resolveInterfaceLocale());
     const ip =
       request.headers.get("x-forwarded-for") ||
       request.headers.get("x-real-ip") ||
@@ -380,6 +382,34 @@ export async function POST(request: NextRequest) {
       ip,
       countryCode,
     });
+
+    // Boas-vindas só na criação real (e-mail já existente retorna 409 antes).
+    // sendWelcomeEmail nunca lança; o await garante a tentativa antes da resposta.
+    if (isCompany) {
+      let verificationStatus: string = "PENDING";
+      try {
+        verificationStatus = (await getCompanyVerificationInfo(user.id)).verificationStatus;
+      } catch {
+        verificationStatus = "PENDING";
+      }
+      await sendWelcomeEmail({
+        kind: "company",
+        userId: user.id,
+        to: email,
+        locale: requestLocale,
+        recipientName: responsavelNome || nome,
+        companyName: nome,
+        verificationStatus,
+      });
+    } else {
+      await sendWelcomeEmail({
+        kind: "professional",
+        userId: user.id,
+        to: email,
+        locale: requestLocale,
+        recipientName: nome,
+      });
+    }
 
     return NextResponse.json(
       {

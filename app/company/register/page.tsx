@@ -10,6 +10,7 @@ import RegistrationCountryField from "@/components/identity/RegistrationCountryF
 import LocationFields from "@/components/geo/LocationFields";
 import { AuthAtmosphere } from "@/components/shared/AuthAtmosphere";
 import LogoRecruta from "@/app/components/LogoRecruta";
+import HomePasswordEye, { PASSWORD_EYE_INLINE_STYLE } from "@/app/components/HomePasswordEye";
 import layout from "./cadastro-empresa.module.css";
 import styles from "@/app/professional/register/register.module.css";
 
@@ -31,6 +32,8 @@ function CadastroEmpresaForm({ incorporado = false }: { incorporado?: boolean })
   const [emailCorporativo, setEmailCorporativo] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [telefone, setTelefone] = useState("");
   const [cnpj, setCnpj] = useState("");
   const [responsavelCpf, setResponsavelCpf] = useState("");
@@ -471,9 +474,15 @@ function CadastroEmpresaForm({ incorporado = false }: { incorporado?: boolean })
           {!isEdit && (
             <>
               <label style={label} htmlFor="empresa-senha">{reqLabel(t("registration.simple.password"))}</label>
-              <input id="empresa-senha" name="new-password" autoComplete="new-password" style={field} type="password" value={password} onChange={(e) => setPassword(e.target.value)} required minLength={8} />
+              <div style={{ position: "relative", marginBottom: field.marginBottom }}>
+                <input id="empresa-senha" name="new-password" autoComplete="new-password" style={{ ...field, marginBottom: 0, paddingRight: 46 }} type={showPassword ? "text" : "password"} value={password} onChange={(e) => setPassword(e.target.value)} required minLength={8} />
+                <HomePasswordEye visible={showPassword} onToggle={() => setShowPassword((v) => !v)} style={PASSWORD_EYE_INLINE_STYLE} controls="empresa-senha" iconSize={20} />
+              </div>
               <label style={label} htmlFor="empresa-confirma-senha">{reqLabel(t("registration.simple.confirmPassword"))}</label>
-              <input id="empresa-confirma-senha" name="confirm-password" autoComplete="new-password" style={field} type="password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} required minLength={8} />
+              <div style={{ position: "relative", marginBottom: field.marginBottom }}>
+                <input id="empresa-confirma-senha" name="confirm-password" autoComplete="new-password" style={{ ...field, marginBottom: 0, paddingRight: 46 }} type={showConfirmPassword ? "text" : "password"} value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} required minLength={8} />
+                <HomePasswordEye visible={showConfirmPassword} onToggle={() => setShowConfirmPassword((v) => !v)} style={PASSWORD_EYE_INLINE_STYLE} controls="empresa-confirma-senha" iconSize={20} showLabel={t("registration.simple.showConfirm")} hideLabel={t("registration.simple.hideConfirm")} />
+              </div>
             </>
           )}
 
