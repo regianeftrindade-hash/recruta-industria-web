@@ -3,12 +3,14 @@ import { expect, test } from "@playwright/test";
 const baseURL = process.env.E2E_BASE_URL || "http://127.0.0.1:3000";
 
 test.describe("termos públicos", () => {
-  test("uso e privacidade são públicos e com pendência jurídica", async ({ page }) => {
+  test("uso e privacidade são públicos e mostram os textos da versão 1.0", async ({ page }) => {
+    await page.context().addCookies([{ name: "ri-locale", value: "pt-BR", url: baseURL }]);
     for (const slug of ["uso", "privacidade"] as const) {
       const res = await page.goto(`/termos/${slug}`);
       expect(res?.ok()).toBe(true);
       await expect(page.locator("h1")).toBeVisible();
-      await expect(page.locator("article")).toContainText(/validação jurídica|legal validation|Pendiente|In attesa|待/i);
+      await expect(page.locator("article")).toContainText(/Versão 1\.0/);
+      await expect(page.locator("article")).not.toContainText(/pendência jurídica/i);
     }
   });
 
