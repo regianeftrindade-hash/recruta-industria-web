@@ -117,7 +117,7 @@
 
 .heroTaglineStar {
   flex-shrink: 0;
-  color: #8B929A;
+  color: #5A6570;
   font-size: clamp(1.2rem, 2vw, 1.6rem);
   line-height: 1;
   padding: 0 4px;
@@ -276,7 +276,7 @@
 }
 
 .homeAccessInput::placeholder {
-  color: #8a8174 !important;
+  color: #5B6470 !important;
 }
 
 .homeAccessInput:focus {
@@ -457,7 +457,7 @@
 }
 
 .proLoginInputPill::placeholder {
-  color: #8a8174 !important;
+  color: #5B6470 !important;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -904,7 +904,7 @@
 
 .homeContactSep {
   color: #414141;
-  opacity: 0.9;
+  opacity: 1;
 }
 
 .footer {
@@ -918,34 +918,37 @@
 
 .footerTrust {
   margin: 0;
-  color: #414141;
-  font-size: clamp(0.66rem, 1vw, 0.78rem);
+  color: #2B323A;
+  font-size: clamp(0.75rem, 1vw, 0.82rem);
   font-weight: 600;
   letter-spacing: 0.02em;
 }
 
 .footerCopy {
   margin: 0;
-  color: #414141;
-  font-size: 0.66rem;
+  color: #2B323A;
+  font-size: 0.75rem;
+  line-height: 1.35;
 }
 
 .footerPrivacy {
   margin: 1px 0 0;
-  line-height: 1;
+  line-height: 1.4;
+  color: #2B323A;
+  font-size: 0.78rem;
 }
 
 .footerPrivacy a {
-  color: #414141;
-  font-size: 0.58rem;
-  font-weight: 400;
+  color: #2B323A;
+  font-size: 0.78rem;
+  font-weight: 500;
   letter-spacing: 0.01em;
-  text-decoration: none;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .footerPrivacy a:hover {
-  color: #414141;
-  text-decoration: underline;
+  color: #1F262D;
 }
 
 @media (max-width: 768px) {
@@ -1822,5 +1825,80 @@
   .proLoginRegisterTag {
     padding: 5px 12px;
     font-size: 0.62rem;
+  }
+}
+
+
+/* Celular: logo menor e seletor de idioma discreto (auditoria de UX) */
+@media (max-width: 768px) {
+  .homePage.homePageFlow .homeShell {
+    padding-top: 8px;
+    gap: 6px;
+  }
+
+  .homePage.homePageFlow .localeSlot,
+  .localeSlot {
+    align-self: flex-end;
+    width: auto;
+    margin-bottom: 0;
+  }
+
+  .localeSlot :global(.ri-locale-switch) {
+    width: auto;
+    gap: 0;
+    font-size: 0.75rem;
+  }
+
+  .localeSlot :global(.ri-locale-switch) > span:first-child {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .localeSlot :global(.ri-locale-switch) select {
+    flex: 0 0 auto;
+    width: auto;
+    max-width: 11rem;
+    min-height: 32px;
+    padding: 2px 6px;
+    border-color: #6E7884;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    box-shadow: none;
+  }
+
+  .homePage.homePageFlow .logoHero {
+    padding: 0 12px 4px;
+  }
+
+  .homePage.homePageFlow .logoHero > * {
+    transform: none;
+  }
+
+  .homePage.homePageFlow .logoHero :global(img),
+  .homePage.homePageFlow .logoHero :global(picture),
+  .homePage.homePageFlow .logoHero :global(span) {
+    max-width: min(190px, 46vw) !important;
+    width: min(190px, 46vw) !important;
+  }
+
+  .heroTagline {
+    font-size: 1rem;
+    padding: 0 6px;
+  }
+
+  .homePage.homePageFlow .heroTagline {
+    font-size: 1rem;
+  }
+
+  .heroTaglineStar {
+    font-size: 1rem;
+    padding: 0 2px;
   }
 }

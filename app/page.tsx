@@ -291,7 +291,7 @@ export default async function Home() {
                   LGPD
                 </Link>
               </nav>
-              <style>{`.footer-privacy-link{color:#414141!important;font-size:0.58rem!important;font-weight:400!important;letter-spacing:0.01em!important;text-decoration:none!important}.footer-privacy-link:hover{color:#414141!important;text-decoration:underline!important}`}</style>
+              <style>{`.footer-privacy-link{color:#2B323A!important;font-size:0.78rem!important;font-weight:500!important;letter-spacing:0.01em!important;text-decoration:underline!important;text-underline-offset:2px}.footer-privacy-link:hover{color:#1F262D!important;text-decoration-thickness:2px}`}</style>
             </footer>
           </div>
         </div>
