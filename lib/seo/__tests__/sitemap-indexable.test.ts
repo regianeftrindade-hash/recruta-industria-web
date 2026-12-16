@@ -3,6 +3,7 @@ import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { PUBLIC_SITEMAP_PAGES } from "@/app/sitemap";
 import robots from "@/app/robots";
+import { PUBLIC_INFO_PATHS } from "@/lib/site/public-nav";
 
 const REGISTER_PATHS = [
   "/professional/register",
@@ -20,6 +21,9 @@ describe("sitemap público", () => {
     expect(paths).toContain("/");
     expect(paths).toContain("/vagas");
     expect(paths).toContain("/baixar-app");
+    for (const path of PUBLIC_INFO_PATHS) {
+      expect(paths).toContain(path);
+    }
     expect(paths).toContain("/termos/uso");
     expect(paths).toContain("/termos/privacidade");
     expect(paths.some((path) => path.startsWith("/login"))).toBe(false);
