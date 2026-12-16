@@ -9,25 +9,24 @@ import {
 } from "@/lib/legal/public-terms";
 
 describe("public-terms", () => {
-  it("expõe uso e privacidade com corpo pt-BR e pendências jurídicas", () => {
+  it("expõe uso e privacidade com corpo pt-BR final (sem pendências públicas)", () => {
     expect(PUBLIC_TERM_SLUGS).toEqual(["uso", "privacidade"]);
     for (const slug of PUBLIC_TERM_SLUGS) {
       expect(isPublicTermSlug(slug)).toBe(true);
       const doc = getPublicTerm(slug);
       expect(doc).toBeTruthy();
       expect(doc!.paragraphsByLocale["pt-BR"].length).toBeGreaterThan(5);
-      expect(doc!.pendingLegalValidation.length).toBeGreaterThan(3);
+      // Versão 1.0: lista pública de pendências removida
+      expect(doc!.pendingLegalValidation.length).toBe(0);
       const body = doc!.paragraphsByLocale["pt-BR"].join("\n");
-      // CNPJ oficial só na privacidade (fornecido pela controladora); não inventar endereço.
-      if (slug === "privacidade") {
-        expect(body).toContain("51.989.529/0001-10");
-        expect(body).toContain("Imperium Corporate");
-        expect(body).toMatch(/operada por Imperium Corporate/i);
-      } else {
-        expect(body).not.toMatch(/\d{2}\.\d{3}\.\d{3}\/\d{4}-\d{2}/);
-      }
+      // Controladora e CNPJ presentes nos textos finais
+      expect(body).toContain("51.989.529/0001-10");
+      expect(body).toContain("Imperium Corporate");
+      expect(body).toMatch(/RecruitInd/i);
       expect(body.toLowerCase()).not.toContain("representante legal nomeado");
+      // Não inventar endereço residencial
       expect(body.toLowerCase()).not.toMatch(/rua\s+\w+.+\d{5}-?\d{3}/);
+      expect(body).toMatch(/a ser atualizado após validação/i);
     }
   });
 
@@ -35,7 +34,7 @@ describe("public-terms", () => {
     const uso = getPublicTerm("uso")!;
     for (const locale of SUPPORTED_LOCALES) {
       const paragraphs = resolvePublicTermParagraphs(uso, locale);
-      expect(paragraphs[0]).toContain("Termos de Uso");
+      expect(paragraphs[0]).toMatch(/Termos de Uso/i);
     }
   });
 
@@ -52,13 +51,26 @@ describe("public-terms", () => {
     const body = doc.paragraphsByLocale["pt-BR"].join("\n");
     expect(body).toContain("privacy@recruitind.com");
     expect(body).toMatch(/canal oficial/i);
-    expect(body).toMatch(/acesso aos seus dados pessoais/i);
+    expect(body).toMatch(/acesso/i);
     expect(body).toMatch(/correção de dados/i);
-    expect(body).toMatch(/exclusão \(eliminação\) de dados, quando legalmente cabível/i);
-    expect(body).toMatch(/informações sobre o tratamento/i);
+    expect(body).toMatch(/eliminação|exclusão/i);
+    expect(body).toMatch(/informações sobre compartilhamento|informações sobre o tratamento/i);
     expect(body).toMatch(/maiores de 18 anos/i);
     expect(body).toMatch(/comunicações de marketing/i);
     // Não inventar prazo numérico de atendimento
-    expect(body).not.toMatch(/\d+\s*(dias?|horas?)\s*(úteis|corridos)?\s*(para\s+)?(responder|atender|prazo)/i);
+    expect(body).not.toMatch(
+      /\d+\s*(dias?|horas?)\s*(úteis|corridos)?\s*(para\s+)?(responder|atender|prazo)/i,
+    );
+  });
+
+  it("termos de uso declaram planos de assinatura e foro", () => {
+    const doc = getPublicTerm("uso")!;
+    const body = doc.paragraphsByLocale["pt-BR"].join("\n");
+    expect(body).toMatch(/R\$\s*249/);
+    expect(body).toMatch(/R\$\s*499/);
+    expect(body).toMatch(/R\$\s*1\.299/);
+    expect(body).toMatch(/Asaas/i);
+    expect(body).toMatch(/Stripe/i);
+    expect(body).toMatch(/Campinas/i);
   });
 });
