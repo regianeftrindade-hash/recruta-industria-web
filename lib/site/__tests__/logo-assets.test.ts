@@ -98,9 +98,20 @@ describe("logo oficial RecruitInd", () => {
     expect({ w: png.width, h: png.height, alpha: png.hasAlpha }).toEqual({ w: 1457, h: 704, alpha: true });
   });
 
+  it("o símbolo em fundo branco enviado pela dona está no repositório sem alteração", () => {
+    expect(md5(join(root, "public/brand/recruitind-simbolo-fundo-branco.jpg"))).toBe(
+      "603459cfc9d430ca46a244d9251e4f61",
+    );
+    expect(jpegSize(join(root, "public/brand/recruitind-simbolo-fundo-branco.jpg"))).toEqual({
+      width: 1875,
+      height: 2250,
+    });
+  });
+
   it("o símbolo sem fundo está completo (nenhum pixel visível na borda) e transparente nos cantos", async () => {
     for (const file of [
       "public/brand/recruitind-simbolo-sem-fundo.png",
+      "public/brand/recruitind-simbolo-sem-fundo-750.webp",
       "public/brand/recruitind-simbolo-sem-fundo-498.webp",
       "public/brand/recruitind-simbolo-sem-fundo-360.webp",
       "public/brand/recruitind-simbolo-sem-fundo-240.webp",
@@ -132,7 +143,7 @@ describe("logo oficial RecruitInd", () => {
       expect(opaque / (w * h), file).toBeGreaterThan(0.1);
     }
     const png = await sharp(join(root, "public/brand/recruitind-simbolo-sem-fundo.png")).metadata();
-    expect({ w: png.width, h: png.height, alpha: png.hasAlpha }).toEqual({ w: 498, h: 597, alpha: true });
+    expect({ w: png.width, h: png.height, alpha: png.hasAlpha }).toEqual({ w: 498, h: 601, alpha: true });
   });
 
   it("as dimensões declaradas batem com os arquivos", () => {

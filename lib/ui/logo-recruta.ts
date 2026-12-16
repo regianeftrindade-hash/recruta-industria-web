@@ -4,9 +4,10 @@
  * apenas o SÍMBOLO (variant "symbol", o padrão de <LogoRecruta />).
  *
  * Fontes oficiais (public/brand/):
- *  - recruitind-logo-fundo-branco.jpg (1457x704): arquivo enviado em fundo branco. Dele saem, só
- *    com "branco -> transparente" (scripts/generate-logo-transparent.cjs), o logo completo sem fundo
- *    e o SÍMBOLO sem fundo (recorte retangular da engrenagem, sem alterar pixels).
+ *  - recruitind-logo-fundo-branco.jpg (1457x704): logo completo em fundo branco. Dele sai, só com
+ *    "branco -> transparente" (scripts/generate-logo-transparent.cjs), o logo completo sem fundo.
+ *  - recruitind-simbolo-fundo-branco.jpg (1875x2250, branco nas 4 bordas, sem corte): símbolo em
+ *    fundo branco. Mesmo tratamento, mais recorte retangular e redimensionamento: símbolo sem fundo.
  *  - recruitind-logo-horizontal.png e recruitind-simbolo.png: arte em fundo preto (PDFs oficiais,
  *    guardada em metade da resolução). Só alimentam favicon, ícones de app (símbolo sobre preto)
  *    e a imagem de compartilhamento OG/Twitter (logo sobre preto).
@@ -20,7 +21,7 @@ import type { CSSProperties } from "react";
  * Versão de cache-bust dos assets de marca.
  * Imagens públicas ficam 30 dias no CDN — ao trocar a arte, suba este número.
  */
-export const LOGO_ASSET_VERSION = "20261216e";
+export const LOGO_ASSET_VERSION = "20261216f";
 
 /** Arquivos oficiais RecruitInd (cobre + aço) */
 export const LOGO_ASSETS = {
@@ -32,12 +33,13 @@ export const LOGO_ASSETS = {
     `/brand/recruitind-logo-sem-fundo-1152.webp?v=${LOGO_ASSET_VERSION} 1152w`,
     `/brand/recruitind-logo-sem-fundo-1457.webp?v=${LOGO_ASSET_VERSION} 1457w`,
   ].join(", "),
-  /** SÍMBOLO sem fundo (PNG com transparência, 498x597). Fallback do <picture>. */
+  /** SÍMBOLO sem fundo (PNG com transparência, 498x601). Fallback do <picture>. */
   symbol: `/brand/recruitind-simbolo-sem-fundo.png?v=${LOGO_ASSET_VERSION}`,
   symbolSrcSet: [
     `/brand/recruitind-simbolo-sem-fundo-240.webp?v=${LOGO_ASSET_VERSION} 240w`,
     `/brand/recruitind-simbolo-sem-fundo-360.webp?v=${LOGO_ASSET_VERSION} 360w`,
     `/brand/recruitind-simbolo-sem-fundo-498.webp?v=${LOGO_ASSET_VERSION} 498w`,
+    `/brand/recruitind-simbolo-sem-fundo-750.webp?v=${LOGO_ASSET_VERSION} 750w`,
   ].join(", "),
   /** Artes-mestras */
   masters: {
@@ -52,7 +54,7 @@ export const LOGO_ASSETS = {
 /** Dimensões dos arquivos (para width/height e proporção). */
 export const LOGO_DIMENSIONS = {
   wordmark: { width: 1457, height: 704 },
-  symbol: { width: 498, height: 597 },
+  symbol: { width: 498, height: 601 },
   share: { width: 1200, height: 630 },
 } as const;
 
@@ -66,7 +68,7 @@ export const LOGO_SIZES = {
 
 export type LogoSize = keyof typeof LOGO_SIZES;
 
-/** Alturas do símbolo isolado (largura = altura x 0,834). A arte tem 597 px de altura (cobre 3x até ~190 px). */
+/** Alturas do símbolo isolado (largura = altura x 0,829). A arte chega a 905 px de altura (WebP 750): cobre 3x até ~300 px. */
 export const SYMBOL_SIZES = {
   xs: "48px",
   sm: "84px",
@@ -83,7 +85,7 @@ export const SYMBOL_HEIGHT_BY_LOGO_SIZE: Record<LogoSize, SymbolSize> = {
 };
 
 /** Largura / altura do símbolo, para `sizes` do srcset. */
-export const SYMBOL_ASPECT = 498 / 597;
+export const SYMBOL_ASPECT = 498 / 601;
 
 export type SymbolSize = keyof typeof SYMBOL_SIZES;
 
