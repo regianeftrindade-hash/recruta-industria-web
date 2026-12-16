@@ -3,7 +3,6 @@ import {
   LOGO_ASSETS,
   LOGO_DIMENSIONS,
   LOGO_PADRAO,
-  LOGO_PLATE_STYLE,
   LOGO_WRAPPER_STYLE,
   SYMBOL_SIZES,
   type SymbolSize,
@@ -36,7 +35,7 @@ export default function LogoRecrutaSymbol({
       className={className}
       aria-label={label}
       role="img"
-      style={{ ...LOGO_WRAPPER_STYLE, ...LOGO_PLATE_STYLE, ...style }}
+      style={{ ...LOGO_WRAPPER_STYLE, ...style }}
     >
       <img
         src={LOGO_ASSETS.symbol}

@@ -5,7 +5,7 @@ alwaysApply: true
 
 # Logo padrão — Recruta Indústria
 
-Arte oficial em `public/brand/recruitind-logo-horizontal.png` (logotipo) e `public/brand/recruitind-simbolo.png` (símbolo), PNG sobre preto, usados sem edição (placa preta em fundo claro).
+Arte oficial em `public/brand/`: `recruitind-logo-fundo-branco.jpg` (logotipo; dele sai a versão sem fundo `recruitind-logo-sem-fundo-*`, só com remoção do branco), `recruitind-logo-horizontal.png` (logotipo em fundo preto, tema escuro) e `recruitind-simbolo.png` (símbolo, fundo preto). Sem placa atrás do logo.
 Configuração em `lib/logo-recruta.ts`. Componentes: `LogoRecruta` e `LogoRecrutaSymbol`.
 
 ## Regras obrigatórias

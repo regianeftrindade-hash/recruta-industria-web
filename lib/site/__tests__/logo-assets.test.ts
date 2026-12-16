@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import sharp from "sharp";
 import { describe, expect, it } from "vitest";
 import { LOGO_ASSETS, LOGO_DIMENSIONS } from "@/lib/logo-recruta";
 
@@ -33,12 +34,13 @@ describe("logo oficial RecruitInd", () => {
     // Fontes: PDFs oficiais (imagem embutida extraída sem perdas):
     //   horizontal 4848x2340 (md5 b1bbd93d9173ea7397eabf7d5b268868)
     //   símbolo 1875x2250 (md5 09c4c5bbaa49f7734d0c142de9184f67)
-    // No repositório ficam em metade da resolução (só redimensionamento, PNG sem perdas).
+    // No repositório ficam em metade da resolução (só redimensionamento, PNG sem perdas:
+    // gerar com png({ compressionLevel: 9 }); `effort` alto no sharp quantiza e perde cores).
     expect(md5(join(root, "public/brand/recruitind-logo-horizontal.png"))).toBe(
-      "6150144a3c675a263f891e5a54705fa4",
+      "0762700e66c28fef92f61beb01ae42b4",
     );
     expect(md5(join(root, "public/brand/recruitind-simbolo.png"))).toBe(
-      "40007aa36a0a81a87d18bbce83f9f8ef",
+      "534124b311cacb4c27be8db01612015f",
     );
     expect(pngSize(join(root, "public/brand/recruitind-logo-horizontal.png"))).toEqual({
       width: 2424,
@@ -50,8 +52,56 @@ describe("logo oficial RecruitInd", () => {
     });
   });
 
+  it("o logo em fundo branco enviado pela dona está no repositório sem alteração", () => {
+    expect(md5(join(root, "public/brand/recruitind-logo-fundo-branco.jpg"))).toBe(
+      "89a00772435213edb179815ce7fa3849",
+    );
+    expect(jpegSize(join(root, "public/brand/recruitind-logo-fundo-branco.jpg"))).toEqual({
+      width: 1457,
+      height: 704,
+    });
+  });
+
+  it("o logo sem fundo tem canal alfa: cantos e bordas transparentes, miolo opaco", async () => {
+    for (const file of [
+      "public/brand/recruitind-logo-sem-fundo-1457.png",
+      "public/brand/recruitind-logo-sem-fundo-1457.webp",
+      "public/brand/recruitind-logo-sem-fundo-1152.webp",
+      "public/brand/recruitind-logo-sem-fundo-768.webp",
+    ]) {
+      const { data, info } = await sharp(join(root, file)).raw().toBuffer({ resolveWithObject: true });
+      expect(info.channels, file).toBe(4);
+      const alphaAt = (x: number, y: number) => data[(y * info.width + x) * 4 + 3]!;
+      const { width: w, height: h } = info;
+      for (const [x, y] of [
+        [0, 0],
+        [w - 1, 0],
+        [0, h - 1],
+        [w - 1, h - 1],
+        [Math.floor(w / 2), 0],
+        [Math.floor(w / 2), h - 1],
+      ] as const) {
+        expect(alphaAt(x, y), `${file} (${x},${y})`).toBe(0);
+      }
+      let opaque = 0;
+      let transparent = 0;
+      for (let i = 3; i < data.length; i += 4) {
+        if (data[i] === 255) opaque++;
+        else if (data[i] === 0) transparent++;
+      }
+      const total = w * h;
+      expect(opaque / total, file).toBeGreaterThan(0.1);
+      expect(transparent / total, file).toBeGreaterThan(0.5);
+    }
+    const png = await sharp(join(root, "public/brand/recruitind-logo-sem-fundo-1457.png")).metadata();
+    expect({ w: png.width, h: png.height, alpha: png.hasAlpha }).toEqual({ w: 1457, h: 704, alpha: true });
+  });
+
   it("as dimensões declaradas batem com os arquivos", () => {
     expect(jpegSize(join(root, "public/brand/recruitind-logo-horizontal-1536.jpg"))).toEqual(
+      LOGO_DIMENSIONS.wordmarkDark,
+    );
+    expect(pngSize(join(root, "public/brand/recruitind-logo-sem-fundo-1457.png"))).toEqual(
       LOGO_DIMENSIONS.wordmark,
     );
     expect(jpegSize(join(root, "public/brand/recruitind-simbolo-500.jpg"))).toEqual(
@@ -65,9 +115,11 @@ describe("logo oficial RecruitInd", () => {
   it("todo caminho de LOGO_ASSETS existe em public/", () => {
     const paths = [
       LOGO_ASSETS.wordmark,
+      LOGO_ASSETS.wordmarkDark,
       LOGO_ASSETS.symbol,
       LOGO_ASSETS.share,
       ...LOGO_ASSETS.wordmarkSrcSet.split(",").map((part) => part.trim().split(" ")[0]!),
+      ...LOGO_ASSETS.wordmarkDarkSrcSet.split(",").map((part) => part.trim().split(" ")[0]!),
     ];
     for (const p of paths) {
       expect(existsSync(join(root, "public", p.split("?")[0]!)), p).toBe(true);

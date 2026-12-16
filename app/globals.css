@@ -29,6 +29,19 @@
   --ri-logo-shadow: none;
 }
 
+/* Logo oficial: versão sem fundo por padrão; no tema escuro dos dashboards, a versão em fundo preto. */
+.ri-logo-dark {
+  display: none;
+}
+
+.ri-dashboard[data-theme="dark"] .ri-logo-light {
+  display: none;
+}
+
+.ri-dashboard[data-theme="dark"] .ri-logo-dark {
+  display: block;
+}
+
 .ri-locale-bar {
   position: relative;
   z-index: 30;

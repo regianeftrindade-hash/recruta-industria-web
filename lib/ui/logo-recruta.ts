@@ -1,9 +1,12 @@
 /**
  * Logotipo oficial RecruitInd — configuração padrão do projeto.
- * Fonte única: /public/brand/recruitind-logo-horizontal.png e /public/brand/recruitind-simbolo.png
- * (arte oficial enviada pela dona em PDF, PNG sobre preto, guardada em metade da resolução;
- * os demais tamanhos são só redimensionamento — sem edição da arte).
- * Em fundo claro o logo aparece dentro de uma placa preta (LOGO_PLATE_STYLE).
+ * Fontes oficiais (public/brand/):
+ *  - recruitind-logo-fundo-branco.jpg (1457x704): arquivo enviado em fundo branco. Dele sai o
+ *    logo SEM FUNDO (PNG/WebP com transparência), usado nas páginas claras e no tema claro dos
+ *    dashboards. Única operação: branco -> transparente (scripts/generate-logo-transparent.cjs).
+ *  - recruitind-logo-horizontal.png e recruitind-simbolo.png: arte em fundo preto (PDFs oficiais,
+ *    guardada em metade da resolução). O horizontal em fundo preto é usado no tema ESCURO dos
+ *    dashboards, onde o preto se funde à superfície; o símbolo gera favicon e ícones de app.
  *
  * Uso: `<LogoRecruta />` para o logotipo completo; `<LogoRecrutaSymbol />` só para o símbolo.
  */
@@ -14,32 +17,41 @@ import type { CSSProperties } from "react";
  * Versão de cache-bust dos assets de marca.
  * Imagens públicas ficam 30 dias no CDN — ao trocar a arte, suba este número.
  */
-export const LOGO_ASSET_VERSION = "20261216b";
+export const LOGO_ASSET_VERSION = "20261216c";
 
 /** Arquivos oficiais RecruitInd (cobre + aço) */
 export const LOGO_ASSETS = {
-  /** Logotipo completo (engrenagem RI + RecruitInd), 1536x741 */
-  wordmark: `/brand/recruitind-logo-horizontal-1536.jpg?v=${LOGO_ASSET_VERSION}`,
-  /** Mesmo arquivo, só reduzido (para telas pequenas) */
+  /** Logotipo SEM FUNDO (PNG com transparência, 1457x704): páginas claras. Fallback do <picture>. */
+  wordmark: `/brand/recruitind-logo-sem-fundo-1457.png?v=${LOGO_ASSET_VERSION}`,
+  /** Mesmo logo sem fundo em WebP sem perdas com alfa, em 3 larguras */
   wordmarkSrcSet: [
+    `/brand/recruitind-logo-sem-fundo-768.webp?v=${LOGO_ASSET_VERSION} 768w`,
+    `/brand/recruitind-logo-sem-fundo-1152.webp?v=${LOGO_ASSET_VERSION} 1152w`,
+    `/brand/recruitind-logo-sem-fundo-1457.webp?v=${LOGO_ASSET_VERSION} 1457w`,
+  ].join(", "),
+  /** Logotipo em fundo preto (JPG, 1536x741): tema escuro dos dashboards */
+  wordmarkDark: `/brand/recruitind-logo-horizontal-1536.jpg?v=${LOGO_ASSET_VERSION}`,
+  wordmarkDarkSrcSet: [
     `/brand/recruitind-logo-horizontal-768.jpg?v=${LOGO_ASSET_VERSION} 768w`,
     `/brand/recruitind-logo-horizontal-1152.jpg?v=${LOGO_ASSET_VERSION} 1152w`,
     `/brand/recruitind-logo-horizontal-1536.jpg?v=${LOGO_ASSET_VERSION} 1536w`,
   ].join(", "),
-  /** Símbolo (engrenagem + monograma RI), 500x600 */
+  /** Símbolo (engrenagem + monograma RI) em fundo preto, 500x600 */
   symbol: `/brand/recruitind-simbolo-500.jpg?v=${LOGO_ASSET_VERSION}`,
-  /** Arte-mestra em PNG (alta resolução): fonte de todos os tamanhos */
+  /** Artes-mestras */
   masters: {
-    wordmark: "/brand/recruitind-logo-horizontal.png",
-    symbol: "/brand/recruitind-simbolo.png",
+    wordmarkWhite: "/brand/recruitind-logo-fundo-branco.jpg",
+    wordmarkBlack: "/brand/recruitind-logo-horizontal.png",
+    symbolBlack: "/brand/recruitind-simbolo.png",
   },
-  /** Imagem de compartilhamento (Open Graph / Twitter), 1200x630 */
+  /** Imagem de compartilhamento (Open Graph / Twitter), 1200x630, fundo preto */
   share: `/brand/recruitind-og-1200x630.jpg?v=${LOGO_ASSET_VERSION}`,
 } as const;
 
-/** Dimensões dos arquivos originais (para width/height e proporção). */
+/** Dimensões dos arquivos (para width/height e proporção). */
 export const LOGO_DIMENSIONS = {
-  wordmark: { width: 1536, height: 741 },
+  wordmark: { width: 1457, height: 704 },
+  wordmarkDark: { width: 1536, height: 741 },
   symbol: { width: 500, height: 600 },
   share: { width: 1200, height: 630 },
 } as const;
@@ -71,16 +83,6 @@ export const LOGO_WRAPPER_STYLE: CSSProperties = {
   margin: 0,
   padding: 0,
   lineHeight: 0,
-};
-
-/**
- * Placa preta atrás do logo: os arquivos oficiais são JPG sobre preto, então em
- * páginas claras o logo fica dentro de um bloco preto de cantos arredondados.
- */
-export const LOGO_PLATE_STYLE: CSSProperties = {
-  background: "#000",
-  borderRadius: 12,
-  overflow: "hidden",
 };
 
 /** Configuração consolidada — logo padrão do projeto */
