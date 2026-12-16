@@ -13,6 +13,7 @@ export const PUBLIC_SITEMAP_PAGES: Array<{
 }> = [
   { path: "/", priority: 1, changeFrequency: "weekly" },
   { path: "/vagas", priority: 0.9, changeFrequency: "daily" },
+  { path: "/planos", priority: 0.85, changeFrequency: "monthly" },
   { path: "/baixar-app", priority: 0.6, changeFrequency: "monthly" },
   { path: "/termos/uso", priority: 0.4, changeFrequency: "yearly" },
   { path: "/termos/privacidade", priority: 0.4, changeFrequency: "yearly" },
