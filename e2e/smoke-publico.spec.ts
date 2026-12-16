@@ -22,7 +22,7 @@ test.describe("smoke público", () => {
     await expect(page.locator("body")).toBeVisible();
   });
 
-  test("home comercial: dois caminhos levam ao login (profissional e empresa)", async ({ page }) => {
+  test("home comercial: dois caminhos passam pela landing e levam ao login (profissional e empresa)", async ({ page }) => {
     await page.goto("/", { waitUntil: "domcontentloaded" });
     // Home sem formulários de login/cadastro
     await expect(page.locator("#acesso-profissional")).toHaveCount(0);
@@ -30,9 +30,14 @@ test.describe("smoke público", () => {
     await expect(page.locator('a[href="/professional/cadastro"]')).toHaveCount(0);
     await expect(page.locator('a[href="/company/cadastro"]')).toHaveCount(0);
 
+    // Home → landing intermediária → botão principal → login
+    const proPath = page.locator('a[href="/para-profissionais"]').first();
+    await expect(proPath).toBeVisible();
+    await proPath.evaluate((el) => el.scrollIntoView({ block: "nearest", inline: "nearest" }));
+    await proPath.click();
+    await expect(page).toHaveURL(/\/para-profissionais/);
     const proCta = page.locator('a[href="/login?tipo=profissional"]').first();
     await expect(proCta).toBeVisible();
-    await proCta.evaluate((el) => el.scrollIntoView({ block: "nearest", inline: "nearest" }));
     await proCta.click();
     await expect(page).toHaveURL(/\/login\?tipo=profissional/);
     await expect(loginEmail(page)).toBeVisible({ timeout: 15_000 });
@@ -52,9 +57,13 @@ test.describe("smoke público", () => {
     await expect(page.getByRole("button", { name: /criar conta|create account/i }).first()).toBeVisible();
 
     await page.goto("/", { waitUntil: "domcontentloaded" });
+    const companyPath = page.locator('a[href="/para-empresas"]').first();
+    await expect(companyPath).toBeVisible();
+    await companyPath.evaluate((el) => el.scrollIntoView({ block: "nearest", inline: "nearest" }));
+    await companyPath.click();
+    await expect(page).toHaveURL(/\/para-empresas/);
     const companyCta = page.locator('a[href="/login?tipo=empresa"]').first();
     await expect(companyCta).toBeVisible();
-    await companyCta.evaluate((el) => el.scrollIntoView({ block: "nearest", inline: "nearest" }));
     await companyCta.click();
     await expect(page).toHaveURL(/\/login\?tipo=empresa/);
     await expect(loginEmail(page)).toBeVisible({ timeout: 15_000 });

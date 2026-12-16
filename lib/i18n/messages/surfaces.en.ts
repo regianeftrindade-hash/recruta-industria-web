@@ -1,5 +1,6 @@
 import type { MessageKey } from "@/lib/i18n/messages/pt-BR";
 import { homePitchMessagesEn } from "@/lib/i18n/messages/home-pitch.en";
+import { publicPagesMessagesEn } from "@/lib/i18n/messages/public-pages.en";
 
 export const surfacesEn: Partial<Record<MessageKey, string>> = {
   "surface.home.tagline": "Industry moves forward. So does hiring.",
@@ -27,6 +28,7 @@ export const surfacesEn: Partial<Record<MessageKey, string>> = {
   "surface.auth.companyLead": "Register your company in minutes or sign in if you already have an account.",
   // Pitch de caminhos/diffs por último — garante EN nos cards da home.
   ...homePitchMessagesEn,
+  ...publicPagesMessagesEn,
 
   "legal.termsOfUse": "Terms of Use",
   "legal.privacyPolicy": "Privacy Policy",

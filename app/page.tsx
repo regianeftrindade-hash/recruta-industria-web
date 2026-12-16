@@ -6,6 +6,8 @@ import LogoRecruta from "@/app/components/LogoRecruta";
 import { CONTROLLER_PUBLIC_LINE } from "@/lib/legal/controller-identity";
 import HomeAuthProvider from "@/app/components/HomeAuthProvider";
 import LanguageSwitch from "@/components/i18n/LanguageSwitch";
+import PublicNav from "@/components/public/PublicNav";
+import { publicNavLabels, publicNavLinks } from "@/lib/site/public-nav-items";
 import { resolveInterfaceLocale } from "@/lib/i18n/resolve-interface-locale";
 import { t } from "@/lib/i18n/translate";
 import type { MessageKey } from "@/lib/i18n/messages/pt-BR";
@@ -122,8 +124,15 @@ export default async function Home() {
 
       <HomeAuthProvider>
         <div className={styles.homeShell}>
-          <div className={styles.localeSlot}>
-            <LanguageSwitch current={locale} />
+          <div className={styles.topBar}>
+            <div className={styles.localeSlot}>
+              <LanguageSwitch current={locale} />
+            </div>
+            <PublicNav
+              variant="home"
+              items={publicNavLinks(locale)}
+              {...publicNavLabels(locale)}
+            />
           </div>
 
           <header className={styles.hero}>
@@ -164,7 +173,7 @@ export default async function Home() {
                   <h2 className={commercial.homePathTitle}>{professionalLabel}</h2>
                   <p className={commercial.homePathBody}>{HOME_COMMERCIAL.professionalBody}</p>
                   <Link
-                    href="/login?tipo=profissional"
+                    href="/para-profissionais"
                     className={commercial.homePathCta}
                     prefetch={false}
                   >
@@ -191,7 +200,7 @@ export default async function Home() {
                 <div className={commercial.homePathBodyWrap}>
                   <h2 className={commercial.homePathTitle}>{companyLabel}</h2>
                   <p className={commercial.homePathBody}>{HOME_COMMERCIAL.companyBody}</p>
-                  <Link href="/login?tipo=empresa" className={commercial.homePathCta} prefetch={false}>
+                  <Link href="/para-empresas" className={commercial.homePathCta} prefetch={false}>
                     <span>{companyLabel}</span>
                     <span className={commercial.homePathCtaArrow} aria-hidden>
                       →
