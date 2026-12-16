@@ -84,7 +84,6 @@
 .logoHero > * {
   margin-left: auto;
   margin-right: auto;
-  transform: translateX(-0.5cm);
 }
 
 
@@ -1875,10 +1874,6 @@
 
   .homePage.homePageFlow .logoHero {
     padding: 0 12px 4px;
-  }
-
-  .homePage.homePageFlow .logoHero > * {
-    transform: none;
   }
 
   .homePage.homePageFlow .logoHero :global(img),

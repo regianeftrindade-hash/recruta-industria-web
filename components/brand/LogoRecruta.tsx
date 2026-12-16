@@ -1,7 +1,9 @@
 import type { CSSProperties } from "react";
 import {
   LOGO_ASSETS,
+  LOGO_DIMENSIONS,
   LOGO_PADRAO,
+  LOGO_PLATE_STYLE,
   LOGO_SIZES,
   LOGO_WRAPPER_STYLE,
   type LogoSize,
@@ -17,7 +19,8 @@ interface LogoRecrutaProps {
 }
 
 /**
- * Logotipo oficial RecruitInd (imagem enviada pelo usuário).
+ * Logotipo oficial RecruitInd (arquivo original em JPG sobre preto, sem edição).
+ * Aparece dentro de uma placa preta de cantos arredondados.
  * Use em páginas, login, dashboards e cabeçalhos.
  */
 export default function LogoRecruta({
@@ -35,27 +38,27 @@ export default function LogoRecruta({
       aria-label={LOGO_PADRAO.ariaLabel}
       style={{
         ...LOGO_WRAPPER_STYLE,
+        ...LOGO_PLATE_STYLE,
         ...style,
       }}
     >
-      <picture>
-        <source srcSet={LOGO_ASSETS.wordmarkWebp} type="image/webp" />
-        <img
-          src={LOGO_ASSETS.wordmark}
-          alt={LOGO_PADRAO.ariaLabel}
-          width={1045}
-          height={458}
-          decoding="async"
-          loading={size === "hero" ? "eager" : "lazy"}
-          fetchPriority={size === "hero" ? "high" : "auto"}
-          style={{
-            display: "block",
-            width: config.width,
-            height: "auto",
-            maxWidth: "100%",
-          }}
-        />
-      </picture>
+      <img
+        src={LOGO_ASSETS.wordmark}
+        srcSet={LOGO_ASSETS.wordmarkSrcSet}
+        sizes={config.width}
+        alt={LOGO_PADRAO.ariaLabel}
+        width={LOGO_DIMENSIONS.wordmark.width}
+        height={LOGO_DIMENSIONS.wordmark.height}
+        decoding="async"
+        loading={size === "hero" ? "eager" : "lazy"}
+        fetchPriority={size === "hero" ? "high" : "auto"}
+        style={{
+          display: "block",
+          width: config.width,
+          height: "auto",
+          maxWidth: "100%",
+        }}
+      />
     </Tag>
   );
 }

@@ -24,6 +24,7 @@ import {
   activeBrandShortName,
   SYMBOL_ASSET_VERSION,
 } from "@/lib/site/brand";
+import { LOGO_ASSETS, LOGO_DIMENSIONS } from "@/lib/logo-recruta";
 import { siteEmails } from "@/lib/site/emails";
 import { indexableSiteOrigin } from "@/lib/site/origin";
 import { organizationSameAs } from "@/lib/site/social";
@@ -97,19 +98,18 @@ export async function generateMetadata(): Promise<Metadata> {
       description: ogDescription,
       images: [
         {
-          url: "/logo-recruta.png?v=20261204q",
-          width: 1225,
-          height: 499,
+          url: LOGO_ASSETS.share,
+          width: LOGO_DIMENSIONS.share.width,
+          height: LOGO_DIMENSIONS.share.height,
           alt: BRAND_INTERNATIONAL_NAME,
         },
       ],
     },
     twitter: {
-      // Logo existente não é card 1.91:1 — `summary` evita inventar asset social.
-      card: "summary",
+      card: "summary_large_image",
       title: titleDefault,
       description: twitterDescription,
-      images: ["/logo-recruta.png?v=20261204q"],
+      images: [LOGO_ASSETS.share],
     },
     robots: {
       index: true,
@@ -185,7 +185,7 @@ export default async function RootLayout({
         "@id": organizationId,
         name: brand,
         url: absoluteSiteUrl("/"),
-        logo: absoluteSiteUrl("/logo-recruta.png?v=20261204q"),
+        logo: absoluteSiteUrl(LOGO_ASSETS.wordmark),
         email: emails.contact,
         description: t("seo.site.description", locale),
         ...(sameAs.length > 0 ? { sameAs } : {}),

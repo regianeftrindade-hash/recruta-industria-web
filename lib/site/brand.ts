@@ -12,7 +12,7 @@ export const BRAND_INTERNATIONAL_NAME = "RecruitInd";
 export const BRAND_SHORT_NAME = "RecruitInd";
 
 /** Cache do símbolo oficial no favicon e nos ícones PWA. Não altera o logotipo. */
-export const SYMBOL_ASSET_VERSION = "20261205a";
+export const SYMBOL_ASSET_VERSION = "20261216a";
 
 /**
  * Marca ativa na UI/metadados.

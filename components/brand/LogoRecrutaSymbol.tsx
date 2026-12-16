@@ -1,7 +1,9 @@
 import type { CSSProperties } from "react";
 import {
   LOGO_ASSETS,
+  LOGO_DIMENSIONS,
   LOGO_PADRAO,
+  LOGO_PLATE_STYLE,
   LOGO_WRAPPER_STYLE,
   SYMBOL_SIZES,
   type SymbolSize,
@@ -34,19 +36,18 @@ export default function LogoRecrutaSymbol({
       className={className}
       aria-label={label}
       role="img"
-      style={{ ...LOGO_WRAPPER_STYLE, ...style }}
+      style={{ ...LOGO_WRAPPER_STYLE, ...LOGO_PLATE_STYLE, ...style }}
     >
       <img
         src={LOGO_ASSETS.symbol}
         alt={label}
-        width={96}
-        height={96}
+        width={LOGO_DIMENSIONS.symbol.width}
+        height={LOGO_DIMENSIONS.symbol.height}
         decoding="async"
         style={{
           display: "block",
-          width,
           height: width,
-          objectFit: "contain",
+          width: "auto",
         }}
       />
     </span>

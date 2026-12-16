@@ -1,6 +1,8 @@
 /**
  * Logotipo oficial RecruitInd — configuração padrão do projeto.
- * Fonte única: /public/logo-recruta-trim.png (wordmark) e /public/simbolo-recruta.png
+ * Fonte única: /public/brand/recruitind-logo-horizontal.jpg e /public/brand/recruitind-simbolo.jpg
+ * (arquivos originais enviados pela dona, JPG sobre preto — usados sem edição).
+ * Em fundo claro o logo aparece dentro de uma placa preta (LOGO_PLATE_STYLE).
  *
  * Uso: `<LogoRecruta />` para o logotipo completo; `<LogoRecrutaSymbol />` só para o símbolo.
  */
@@ -9,17 +11,31 @@ import type { CSSProperties } from "react";
 
 /**
  * Versão de cache-bust dos assets de marca.
- * PNG/WebP públicos ficam 30 dias no CDN — ao trocar a arte, suba este número.
+ * Imagens públicas ficam 30 dias no CDN — ao trocar a arte, suba este número.
  */
-export const LOGO_ASSET_VERSION = "20261204q";
+export const LOGO_ASSET_VERSION = "20261216a";
 
 /** Arquivos oficiais RecruitInd (cobre + aço) */
 export const LOGO_ASSETS = {
-  /** Logotipo completo (engrenagem RI + RecruitInd) */
-  wordmark: `/logo-recruta-trim.png?v=${LOGO_ASSET_VERSION}`,
-  wordmarkWebp: `/logo-recruta-trim.webp?v=${LOGO_ASSET_VERSION}`,
-  /** Símbolo (engrenagem + monograma RI) */
-  symbol: `/simbolo-recruta.png?v=${LOGO_ASSET_VERSION}`,
+  /** Logotipo completo (engrenagem RI + RecruitInd), 1536x700 */
+  wordmark: `/brand/recruitind-logo-horizontal.jpg?v=${LOGO_ASSET_VERSION}`,
+  /** Mesmo arquivo, só reduzido (para telas pequenas) */
+  wordmarkSrcSet: [
+    `/brand/recruitind-logo-horizontal-768.jpg?v=${LOGO_ASSET_VERSION} 768w`,
+    `/brand/recruitind-logo-horizontal-1152.jpg?v=${LOGO_ASSET_VERSION} 1152w`,
+    `/brand/recruitind-logo-horizontal.jpg?v=${LOGO_ASSET_VERSION} 1536w`,
+  ].join(", "),
+  /** Símbolo (engrenagem + monograma RI), 545x670 */
+  symbol: `/brand/recruitind-simbolo.jpg?v=${LOGO_ASSET_VERSION}`,
+  /** Imagem de compartilhamento (Open Graph / Twitter), 1200x630 */
+  share: `/brand/recruitind-og-1200x630.jpg?v=${LOGO_ASSET_VERSION}`,
+} as const;
+
+/** Dimensões dos arquivos originais (para width/height e proporção). */
+export const LOGO_DIMENSIONS = {
+  wordmark: { width: 1536, height: 700 },
+  symbol: { width: 545, height: 670 },
+  share: { width: 1200, height: 630 },
 } as const;
 
 /** Tamanhos responsivos do logotipo completo */
@@ -49,6 +65,16 @@ export const LOGO_WRAPPER_STYLE: CSSProperties = {
   margin: 0,
   padding: 0,
   lineHeight: 0,
+};
+
+/**
+ * Placa preta atrás do logo: os arquivos oficiais são JPG sobre preto, então em
+ * páginas claras o logo fica dentro de um bloco preto de cantos arredondados.
+ */
+export const LOGO_PLATE_STYLE: CSSProperties = {
+  background: "#000",
+  borderRadius: 12,
+  overflow: "hidden",
 };
 
 /** Configuração consolidada — logo padrão do projeto */
