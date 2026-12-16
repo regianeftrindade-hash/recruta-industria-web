@@ -1,7 +1,8 @@
 /**
  * Páginas públicas institucionais (menu, Como funciona, Sobre, FAQ, Contato e
  * landings por público). Só afirma o que o produto e os Termos já dizem:
- * sem preços, números, clientes ou depoimentos.
+ * sem números, clientes ou depoimentos. Os valores em reais da página /planos
+ * não ficam aqui: vêm de lib/company/company-premium-plans.ts.
  */
 export const publicPagesMessagesPt = {
   "public.skipToContent": "Ir para o conteúdo",
@@ -13,6 +14,7 @@ export const publicPagesMessagesPt = {
   "public.nav.how": "Como funciona",
   "public.nav.professionals": "Para profissionais",
   "public.nav.companies": "Para empresas",
+  "public.nav.plans": "Planos",
   "public.nav.jobs": "Vagas",
   "public.nav.about": "Sobre",
   "public.nav.faq": "FAQ",
@@ -198,4 +200,31 @@ export const publicPagesMessagesPt = {
   "public.company.b5.body": "Marque cada candidato como contatado, entrevistado, em teste ou contratado.",
   "public.company.b6.title": "Vagas publicadas",
   "public.company.b6.body": "Publique vagas e receba candidaturas de profissionais da plataforma.",
+
+  "public.plans.metaTitle": "Planos e preços para empresas",
+  "public.plans.metaDescription":
+    "Veja os planos de assinatura do RecruitInd para empresas: Gratuito, Basic, Premium e Empresarial, com pagamento mensal ou anual.",
+  "public.plans.eyebrow": "Para empresas",
+  "public.plans.title": "Planos e preços",
+  "public.plans.lead": "Planos de assinatura para empresas, com pagamento mensal ou anual.",
+  "public.plans.freeName": "Gratuito",
+  "public.plans.toggleLabel": "Periodicidade do pagamento",
+  "public.plans.monthly": "Mensal",
+  "public.plans.annual": "Anual",
+  "public.plans.freeMonthsBadge": "{n} meses grátis",
+  "public.plans.annualNote": "No plano anual você paga {paid} mensalidades por ano: {free} meses grátis.",
+  "public.plans.perMonth": "/mês",
+  "public.plans.perYear": "/ano",
+  "public.plans.includes": "O que inclui",
+  "public.plans.limits": "Limites",
+  "public.plans.excludes": "Não inclui",
+  "public.plans.ctaFree": "Começar grátis",
+  "public.plans.ctaPaid": "Cadastrar minha empresa",
+  "public.plans.ctaAria": "{cta} — plano {plan}",
+  "public.plans.currencyNote": "Valores em reais (R$).",
+  "public.plans.professionalsLink": "Veja como funciona para profissionais",
+  "public.plans.questions": "Dúvidas sobre os planos?",
+  "public.plans.contactLink": "Fale com a gente",
+  "public.plans.termsLink": "Termos de Uso",
+  "public.plans.registerLink": "Ver planos e preços",
 } as const;

@@ -289,6 +289,10 @@ export default async function Home() {
                 {brandOwnerLine(locale)}
               </p>
               <nav className={styles.footerPrivacy} aria-label={text("surface.home.privacy")}>
+                <Link href="/planos" className="footer-privacy-link">
+                  {text("public.nav.plans")}
+                </Link>
+                {" · "}
                 <Link href="/termos/uso" className="footer-privacy-link">
                   {text("surface.home.termsOfUse")}
                 </Link>

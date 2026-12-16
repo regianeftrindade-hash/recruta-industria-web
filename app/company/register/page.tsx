@@ -318,6 +318,13 @@ function CadastroEmpresaForm({ incorporado = false }: { incorporado?: boolean })
           <p style={{ fontSize: 12, marginTop: 6, color: "#4A5560" }}>
             {t("registration.ui.preenchimento-obrigatorio")} (*)
           </p>
+          {!incorporado ? (
+            <p style={{ fontSize: 13, marginTop: 6 }}>
+              <Link href="/planos" target="_blank" rel="noopener" style={{ color: "#414141", fontWeight: 700 }}>
+                {t("public.plans.registerLink")}
+              </Link>
+            </p>
+          ) : null}
         </div>
 
         <form onSubmit={submit} style={{ background: "#D5D8DD", border: "1px solid rgba(110,120,132,0.7)", borderRadius: 16, padding: 20 }}>

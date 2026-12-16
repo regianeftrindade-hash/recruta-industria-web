@@ -8,6 +8,7 @@ const PAGES = [
   { path: "/contato", h1: /contato/i },
   { path: "/para-profissionais", h1: /sua experiência na indústria/i },
   { path: "/para-empresas", h1: /encontre profissionais da indústria/i },
+  { path: "/planos", h1: /planos e preços/i },
 ];
 
 test.beforeEach(async ({ context }, testInfo) => {
@@ -48,6 +49,40 @@ test.describe("páginas públicas", () => {
     const company = page.getByRole("link", { name: /cadastrar minha empresa/i });
     await expect(company).toHaveCount(1);
     await expect(company).toHaveAttribute("href", "/login?tipo=empresa");
+  });
+
+  test("planos: preços mensais e anuais, botões para o cadastro de empresa", async ({ page }) => {
+    await page.goto("/planos", { waitUntil: "domcontentloaded" });
+    await expect(page.getByTestId("price-FREE")).toHaveText("R$ 0");
+    await expect(page.getByTestId("price-BASIC")).toContainText("R$ 249");
+    await expect(page.getByTestId("price-PREMIUM")).toContainText("R$ 499");
+    await expect(page.getByTestId("price-EMPRESARIAL")).toContainText("R$ 1.299");
+    await expect(page.getByTestId("price-BASIC")).toContainText("/mês");
+
+    await page.getByRole("radio", { name: /anual/i }).click();
+    await expect(page.getByTestId("price-BASIC")).toContainText("R$ 2.490");
+    await expect(page.getByTestId("price-PREMIUM")).toContainText("R$ 4.990");
+    await expect(page.getByTestId("price-EMPRESARIAL")).toContainText("R$ 12.990");
+    await expect(page.getByTestId("price-BASIC")).toContainText("/ano");
+    await expect(page.getByText(/2 meses grátis/i).first()).toBeVisible();
+
+    const ctas = page.locator('a[href="/login?tipo=empresa"]');
+    await expect(ctas).toHaveCount(4);
+    await expect(page.getByText(/gratuito para profissionais/i)).toBeVisible();
+    await expect(page.getByText(/USD|Stripe/)).toHaveCount(0);
+  });
+
+  test("planos: menu da home e rodapé levam à página", async ({ page }) => {
+    await page.setViewportSize({ width: 1366, height: 768 });
+    await page.goto("/", { waitUntil: "domcontentloaded" });
+    await page
+      .getByRole("navigation", { name: /navegação principal/i })
+      .getByRole("link", { name: "Planos" })
+      .click();
+    await expect(page).toHaveURL(/\/planos$/);
+
+    await page.goto("/termos/uso", { waitUntil: "domcontentloaded" });
+    await expect(page.locator('a[href="/planos"]').first()).toBeVisible();
   });
 
   test("como funciona separa profissionais e empresas", async ({ page }) => {
