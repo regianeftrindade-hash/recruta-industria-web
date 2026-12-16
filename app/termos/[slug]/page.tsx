@@ -73,6 +73,7 @@ export default async function TermoPage({ params }: Props) {
     const title = titleKey ? t(titleKey, locale) : publicDoc.titlePtBR;
     const paragraphs = resolvePublicTermParagraphs(publicDoc, locale);
     const bodyIsFallback = !legalBodyIsOfficial(locale) || !publicDoc.paragraphsByLocale[locale];
+    const hasPending = publicDoc.pendingLegalValidation.length > 0;
 
     return (
       <div className={styles.container}>
@@ -95,18 +96,20 @@ export default async function TermoPage({ params }: Props) {
               </p>
             ))}
           </div>
-          <aside className={styles.body} aria-label={t("legal.pendingReviewHeading", locale)}>
-            <p className={styles.paragraph}>
-              <strong>{t("legal.pendingReviewHeading", locale)}</strong>
-            </p>
-            <ul>
-              {publicDoc.pendingLegalValidation.map((item) => (
-                <li key={item} className={styles.paragraph}>
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </aside>
+          {hasPending ? (
+            <aside className={styles.body} aria-label={t("legal.pendingReviewHeading", locale)}>
+              <p className={styles.paragraph}>
+                <strong>{t("legal.pendingReviewHeading", locale)}</strong>
+              </p>
+              <ul>
+                {publicDoc.pendingLegalValidation.map((item) => (
+                  <li key={item} className={styles.paragraph}>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </aside>
+          ) : null}
           <p className={styles.paragraph}>
             <Link href="/termos/uso">{t("legal.termsOfUse", locale)}</Link>
             {" · "}
