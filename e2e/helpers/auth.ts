@@ -95,6 +95,33 @@ export async function loginViaApi(
   await page.context().addCookies(state.cookies);
 }
 
+/**
+ * Garante pt-BR na sessão E2E (cookie + JWT + conta).
+ * Specs logados em produção quebram se a conta estiver em outro idioma.
+ */
+export async function forceE2eLocale(
+  request: APIRequestContext,
+  page: Page,
+  locale = "pt-BR",
+): Promise<void> {
+  const res = await request.post("/api/account/locale", {
+    data: { locale },
+  });
+  if (!res.ok()) {
+    // Fallback: só cookie — útil se a API de locale falhar no alvo.
+    await page.context().addCookies([
+      {
+        name: "ri-locale",
+        value: locale,
+        url: process.env.E2E_BASE_URL || "http://127.0.0.1:3000",
+      },
+    ]);
+    return;
+  }
+  const state = await request.storageState();
+  await page.context().addCookies(state.cookies);
+}
+
 export async function loginCompanyViaApi(
   request: APIRequestContext,
   page: Page,
@@ -102,6 +129,7 @@ export async function loginCompanyViaApi(
   password: string,
 ): Promise<void> {
   await loginViaApi(request, page, email, password, "/company/dashboard-empresa");
+  await forceE2eLocale(request, page, "pt-BR");
 }
 
 export async function loginProfessionalViaApi(
@@ -111,6 +139,7 @@ export async function loginProfessionalViaApi(
   password: string,
 ): Promise<void> {
   await loginViaApi(request, page, email, password, "/professional/dashboard");
+  await forceE2eLocale(request, page, "pt-BR");
 }
 
 export function companyE2eCredentials(): { email: string; password: string } | null {

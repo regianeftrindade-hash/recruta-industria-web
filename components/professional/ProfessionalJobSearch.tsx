@@ -7,14 +7,18 @@ import { comparePublicationDateDesc, jobApplicationDeadline } from "@/lib/jobs/p
 import { VAGAS_COMPATIVEIS_ENABLED } from "@/lib/jobs/vagas-compativeis-flag";
 import LocationFields from "@/components/geo/LocationFields";
 import JobFavoriteButton from "@/components/jobs/JobFavoriteButton";
+import { rotuloOpcao } from "@/lib/i18n/option-label";
 import { t } from "@/lib/i18n/translate";
 import type { MessageKey } from "@/lib/i18n/messages/pt-BR";
+import { SEGMENTOS_INDUSTRIA } from "@/lib/jobs/job-segment-match";
 import styles from "./professional-job-search.module.css";
 
 type CompatibleJob = PublicJob & { reasons: string[] };
 
 type SearchState = {
   q: string;
+  cargo: string;
+  segmento: string;
   pais: string;
   cidade: string;
   estado: string;
@@ -30,6 +34,8 @@ function porDataDePublicacao<T extends { publicationDate: string | null }>(items
 
 const EMPTY: SearchState = {
   q: "",
+  cargo: "",
+  segmento: "",
   pais: "",
   cidade: "",
   estado: "",
@@ -85,7 +91,7 @@ function semAcento(value: string): string {
   return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 }
 
-const BUSCAS_KEY = "ri-profissional-buscas-vagas-v2";
+const BUSCAS_KEY = "ri-profissional-buscas-vagas-v3";
 const MAX_BUSCAS = 6;
 const VAGAS_POR_PAGINA = 10;
 
@@ -174,6 +180,8 @@ function CartaoVaga({
 function rotuloBusca(form: SearchState, paisLabel?: string): string {
   const partes: string[] = [];
   if (form.q.trim()) partes.push(form.q.trim());
+  if (form.cargo.trim()) partes.push(form.cargo.trim());
+  if (form.segmento.trim()) partes.push(rotuloOpcao(form.segmento.trim()));
   if (form.pais) partes.push(paisLabel || form.pais);
   if (form.estado) partes.push(form.estado);
   if (form.cidade) partes.push(form.cidade);
@@ -227,6 +235,7 @@ function ListaFlutuante({
   options,
   vazio,
   onChange,
+  livre = false,
 }: {
   label: string;
   value: string;
@@ -234,6 +243,8 @@ function ListaFlutuante({
   options: Array<{ id: string; label: string }>;
   vazio: string;
   onChange: (id: string) => void;
+  /** Permite texto livre (filtro de cargo) além das opções cadastradas. */
+  livre?: boolean;
 }) {
   const listId = useId();
   const rootRef = useRef<HTMLLabelElement>(null);
@@ -274,15 +285,21 @@ function ListaFlutuante({
           autoComplete="off"
           onFocus={() => setAberto(true)}
           onChange={(event) => {
-            setTexto(event.target.value);
+            const next = event.target.value;
+            setTexto(next);
             setAberto(true);
-            if (!event.target.value.trim()) onChange("");
+            if (livre) onChange(next);
+            else if (!next.trim()) onChange("");
+          }}
+          onBlur={() => {
+            if (livre) onChange(texto.trim());
           }}
           onKeyDown={(event) => {
             if (event.key === "Escape") setAberto(false);
-            if (event.key === "Enter" && filtradas[0]) {
+            if (event.key === "Enter") {
               event.preventDefault();
-              onChange(filtradas[0].id);
+              if (filtradas[0]) onChange(filtradas[0].id);
+              else if (livre) onChange(texto.trim());
               setAberto(false);
             }
           }}
@@ -346,11 +363,31 @@ export default function ProfessionalJobSearch() {
   const [favoritosProntos, setFavoritosProntos] = useState(false);
   const [erroFavoritos, setErroFavoritos] = useState("");
   const [paginaFavoritos, setPaginaFavoritos] = useState(1);
+  const [titulosCargo, setTitulosCargo] = useState<string[]>([]);
   const listaRef = useRef<HTMLHeadingElement>(null);
   const compativeisRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
     setBuscas(lerBuscas());
+  }, []);
+
+  useEffect(() => {
+    let ativo = true;
+    void fetch("/api/vagas/opcoes", { credentials: "same-origin" })
+      .then(async (response) => {
+        const data = await response.json().catch(() => null);
+        if (!ativo || !response.ok || !data) return;
+        const titles = Array.isArray(data.titles)
+          ? data.titles.filter((item: unknown): item is string => typeof item === "string" && item.trim().length > 0)
+          : [];
+        setTitulosCargo(titles);
+      })
+      .catch(() => {
+        if (ativo) setTitulosCargo([]);
+      });
+    return () => {
+      ativo = false;
+    };
   }, []);
 
   useEffect(() => {
@@ -392,6 +429,8 @@ export default function ProfessionalJobSearch() {
     const params = new URLSearchParams();
     const faixa = FAIXAS_SALARIO.find((item) => item.id === next.faixa);
     if (next.q.trim()) params.set("q", next.q.trim());
+    if (next.cargo.trim()) params.set("cargo", next.cargo.trim());
+    if (next.segmento.trim()) params.set("segmento", next.segmento.trim());
     if (next.pais.trim()) params.set("pais", next.pais.trim());
     if (next.cidade.trim()) params.set("cidade", next.cidade.trim());
     if (next.estado.trim()) params.set("estado", next.estado.trim());
@@ -492,6 +531,10 @@ export default function ProfessionalJobSearch() {
     id: faixa.id,
     label: FAIXA_ROTULO[faixa.id] ? t(FAIXA_ROTULO[faixa.id]) : faixa.label,
   }));
+  const opcoesCargo = useMemo(
+    () => titulosCargo.map((title) => ({ id: title, label: title })),
+    [titulosCargo],
+  );
 
   return (
     <section className={styles.panel}>
@@ -507,6 +550,24 @@ export default function ProfessionalJobSearch() {
         <label className={styles.fieldWide}>
           {t("surface.jobs.keyword")}
           <input className={styles.control} value={form.q} onChange={(event) => update("q", event.target.value)} maxLength={80} placeholder={t("surface.jobs.keyword")} />
+        </label>
+        <ListaFlutuante
+          label={t("surface.jobs.role")}
+          value={form.cargo}
+          placeholder={t("surface.jobs.rolePlaceholder")}
+          options={opcoesCargo}
+          vazio={t("surface.jobs.none")}
+          livre
+          onChange={(cargo) => update("cargo", cargo)}
+        />
+        <label>
+          {t("surface.jobs.segment")}
+          <select className={styles.control} value={form.segmento} onChange={(event) => update("segmento", event.target.value)}>
+            <option value="">{t("surface.jobs.allSegments")}</option>
+            {SEGMENTOS_INDUSTRIA.map((segmento) => (
+              <option key={segmento} value={segmento}>{rotuloOpcao(segmento)}</option>
+            ))}
+          </select>
         </label>
         <LocationFields
           className={styles.locationFields}

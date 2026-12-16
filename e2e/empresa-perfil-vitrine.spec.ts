@@ -20,16 +20,20 @@ test.describe("empresa logada — perfil da vitrine", () => {
   test("abre um candidato da vitrine ou registra vitrine vazia", async ({ page }) => {
     await page.goto("/company/dashboard-empresa?tab=inicio");
     await expect(page).toHaveURL(/tab=inicio/);
-    await expect(page.getByRole("heading", { name: /busca rápida/i })).toBeVisible({
+    await expect(
+      page.getByRole("heading", { name: /busca rápida|quick search/i }),
+    ).toBeVisible({
       timeout: 20_000,
     });
     await expect(
-      page.getByRole("heading", { name: /profissionais na vitrine|banco de talentos/i }),
+      page.getByRole("heading", {
+        name: /profissionais na vitrine|banco de talentos|professionals in the showcase|talent pool/i,
+      }),
     ).toBeVisible();
 
     const profileLink = page
       .locator('a[href*="/company/professional/"]')
-      .or(page.getByRole("link", { name: /ver perfil|abrir perfil|ver candidato/i }))
+      .or(page.getByRole("link", { name: /ver perfil|abrir perfil|ver candidato|view profile|open profile/i }))
       .first();
 
     const hasProfile = await profileLink.isVisible().catch(() => false);
