@@ -2,9 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { CONTROLLER_PUBLIC_LINE } from "@/lib/legal/controller-identity";
+import { brandOwnerLine } from "@/lib/legal/brand-owner-line";
 import { t } from "@/lib/i18n/translate";
-import { activeBrandName } from "@/lib/site/brand";
 import { siteEmails } from "@/lib/site/emails";
 
 export default function SiteEmailFooter() {
@@ -12,7 +11,6 @@ export default function SiteEmailFooter() {
   if (pathname === "/") return null;
 
   const contact = siteEmails().contact;
-  const brand = activeBrandName();
 
   return (
     <footer
@@ -42,7 +40,7 @@ export default function SiteEmailFooter() {
           fontSize: "0.72rem",
         }}
       >
-        {brand} · {CONTROLLER_PUBLIC_LINE}
+        {brandOwnerLine()}
       </p>
       <nav
         aria-label={t("legal.termsOfUse")}

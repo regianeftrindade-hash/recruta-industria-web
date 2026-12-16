@@ -1,6 +1,6 @@
 /**
  * Aviso temporário de uma vaga só.
- * A candidatura fica registrada no Recruta e não é enviada por e-mail.
+ * A candidatura fica registrada no RecruitInd e não é enviada por e-mail.
  */
 export const MANUAL_APPLICATION_JOB_ID = "cmluxprod20261102manual1";
 

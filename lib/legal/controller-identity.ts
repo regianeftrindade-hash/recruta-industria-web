@@ -2,7 +2,7 @@
  * Identidade pública da controladora — só dados fornecidos pela empresa.
  * Não inventar endereço ou razão social além do informado.
  *
- * Recruta Indústria = marca / plataforma.
+ * RecruitInd = marca comercial / plataforma.
  * Imperium Corporate = empresa controladora titular do CNPJ.
  */
 export const CONTROLLER_LEGAL_NAME = "Imperium Corporate" as const;

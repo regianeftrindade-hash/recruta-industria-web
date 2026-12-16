@@ -17,7 +17,7 @@ interface LogoRecrutaProps {
 }
 
 /**
- * Logotipo oficial Recruta Indústria (imagem enviada pelo usuário).
+ * Logotipo oficial RecruitInd (imagem enviada pelo usuário).
  * Use em páginas, login, dashboards e cabeçalhos.
  */
 export default function LogoRecruta({

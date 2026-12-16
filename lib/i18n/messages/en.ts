@@ -385,7 +385,7 @@ export const messagesEn: Record<string, string> = {
   "registration.ui.remover-certificacao-botao": "✕ Remove certification",
   "registration.ui.adicionar-certificacao": "+ Add certification",
   "registration.ui.opcional-experiencia": "Optional. If you want, enter the company, role, and the month and year you started. Leave the end date blank if you still work there.",
-  "registration.ui.repita-email-senha": "Repeat your email and create a password. That gives you a profile on Recruta.",
+  "registration.ui.repita-email-senha": "Repeat your email and create a password. That gives you a profile on RecruitInd.",
   "registration.ui.preencha-obrigatorios-salvar": "Fill in every required field before saving:",
   "registration.ui.pdf-doc-docx": "PDF, DOC, or DOCX (up to 8 MB). It fills in the form and attaches the file automatically.",
   "registration.ui.preenchido": "Filled in:",

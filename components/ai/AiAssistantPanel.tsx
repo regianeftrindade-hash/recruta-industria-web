@@ -26,7 +26,7 @@ type Props = {
 export default function AiAssistantPanel({
   context = null,
   placeholder = "Pergunte ao assistente…",
-  title = "Assistente Recruta",
+  title = "Assistente RecruitInd",
 }: Props) {
   const [usage, setUsage] = useState<UsageInfo | null>(null);
   const [message, setMessage] = useState("");

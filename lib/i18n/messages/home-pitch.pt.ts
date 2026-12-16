@@ -14,4 +14,5 @@ export const homePitchMessagesPt = {
   "surface.home.diffConnect": "Conexão entre empresas e profissionais",
   "surface.home.diffLanguages": "Suporte a 12 idiomas",
   "surface.home.diffInternational": "Plataforma com alcance internacional",
+  "brand.ownerLine": "{brand} é uma marca comercial operada por {owner} · CNPJ {cnpj}",
 } as const;

@@ -20,7 +20,6 @@ import SiteLocaleBar from "@/components/i18n/SiteLocaleBar";
 import { languageAlternatesRelative, absoluteSiteUrl } from "@/lib/seo/language-alternates";
 import {
   BRAND_INTERNATIONAL_NAME,
-  BRAND_LOCAL_NAME,
   activeBrandName,
   activeBrandShortName,
   SYMBOL_ASSET_VERSION,
@@ -79,7 +78,6 @@ export async function generateMetadata(): Promise<Metadata> {
       "soldador",
       "CNC",
       "chão de fábrica",
-      BRAND_LOCAL_NAME,
       BRAND_INTERNATIONAL_NAME,
     ],
     authors: [{ name: brand }],
@@ -186,9 +184,6 @@ export default async function RootLayout({
         "@type": "Organization",
         "@id": organizationId,
         name: brand,
-        alternateName: [BRAND_LOCAL_NAME, BRAND_INTERNATIONAL_NAME].filter(
-          (name, index, all) => name !== brand && all.indexOf(name) === index,
-        ),
         url: absoluteSiteUrl("/"),
         logo: absoluteSiteUrl("/logo-recruta.png?v=20261204q"),
         email: emails.contact,

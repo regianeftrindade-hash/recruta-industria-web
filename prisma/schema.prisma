@@ -991,7 +991,7 @@ model Report {
   @@map("reports")
 }
 
-/// Vaga divulgada pelo Recruta Indústria ou, no futuro, pela própria empresa.
+/// Vaga divulgada pelo RecruitInd ou, no futuro, pela própria empresa.
 /// O nome real fica guardado mesmo quando a vaga é confidencial.
 model JobPosting {
   id                       String    @id @default(cuid())
@@ -1013,7 +1013,7 @@ model JobPosting {
   description              String    @default("")
   observations             String?
   applicationInstructions  String?
-  /// INTERNAL = dentro do Recruta | EXTERNAL = site da empresa | EMAIL = e-mail | WHATSAPP = número
+  /// INTERNAL = dentro do RecruitInd | EXTERNAL = site da empresa | EMAIL = e-mail | WHATSAPP = número
   applicationMode          String    @default("INTERNAL")
   externalApplyUrl         String?
   applicationEmail         String?
@@ -1024,7 +1024,7 @@ model JobPosting {
   manualSubject            String?
   /// DRAFT | PUBLISHED | UNPUBLISHED | CLOSED
   status                   String    @default("DRAFT")
-  /// ADMIN = cadastrada pelo Recruta | COMPANY = publicada pela empresa
+  /// ADMIN = cadastrada pelo RecruitInd | COMPANY = publicada pela empresa
   origin                   String    @default("ADMIN")
   companyUserId            String?
   createdByUserId          String?
