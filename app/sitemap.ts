@@ -16,6 +16,7 @@ export const PUBLIC_SITEMAP_PAGES: Array<{
   { path: "/como-funciona", priority: 0.8, changeFrequency: "monthly" },
   { path: "/para-profissionais", priority: 0.8, changeFrequency: "monthly" },
   { path: "/para-empresas", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/planos", priority: 0.8, changeFrequency: "monthly" },
   { path: "/sobre", priority: 0.5, changeFrequency: "yearly" },
   { path: "/faq", priority: 0.6, changeFrequency: "monthly" },
   { path: "/contato", priority: 0.5, changeFrequency: "yearly" },

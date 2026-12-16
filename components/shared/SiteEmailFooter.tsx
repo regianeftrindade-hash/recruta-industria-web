@@ -46,6 +46,10 @@ export default function SiteEmailFooter() {
         aria-label={t("legal.termsOfUse")}
         style={{ fontSize: "0.72rem", color: "#414141" }}
       >
+        <Link href="/planos" style={{ color: "#414141", textDecoration: "none" }}>
+          {t("public.nav.plans")}
+        </Link>
+        {" · "}
         <Link href="/termos/uso" style={{ color: "#414141", textDecoration: "none" }}>
           {t("legal.linkTermsOfUse")}
         </Link>

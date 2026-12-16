@@ -116,6 +116,8 @@ export default async function TermoPage({ params }: Props) {
             <Link href="/termos/privacidade">{t("legal.privacyPolicy", locale)}</Link>
             {" · "}
             <Link href="/termos/lgpd">{t("legal.lgpdShort", locale)}</Link>
+            {" · "}
+            <Link href="/planos">{t("public.plans.title", locale)}</Link>
           </p>
           <Link href="/" className={styles.backLink}>
             {t("legal.backHome", locale)}
