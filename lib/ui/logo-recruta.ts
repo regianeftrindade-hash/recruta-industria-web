@@ -1,7 +1,8 @@
 /**
  * Logotipo oficial RecruitInd — configuração padrão do projeto.
- * Fonte única: /public/brand/recruitind-logo-horizontal.jpg e /public/brand/recruitind-simbolo.jpg
- * (arquivos originais enviados pela dona, JPG sobre preto — usados sem edição).
+ * Fonte única: /public/brand/recruitind-logo-horizontal.png e /public/brand/recruitind-simbolo.png
+ * (arte oficial enviada pela dona em PDF, PNG sobre preto, guardada em metade da resolução;
+ * os demais tamanhos são só redimensionamento — sem edição da arte).
  * Em fundo claro o logo aparece dentro de uma placa preta (LOGO_PLATE_STYLE).
  *
  * Uso: `<LogoRecruta />` para o logotipo completo; `<LogoRecrutaSymbol />` só para o símbolo.
@@ -13,28 +14,33 @@ import type { CSSProperties } from "react";
  * Versão de cache-bust dos assets de marca.
  * Imagens públicas ficam 30 dias no CDN — ao trocar a arte, suba este número.
  */
-export const LOGO_ASSET_VERSION = "20261216a";
+export const LOGO_ASSET_VERSION = "20261216b";
 
 /** Arquivos oficiais RecruitInd (cobre + aço) */
 export const LOGO_ASSETS = {
-  /** Logotipo completo (engrenagem RI + RecruitInd), 1536x700 */
-  wordmark: `/brand/recruitind-logo-horizontal.jpg?v=${LOGO_ASSET_VERSION}`,
+  /** Logotipo completo (engrenagem RI + RecruitInd), 1536x741 */
+  wordmark: `/brand/recruitind-logo-horizontal-1536.jpg?v=${LOGO_ASSET_VERSION}`,
   /** Mesmo arquivo, só reduzido (para telas pequenas) */
   wordmarkSrcSet: [
     `/brand/recruitind-logo-horizontal-768.jpg?v=${LOGO_ASSET_VERSION} 768w`,
     `/brand/recruitind-logo-horizontal-1152.jpg?v=${LOGO_ASSET_VERSION} 1152w`,
-    `/brand/recruitind-logo-horizontal.jpg?v=${LOGO_ASSET_VERSION} 1536w`,
+    `/brand/recruitind-logo-horizontal-1536.jpg?v=${LOGO_ASSET_VERSION} 1536w`,
   ].join(", "),
-  /** Símbolo (engrenagem + monograma RI), 545x670 */
-  symbol: `/brand/recruitind-simbolo.jpg?v=${LOGO_ASSET_VERSION}`,
+  /** Símbolo (engrenagem + monograma RI), 500x600 */
+  symbol: `/brand/recruitind-simbolo-500.jpg?v=${LOGO_ASSET_VERSION}`,
+  /** Arte-mestra em PNG (alta resolução): fonte de todos os tamanhos */
+  masters: {
+    wordmark: "/brand/recruitind-logo-horizontal.png",
+    symbol: "/brand/recruitind-simbolo.png",
+  },
   /** Imagem de compartilhamento (Open Graph / Twitter), 1200x630 */
   share: `/brand/recruitind-og-1200x630.jpg?v=${LOGO_ASSET_VERSION}`,
 } as const;
 
 /** Dimensões dos arquivos originais (para width/height e proporção). */
 export const LOGO_DIMENSIONS = {
-  wordmark: { width: 1536, height: 700 },
-  symbol: { width: 545, height: 670 },
+  wordmark: { width: 1536, height: 741 },
+  symbol: { width: 500, height: 600 },
   share: { width: 1200, height: 630 },
 } as const;
 

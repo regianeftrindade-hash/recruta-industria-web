@@ -1189,8 +1189,8 @@
   .homePage.homePageFlow .logoHero :global(img),
   .homePage.homePageFlow .logoHero :global(picture),
   .homePage.homePageFlow .logoHero :global(span) {
-    max-width: min(320px, 44vw) !important;
-    width: min(320px, 44vw) !important;
+    max-width: min(300px, 44vw) !important;
+    width: min(300px, 44vw) !important;
   }
 }
 

@@ -29,20 +29,32 @@ function pngSize(file: string): { width: number; height: number } {
 const md5 = (file: string) => createHash("md5").update(readFileSync(file)).digest("hex");
 
 describe("logo oficial RecruitInd", () => {
-  it("os originais enviados pela dona estão no repositório sem alteração", () => {
-    expect(md5(join(root, "public/brand/recruitind-logo-horizontal.jpg"))).toBe(
-      "3692e9120606c620f2d8ae7e3cfea67b",
+  it("a arte-mestra enviada pela dona está no repositório sem alteração posterior", () => {
+    // Fontes: PDFs oficiais (imagem embutida extraída sem perdas):
+    //   horizontal 4848x2340 (md5 b1bbd93d9173ea7397eabf7d5b268868)
+    //   símbolo 1875x2250 (md5 09c4c5bbaa49f7734d0c142de9184f67)
+    // No repositório ficam em metade da resolução (só redimensionamento, PNG sem perdas).
+    expect(md5(join(root, "public/brand/recruitind-logo-horizontal.png"))).toBe(
+      "6150144a3c675a263f891e5a54705fa4",
     );
-    expect(md5(join(root, "public/brand/recruitind-simbolo.jpg"))).toBe(
-      "c13b0d83302d3e9da9ef6d253f0769b8",
+    expect(md5(join(root, "public/brand/recruitind-simbolo.png"))).toBe(
+      "40007aa36a0a81a87d18bbce83f9f8ef",
     );
+    expect(pngSize(join(root, "public/brand/recruitind-logo-horizontal.png"))).toEqual({
+      width: 2424,
+      height: 1170,
+    });
+    expect(pngSize(join(root, "public/brand/recruitind-simbolo.png"))).toEqual({
+      width: 1250,
+      height: 1500,
+    });
   });
 
   it("as dimensões declaradas batem com os arquivos", () => {
-    expect(jpegSize(join(root, "public/brand/recruitind-logo-horizontal.jpg"))).toEqual(
+    expect(jpegSize(join(root, "public/brand/recruitind-logo-horizontal-1536.jpg"))).toEqual(
       LOGO_DIMENSIONS.wordmark,
     );
-    expect(jpegSize(join(root, "public/brand/recruitind-simbolo.jpg"))).toEqual(
+    expect(jpegSize(join(root, "public/brand/recruitind-simbolo-500.jpg"))).toEqual(
       LOGO_DIMENSIONS.symbol,
     );
     expect(jpegSize(join(root, "public/brand/recruitind-og-1200x630.jpg"))).toEqual(

@@ -1,6 +1,6 @@
 /**
  * Gera favicon, ícones PWA e ícones de app a partir do símbolo oficial
- * (public/brand/recruitind-simbolo.jpg, JPG sobre preto).
+ * (public/brand/recruitind-simbolo.png, PNG sobre preto, 1250x1500).
  *
  * Só redimensiona e completa com preto. Não recolore, não recorta a arte
  * e não remove o fundo. O símbolo é centralizado pela sua caixa visível.
@@ -12,7 +12,7 @@ const path = require("path");
 const sharp = require("sharp");
 
 const ROOT = path.join(__dirname, "..");
-const SOURCE = path.join(ROOT, "public", "brand", "recruitind-simbolo.jpg");
+const SOURCE = path.join(ROOT, "public", "brand", "recruitind-simbolo.png");
 const ICONS_DIR = path.join(ROOT, "public", "icons");
 const APP_DIR = path.join(ROOT, "app");
 const PUBLIC_DIR = path.join(ROOT, "public");
@@ -20,6 +20,8 @@ const BLACK = { r: 0, g: 0, b: 0 };
 
 /** Fração da tela ocupada pela altura do símbolo (ícones "any"). */
 const FILL_ANY = 0.94;
+/** Favicons minúsculos: sem corte no desenho, então dá para ocupar quase toda a tela. */
+const FILL_TINY = 0.98;
 /** Apple touch: o iOS arredonda os cantos, deixa uma folga a mais. */
 const FILL_APPLE = 0.86;
 /** Maskable: todo o desenho dentro do círculo central de 80% (zona segura). */
@@ -109,7 +111,7 @@ async function main() {
   if (!fs.existsSync(SOURCE)) throw new Error(`Símbolo não encontrado: ${SOURCE}`);
   fs.mkdirSync(ICONS_DIR, { recursive: true });
   const m = await measure();
-  const any = (size) => square(size, (FILL_ANY * size) / m.boxH, m);
+  const any = (size) => square(size, ((size <= 48 ? FILL_TINY : FILL_ANY) * size) / m.boxH, m);
   const apple = (size) => square(size, (FILL_APPLE * size) / m.boxH, m);
   const maskable = (size) => square(size, (SAFE_DIAMETER * size) / 2 / m.rMax, m);
 
