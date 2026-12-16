@@ -6,8 +6,8 @@
   text-align: center;
   border: 1px solid rgba(110, 120, 132, 0.55);
   border-radius: 12px;
-  background: linear-gradient(180deg, #E8EAED 0%, rgba(0, 0, 0, 0.98) 100%);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+  background: #F4F6F8;
+  box-shadow: 0 4px 16px rgba(40, 50, 60, 0.22);
 }
 
 .bannerKicker {
@@ -16,7 +16,7 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #6E7884;
+  color: #4A5560;
 }
 
 .bannerTitle {
@@ -30,19 +30,19 @@
 .bannerText {
   margin: 0 0 14px;
   font-size: clamp(0.78rem, 1.6vw, 0.9rem);
-  color: rgba(242, 242, 242, 0.82);
+  color: #333940;
   line-height: 1.5;
 }
 
 .bannerHint {
   margin: 10px 0 0;
   font-size: 0.68rem;
-  color: rgba(242, 242, 242, 0.55);
+  color: #3F464E;
   line-height: 1.45;
 }
 
 .guideLink {
-  color: #6E7884;
+  color: #2B323A;
   font-weight: 600;
   text-decoration: underline;
 }
