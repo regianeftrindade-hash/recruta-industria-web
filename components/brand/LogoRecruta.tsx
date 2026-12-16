@@ -5,12 +5,19 @@ import {
   LOGO_PADRAO,
   LOGO_SIZES,
   LOGO_WRAPPER_STYLE,
+  SYMBOL_HEIGHT_BY_LOGO_SIZE,
   type LogoSize,
 } from "@/lib/logo-recruta";
+import LogoRecrutaSymbol from "./LogoRecrutaSymbol";
 
 interface LogoRecrutaProps {
   size?: LogoSize;
   as?: "h1" | "h2" | "div" | "span";
+  /**
+   * `symbol` (padrão): só o símbolo, usado em todo o site.
+   * `horizontal`: logotipo completo (símbolo + nome), só na home.
+   */
+  variant?: "symbol" | "horizontal";
   /** Mantido por compatibilidade — sem sombra CSS; a arte já tem o relevo 3D */
   depth?: boolean;
   style?: CSSProperties;
@@ -18,26 +25,29 @@ interface LogoRecrutaProps {
 }
 
 /**
- * Logotipo oficial RecruitInd.
- * - Páginas claras e tema claro: versão SEM FUNDO (transparência), sem placa.
- * - Tema escuro dos dashboards (`.ri-dashboard[data-theme="dark"]`): versão em fundo preto,
- *   que se funde à superfície escura. A troca é só CSS (ver `.ri-logo-*` em globals.css).
- * Use em páginas, login, dashboards e cabeçalhos.
+ * Logo oficial RecruitInd, sem fundo, para qualquer tema (claro ou escuro).
+ * Use em páginas, login, dashboards e cabeçalhos. Texto alternativo: "RecruitInd".
  */
 export default function LogoRecruta({
   size = LOGO_PADRAO.defaultSize,
   as: Tag = "div",
+  variant = "symbol",
   depth: _depth = LOGO_PADRAO.depth,
   style,
   className,
 }: LogoRecrutaProps) {
-  const config = LOGO_SIZES[size];
-  const imgStyle: CSSProperties = {
-    width: config.width,
-    height: "auto",
-    maxWidth: "100%",
-  };
+  if (variant === "symbol") {
+    return (
+      <Tag
+        className={className}
+        style={{ ...LOGO_WRAPPER_STYLE, ...style }}
+      >
+        <LogoRecrutaSymbol size={SYMBOL_HEIGHT_BY_LOGO_SIZE[size]} />
+      </Tag>
+    );
+  }
 
+  const config = LOGO_SIZES[size];
   return (
     <Tag
       className={className}
@@ -47,7 +57,7 @@ export default function LogoRecruta({
         ...style,
       }}
     >
-      <picture className="ri-logo-light">
+      <picture>
         <source type="image/webp" srcSet={LOGO_ASSETS.wordmarkSrcSet} sizes={config.width} />
         <img
           src={LOGO_ASSETS.wordmark}
@@ -57,22 +67,14 @@ export default function LogoRecruta({
           decoding="async"
           loading={size === "hero" ? "eager" : "lazy"}
           fetchPriority={size === "hero" ? "high" : "auto"}
-          style={{ display: "block", ...imgStyle }}
+          style={{
+            display: "block",
+            width: config.width,
+            height: "auto",
+            maxWidth: "100%",
+          }}
         />
       </picture>
-      <img
-        className="ri-logo-dark"
-        src={LOGO_ASSETS.wordmarkDark}
-        srcSet={LOGO_ASSETS.wordmarkDarkSrcSet}
-        sizes={config.width}
-        alt=""
-        aria-hidden="true"
-        width={LOGO_DIMENSIONS.wordmarkDark.width}
-        height={LOGO_DIMENSIONS.wordmarkDark.height}
-        decoding="async"
-        loading="lazy"
-        style={imgStyle}
-      />
     </Tag>
   );
 }

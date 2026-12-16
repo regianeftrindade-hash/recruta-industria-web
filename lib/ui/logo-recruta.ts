@@ -1,12 +1,15 @@
 /**
  * Logotipo oficial RecruitInd — configuração padrão do projeto.
+ * Regra de uso: o logotipo COMPLETO (símbolo + nome) só aparece na home. No resto do site entra
+ * apenas o SÍMBOLO (variant "symbol", o padrão de <LogoRecruta />).
+ *
  * Fontes oficiais (public/brand/):
- *  - recruitind-logo-fundo-branco.jpg (1457x704): arquivo enviado em fundo branco. Dele sai o
- *    logo SEM FUNDO (PNG/WebP com transparência), usado nas páginas claras e no tema claro dos
- *    dashboards. Única operação: branco -> transparente (scripts/generate-logo-transparent.cjs).
+ *  - recruitind-logo-fundo-branco.jpg (1457x704): arquivo enviado em fundo branco. Dele saem, só
+ *    com "branco -> transparente" (scripts/generate-logo-transparent.cjs), o logo completo sem fundo
+ *    e o SÍMBOLO sem fundo (recorte retangular da engrenagem, sem alterar pixels).
  *  - recruitind-logo-horizontal.png e recruitind-simbolo.png: arte em fundo preto (PDFs oficiais,
- *    guardada em metade da resolução). O horizontal em fundo preto é usado no tema ESCURO dos
- *    dashboards, onde o preto se funde à superfície; o símbolo gera favicon e ícones de app.
+ *    guardada em metade da resolução). Só alimentam favicon, ícones de app (símbolo sobre preto)
+ *    e a imagem de compartilhamento OG/Twitter (logo sobre preto).
  *
  * Uso: `<LogoRecruta />` para o logotipo completo; `<LogoRecrutaSymbol />` só para o símbolo.
  */
@@ -17,7 +20,7 @@ import type { CSSProperties } from "react";
  * Versão de cache-bust dos assets de marca.
  * Imagens públicas ficam 30 dias no CDN — ao trocar a arte, suba este número.
  */
-export const LOGO_ASSET_VERSION = "20261216c";
+export const LOGO_ASSET_VERSION = "20261216e";
 
 /** Arquivos oficiais RecruitInd (cobre + aço) */
 export const LOGO_ASSETS = {
@@ -29,15 +32,13 @@ export const LOGO_ASSETS = {
     `/brand/recruitind-logo-sem-fundo-1152.webp?v=${LOGO_ASSET_VERSION} 1152w`,
     `/brand/recruitind-logo-sem-fundo-1457.webp?v=${LOGO_ASSET_VERSION} 1457w`,
   ].join(", "),
-  /** Logotipo em fundo preto (JPG, 1536x741): tema escuro dos dashboards */
-  wordmarkDark: `/brand/recruitind-logo-horizontal-1536.jpg?v=${LOGO_ASSET_VERSION}`,
-  wordmarkDarkSrcSet: [
-    `/brand/recruitind-logo-horizontal-768.jpg?v=${LOGO_ASSET_VERSION} 768w`,
-    `/brand/recruitind-logo-horizontal-1152.jpg?v=${LOGO_ASSET_VERSION} 1152w`,
-    `/brand/recruitind-logo-horizontal-1536.jpg?v=${LOGO_ASSET_VERSION} 1536w`,
+  /** SÍMBOLO sem fundo (PNG com transparência, 498x597). Fallback do <picture>. */
+  symbol: `/brand/recruitind-simbolo-sem-fundo.png?v=${LOGO_ASSET_VERSION}`,
+  symbolSrcSet: [
+    `/brand/recruitind-simbolo-sem-fundo-240.webp?v=${LOGO_ASSET_VERSION} 240w`,
+    `/brand/recruitind-simbolo-sem-fundo-360.webp?v=${LOGO_ASSET_VERSION} 360w`,
+    `/brand/recruitind-simbolo-sem-fundo-498.webp?v=${LOGO_ASSET_VERSION} 498w`,
   ].join(", "),
-  /** Símbolo (engrenagem + monograma RI) em fundo preto, 500x600 */
-  symbol: `/brand/recruitind-simbolo-500.jpg?v=${LOGO_ASSET_VERSION}`,
   /** Artes-mestras */
   masters: {
     wordmarkWhite: "/brand/recruitind-logo-fundo-branco.jpg",
@@ -51,8 +52,7 @@ export const LOGO_ASSETS = {
 /** Dimensões dos arquivos (para width/height e proporção). */
 export const LOGO_DIMENSIONS = {
   wordmark: { width: 1457, height: 704 },
-  wordmarkDark: { width: 1536, height: 741 },
-  symbol: { width: 500, height: 600 },
+  symbol: { width: 498, height: 597 },
   share: { width: 1200, height: 630 },
 } as const;
 
@@ -66,13 +66,24 @@ export const LOGO_SIZES = {
 
 export type LogoSize = keyof typeof LOGO_SIZES;
 
-/** Tamanhos do símbolo isolado */
+/** Alturas do símbolo isolado (largura = altura x 0,834). A arte tem 597 px de altura (cobre 3x até ~190 px). */
 export const SYMBOL_SIZES = {
-  xs: "28px",
-  sm: "40px",
-  md: "64px",
-  lg: "96px",
+  xs: "48px",
+  sm: "84px",
+  md: "104px",
+  lg: "144px",
 } as const;
+
+/** Mapeia o `size` do logotipo completo para o símbolo (mesmos nomes, alturas próprias). */
+export const SYMBOL_HEIGHT_BY_LOGO_SIZE: Record<LogoSize, SymbolSize> = {
+  hero: "lg",
+  md: "md",
+  sm: "sm",
+  xs: "xs",
+};
+
+/** Largura / altura do símbolo, para `sizes` do srcset. */
+export const SYMBOL_ASPECT = 498 / 597;
 
 export type SymbolSize = keyof typeof SYMBOL_SIZES;
 

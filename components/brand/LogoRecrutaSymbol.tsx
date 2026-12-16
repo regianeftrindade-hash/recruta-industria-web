@@ -4,6 +4,7 @@ import {
   LOGO_DIMENSIONS,
   LOGO_PADRAO,
   LOGO_WRAPPER_STYLE,
+  SYMBOL_ASPECT,
   SYMBOL_SIZES,
   type SymbolSize,
 } from "@/lib/logo-recruta";
@@ -15,11 +16,12 @@ type Props = {
   className?: string;
   style?: CSSProperties;
   label?: string;
+  eager?: boolean;
 };
 
 /**
- * Símbolo oficial RecruitInd (engrenagem + monograma).
- * Use em favicon, ícone de app e onde só o símbolo for necessário.
+ * Símbolo oficial RecruitInd (engrenagem + monograma), SEM fundo, para qualquer tema.
+ * É o logo usado em todo o site, exceto na home (que usa o logotipo completo).
  */
 export default function LogoRecrutaSymbol({
   size = LOGO_PADRAO.defaultSymbolSize,
@@ -27,28 +29,31 @@ export default function LogoRecrutaSymbol({
   className,
   style,
   label = LOGO_PADRAO.ariaLabel,
+  eager = false,
 }: Props) {
-  const width = SYMBOL_SIZES[size];
+  const height = SYMBOL_SIZES[size];
 
   return (
     <span
       className={className}
-      aria-label={label}
-      role="img"
       style={{ ...LOGO_WRAPPER_STYLE, ...style }}
     >
-      <img
-        src={LOGO_ASSETS.symbol}
-        alt={label}
-        width={LOGO_DIMENSIONS.symbol.width}
-        height={LOGO_DIMENSIONS.symbol.height}
-        decoding="async"
-        style={{
-          display: "block",
-          height: width,
-          width: "auto",
-        }}
-      />
+      <picture>
+        <source
+          type="image/webp"
+          srcSet={LOGO_ASSETS.symbolSrcSet}
+          sizes={`calc(${height} * ${SYMBOL_ASPECT.toFixed(3)})`}
+        />
+        <img
+          src={LOGO_ASSETS.symbol}
+          alt={label}
+          width={LOGO_DIMENSIONS.symbol.width}
+          height={LOGO_DIMENSIONS.symbol.height}
+          decoding="async"
+          loading={eager ? "eager" : "lazy"}
+          style={{ display: "block", height, width: "auto", maxWidth: "100%" }}
+        />
+      </picture>
     </span>
   );
 }

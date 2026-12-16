@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { readdirSync, statSync } from "node:fs";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import sharp from "sharp";
@@ -97,14 +98,48 @@ describe("logo oficial RecruitInd", () => {
     expect({ w: png.width, h: png.height, alpha: png.hasAlpha }).toEqual({ w: 1457, h: 704, alpha: true });
   });
 
+  it("o símbolo sem fundo está completo (nenhum pixel visível na borda) e transparente nos cantos", async () => {
+    for (const file of [
+      "public/brand/recruitind-simbolo-sem-fundo.png",
+      "public/brand/recruitind-simbolo-sem-fundo-498.webp",
+      "public/brand/recruitind-simbolo-sem-fundo-360.webp",
+      "public/brand/recruitind-simbolo-sem-fundo-240.webp",
+    ]) {
+      const { data, info } = await sharp(join(root, file)).raw().toBuffer({ resolveWithObject: true });
+      expect(info.channels, file).toBe(4);
+      const { width: w, height: h } = info;
+      const alpha = (x: number, y: number) => data[(y * w + x) * 4 + 3]!;
+      let visibleOnBorder = 0;
+      for (let x = 0; x < w; x++) {
+        if (alpha(x, 0) > 8) visibleOnBorder++;
+        if (alpha(x, h - 1) > 8) visibleOnBorder++;
+      }
+      for (let y = 0; y < h; y++) {
+        if (alpha(0, y) > 8) visibleOnBorder++;
+        if (alpha(w - 1, y) > 8) visibleOnBorder++;
+      }
+      expect(visibleOnBorder, `${file}: engrenagem cortada na borda`).toBe(0);
+      for (const [x, y] of [
+        [0, 0],
+        [w - 1, 0],
+        [0, h - 1],
+        [w - 1, h - 1],
+      ] as const) {
+        expect(alpha(x, y), `${file} (${x},${y})`).toBe(0);
+      }
+      let opaque = 0;
+      for (let i = 3; i < data.length; i += 4) if (data[i] === 255) opaque++;
+      expect(opaque / (w * h), file).toBeGreaterThan(0.1);
+    }
+    const png = await sharp(join(root, "public/brand/recruitind-simbolo-sem-fundo.png")).metadata();
+    expect({ w: png.width, h: png.height, alpha: png.hasAlpha }).toEqual({ w: 498, h: 597, alpha: true });
+  });
+
   it("as dimensões declaradas batem com os arquivos", () => {
-    expect(jpegSize(join(root, "public/brand/recruitind-logo-horizontal-1536.jpg"))).toEqual(
-      LOGO_DIMENSIONS.wordmarkDark,
-    );
     expect(pngSize(join(root, "public/brand/recruitind-logo-sem-fundo-1457.png"))).toEqual(
       LOGO_DIMENSIONS.wordmark,
     );
-    expect(jpegSize(join(root, "public/brand/recruitind-simbolo-500.jpg"))).toEqual(
+    expect(pngSize(join(root, "public/brand/recruitind-simbolo-sem-fundo.png"))).toEqual(
       LOGO_DIMENSIONS.symbol,
     );
     expect(jpegSize(join(root, "public/brand/recruitind-og-1200x630.jpg"))).toEqual(
@@ -115,11 +150,10 @@ describe("logo oficial RecruitInd", () => {
   it("todo caminho de LOGO_ASSETS existe em public/", () => {
     const paths = [
       LOGO_ASSETS.wordmark,
-      LOGO_ASSETS.wordmarkDark,
       LOGO_ASSETS.symbol,
       LOGO_ASSETS.share,
       ...LOGO_ASSETS.wordmarkSrcSet.split(",").map((part) => part.trim().split(" ")[0]!),
-      ...LOGO_ASSETS.wordmarkDarkSrcSet.split(",").map((part) => part.trim().split(" ")[0]!),
+      ...LOGO_ASSETS.symbolSrcSet.split(",").map((part) => part.trim().split(" ")[0]!),
     ];
     for (const p of paths) {
       expect(existsSync(join(root, "public", p.split("?")[0]!)), p).toBe(true);
@@ -157,5 +191,22 @@ describe("logo oficial RecruitInd", () => {
     ]) {
       expect(existsSync(join(root, old)), old).toBe(false);
     }
+  });
+
+  it("o logotipo completo (variant horizontal) só é usado na home; o resto do site usa o símbolo", () => {
+    const hits: string[] = [];
+    const walk = (dir: string) => {
+      for (const name of readdirSync(dir)) {
+        if (name === "node_modules" || name === ".next" || name === "__tests__") continue;
+        const full = join(dir, name);
+        if (statSync(full).isDirectory()) walk(full);
+        else if (/\.tsx$/.test(name) && /variant=["']horizontal["']/.test(readFileSync(full, "utf8"))) {
+          hits.push(full.replace(root + "/", ""));
+        }
+      }
+    };
+    walk(join(root, "app"));
+    walk(join(root, "components"));
+    expect(hits.filter((f) => !f.startsWith("components/brand/"))).toEqual(["app/page.tsx"]);
   });
 });
