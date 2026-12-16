@@ -22,6 +22,7 @@
     "lint": "eslint .",
     "icons:generate": "node scripts/generate-symbol-icons.cjs",
     "icons:generate:wordmark": "node scripts/generate-icons.cjs",
+    "icons:generate:transparent": "node scripts/generate-logo-transparent.cjs",
     "postinstall": "prisma generate",
     "test": "vitest run",
     "test:watch": "vitest",

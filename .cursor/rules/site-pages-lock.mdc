@@ -48,7 +48,7 @@ Regras específicas já existentes (home, login, dashboards, logo) **continuam v
 - `app/components/CompanyDashboardTools.tsx` (re-export) e equivalentes em `components/company/`
 - `app/components/CompanyPlanCards.tsx`, `CompanyExclusiveFeatures.tsx`, `CompanyCandidateProfilePanel.tsx` (re-exports)
 - `lib/ui/dashboard-theme.tsx`, `styles/dashboard-theme.css`, `app/dashboard/dashboard-theme.css`
-- `public/logo-recruta.png`, `public/simbolo-recruta.png`, `lib/logo-recruta.ts`
+- `public/brand/**`, `lib/logo-recruta.ts`
 - `app/components/LogoRecruta.tsx`, `LogoRecrutaSymbol.tsx`
 - Assets da home: `public/profissional.jpg`, `public/empresa.jpg`, `public/welding-*.png`
 

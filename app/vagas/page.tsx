@@ -23,6 +23,7 @@ import { t } from "@/lib/i18n/translate";
 import type { MessageKey } from "@/lib/i18n/messages/pt-BR";
 import { absoluteSiteUrl, languageAlternatesRelative } from "@/lib/seo/language-alternates";
 import { activeBrandName } from "@/lib/site/brand";
+import { LOGO_ASSETS, LOGO_DIMENSIONS } from "@/lib/logo-recruta";
 import VagasLocationFilters from "./VagasLocationFilters";
 import styles from "./vagas.module.css";
 
@@ -43,6 +44,14 @@ export async function generateMetadata(): Promise<Metadata> {
       title: t("surface.jobs.title", locale),
       description: t("surface.jobs.description", locale),
       siteName: activeBrandName(),
+      images: [
+        {
+          url: LOGO_ASSETS.share,
+          width: LOGO_DIMENSIONS.share.width,
+          height: LOGO_DIMENSIONS.share.height,
+          alt: activeBrandName(),
+        },
+      ],
     },
     robots: { index: true, follow: true },
   };

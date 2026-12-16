@@ -29,8 +29,10 @@ describe("Organization / WebSite JSON-LD", () => {
     expect(vagaPage).toMatch(/surface\.jobs\.breadcrumb/);
   });
 
-  it("Twitter card usa summary compatível com o logo existente", () => {
-    expect(layout).toMatch(/card:\s*"summary"/);
-    expect(layout).not.toMatch(/summary_large_image/);
+  it("Twitter card grande e imagem de compartilhamento 1200x630 com o logo oficial", () => {
+    expect(layout).toMatch(/card:\s*"summary_large_image"/);
+    expect(layout).toMatch(/LOGO_ASSETS\.share/);
+    expect(layout).toMatch(/LOGO_DIMENSIONS\.share\.width/);
+    expect(layout).not.toMatch(/logo-recruta[^"]*\.(png|webp)/);
   });
 });
