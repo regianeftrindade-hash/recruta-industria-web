@@ -309,13 +309,13 @@ function CadastroEmpresaForm({ incorporado = false }: { incorporado?: boolean })
         ) : null}
         <div style={{ textAlign: "center", marginBottom: 20 }}>
           {!incorporado ? <LogoRecruta /> : null}
-          <h1 style={{ color: "#6E7884", margin: "12px 0 4px" }}>{t("registration.ui.cadastro-empresa")}</h1>
+          <h1 style={{ color: "#4A5560", margin: "12px 0 4px" }}>{t("registration.ui.cadastro-empresa")}</h1>
           <p style={{ fontSize: 13, opacity: 0.85 }}>
             {isBrazil
               ? t("registration.company.brDocumentsHint")
               : t("registration.company.intlDocumentsHint")}
           </p>
-          <p style={{ fontSize: 12, marginTop: 6, color: "#6E7884" }}>
+          <p style={{ fontSize: 12, marginTop: 6, color: "#4A5560" }}>
             {t("registration.ui.preenchimento-obrigatorio")} (*)
           </p>
         </div>

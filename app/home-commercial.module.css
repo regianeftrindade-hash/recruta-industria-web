@@ -155,7 +155,7 @@
 
 .homePathBody {
   margin: 0;
-  color: #4a4538;
+  color: #333940;
   font-size: clamp(0.72rem, 1.05vw, 0.9rem);
   line-height: 1.3;
   text-align: center;
@@ -285,8 +285,8 @@
   border-radius: 999px;
   border: 1px solid rgba(200, 205, 212, 0.55);
   background: rgba(28, 24, 16, 0.55);
-  color: #E8EAED;
-  font-size: clamp(0.52rem, 0.9vh, 0.66rem);
+  color: #F4F6F8;
+  font-size: clamp(0.6rem, 0.9vh, 0.68rem);
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -373,8 +373,8 @@
 .homeTrustNote {
   margin: 0;
   text-align: center;
-  color: #5a5342;
-  font-size: clamp(0.62rem, 1.05vh, 0.74rem);
+  color: #3F464E;
+  font-size: clamp(0.7rem, 1.05vh, 0.78rem);
   font-weight: 650;
   letter-spacing: 0.02em;
   line-height: 1.25;
@@ -406,7 +406,7 @@
 }
 
 .homeTrustLabel {
-  color: #3a3428;
+  color: #2B323A;
   font-size: clamp(0.74rem, 1.2vh, 0.9rem);
   font-weight: 600;
   line-height: 1.25;
@@ -489,8 +489,8 @@
   margin: 0;
   padding: 0.32rem 0.4rem;
   border-radius: 9px;
-  color: #2f2a18;
-  font-size: clamp(0.64rem, 1.15vh, 0.78rem);
+  color: #2B323A;
+  font-size: clamp(0.7rem, 1.15vh, 0.78rem);
   line-height: 1.22;
   font-weight: 700;
   text-align: start;
@@ -501,7 +501,7 @@
   flex-shrink: 0;
   width: 1.3rem;
   height: 1.3rem;
-  color: #6E7884;
+  color: #4A5560;
 }
 
 .homeDiffIcon svg {
@@ -647,5 +647,47 @@
   .homePathCta:hover .homePathCtaArrow,
   .homePathCard:hover .homePathMedia img {
     transform: none;
+  }
+}
+
+
+/* Celular: proposta de valor antes dos cards e fotos mais baixas, para os botões não descerem */
+@media (max-width: 720px) {
+  .homeHeroVisual {
+    order: 1;
+  }
+
+  .homePaths {
+    order: 2;
+  }
+
+  .homeTrust {
+    order: 3;
+  }
+
+  .homeDiffs {
+    order: 4;
+  }
+
+  .homePathMedia {
+    aspect-ratio: auto;
+    flex: none;
+    height: 6.5rem;
+    min-height: 0;
+  }
+
+  .homePathMedia img,
+  .homePathCard:nth-child(1) .homePathMedia img,
+  .homePathCard:nth-child(2) .homePathMedia img {
+    object-position: center 24%;
+  }
+
+  .homePathBodyWrap {
+    padding-top: 0.6rem;
+    padding-bottom: 1.4rem;
+  }
+
+  .homeHeroContent {
+    padding: 0.75rem 0.9rem;
   }
 }

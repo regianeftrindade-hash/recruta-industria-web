@@ -2600,8 +2600,9 @@ export default function CadastroProfissional({
                   <div key={index} className={styles.cursoItem}>
                     <div className={styles.fieldsRow}>
                       <div className={styles.fieldGroup}>
-                        <label className={styles.label}>{t("registration.ui.nome-do-curso")}</label>
+                        <label className={styles.label} htmlFor={`curso-nome-${index}`}>{t("registration.ui.nome-do-curso")}</label>
                         <input
+                          id={`curso-nome-${index}`}
                           type="text"
                           className={styles.input}
                           placeholder={t("registration.ui.ex-nr-11-metrologia")}
@@ -2611,8 +2612,9 @@ export default function CadastroProfissional({
                         />
                       </div>
                       <div className={styles.fieldGroup}>
-                        <label className={styles.label}>{t("registration.ui.instituicao")}</label>
+                        <label className={styles.label} htmlFor={`curso-instituicao-${index}`}>{t("registration.ui.instituicao")}</label>
                         <input
+                          id={`curso-instituicao-${index}`}
                           type="text"
                           className={styles.input}
                           placeholder={t("registration.ui.ex-senai")}
@@ -2621,8 +2623,9 @@ export default function CadastroProfissional({
                         />
                       </div>
                       <div className={styles.fieldGroup}>
-                        <label className={styles.label}>{t("registration.ui.carga-horaria")}</label>
+                        <label className={styles.label} htmlFor={`curso-carga-${index}`}>{t("registration.ui.carga-horaria")}</label>
                         <input
+                          id={`curso-carga-${index}`}
                           type="text"
                           className={styles.input}
                           placeholder={t("registration.ui.ex-40h")}
@@ -2631,8 +2634,9 @@ export default function CadastroProfissional({
                         />
                       </div>
                       <div className={styles.fieldGroup}>
-                        <label className={styles.label}>{t("registration.ui.conclusao")}</label>
+                        <label className={styles.label} htmlFor={`curso-conclusao-${index}`}>{t("registration.ui.conclusao")}</label>
                         <input
+                          id={`curso-conclusao-${index}`}
                           type="date"
                           className={styles.input}
                           value={curso.dataConclusao ?? ''}
@@ -2688,8 +2692,9 @@ export default function CadastroProfissional({
                     <div key={index} className={styles.cursoItem}>
                       <div className={styles.fieldsRow}>
                         <div className={styles.fieldGroup}>
-                          <label className={styles.label}>{t("registration.ui.nome-da-certificacao")}</label>
+                          <label className={styles.label} htmlFor={`cert-nome-${index}`}>{t("registration.ui.nome-da-certificacao")}</label>
                           <input
+                            id={`cert-nome-${index}`}
                             type="text"
                             className={styles.input}
                             placeholder={t("registration.ui.ex-iso-9001-lead-auditor")}
@@ -2698,8 +2703,9 @@ export default function CadastroProfissional({
                           />
                         </div>
                         <div className={styles.fieldGroup}>
-                          <label className={styles.label}>{t("registration.ui.emissor")}</label>
+                          <label className={styles.label} htmlFor={`cert-emissor-${index}`}>{t("registration.ui.emissor")}</label>
                           <input
+                            id={`cert-emissor-${index}`}
                             type="text"
                             className={styles.input}
                             placeholder={t("registration.ui.ex-bureau-veritas")}
@@ -2708,8 +2714,9 @@ export default function CadastroProfissional({
                           />
                         </div>
                         <div className={styles.fieldGroup}>
-                          <label className={styles.label}>{t("registration.ui.validade")}</label>
+                          <label className={styles.label} htmlFor={`cert-validade-${index}`}>{t("registration.ui.validade")}</label>
                           <input
+                            id={`cert-validade-${index}`}
                             type="date"
                             className={styles.input}
                             value={cert.validade ?? ''}
@@ -2773,6 +2780,8 @@ export default function CadastroProfissional({
                     <div className={styles.fieldGroup} style={{ marginBottom: 0 }}>
                       <div className={styles.selectWrap}>
                         <select
+                          id={`idioma-select-${index}`}
+                          aria-label={t("registration.ui.idiomas")}
                           className={styles.select}
                           value={idioma.selecionado}
                           onChange={(e) => {
@@ -2795,6 +2804,7 @@ export default function CadastroProfissional({
                       <div className={styles.fieldGroup} style={{ marginBottom: 0 }}>
                         <input
                           type="text"
+                          aria-label={t("registration.ui.digite-o-idioma")}
                           className={styles.input}
                           placeholder={t("registration.ui.digite-o-idioma")}
                           value={idioma.custom ?? ''}
@@ -3080,12 +3090,12 @@ export default function CadastroProfissional({
                       className={index === 0 ? blocoErro('experiencias') : undefined}
                       style={{ border: '2px solid #4A5560', padding: '15px', borderRadius: '4px', backgroundColor: '#D5D8DD' }}
                     >
-                      <p style={{ margin: '0 0 10px', fontWeight: 'bold', color: '#6E7884' }}>Empresa {index + 1}</p>
+                      <p style={{ margin: '0 0 10px', fontWeight: 'bold', color: '#4A5560' }}>Empresa {index + 1}</p>
                       <div className={styles.fieldsRow}>
                         <div className={index === 0 ? fg('experiencias') : styles.fieldGroup}>
-                          <LabelMarcador>{t("registration.ui.nome-da-empresa")}</LabelMarcador>
+                          <LabelMarcador htmlFor={index === 0 ? 'experiencias' : `empresa-nome-${index}`}>{t("registration.ui.nome-da-empresa")}</LabelMarcador>
                           <input
-                            id={index === 0 ? 'experiencias' : undefined}
+                            id={index === 0 ? 'experiencias' : `empresa-nome-${index}`}
                             type="text"
                             className={styles.input}
                             placeholder={t("registration.ui.nome-da-empresa")}
@@ -3105,8 +3115,9 @@ export default function CadastroProfissional({
                           />
                         </div>
                         <div className={index === 0 ? fg('experiencias') : styles.fieldGroup}>
-                          <LabelMarcador>{t("registration.ui.cargo")}</LabelMarcador>
+                          <LabelMarcador htmlFor={`empresa-cargo-${index}`}>{t("registration.ui.cargo")}</LabelMarcador>
                           <input
+                            id={`empresa-cargo-${index}`}
                             type="text"
                             className={styles.input}
                             placeholder={t("registration.ui.ex-eletricista-soldador")}
@@ -3119,9 +3130,10 @@ export default function CadastroProfissional({
                           />
                         </div>
                         <div className={styles.fieldGroup}>
-                          <label className={styles.label}>{t("registration.ui.segmento")}</label>
+                          <label className={styles.label} htmlFor={`empresa-segmento-${index}`}>{t("registration.ui.segmento")}</label>
                           <div className={styles.selectWrap}>
                             <select
+                              id={`empresa-segmento-${index}`}
                               className={styles.select}
                               value={empresa.segmento}
                               onChange={(e) => {
@@ -3138,8 +3150,9 @@ export default function CadastroProfissional({
                           </div>
                         </div>
                         <div className={styles.fieldGroup}>
-                          <LabelMarcador>{t("registration.ui.inicio-mes-ano")}</LabelMarcador>
+                          <LabelMarcador htmlFor={`empresa-inicio-${index}`}>{t("registration.ui.inicio-mes-ano")}</LabelMarcador>
                           <input
+                            id={`empresa-inicio-${index}`}
                             type="month"
                             className={styles.input}
                             value={empresa.dataInicio}
@@ -3151,8 +3164,9 @@ export default function CadastroProfissional({
                           />
                         </div>
                         <div className={styles.fieldGroup}>
-                          <LabelMarcador marcador="recomendado">{t("registration.ui.fim-mes-ano")}</LabelMarcador>
+                          <LabelMarcador marcador="recomendado" htmlFor={`empresa-fim-${index}`}>{t("registration.ui.fim-mes-ano")}</LabelMarcador>
                           <input
+                            id={`empresa-fim-${index}`}
                             type="month"
                             className={styles.input}
                             value={empresa.dataFim}
@@ -3165,8 +3179,9 @@ export default function CadastroProfissional({
                         </div>
                       </div>
                       <div className={`${styles.fieldGroup} ${styles.fieldWide}`}>
-                        <label className={styles.label}>{t("registration.ui.descreva")}</label>
+                        <label className={styles.label} htmlFor={`empresa-descricao-${index}`}>{t("registration.ui.descreva")}</label>
                         <textarea
+                          id={`empresa-descricao-${index}`}
                           className={`${styles.input} ${styles.textarea}`}
                           rows={3}
                           placeholder={t("registration.ui.descreva-suas-atividades-responsabilidades-e-conquistas-nesta-em")}

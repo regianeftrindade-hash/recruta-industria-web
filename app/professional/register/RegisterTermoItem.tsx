@@ -24,9 +24,11 @@ export default function RegisterTermoItem({ id, slug, titulo, checked, onChange,
         required
         checked={checked}
         onChange={(e) => onChange(e.target.checked)}
+        aria-labelledby={`${id}-titulo`}
         className={styles.termoCheckbox}
       />
       <Link
+        id={`${id}-titulo`}
         href={hrefTermoCadastro(slug)}
         target="_blank"
         rel="noopener noreferrer"

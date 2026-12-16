@@ -324,7 +324,7 @@
 }
 
 .error {
-  color: #e57373;
+  color: #9B1C1C;
   font-weight: 600;
   margin: 0;
   font-size: 14px;
@@ -348,7 +348,7 @@
 }
 
 .input::placeholder {
-  color: #8a8374;
+  color: #5B6470;
   opacity: 1;
 }
 
@@ -386,7 +386,7 @@
 }
 
 .passwordEyeBtn:hover {
-  color: #8B929A;
+  color: #1F262D;
   background: rgba(110, 120, 132, 0.12);
 }
 
@@ -447,7 +447,7 @@
 }
 
 .forgotLink:hover {
-  color: #8B929A;
+  color: #1F262D;
 }
 
 .btnPrimary {

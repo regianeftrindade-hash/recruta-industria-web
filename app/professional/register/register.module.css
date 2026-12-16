@@ -295,7 +295,7 @@
   margin: 0 0 4px;
   font-size: 15px;
   font-weight: 700;
-  color: #6E7884;
+  color: #4A5560;
   letter-spacing: 0.02em;
 }
 
@@ -379,7 +379,7 @@
   border-radius: 8px;
   border: 1px solid rgba(229, 57, 53, 0.55);
   background: rgba(229, 57, 53, 0.12);
-  color: #ffcdd2;
+  color: #8A1F1F;
   font-size: 11px;
   line-height: 1.4;
 }
@@ -390,7 +390,7 @@
   border-radius: 8px;
   border: 1px solid rgba(76, 175, 80, 0.5);
   background: rgba(76, 175, 80, 0.12);
-  color: #c8e6c9;
+  color: #1B5E20;
   font-size: 11px;
   line-height: 1.4;
 }
@@ -549,11 +549,11 @@
 }
 
 .cpfIndicatorOk {
-  color: #3ecf6e;
+  color: #1B6E3A;
 }
 
 .cpfIndicatorError {
-  color: #e74c3c;
+  color: #9B1C1C;
 }
 
 .inputWithIndicator {
@@ -633,7 +633,7 @@
 
 .seriousNote {
   font-size: clamp(12px, 2vw, 14px);
-  color: #e74c3c;
+  color: #9B1C1C;
   margin-top: 10px;
   font-weight: bold;
 }
@@ -835,7 +835,7 @@
 }
 
 .completionTitle {
-  color: #6E7884;
+  color: #4A5560;
   font-weight: 400;
   font-size: 15px;
 }
@@ -872,7 +872,7 @@
 }
 
 .milestoneActive {
-  color: #6E7884;
+  color: #4A5560;
   font-weight: bold;
 }
 
@@ -885,7 +885,7 @@
 
 .completionHighlight {
   font-size: 12px;
-  color: #6E7884;
+  color: #4A5560;
   margin: 10px 0 0;
   font-weight: 600;
 }
@@ -1033,7 +1033,7 @@
   margin: 0 0 8px;
   font-size: 14px;
   font-weight: 700;
-  color: #ff8a80;
+  color: #9B1C1C;
   line-height: 1.45;
 }
 
@@ -1042,7 +1042,7 @@
   padding-left: 20px;
   font-size: 13px;
   line-height: 1.55;
-  color: #ffcdd2;
+  color: #8A1F1F;
 }
 
 .feedbackBanner {
@@ -1057,7 +1057,7 @@
 .feedbackBannerError {
   border: 1px solid rgba(229, 57, 53, 0.55);
   background: rgba(229, 57, 53, 0.12);
-  color: #ffcdd2;
+  color: #8A1F1F;
 }
 
 .feedbackBannerSuccess {
@@ -1067,7 +1067,7 @@
 }
 
 .feedbackBanner a {
-  color: #6E7884;
+  color: #4A5560;
   font-weight: 700;
 }
 
@@ -1086,7 +1086,7 @@
 
 .fieldGroupErro .label,
 .fieldGroupErro label {
-  color: #ff8a80;
+  color: #9B1C1C;
 }
 
 .blocoCampoErro {
@@ -1334,14 +1334,14 @@
   min-width: 0;
   font-size: clamp(13px, 2vw, 15px);
   font-weight: 600;
-  color: #6E7884;
+  color: #4A5560;
   line-height: 1.45;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
 .termoTituloLink:hover {
-  color: #6E7884;
+  color: #4A5560;
 }
 
 .termoTituloLink:focus {
@@ -1447,7 +1447,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #6E7884;
+  color: #4A5560;
   text-shadow: none;
   margin: 0;
   background: linear-gradient(160deg, #E8EAED 0%, #C8CDD4 55%, #8B929A 100%);
@@ -1455,7 +1455,7 @@
 }
 
 .circlePlaceholder {
-  color: #6E7884;
+  color: #4A5560;
   font-size: 12px;
   font-weight: 700;
   text-align: center;
@@ -1500,7 +1500,7 @@
 .anexoFormatosHint {
   margin: 0 0 8px;
   font-size: 12px;
-  color: #6E7884;
+  color: #4A5560;
   line-height: 1.45;
   font-weight: 600;
 }
@@ -1589,7 +1589,7 @@
   margin: 0;
   font-size: clamp(13px, 2.5vw, 15px);
   font-weight: 700;
-  color: #6E7884;
+  color: #4A5560;
 }
 
 .cursoItem {
