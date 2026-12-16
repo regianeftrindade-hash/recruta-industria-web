@@ -8,17 +8,8 @@
 /** Marca comercial ativa (padrão). */
 export const BRAND_INTERNATIONAL_NAME = "RecruitInd";
 
-/** Nome legado brasileiro (rollback / textos históricos). */
-export const BRAND_LOCAL_NAME = "Recruta Indústria";
-
-/** Posicionamento internacional (marketing). */
-export const BRAND_INTERNATIONAL_TAGLINE = "Global Industrial Recruitment Platform";
-
 /** Nome curto para PWA / atalhos. */
 export const BRAND_SHORT_NAME = "RecruitInd";
-
-/** Nome curto legado. */
-export const BRAND_LOCAL_SHORT_NAME = "Recruta";
 
 /** Cache do símbolo oficial no favicon e nos ícones PWA. Não altera o logotipo. */
 export const SYMBOL_ASSET_VERSION = "20261205a";

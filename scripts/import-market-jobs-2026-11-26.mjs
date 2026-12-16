@@ -17,7 +17,7 @@ function d(iso) {
 function job(row) {
   const observations = [
     row.observations,
-    `Fonte externa (${BATCH}). Confira o anúncio original antes de candidatar-se. O Recruta não cobra para se candidatar.`,
+    `Fonte externa (${BATCH}). Confira o anúncio original antes de candidatar-se. O RecruitInd não cobra para se candidatar.`,
   ]
     .filter(Boolean)
     .join("\n\n");

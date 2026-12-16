@@ -317,7 +317,7 @@ function PagamentoProfissional() {
         >{exactUi("← Voltar ao painel")}</button>
 
         <p style={{ color: "#6E7884", margin: "0 0 8px", fontWeight: 800, letterSpacing: "0.04em", lineHeight: 1.3 }}>
-          {offeringEnabled ? "DEIXE QUE O RECRUTA FAZ POR VOCÊ." : "SEU PLANO"}
+          {offeringEnabled ? "DEIXE QUE O RECRUITIND FAZ POR VOCÊ." : "SEU PLANO"}
         </p>
         {offeringEnabled ? (
           <p style={{ color: "rgba(242,242,242,0.92)", margin: "0 0 20px", lineHeight: 1.5, maxWidth: 640 }}>

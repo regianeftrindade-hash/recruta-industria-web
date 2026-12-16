@@ -481,7 +481,7 @@ export const surfacesEn: Partial<Record<MessageKey, string>> = {
   "surface.pwa.kicker": "Install RecruitInd",
   "surface.pwa.headline": "Keep RecruitInd within reach",
   "surface.pwa.banner": "Install the app and open your profile, messages, and opportunities faster.",
-  "surface.pwa.hintIos": "On iPhone, Apple does not allow downloading an app file from the site. Recruta opens as an app through Safari.",
+  "surface.pwa.hintIos": "On iPhone, Apple does not allow downloading an app file from the site. RecruitInd opens as an app through Safari.",
   "surface.pwa.hintAndroid": "On Android, Chrome installs RecruitInd in the app list (it is not a shortcut).",
   "surface.pwa.guide": "See the full guide",
   "surface.pwa.iosTitle": "Install on iPhone",

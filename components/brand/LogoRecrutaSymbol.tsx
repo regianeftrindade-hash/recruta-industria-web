@@ -17,7 +17,7 @@ type Props = {
 };
 
 /**
- * Símbolo oficial Recruta Indústria (engrenagem + monograma).
+ * Símbolo oficial RecruitInd (engrenagem + monograma).
  * Use em favicon, ícone de app e onde só o símbolo for necessário.
  */
 export default function LogoRecrutaSymbol({

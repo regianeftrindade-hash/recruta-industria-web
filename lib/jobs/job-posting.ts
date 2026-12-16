@@ -143,7 +143,7 @@ export type PublicJob = {
   timeZone: string;
   /** ISO da data de encerramento, quando houver — base de validThrough. */
   closedAtIso: string | null;
-  /** ADMIN = publicada pelo Recruta | COMPANY = publicada pela empresa */
+  /** ADMIN = publicada pelo RecruitInd | COMPANY = publicada pela empresa */
   origin: "ADMIN" | "COMPANY";
 };
 

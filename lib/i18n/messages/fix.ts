@@ -121,7 +121,7 @@ export const fixMessages = {
   "fix.pay.until": "até",
   "fix.pay.consulting": "Consultando...",
   "fix.pay.subscriptionStatus": "Situação da assinatura:",
-  "fix.pay.headline": "DEIXE QUE O RECRUTA FAZ POR VOCÊ.",
+  "fix.pay.headline": "DEIXE QUE O RECRUITIND FAZ POR VOCÊ.",
   "fix.pay.yourPlan": "SEU PLANO",
   "fix.pay.lead": "Ganhe tempo nas candidaturas, descubra empresas interessadas no seu perfil e encontre oportunidades alinhadas à sua experiência.",
   "fix.pay.anotherCharge": "Gerar outra cobrança",

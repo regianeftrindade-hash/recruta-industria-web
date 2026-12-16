@@ -348,7 +348,7 @@ export const registrationUiMessages = {
   "registration.ui.remover-certificacao-botao": "✕ Remover certificação",
   "registration.ui.adicionar-certificacao": "+ Adicionar certificação",
   "registration.ui.opcional-experiencia": "Opcional. Se quiser, informe empresa, cargo e o mês/ano de início. Deixe o fim em branco se ainda trabalha lá.",
-  "registration.ui.repita-email-senha": "Repita seu e-mail e crie uma senha. Com isso você já tem um perfil no Recruta.",
+  "registration.ui.repita-email-senha": "Repita seu e-mail e crie uma senha. Com isso você já tem um perfil no RecruitInd.",
   "registration.ui.preencha-obrigatorios-salvar": "Preencha todos os campos obrigatórios antes de salvar:",
   "registration.ui.pdf-doc-docx": "PDF, DOC ou DOCX (até 8 MB). Preenche o cadastro e anexa o arquivo automaticamente.",
   "registration.ui.preenchido": "Preenchido:",

@@ -18,7 +18,7 @@ export default function manifest(): MetadataRoute.Manifest {
     id: `${origin}/`,
     name: brand,
     short_name: activeBrandShortName(),
-    description: "Global industrial recruitment platform",
+    description: "Plataforma de recrutamento para a indústria",
     start_url: "/?source=pwa",
     scope: "/",
     display: "standalone",

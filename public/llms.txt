@@ -2,7 +2,7 @@
 
 > Plataforma de recrutamento industrial: conecta empresas e profissionais de chão de fábrica, manutenção e operação.
 
-RecruitInd (antes Recruta Indústria) é um SaaS de recrutamento focado no setor industrial (solda, CNC, qualidade, logística e manutenção), com operação no Brasil e suporte a mercados internacionais. Empresas buscam perfis na vitrine; profissionais cadastram currículo, cursos e disponibilidade. Há 12 idiomas na interface, inclusive árabe (RTL).
+RecruitInd é um SaaS de recrutamento focado no setor industrial (solda, CNC, qualidade, logística e manutenção), com operação no Brasil e suporte a mercados internacionais. Empresas buscam perfis na vitrine; profissionais cadastram currículo, cursos e disponibilidade. Há 12 idiomas na interface, inclusive árabe (RTL).
 
 ## Site público
 
